@@ -125,7 +125,10 @@ nada além do efeito.
 - Contraste conferido no pior caso, nos dois temas, para o texto, o texto secundário e o link.
 - O desfoque tem custo de pintura a cada quadro da rolagem. Use em uma ou duas superfícies por tela, de altura
   pequena (uma barra), e não em listas longas.
-  {/* Falta medir o desempenho em celulares de entrada, num aparelho de verdade. */}
+- Medido nas duas páginas de site dos Modelos, rolando com a barra de vidro fixa, em tela de celular (390 px, 3x):
+  60 quadros por segundo com e sem o desfoque, também com o processador 6 vezes mais lento e com o desenho todo
+  por software, sem placa de vídeo. A medição é feita no Chromium; um aparelho de verdade, sobretudo com Safari,
+  pode diferir, e por isso a regra acima continua valendo.
 - O efeito sai com "reduzir transparência" no sistema.
 
 ## Limitações
