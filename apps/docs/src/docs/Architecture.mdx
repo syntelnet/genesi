@@ -1,0 +1,127 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introdução/Arquitetura" />
+
+# Arquitetura
+
+O que se compartilha entre Vue, React e React Native não é o componente: é o que está embaixo dele. Por isso
+o design system é dividido em camadas, cada uma num pacote, e cada camada usa só as de baixo.
+
+## Camadas
+
+| Camada | Pacote | Serve para |
+|---|---|---|
+| Marca | `@syntelnet/brand` | Todos os projetos |
+| Tokens | `@syntelnet/tokens` | Vue, React, React Native, Blade e HTML puro |
+| Receitas | `@syntelnet/recipes` | Vue e React na web |
+| Componentes | `@syntelnet/ui-vue`, `@syntelnet/ui-react` | Cada framework |
+
+Regras de negócio (CNPJ, CEP, telefone, cidades do IBGE) não entram no design system: ficam em cada projeto.
+O Genesi traz a forma e o comportamento, como o campo que formata enquanto a pessoa digita, com o formato que o
+projeto passa.
+
+### Tokens
+
+A fonte é um arquivo JSON no formato do W3C (Design Tokens), em dois níveis, como no Carbon: a paleta
+(`palette.json`, os tons do Carbon: `gray-10` a `gray-100`, `red-10` a `red-100`) e os papéis (`light.json` e
+`dark.json`: `background`, `layer`, `foreground`, `link`), que apontam para um tom. A partir dele saem as variáveis
+CSS, o preset do Tailwind 3, o `theme.css` do Tailwind 4 e um objeto JavaScript com tipos, para o React Native.
+Cada cliente é um tema: troca as cores da marca, mantém a forma. Os nomes oficiais dos papéis são os do Carbon;
+`muted`, `secondary`, `input`, `card` e `popover`, vindos do shadcn, são apelidos.
+
+### Receitas
+
+A forma de cada componente com variação (variantes, tamanhos, tons, situações) fica escrita uma vez, em funções que
+devolvem classes, como `buttonVariants({ variant, size, iconOnly })` ou `fieldVariants({ size })`. Em Vue e em React,
+o componente é uma casca fina sobre a receita: o `.vue` não guarda mapa de classes por opção (o teste confere). Ícones,
+textos e comportamento ficam no componente. O Tailwind do projeto precisa ler as receitas (`@syntelnet/recipes/src`).
+
+### Componentes
+
+O comportamento das peças complexas (janela, menu, lista de escolha, calendário) vem de bibliotecas sem estilo:
+reka-ui no Vue e Ark UI no React. Elas cuidam do foco, do teclado, do ARIA e do posicionamento. Nenhum projeto
+importa essas bibliotecas diretamente: importa o componente do design system, com a interface dele. Assim, a
+biblioteca por baixo pode mudar sem quebrar quem usa.
+
+## Documentação
+
+O catálogo segue as camadas, de baixo para cima:
+
+| Grupo | O que tem | Exemplos |
+|---|---|---|
+| Fundamentos | As decisões que valem para tudo | Cores, tipografia, espaçamento, movimento |
+| Componentes | Uma peça, com uma função | `Button`, `Input`, `Dialog`, `Surface` |
+| Padrões | Componentes juntos, para uma tarefa comum | `FormField`, `PageHeader`, `DataTable`, `SiteHeader` |
+| Extras | Para um tipo de projeto, não para todos | `MotionPlayer`, `MessageThread`, `RankingList`, `BrainRed` |
+| Modelos | Telas e páginas montadas, para começar | Formulário, lista, página de site |
+
+Componente não importa padrão, e padrão não importa a animação explicativa: o teste confere.
+
+### Situação
+
+Cada componente diz a situação na própria história (`tags`): `stable` (pode usar; muda só com aviso), `preview`
+(pode usar, a interface ainda pode mudar entre versões menores) ou `deprecated` (vai sair; a documentação diz o que
+usar no lugar). A situação aparece no menu e no catálogo. Um nome trocado continua aceito por uma versão, com um
+aviso no console durante o desenvolvimento, e sai na seguinte.
+
+## Idioma
+
+| O quê | Idioma | Exemplos |
+|---|---|---|
+| Tudo que o projeto importa ou escreve no código: pacote, pasta, arquivo, componente, propriedade, evento, slot, token, classe, função | Inglês | `SiteHeader`, `material="frosted"`, `update:open`, `--muted-foreground`, `configureDates` |
+| Chaves e valores fixos dos dados que um componente recebe e devolve | Inglês | `{ day: 'monday', opens: '08:00' }`, `type: 'guide'` |
+| Nomes próprios da marca | Como são | `Brain-Red`, `Genesi` |
+| Tudo que uma pessoa lê: documentação, nome das histórias, comentários, mensagens de commit | Português | "Lista vazia", "Vidro fosco" |
+| Nome exportado de cada história, que forma o endereço dela | Português, como o nome | `export const ComErro = { name: 'Com erro' }` |
+| Textos que aparecem na interface | Português por padrão, traduzíveis | "Fechar", "Página anterior" |
+
+Os textos fixos dos componentes vêm de `messages`, no plugin `genesi`: o projeto passa só o que muda.
+
+## Glossário de propriedades
+
+A mesma ideia tem o mesmo nome em todo componente. Componente novo segue esta lista:
+
+| Ideia | Nome | Observação |
+|---|---|---|
+| Esperando o servidor | `loading` | Gira e impede o segundo clique |
+| Texto de ajuda | `description` | Abaixo do rótulo ou do título |
+| Erro | `error` (texto) e `invalid` (só a marca) | `BusinessHoursField` recebe `errors`, um por dia, do servidor |
+| Nível do título | `headingLevel` | Número de 1 a 6 |
+| Forma | `variant` | `default`, `outline`, `ghost`… |
+| Tom da superfície | `tone` | `background`, `layer`, `card` |
+| Situação | `status` | `success`, `warning`, `error`, `info`, `neutral` |
+| Tamanho | `size`: `sm`, `md` (o padrão), `lg` | `Container` mede a largura (`narrow`, `default`, `wide`, `full`); `Attachment` usa `thumbnailSize`, porque `size` é o tamanho do arquivo |
+| Só o ícone | `iconOnly` | Pede `aria-label` |
+| Moldura | `bordered` | Linha em volta |
+| Linha que separa | `divider` | Uma linha só, em cima ou embaixo |
+| Sem recuo | `flush` | `inset` no menu é a exceção: recua o item para alinhar com os que têm ícone |
+| Mais junto | `compact` | |
+| Lista vazia | `emptyText` e o slot `#empty` | Para o aviso completo, `EmptyState` no slot |
+| Valor que muda | `v-model` ou `v-model:<nome>` | Evento `update:<nome>`: `update:open`, `update:page` |
+| Eventos | camelCase no `defineEmits` | No template, com hífen: `@remove-current` |
+
+## React Native
+
+O React Native não tem DOM nem CSS: os componentes da web não rodam nele. O que ele aproveita são os tokens,
+as regras do design system e, com o NativeWind, o mesmo preset do Tailwind. Os componentes nativos são escritos
+à parte, quando um projeto precisar.
+
+## Publicação
+
+Os pacotes são publicados no GitHub Packages da Syntel, com acesso restrito à organização. Um projeto instala só
+os pacotes de que precisa. Para isso, aponta o escopo `@syntelnet` para o registro do GitHub e usa um token com
+permissão de leitura de pacotes (`read:packages`), guardado fora do repositório:
+
+```ini
+# .npmrc do projeto
+@syntelnet:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+```bash
+pnpm add @syntelnet/tokens @syntelnet/ui-vue
+```
+
+As versões vêm do Changesets: cada mudança que alguém de fora vai notar ganha um arquivo em `.changeset`, junto com
+o código. Na hora de publicar, os arquivos viram o `CHANGELOG.md` de cada pacote (a página Novidades mostra os dois),
+e o fluxo "Pacotes" publica, só com os testes passando. Antes da 1.0, mudança que quebra sobe a versão menor.

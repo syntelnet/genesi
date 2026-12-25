@@ -1,0 +1,42 @@
+{
+  "name": "@syntelnet/brand",
+  "version": "0.2.0",
+  "description": "Marca da Syntel: logotipos em SVG e cores da identidade",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    },
+    "./brain-red": {
+      "types": "./types/brain-red/index.d.ts",
+      "default": "./brain-red/index.js"
+    },
+    "./svg/*": "./svg/*"
+  },
+  "files": [
+    "index.js",
+    "svg",
+    "brain-red",
+    "types",
+    "!brain-red/*.test.js"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.types.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "svgo": "^4.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntelnet/genesi.git",
+    "directory": "packages/brand"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

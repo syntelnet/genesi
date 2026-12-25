@@ -1,0 +1,79 @@
+# Confere cada mudança antes de chegar à main: testes, build dos pacotes e do Storybook, acessibilidade de todas
+# as histórias nos dois temas (axe) e, num pull request, a comparação visual com a main.
+name: Conferência
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm build-storybook
+      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      # Reprova com violação grave ou crítica; o relatório completo fica nos artefatos
+      - run: pnpm --filter @syntelnet/docs a11y --report a11y.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acessibilidade
+          path: apps/docs/a11y.json
+          if-no-files-found: ignore
+      - name: Fotos da mudança
+        if: github.event_name == 'pull_request'
+        run: pnpm --filter @syntelnet/docs visual shoot --out shots/head
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: storybook-head
+          path: apps/docs/shots/head
+
+  visual:
+    # A mesma foto da main, e a diferença; só relata, porque a diferença pode ser a mudança pedida
+    if: github.event_name == 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm build-storybook
+      # Os scripts de conferência vêm da mudança: a main pode ainda não os ter
+      - uses: actions/checkout@v4
+        with:
+          path: head
+      - run: cp -r head/apps/docs/scripts apps/docs/ && pnpm --filter @syntelnet/docs add -D playwright pixelmatch pngjs
+      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      - run: pnpm --filter @syntelnet/docs exec node scripts/visual.mjs shoot --out shots/base
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-head
+          path: apps/docs/shots/head
+      - run: pnpm --filter @syntelnet/docs exec node scripts/visual.mjs compare --base shots/base --head shots/head --out shots/diff >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diferencas-visuais
+          path: apps/docs/shots/diff

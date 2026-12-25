@@ -1,0 +1,50 @@
+{
+  "name": "@syntelnet/tokens",
+  "version": "0.2.0",
+  "description": "Tokens do Genesi: paleta de referência e cores por papel dos temas claro e escuro, em CSS, JavaScript, tipos, preset do Tailwind 3 e tema do Tailwind 4",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./css": "./dist/tokens.css",
+    "./theme.css": "./dist/theme.css",
+    "./tailwind": "./tailwind-preset.js",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "dist",
+    "src",
+    "tailwind-preset.js"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^3.4.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@tailwindcss/forms": "^0.5.7",
+    "@tailwindcss/typography": "^0.5.10",
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntelnet/genesi.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

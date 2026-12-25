@@ -1,0 +1,20 @@
+# @syntelnet/brand
+
+## 0.2.0
+
+### Minor Changes
+
+- Arquivos e funções da marca em inglês, como o resto da API, e tipos.
+  
+  - SVGs: `syntel-symbol.svg`, `syntel-symbol-white.svg`, `syntel-symbol-black.svg`, `syntel-signature.svg`, `syntel-signature-white.svg` e `syntel-signature-black.svg`. Os nomes em português (`syntel-simbolo-branco.svg`…) continuam, como cópias, até a próxima versão.
+  - Brain-Red: `drawing.js`, `animation.js` e `colors.js`, com nomes em inglês (`TRACKS`, `randomFiring`, `BRAND_COLORS`, `lightLayers`…). Os módulos e nomes em português (`desenho.js`, `sortearDisparo`, `CORES_DA_MARCA`…) continuam até a próxima versão, com os mesmos valores.
+  - Tipos (`.d.ts`) dos dados da marca e do Brain-Red.
+
+## 0.1.0
+
+### Minor Changes
+
+- Marca da Syntel sem framework: o símbolo (Brain-Red) e a assinatura em SVG, em cor, branca e preta, gerados dos originais e já otimizados.
+- Cores da identidade (`colors`: Brain Red, Carmine, Carbon Black) e os neutros da escala Gray do Carbon (`neutrals`).
+- `syntelUrl`, o endereço do site com a origem da visita, para o crédito nos rodapés.
+- Brain-Red animado (`@syntelnet/brand/brain-red`): o desenho, o tempo de cada disparo e as cores, para cada plataforma desenhar com o que tem.

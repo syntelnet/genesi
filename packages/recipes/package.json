@@ -1,0 +1,23 @@
+{
+  "name": "@syntelnet/recipes",
+  "version": "0.2.0",
+  "description": "Receitas do Genesi: variantes de cada componente em funções que devolvem classes do Tailwind, para Vue e React",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.js",
+    "./*": "./src/*.js"
+  },
+  "files": ["src"],
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntelnet/genesi.git",
+    "directory": "packages/recipes"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

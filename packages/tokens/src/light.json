@@ -1,0 +1,95 @@
+{
+  "$description": "Tema claro da Syntel. Cada cor aponta para a paleta de referência (palette.json) ou para outro token ({grupo.nome}). O nome da variável CSS é o do token: --layer, --primary-hover.",
+  "surface": {
+    "$type": "color",
+    "background": { "$value": "{palette.white}", "$description": "Fundo da página e dos painéis" },
+    "layer": { "$value": "{palette.gray-10}", "$description": "Camada sobre o fundo (Porcelain, Gray 10)" },
+    "layer-hover": { "$value": "{palette.gray-10-hover}" },
+    "layer-accent": { "$value": "{palette.gray-20}" },
+    "field": { "$value": "{surface.layer}", "$description": "Fundo dos campos; sobe um tom dentro de camadas (.on-layer, .on-page, .on-card)" },
+    "field-on-layer": { "$value": "{palette.white}" },
+    "page": { "$value": "{surface.layer}", "$description": "Área de conteúdo das telas: cinza no claro, para os painéis brancos se destacarem" },
+    "card": { "$value": "{palette.white}" },
+    "popover": { "$value": "{palette.white}" },
+    "overlay": { "$value": "{palette.black}", "$description": "Sobreposição de janela e fundo de mídia (vídeo), com transparência: bg-overlay/60. Igual nos dois temas, como o $overlay do Carbon" }
+  },
+  "text": {
+    "$type": "color",
+    "foreground": { "$value": "{palette.gray-100}", "$description": "Carbon Black" },
+    "card-foreground": { "$value": "{text.foreground}", "$description": "Apelido de foreground (vocabulário do shadcn)" },
+    "popover-foreground": { "$value": "{text.foreground}", "$description": "Apelido de foreground (vocabulário do shadcn)" },
+    "muted-foreground": { "$value": "{palette.gray-70}" },
+    "placeholder": { "$value": "{palette.gray-60}" },
+    "link": { "$value": "{palette.carmine}", "$description": "Carmine Red, 9,1:1 com o branco" },
+    "on-color": { "$value": "{palette.white}", "$description": "Texto e ícone sobre cor forte ou sobre mídia (vídeo, foto escura), igual nos dois temas, como o $text-on-color do Carbon" }
+  },
+  "action": {
+    "$type": "color",
+    "primary": { "$value": "{palette.gray-100}", "$description": "Ação principal em preto (Carbon Black)" },
+    "primary-hover": { "$value": "{palette.gray-80}", "$description": "Graphite" },
+    "primary-foreground": { "$value": "{palette.white}" },
+    "secondary": { "$value": "{surface.layer}", "$description": "Apelido de layer (vocabulário do shadcn, mantido para as peças que vieram dele); em tela nova, prefira layer" },
+    "secondary-foreground": { "$value": "{text.foreground}", "$description": "Apelido de foreground (vocabulário do shadcn)" },
+    "muted": { "$value": "{surface.layer}", "$description": "Apelido de layer (vocabulário do shadcn); em tela nova, prefira layer" },
+    "accent": { "$value": "{palette.red-10}", "$description": "Item escolhido, contorno de destaque: Red 10" },
+    "accent-foreground": { "$value": "{palette.carmine}" },
+    "destructive": { "$value": "{palette.red-60}" },
+    "destructive-foreground": { "$value": "{palette.white}" }
+  },
+  "syntax": {
+    "$type": "color",
+    "$description": "Código colorido (CodeSnippet): tons do Carbon com contraste AA sobre a camada",
+    "syntax-keyword": { "$value": "{palette.purple-70}" },
+    "syntax-string": { "$value": "{palette.green-70}" },
+    "syntax-tag": { "$value": "{palette.blue-70}" },
+    "syntax-attr": { "$value": "{palette.cyan-70}" },
+    "syntax-number": { "$value": "{palette.magenta-70}" },
+    "syntax-comment": { "$value": "{palette.cool-gray-65}" },
+    "syntax-function": { "$value": "{palette.teal-70}" },
+    "syntax-meta": { "$value": "{palette.orange-70}" }
+  },
+  "line": {
+    "$type": "color",
+    "border": { "$value": "{palette.gray-20}" },
+    "border-strong": { "$value": "{palette.gray-50}" },
+    "input": { "$value": "{line.border-strong}", "$description": "Apelido de border-strong (vocabulário do shadcn); em tela nova, prefira border-strong" },
+    "ring": { "$value": "{palette.carmine}", "$description": "Foco do teclado em carmim" }
+  },
+  "status": {
+    "$type": "color",
+    "$description": "Situação: nunca a cor da marca",
+    "success": { "$value": "{palette.green-60}" },
+    "warning": { "$value": "{palette.yellow-50}" },
+    "error": { "$value": "{palette.red-60}" },
+    "info": { "$value": "{palette.blue-70}" }
+  },
+  "chart": {
+    "$type": "color",
+    "$description": "Séries de um gráfico, nesta ordem. Conferidas para daltonismo, contraste e distância entre vizinhas; nenhuma é cor de situação",
+    "chart-1": { "$value": "{palette.red-50}" },
+    "chart-2": { "$value": "{palette.cyan-50}" },
+    "chart-3": { "$value": "{palette.orange-60}" },
+    "chart-4": { "$value": "{palette.purple-70}" },
+    "chart-5": { "$value": "{palette.teal-50}" }
+  },
+  "brand": {
+    "$type": "color",
+    "$description": "Identidade da marca (aberturas, logotipo), igual nos dois temas; nunca situação",
+    "brand": { "$value": "{palette.carmine}", "$description": "Carmine Red" },
+    "brand-symbol": { "$value": "{palette.brain-red}", "$description": "Brain Red: só no logotipo" }
+  },
+  "shape": {
+    "radius": { "$type": "dimension", "$value": "0px", "$description": "Cantos retos" },
+    "gutter": { "$type": "dimension", "$value": "1rem", "$description": "Recuo lateral dos blocos de lista" },
+    "shadow-line": { "$type": "shadow", "$value": "0 0 0 1px rgb(var(--border))", "$description": "Linha fina no lugar de sombra" },
+    "shadow-float": { "$type": "shadow", "$value": "0 2px 6px rgb(0 0 0 / 0.2)", "$description": "Sombra só no que flutua" }
+  },
+  "material": {
+    "$description": "Vidro fosco (classe material-frosted, peça Surface): superfície translúcida que desfoca e satura o que passa atrás. Independe do tema: o tom vem da superfície do tema em uso. Opacidade e cores de dentro foram medidas juntas: texto, texto secundário e link ficam acima de 4,5:1 mesmo com preto ou branco puro atrás",
+    "glass": { "$type": "color", "$value": "{surface.background}", "$description": "Tom do vidro: o fundo do tema; o Surface troca pela camada escolhida (tone)" },
+    "glass-alpha": { "$type": "number", "$value": "0.64", "$description": "Opacidade do fundo: a página passa por trás, visível; o texto segue legível com as cores de dentro do vidro" },
+    "glass-blur": { "$type": "dimension", "$value": "24px", "$description": "Desfoque do que passa atrás: apaga o detalhe, guarda a cor" },
+    "glass-muted-foreground": { "$type": "color", "$value": "{palette.gray-80}", "$description": "Texto secundário dentro do vidro (Gray 80): um tom acima do comum, porque o fundo varia" },
+    "glass-link": { "$type": "color", "$value": "{palette.red-80}", "$description": "Link e foco dentro do vidro (Red 80)" }
+  }
+}

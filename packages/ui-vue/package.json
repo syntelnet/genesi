@@ -1,0 +1,196 @@
+{
+  "name": "@syntelnet/ui-vue",
+  "version": "0.3.0",
+  "description": "Componentes e padrões do Genesi em Vue 3, com o comportamento do reka-ui e a forma das receitas",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.js",
+    "./explainer": "./src/explainer/index.js",
+    "./attachment": "./src/blocks/attachment/index.js",
+    "./business-hours-field": "./src/blocks/business-hours-field/index.js",
+    "./business-hours-summary": "./src/blocks/business-hours-summary/index.js",
+    "./carousel": "./src/blocks/carousel/index.js",
+    "./chart-panel": "./src/blocks/chart-panel/index.js",
+    "./confirm-dialog": "./src/blocks/confirm-dialog/index.js",
+    "./content-section": "./src/blocks/content-section/index.js",
+    "./count-filter": "./src/blocks/count-filter/index.js",
+    "./data-table": "./src/blocks/data-table/index.js",
+    "./date-range-field": "./src/blocks/date-range-field/index.js",
+    "./detail-list": "./src/blocks/detail-list/index.js",
+    "./empty-state": "./src/blocks/empty-state/index.js",
+    "./field-group": "./src/blocks/field-group/index.js",
+    "./file-upload": "./src/blocks/file-upload/index.js",
+    "./form-actions": "./src/blocks/form-actions/index.js",
+    "./form-dialog": "./src/blocks/form-dialog/index.js",
+    "./form-field": "./src/blocks/form-field/index.js",
+    "./hero": "./src/blocks/hero/index.js",
+    "./icon-picker": "./src/blocks/icon-picker/index.js",
+    "./identity": "./src/blocks/identity/index.js",
+    "./lightbox": "./src/blocks/lightbox/index.js",
+    "./list-toolbar": "./src/blocks/list-toolbar/index.js",
+    "./message-composer": "./src/blocks/message-composer/index.js",
+    "./message-thread": "./src/blocks/message-thread/index.js",
+    "./metric": "./src/blocks/metric/index.js",
+    "./metric-group": "./src/blocks/metric-group/index.js",
+    "./notice": "./src/blocks/notice/index.js",
+    "./page-header": "./src/blocks/page-header/index.js",
+    "./pagination": "./src/blocks/pagination/index.js",
+    "./panel": "./src/blocks/panel/index.js",
+    "./ranking-list": "./src/blocks/ranking-list/index.js",
+    "./repeatable-list": "./src/blocks/repeatable-list/index.js",
+    "./row-actions": "./src/blocks/row-actions/index.js",
+    "./section": "./src/blocks/section/index.js",
+    "./site-header": "./src/blocks/site-header/index.js",
+    "./sortable-list": "./src/blocks/sortable-list/index.js",
+    "./status-indicator": "./src/blocks/status-indicator/index.js",
+    "./stepper": "./src/blocks/stepper/index.js",
+    "./timeline": "./src/blocks/timeline/index.js",
+    "./switch-field": "./src/blocks/switch-field/index.js",
+    "./tag": "./src/blocks/tag/index.js",
+    "./video-preview": "./src/blocks/video-preview/index.js",
+    "./inertia": "./src/inertia/index.js",
+    "./shell": "./src/shell/index.js",
+    "./blocks/Attachment.vue": "./src/blocks/attachment/Attachment.vue",
+    "./blocks/BusinessHoursField.vue": "./src/blocks/business-hours-field/BusinessHoursField.vue",
+    "./blocks/BusinessHoursSummary.vue": "./src/blocks/business-hours-summary/BusinessHoursSummary.vue",
+    "./blocks/Carousel.vue": "./src/blocks/carousel/Carousel.vue",
+    "./blocks/ConfirmDialog.vue": "./src/blocks/confirm-dialog/ConfirmDialog.vue",
+    "./blocks/ContentSection.vue": "./src/blocks/content-section/ContentSection.vue",
+    "./blocks/CountFilter.vue": "./src/blocks/count-filter/CountFilter.vue",
+    "./blocks/DataTable.vue": "./src/blocks/data-table/DataTable.vue",
+    "./blocks/DateRangeField.vue": "./src/blocks/date-range-field/DateRangeField.vue",
+    "./blocks/DetailList.vue": "./src/blocks/detail-list/DetailList.vue",
+    "./blocks/EmptyState.vue": "./src/blocks/empty-state/EmptyState.vue",
+    "./blocks/FieldGroup.vue": "./src/blocks/field-group/FieldGroup.vue",
+    "./blocks/FileUpload.vue": "./src/blocks/file-upload/FileUpload.vue",
+    "./blocks/FormActions.vue": "./src/blocks/form-actions/FormActions.vue",
+    "./blocks/FormDialog.vue": "./src/blocks/form-dialog/FormDialog.vue",
+    "./blocks/FormField.vue": "./src/blocks/form-field/FormField.vue",
+    "./blocks/Hero.vue": "./src/blocks/hero/Hero.vue",
+    "./blocks/IconPicker.vue": "./src/blocks/icon-picker/IconPicker.vue",
+    "./blocks/Identity.vue": "./src/blocks/identity/Identity.vue",
+    "./blocks/Lightbox.vue": "./src/blocks/lightbox/Lightbox.vue",
+    "./blocks/ListToolbar.vue": "./src/blocks/list-toolbar/ListToolbar.vue",
+    "./blocks/MessageComposer.vue": "./src/blocks/message-composer/MessageComposer.vue",
+    "./blocks/MessageThread.vue": "./src/blocks/message-thread/MessageThread.vue",
+    "./blocks/Metric.vue": "./src/blocks/metric/Metric.vue",
+    "./blocks/MetricGroup.vue": "./src/blocks/metric-group/MetricGroup.vue",
+    "./blocks/MotionPlayer.vue": "./src/explainer/MotionPlayer.vue",
+    "./blocks/Notice.vue": "./src/blocks/notice/Notice.vue",
+    "./blocks/PageHeader.vue": "./src/blocks/page-header/PageHeader.vue",
+    "./blocks/Pagination.vue": "./src/blocks/pagination/Pagination.vue",
+    "./blocks/Panel.vue": "./src/blocks/panel/Panel.vue",
+    "./blocks/RankingList.vue": "./src/blocks/ranking-list/RankingList.vue",
+    "./blocks/RepeatableList.vue": "./src/blocks/repeatable-list/RepeatableList.vue",
+    "./blocks/RowActions.vue": "./src/blocks/row-actions/RowActions.vue",
+    "./blocks/Section.vue": "./src/blocks/section/Section.vue",
+    "./blocks/SiteHeader.vue": "./src/blocks/site-header/SiteHeader.vue",
+    "./blocks/SortableList.vue": "./src/blocks/sortable-list/SortableList.vue",
+    "./blocks/StatusIndicator.vue": "./src/blocks/status-indicator/StatusIndicator.vue",
+    "./blocks/Stepper.vue": "./src/blocks/stepper/Stepper.vue",
+    "./blocks/Timeline.vue": "./src/blocks/timeline/Timeline.vue",
+    "./blocks/SwitchField.vue": "./src/blocks/switch-field/SwitchField.vue",
+    "./blocks/Tag.vue": "./src/blocks/tag/Tag.vue",
+    "./blocks/VideoPreview.vue": "./src/blocks/video-preview/VideoPreview.vue",
+    "./lib/*": {
+      "types": "./types/lib/*.d.ts",
+      "default": "./src/lib/*.js"
+    },
+    "./composables/*": {
+      "types": "./types/composables/*.d.ts",
+      "default": "./src/composables/*.js"
+    },
+    "./explainer/*": "./src/explainer/*",
+    "./*": "./src/components/*/index.js"
+  },
+  "files": [
+    "src",
+    "types",
+    "!src/**/*.test.js",
+    "!src/**/*.stories.js",
+    "!src/**/examples.js"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.types.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@inertiajs/vue3": "^2.0.0",
+    "@internationalized/date": "^3.12.4",
+    "@tanstack/vue-table": "^9.3.4",
+    "@tiptap/extensions": "^3.22.3",
+    "@tiptap/starter-kit": "^3.22.3",
+    "@tiptap/vue-3": "^3.22.3",
+    "@vueuse/core": "^13.9.0",
+    "chart.js": "^4.4.0",
+    "highlight.js": "^11.13.0",
+    "lucide-vue-next": "^0.544.0",
+    "reka-ui": "^2.5.0",
+    "sortablejs": "^1.15.6",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "highlight.js": {
+      "optional": true
+    },
+    "@internationalized/date": {
+      "optional": true
+    },
+    "@tanstack/vue-table": {
+      "optional": true
+    },
+    "@tiptap/vue-3": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "sortablejs": {
+      "optional": true
+    },
+    "chart.js": {
+      "optional": true
+    },
+    "@inertiajs/vue3": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@syntelnet/brand": "workspace:*",
+    "@syntelnet/recipes": "workspace:*",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@inertiajs/vue3": "^2.3.29",
+    "@internationalized/date": "^3.12.4",
+    "@tanstack/vue-table": "^9.3.4",
+    "@tiptap/extensions": "^3.22.3",
+    "@tiptap/starter-kit": "^3.22.3",
+    "@tiptap/vue-3": "^3.22.3",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/test-utils": "^2.4.6",
+    "@vueuse/core": "^13.9.0",
+    "chart.js": "^4.6.4",
+    "highlight.js": "^11.13.0",
+    "jsdom": "^29.1.1",
+    "lucide-vue-next": "^0.544.0",
+    "reka-ui": "^2.5.0",
+    "sortablejs": "^1.15.6",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12",
+    "vue": "^3.5.22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntelnet/genesi.git",
+    "directory": "packages/ui-vue"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

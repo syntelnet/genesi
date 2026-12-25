@@ -1,0 +1,37 @@
+# @syntelnet/recipes
+
+## 0.2.0
+
+### Minor Changes
+
+- Casca do app em `@syntelnet/ui-vue/shell`: `AppLayout` (cabeçalho, menu lateral que minimiza, conteúdo e rodapé fixo), `AppHeader`, `AppSidebar`, `AppMenu`, `AccountMenu` e `AuthLayout` (telas de entrada). Itens do menu, conta, logotipo e fundo vêm do projeto por propriedades e slots; o link é o do plugin `genesi`. Nada depende do Inertia.
+  
+  - `IconTile`: ícone em branco sobre um quadrado da cor de um item, da paleta do `SwatchPicker` (receita `iconTileVariants`).
+  - Modelos de tela (Modelos/Telas do app): lista, detalhe, configurações, cadastro em etapas e números.
+  - "(opcional)" do `FormField` e do `FieldGroup` agora vem dos textos (`common.optional`).
+- Receitas de todos os componentes com variação, para o Vue e o React partirem das mesmas classes.
+  
+  - Novas: `fieldVariants` (e `fieldBase`, a base de todo campo), `searchFieldVariants`, `containerVariants`, `surfaceVariants`, `tagVariants`, `statusColor`, `noticeVariants`, `inlineLoadingIconVariants`, `metricGroupVariants`, `contentSwitcherItemVariants`, `proseVariants`, `dialogWidth`, `attachmentThumbnailVariants` e `codeSnippetVariants`.
+  - `buttonVariants`: tamanhos `sm`, `md` (o padrão) e `lg`, e `iconOnly`. `size: 'default'` e `size: 'icon'` ainda valem nesta versão.
+  - `avatarVariant` também como `avatarVariants`; tamanho `md` no lugar de `base`, que ainda vale.
+  - Cantos retos em todas as receitas.
+- `Tag` cresce quando o texto quebra em duas linhas, em vez de passar por cima de si mesma, e ganha `size="sm"` (20 px), para a densidade de documento.
+  
+  Fundamentos/Espaçamento e grade: seção Densidade, com a padrão (telas de trabalho) e a de documento (currículo, relatório, ficha), na mesma escala de 4 px.
+- `Timeline`, em `@syntelnet/ui-vue/timeline`: acontecimentos em ordem, com período, título, onde, texto e etiquetas, para currículo, histórico de pedido ou marcos de projeto. No computador e no papel, o período fica numa coluna à esquerda da linha; no celular, acima do título. Cada item não se divide entre folhas, e o que ainda acontece tem a marca cheia. `size="sm"`: densidade de documento, com espaços menores e texto em 12 px. Slots `side` (o que vai na coluna ao lado, como cargo e período), `meta` (ao lado do título, como o local) e `body`. Receitas `timelineItemVariants`, `timelinePeriodVariants`, `timelineInlineVariants`, `timelineContentVariants`, `timelineTitleVariants`, `timelineSubtitleVariants`, `timelineBodyVariants`, `timelineTagsVariants` e `timelineMarkerVariants`.
+
+### Patch Changes
+
+- Impressão: toda tela sai no papel só com o conteúdo, no tema claro.
+  
+  - Regras de impressão no preset e no `tokens.css`: tema escuro volta ao claro, fundo da página branco, margens da folha, títulos presos ao texto seguinte, linhas, imagens e citações sem partir, cabeçalho da tabela em cada folha, vidro fosco sólido e animações paradas.
+  - Classes `print-url` (link mostra o endereço; já vale no `TextLink` externo e no `Prose`) e `print-color-exact` (imprime a cor de fundo).
+  - Casca do app, cabeçalho do site, avisos rápidos, paginação, barra da lista, ações da linha, botões de formulário, carrossel e botão de copiar somem do papel; avisos, cartões, painéis e números não se dividem entre folhas, e o `MetricGroup` mantém as colunas do computador.
+  - `PrintButton`, em `@syntelnet/ui-vue/print-button`: abre a impressão do navegador e some do papel; `before` espera algo antes de abrir.
+  - Página Fundamentos/Impressão.
+
+## 0.1.0
+
+### Minor Changes
+
+- Receitas das variantes de `Button`, `Badge`, `Avatar`, `Sheet` e `Toast`, em funções (`cva`) que devolvem classes do Tailwind, para o Vue e o React.

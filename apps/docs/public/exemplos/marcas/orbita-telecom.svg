@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="40" viewBox="0 0 188 40">
+  <title>Marca fictícia: Órbita Telecom</title>
+  <g><circle cx="20" cy="20" r="8" fill="#525252"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-25 20 20)" fill="none" stroke="#525252" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <text x="50" y="27" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#525252">Órbita<tspan dx="6" font-size="15" font-weight="400" fill="#525252">telecom</tspan></text>
+</svg>

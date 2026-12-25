@@ -1,0 +1,112 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, RefTable, Credits } from './kit.jsx'
+
+<Meta title="Introdução/Qual controle usar" />
+
+<Unstyled>
+<PageIntro eyebrow="Introdução" title="Qual controle usar">
+  Vários componentes parecem servir à mesma tarefa. A escolha depende de quantas opções há, de quando a mudança
+  vale e de quanto a pessoa precisa parar. Na dúvida, procure a tarefa abaixo.
+</PageIntro>
+</Unstyled>
+
+## Escolher
+
+<Unstyled>
+<RefTable
+  head={['Quando', 'Use', 'Em vez de']}
+  rows={[
+    ['Uma entre até 5 opções, todas à vista', '`RadioGroup`', '`Select`, que esconde as opções'],
+    ['Uma entre umas 6 e 15 opções conhecidas', '`Select`', '`RadioGroup`, que ocupa a tela'],
+    ['Uma entre muitas opções, ou que pedem busca', '`Combobox`', '`Select` com rolagem longa'],
+    ['Várias opções ao mesmo tempo', '`ChipGroup` (poucas, curtas) ou `Checkbox` em `FieldGroup`', 'vários `Select`'],
+    ['Trocar a vista da mesma informação', '`ContentSwitcher`', '`Tabs`, que separam conteúdos diferentes'],
+    ['Conteúdos diferentes na mesma tela', '`Tabs`', '`Accordion`, que esconde o que é para comparar'],
+  ]}
+/>
+</Unstyled>
+
+## Ligar e desligar
+
+<Unstyled>
+<RefTable
+  head={['Quando', 'Use', 'Em vez de']}
+  rows={[
+    ['Vale quando o formulário é salvo', '`Checkbox`', '`Switch`, que promete valer na hora'],
+    ['Vale na hora, sem botão de salvar', '`Switch`; em configurações, `SwitchField`', '`Checkbox` com botão de salvar'],
+  ]}
+/>
+</Unstyled>
+
+## Digitar
+
+<Unstyled>
+<RefTable
+  head={['Quando', 'Use', 'Em vez de']}
+  rows={[
+    ['Texto de uma linha', '`Input` em `FormField`', '`Input` sem rótulo'],
+    ['Texto longo, sem formatação', '`Textarea`', '`Input`'],
+    ['Texto com negrito, lista e link', '`RichTextEditor`', 'HTML digitado'],
+    ['Número com passo (quantidade, ordem)', '`NumberInput`', '`Input type="number"`'],
+    ['Documento, telefone, CEP', '`MaskedInput`', '`Input` sem máscara'],
+    ['Data', '`DatePicker`; período, `DateRangeField`', '`Input type="date"`'],
+    ['Hora', '`TimeInput`', '`Select` de horários'],
+    ['Senha', '`PasswordInput`', '`Input type="password"`'],
+    ['Código de verificação', '`PinInput`', '`Input` com seis dígitos'],
+    ['Filtrar a lista na tela', '`SearchInput`; em lista, a busca do `ListToolbar`', '`Combobox`'],
+  ]}
+/>
+</Unstyled>
+
+## Agir e navegar
+
+<Unstyled>
+<RefTable
+  head={['Quando', 'Use', 'Em vez de']}
+  rows={[
+    ['Uma ação: salvar, enviar, abrir uma janela', '`Button`', '`TextLink` com clique'],
+    ['Ir a outra página', '`TextLink`', '`Button` que só navega'],
+    ['Ações de cada linha de uma lista', '`RowActions`', 'botões soltos em cada linha'],
+    ['Várias ações secundárias juntas', '`DropdownMenu`', 'uma fileira de botões'],
+  ]}
+/>
+</Unstyled>
+
+## Avisar e confirmar
+
+<Unstyled>
+<RefTable
+  head={['Quando', 'Use', 'Em vez de']}
+  rows={[
+    ['Resultado de uma ação (salvo, enviado)', 'aviso rápido (`Toast`)', '`Notice`, que fica na tela'],
+    ['Algo que vale para a tela inteira e continua valendo', '`Notice`', 'aviso rápido, que some'],
+    ['Antes do que não dá para desfazer', '`ConfirmDialog`', '`Dialog` montado na tela'],
+    ['Formulário curto sem sair da lista', '`FormDialog`; ao lado da lista, `FormDialog panel`', 'uma tela nova'],
+    ['Explicar um termo ao passar o mouse', '`Tooltip`', '`Toggletip`'],
+    ['Explicação que a pessoa abre e lê', '`Toggletip`', '`Tooltip`, que some ao tirar o mouse'],
+  ]}
+/>
+</Unstyled>
+
+## Mostrar
+
+<Unstyled>
+<RefTable
+  head={['Quando', 'Use', 'Em vez de']}
+  rows={[
+    ['Registros com as mesmas colunas', '`DataTable`', 'cartões soltos'],
+    ['Poucos itens com ordem manual', '`SortableList`', '`DataTable`'],
+    ['Pares de nome e valor de um item', '`DetailList`', 'tabela de duas colunas'],
+    ['Um número para acompanhar', '`Metric`, em `MetricGroup`', 'texto grande solto'],
+    ['Evolução no tempo ou comparação de categorias', '`ChartPanel`', 'tabela de números'],
+    ['Situação de um item (ativo, pendente)', '`StatusIndicator`', '`Tag` colorida'],
+    ['Atributo de um item (categoria, prioridade)', '`Tag`', '`StatusIndicator`'],
+    ['Lista vazia ou busca sem resultado', '`EmptyState`', 'texto solto no meio da tabela'],
+    ['Esperando uma ação terminar', '`InlineLoading`', 'botão desligado sem retorno'],
+    ['Carregando a primeira vez', '`Skeleton`', 'tela em branco'],
+    ['Progresso de uma tarefa longa', '`ProgressBar`', '`InlineLoading`'],
+  ]}
+/>
+</Unstyled>
+
+<Unstyled><Credits /></Unstyled>

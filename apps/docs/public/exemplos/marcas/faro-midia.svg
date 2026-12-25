@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="163" height="40" viewBox="0 0 163 40">
+  <title>Marca fictícia: Faro Mídia</title>
+  <g><path d="M15 36 L17 14 H23 L25 36 Z" fill="#525252"/><path d="M16 10 H24 L22 5 H18 Z" fill="#525252"/><path d="M27 9 L38 5 M27 13 L38 15 M13 9 L2 5 M13 13 L2 15" fill="none" stroke="#525252" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <text x="50" y="27" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="3" fill="#525252">FARO<tspan dx="8" font-size="15" font-weight="400" letter-spacing="0.5">mídia</tspan></text>
+</svg>

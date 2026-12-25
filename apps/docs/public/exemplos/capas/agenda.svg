@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <title>Capa de exemplo: agenda da equipe</title>
+  <rect width="800" height="450" fill="#f4f4f4"/>
+  <rect width="800" height="96" fill="#198038"/>
+  <rect x="80" y="36" width="220" height="22" fill="#ffffff"/>
+  <rect x="640" y="36" width="80" height="22" fill="#ffffff" opacity="0.6"/>
+  <rect x="80" y="150" width="640" height="260" fill="#ffffff"/><rect x="92" y="162" width="80" height="16" fill="#e0e0e0"/><rect x="182" y="162" width="80" height="16" fill="#e0e0e0"/><rect x="272" y="162" width="80" height="16" fill="#e0e0e0"/><rect x="362" y="162" width="80" height="16" fill="#e0e0e0"/><rect x="452" y="162" width="80" height="16" fill="#e0e0e0"/><rect x="542" y="162" width="80" height="16" fill="#e0e0e0"/><rect x="632" y="162" width="80" height="16" fill="#e0e0e0"/><rect x="92" y="194" width="80" height="92" fill="#198038" opacity="0.85"/><rect x="182" y="246" width="80" height="46" fill="#198038" opacity="0.85"/><rect x="362" y="194" width="80" height="138" fill="#198038" opacity="0.85"/><rect x="452" y="298" width="80" height="46" fill="#198038" opacity="0.85"/><rect x="542" y="246" width="80" height="92" fill="#198038" opacity="0.85"/><rect x="272" y="350" width="80" height="46" fill="#198038" opacity="0.85"/><rect x="632" y="298" width="80" height="92" fill="#198038" opacity="0.85"/>
+</svg>

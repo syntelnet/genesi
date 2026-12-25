@@ -1,0 +1,35 @@
+# Publica os pacotes @syntelnet no GitHub Packages da organização, quando pedido (Actions → Pacotes → Run workflow).
+# Publica a versão escrita no package.json de cada pacote; a versão que já está no registro fica como está.
+# Usa o token do próprio repositório: ninguém precisa de token pessoal para publicar.
+name: Pacotes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# Uma publicação por vez, sem cancelar a que já começou
+concurrency:
+  group: packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: '@syntelnet'
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      # Só publica com os testes passando
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm -r publish --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

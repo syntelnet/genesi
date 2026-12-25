@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { logos } from '@syntelnet/brand'
+
+<Meta title="Marca/Logotipo" />
+
+# Logotipo
+
+O logotipo da Syntel tem duas formas: o **símbolo**, o cérebro com circuito chamado **Brain-Red**, e a
+**assinatura**, o Brain-Red com "Syntel Soluções". O vermelho do símbolo leva o mesmo nome: **Brain Red**.
+Todas as versões estão no pacote `@syntelnet/brand`, em SVG, sem tamanho fixo: a largura vem de quem usa.
+
+<div className="brand-grid sb-unstyled">
+  {logos.map((logo) => (
+    <div className="brand-tile" key={logo.file}>
+      <figure className={logo.on === 'dark' ? 'on-dark' : 'on-light'}>
+        <img src={`./brand/${logo.file}`} alt={`Syntel, ${logo.label.toLowerCase()}`} style={{ height: logo.kind === 'symbol' ? '6rem' : '4.5rem' }} />
+      </figure>
+      <figcaption>
+        {logo.label}
+        <code>@syntelnet/brand/svg/{logo.file}</code>
+      </figcaption>
+    </div>
+  ))}
+</div>
+
+## Quando usar cada versão
+
+- **Assinatura em cor** sobre fundo claro: símbolo e "Soluções" em vermelho, "Syntel" em preto. É a versão principal.
+- **Assinatura branca** sobre fundo escuro, sobre foto ou sobre a cor da marca.
+- **Versões pretas** quando não houver cor, como na impressão em uma cor.
+- **Símbolo sozinho** quando o espaço é pequeno: ícone da aba, ícone de aplicativo, avatar, rodapé.
+
+## Cuidados
+
+- Não recolorir, distorcer, girar nem aplicar sombra ou contorno.
+- Não usar o Brain Red para indicar erro: ele é da marca, e situação tem cor própria.
+- Manter em volta um espaço livre de, no mínimo, metade da altura do símbolo.
+
+## Como usar
+
+O pacote não depende de framework: o bundler do projeto importa o arquivo como endereço.
+
+```js
+// Vite, Next ou outro bundler
+import assinatura from '@syntelnet/brand/svg/syntel-signature.svg'
+```
+
+```html
+<img src="{{ assinatura }}" alt="Syntel" height="40" />
+```
+
+A lista das versões, com o fundo em que cada uma funciona, também está no pacote:
+
+```js
+import { logos } from '@syntelnet/brand'
+```

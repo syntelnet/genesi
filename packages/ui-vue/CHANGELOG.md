@@ -1,0 +1,73 @@
+# @syntelnet/ui-vue
+
+## 0.3.0
+
+### Minor Changes
+
+- Adaptador do Inertia em `@syntelnet/ui-vue/inertia`, com `@inertiajs/vue3` (2.x) como dependência opcional: `InfiniteTable` (rolagem infinita com paginação), `useServerList` (filtro e ordem no servidor, recebe o endereço em `url`), `showFlashAsToast` (mensagem do servidor como aviso rápido), `useExpiredRetry` (reenvio depois de página expirada), `NewPasswordForm` e `inertiaNavigation()` (link, visita e guarda de saída para o plugin `genesi`).
+  
+  - `requireFields`, `enterToNext`, `focusField` e `focusOnDesktop` (em `lib/form`), sem Inertia, também na raiz do pacote.
+  - Só o adaptador importa o Inertia: um teste confere.
+- Casca do app em `@syntelnet/ui-vue/shell`: `AppLayout` (cabeçalho, menu lateral que minimiza, conteúdo e rodapé fixo), `AppHeader`, `AppSidebar`, `AppMenu`, `AccountMenu` e `AuthLayout` (telas de entrada). Itens do menu, conta, logotipo e fundo vêm do projeto por propriedades e slots; o link é o do plugin `genesi`. Nada depende do Inertia.
+  
+  - `IconTile`: ícone em branco sobre um quadrado da cor de um item, da paleta do `SwatchPicker` (receita `iconTileVariants`).
+  - Modelos de tela (Modelos/Telas do app): lista, detalhe, configurações, cadastro em etapas e números.
+  - "(opcional)" do `FormField` e do `FieldGroup` agora vem dos textos (`common.optional`).
+- `ChartPanel`: gráfico de linha, área ou barras com título, período, carregando, erro, vazio e "Ver como tabela", em `@syntelnet/ui-vue/chart-panel`. Usa o Chart.js (licença MIT), que o projeto instala.
+  
+  - Cores de gráfico novas (`chart-1` a `chart-5`): vermelho, ciano, laranja, roxo e verde-azulado, conferidas para daltonismo, contraste e distância entre vizinhas, nos dois temas. Nenhuma é cor de situação (erro, aviso).
+  - Paleta com mais cinco tons: `cyan-50`, `purple-50`, `teal-50`, `orange-50` e `orange-60`.
+- Datas no formato do idioma do projeto: o `locale` dos textos (`genesi({ messages: { locale } })` ou `configureMessages`) dá a ordem, o separador e o exemplo do `DatePicker` e do `Calendar` (dd/mm/aaaa em pt-BR, mm/dd/yyyy em en-US, TT.MM.JJJJ em de-DE, aaaa/mm/dd em ja-JP). O valor continua `AAAA-MM-DD`.
+  
+  - `formatDay`, `maskDay` e `parseDay` recebem o idioma; sem ele, vale o do projeto (`configureDates({ locale })`, pt-BR por padrão). Novos: `dayPattern` e `dayPlaceholder`.
+  - `parseDay` aceita dia e mês com um algarismo (5/3/2027).
+  - `formatDate` e `formatTime` seguem o idioma do projeto.
+  - Textos novos: `datePicker.letters` (as letras do exemplo) e `messageThread.at` ("12/01/2027 às 14:30"). `datePicker.invalid` agora é uma função que recebe o formato; um texto fixo, como antes, continua valendo.
+- `BusinessHoursField` e `BusinessHoursSummary`: o valor passa a ter nomes em inglês, `{ day: 'monday', open: true, opens: '08:00', closes: '12:00' }`, e os erros do servidor vêm em `hours.N.opens`. `DAYS`, em `lib/businessHours`, usa `monday` a `sunday`.
+  
+  O formato antigo, em português (`{ dia: 'segunda', aberto, abertura, fechamento }`, erros em `horarios.N.abertura`), vale até a próxima versão: é lido do mesmo jeito, e o campo devolve a lista no formato em que a recebeu. `normalizeHours` e `toLegacyHours` convertem de um para o outro.
+- Impressão: toda tela sai no papel só com o conteúdo, no tema claro.
+  
+  - Regras de impressão no preset e no `tokens.css`: tema escuro volta ao claro, fundo da página branco, margens da folha, títulos presos ao texto seguinte, linhas, imagens e citações sem partir, cabeçalho da tabela em cada folha, vidro fosco sólido e animações paradas.
+  - Classes `print-url` (link mostra o endereço; já vale no `TextLink` externo e no `Prose`) e `print-color-exact` (imprime a cor de fundo).
+  - Casca do app, cabeçalho do site, avisos rápidos, paginação, barra da lista, ações da linha, botões de formulário, carrossel e botão de copiar somem do papel; avisos, cartões, painéis e números não se dividem entre folhas, e o `MetricGroup` mantém as colunas do computador.
+  - `PrintButton`, em `@syntelnet/ui-vue/print-button`: abre a impressão do navegador e some do papel; `before` espera algo antes de abrir.
+  - Página Fundamentos/Impressão.
+- `LocaleSwitcher`, em `@syntelnet/ui-vue/locale-switcher`: troca o idioma da página. Cada idioma aparece escrito nele mesmo, com `lang` para o leitor de tela, e sem bandeira. Com `href`, são links para a mesma página no outro idioma (com `hreflang` e o atual marcado); sem, a escolha volta por `v-model`. `compact` mostra só a sigla. Some na impressão. Texto novo: `localeSwitcher.label`.
+- Componentes, padrões e extras, com uma forma só de importar e os nomes do glossário.
+  
+  - Cada padrão tem a própria pasta e o caminho sem extensão: `import { SiteHeader } from '@syntelnet/ui-vue/site-header'`. O `MotionPlayer` foi para `@syntelnet/ui-vue/explainer`. Os caminhos antigos (`@syntelnet/ui-vue/blocks/SiteHeader.vue`) continuam valendo.
+  - Nomes do glossário, com o antigo aceito por esta versão e um aviso no console: `loading` (era `processing`), `description` (era `hint` e `helper`), `headingLevel` (era `as` no Hero e `heading` no ContentSection), `variant` no Identity (era `kind`), `status` no Notice e no StatusIndicator (era `kind`), `bordered` e `divider` (eram `boxed`, `plain` e `divided`), `thumbnailSize` no Attachment (era `large`), `v-model:page` na Pagination (era `current` e `@go`), `iconOnly` e `size="md"` no Button (eram `size="icon"` e `size="default"`), `size="md"` no Input. O evento do FileUpload é `removeCurrent` (`@remove-current` no template continua igual).
+  - `emptyText` e o slot `#empty` em todas as listas (DataTable, RankingList, RepeatableList, BusinessHoursSummary).
+  - Plugin `genesi({ link, visit, beforeLeave, timeZone, icons, messages })`: navegação e textos presos ao app. Os textos fixos (Fechar, Página anterior, Abrir calendário…) vêm de `messages`, com o português como padrão; `useMessages()` e `message()` para componentes do projeto. `configureNavigation`, `configureDates` e `configureIcons` continuam valendo.
+  - As variantes, tamanhos e tons de Input, Textarea, Select, Combobox, SearchInput, Container, Surface, Tag, Notice, StatusIndicator, InlineLoading, MetricGroup, ContentSwitcher, Prose, Dialog, CodeSnippet e Attachment vêm das receitas (`@syntelnet/recipes`). O Select ganhou `size="lg"`.
+  - **Ação no projeto:** a forma dos componentes vem das receitas, então o Tailwind precisa ler também `@syntelnet/recipes`. No Tailwind 3, acrescente `'./node_modules/@syntelnet/recipes/src/**/*.js'` ao `content`; no Tailwind 4, `@source '../node_modules/@syntelnet/recipes/src';`. Sem isso, falta a cor de algumas variantes (o texto do Button `destructive`, por exemplo).
+  - Tipos (`.d.ts`) das funções de `lib/` e `composables/`.
+  - Novos: `Surface`, `Container`, `SiteHeader`, `Hero`, `ContentSection`, `Carousel` e `useActiveSection`, para páginas de site.
+- `grayscale` na `AvatarImage` e no `Identity`: foto ou logo em preto e branco, para fotos de origens diferentes parecerem um conjunto.
+- `Tag` cresce quando o texto quebra em duas linhas, em vez de passar por cima de si mesma, e ganha `size="sm"` (20 px), para a densidade de documento.
+  
+  Fundamentos/Espaçamento e grade: seção Densidade, com a padrão (telas de trabalho) e a de documento (currículo, relatório, ficha), na mesma escala de 4 px.
+- `Timeline`, em `@syntelnet/ui-vue/timeline`: acontecimentos em ordem, com período, título, onde, texto e etiquetas, para currículo, histórico de pedido ou marcos de projeto. No computador e no papel, o período fica numa coluna à esquerda da linha; no celular, acima do título. Cada item não se divide entre folhas, e o que ainda acontece tem a marca cheia. `size="sm"`: densidade de documento, com espaços menores e texto em 12 px. Slots `side` (o que vai na coluna ao lado, como cargo e período), `meta` (ao lado do título, como o local) e `body`. Receitas `timelineItemVariants`, `timelinePeriodVariants`, `timelineInlineVariants`, `timelineContentVariants`, `timelineTitleVariants`, `timelineSubtitleVariants`, `timelineBodyVariants`, `timelineTagsVariants` e `timelineMarkerVariants`.
+
+### Patch Changes
+
+- Updated dependencies
+  - @syntelnet/recipes@0.2.0
+  - @syntelnet/brand@0.2.0
+
+## 0.2.0
+
+### Minor Changes
+
+- `MotionPlayer` e `ExplainerStage`: o player e o palco das animações explicativas, com capítulos, legendas, narração e tela cheia.
+- Animação em pé, na proporção do story, e legendas em pedaços curtos para ela.
+
+## 0.1.0
+
+### Minor Changes
+
+- Peças em Vue 3 sobre o reka-ui: botão, campos (texto, número, senha, código, máscara, busca, data, hora, cor), escolha (seleção, lista com busca, opções em chips), janela, menu, abas, calendário, editor de texto formatado e as de retorno (carregando, progresso, aviso rápido).
+- Blocos de página, formulário, lista e conversa: `PageHeader`, `Section`, `Panel`, `FormField`, `FieldGroup`, `FormActions`, `FormDialog`, `DataTable`, `ListToolbar`, `DetailList`, `Metric`, `MessageThread`, `MessageComposer` e outros.
+- Link e navegação configuráveis (`configureNavigation`), fuso das datas (`configureDates`) e lista de ícones (`configureIcons`).
+- Composables (`useTheme`, `useSidebar`, `useHighlight`, `useSaveOrder`), o crédito da Syntel e as peças da animação explicativa.

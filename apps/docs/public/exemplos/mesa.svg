@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <title>Ilustração de exemplo: mesa de trabalho</title>
+  <rect width="1200" height="900" fill="#e8e8e8"/>
+  <rect x="80" y="80" width="420" height="320" fill="#a6c8ff"/><rect x="80" y="80" width="420" height="320" fill="none" stroke="#ffffff" stroke-width="16"/>
+  <line x1="290" y1="80" x2="290" y2="400" stroke="#ffffff" stroke-width="12"/><line x1="80" y1="240" x2="500" y2="240" stroke="#ffffff" stroke-width="12"/>
+  <rect y="620" width="1200" height="280" fill="#8a3800"/><rect y="620" width="1200" height="24" fill="#a2531a"/>
+  <rect x="560" y="200" width="520" height="340" fill="#161616"/><rect x="580" y="220" width="480" height="300" fill="#262626"/>
+  <rect x="600" y="240" width="140" height="70" fill="#393939"/><rect x="756" y="240" width="140" height="70" fill="#393939"/><rect x="912" y="240" width="128" height="70" fill="#393939"/>
+  <rect x="612" y="256" width="60" height="10" fill="#8d8d8d"/><rect x="612" y="276" width="90" height="20" fill="#ffffff"/>
+  <rect x="768" y="256" width="60" height="10" fill="#8d8d8d"/><rect x="768" y="276" width="70" height="20" fill="#ffffff"/>
+  <rect x="924" y="256" width="60" height="10" fill="#8d8d8d"/><rect x="924" y="276" width="84" height="20" fill="#ffffff"/>
+  <polyline points="600,480 660,430 720,450 780,390 840,410 900,350 960,370 1040,320" fill="none" stroke="#ff8389" stroke-width="6"/>
+  <polyline points="600,500 660,480 720,470 780,460 840,440 900,445 960,420 1040,410" fill="none" stroke="#33b1ff" stroke-width="6"/>
+  <rect x="790" y="540" width="60" height="60" fill="#161616"/><rect x="720" y="596" width="200" height="24" fill="#161616"/>
+  <rect x="200" y="560" width="300" height="60" fill="#525252"/><rect x="214" y="572" width="272" height="36" fill="#6f6f6f"/>
+  <rect x="140" y="520" width="80" height="100" fill="#d4bbff"/>
+  <path d="M180 520 C 120 440 150 380 180 340 C 210 380 240 440 180 520 Z" fill="#24a148"/><path d="M180 520 C 110 480 90 420 110 390 C 150 420 170 470 180 520 Z" fill="#198038"/><path d="M180 520 C 250 480 270 430 250 400 C 210 430 190 470 180 520 Z" fill="#198038"/>
+  <line x1="1110" y1="620" x2="1110" y2="420" stroke="#393939" stroke-width="10"/><line x1="1110" y1="420" x2="1040" y2="360" stroke="#393939" stroke-width="10"/>
+  <path d="M1000 330 L1080 330 L1060 380 L1020 380 Z" fill="#f1c21b"/>
+</svg>

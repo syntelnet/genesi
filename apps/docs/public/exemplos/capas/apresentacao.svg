@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <title>Capa de exemplo: apresentação</title>
+  <rect width="800" height="450" fill="#f4f4f4"/>
+  <rect width="800" height="96" fill="#007d79"/>
+  <rect x="80" y="36" width="220" height="22" fill="#ffffff"/>
+  <rect x="640" y="36" width="80" height="22" fill="#ffffff" opacity="0.6"/>
+  <rect x="140" y="140" width="520" height="290" fill="#007d79"/><rect x="180" y="200" width="300" height="28" fill="#ffffff"/><rect x="180" y="246" width="220" height="12" fill="#ffffff" opacity="0.7"/><rect x="180" y="268" width="260" height="12" fill="#ffffff" opacity="0.7"/><circle cx="560" cy="330" r="60" fill="#ffffff" opacity="0.25"/>
+</svg>

@@ -1,0 +1,72 @@
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, DoDont, RefTable, Credits } from '../kit.jsx'
+import * as S from './Print.stories.js'
+
+<Meta title="Fundamentos/Impressão" />
+
+<Unstyled>
+<PageIntro eyebrow="Fundamentos" title="Impressão">
+  Toda tela pode ir para o papel ou para um PDF. Sai só o conteúdo, claro, sem menus, botões nem nada partido ao meio.
+</PageIntro>
+</Unstyled>
+
+## O que já vem pronto
+
+O preset e o `tokens.css` trazem as regras de impressão, e os componentes já se preparam para o papel. Quem monta a
+tela não precisa fazer nada para o caso comum:
+
+- **Tema claro no papel.** O tema escuro volta ao claro na impressão, e o fundo cinza da página fica branco.
+- **Só o conteúdo.** Menu lateral, rodapé, caminho, botões do cabeçalho, avisos rápidos, paginação, barra da lista,
+  ações da linha e botões de formulário somem.
+- **Nada partido ao meio.** Títulos ficam com o texto que vem depois; linhas de tabela, imagens, avisos, cartões,
+  painéis e números não se dividem entre duas folhas; o cabeçalho da tabela se repete em cada folha.
+- **Endereço dos links.** Link externo do `TextLink` e do `Prose` mostra o endereço entre parênteses, para quem lê no
+  papel.
+- **Sem efeito de tela.** Vidro fosco vira cor sólida e animações param.
+
+<Canvas of={S.Relatorio} sourceState="none" />
+
+## Botão de imprimir
+
+`PrintButton` abre a impressão do navegador e some do papel. Só vale quando imprimir é um uso esperado da tela, como
+relatório, comprovante ou currículo; nas outras, o atalho do navegador basta. `before` espera algo antes de abrir,
+como carregar a lista inteira.
+
+O [currículo de exemplo](?path=/story/modelos-documentos--curriculo) mostra uma página feita para o papel: duas
+colunas na folha, foto em preto e branco, troca de idioma e botão de imprimir que somem, e cada experiência inteira
+numa folha.
+
+## Quando a tela precisa de ajuste
+
+A folha A4 tem uns 670 px de largura útil: a impressão usa o layout de tela pequena (`sm`). Para manter duas colunas
+no papel, ou esconder algo só nele, use as classes `print:` do Tailwind.
+
+<Unstyled>
+<RefTable
+  head={['Classe', 'Para quê']}
+  rows={[
+    ['print:hidden', 'Esconde no papel (botão, filtro, vídeo)'],
+    ['print:!hidden', 'Esconde o que tem display de tela (md:flex, lg:block): o print: vem antes deles no CSS'],
+    ['print:grid print:grid-cols-[…]', 'Mantém colunas que a tela só mostra a partir de md'],
+    ['break-inside-avoid', 'Bloco que não pode se dividir entre duas folhas'],
+    ['break-before-page', 'Começa numa folha nova'],
+    ['print:fixed print:inset-x-0 print:bottom-0', 'Rodapé no pé da folha (endereço da versão online, número do documento); se repete em cada folha'],
+    ['print:table + print:table-row-group + print:table-footer-group', 'Reserva o lugar do rodapé fixo em cada folha, para o texto não passar por baixo dele: o conteúdo vai no corpo e um bloco vazio da altura do rodapé no grupo de rodapé, que o navegador repete. Assim no currículo de exemplo'],
+    ['print-url', 'Link que mostra o endereço entre parênteses'],
+    ['print-color-exact', 'Imprime a cor de fundo (gráfico, faixa de cor), que o navegador tira para poupar tinta'],
+  ]}
+/>
+</Unstyled>
+
+## Conferir
+
+Abra a tela e use **Ctrl+P** (**⌘P** no Mac): a prévia do navegador mostra a folha. Confira em tema escuro também, e
+com **Preto e branco** ligado na barra do alto: muita impressora não tem cor, e nada pode depender só dela.
+
+<Unstyled>
+<DoDont
+  good="Relatório que sai inteiro no papel: título, números, tabela com o cabeçalho em cada folha e o endereço dos links."
+  bad="Folha com o menu lateral, botões que não se clicam no papel, fundo escuro gastando tinta ou uma linha partida entre duas folhas."
+/>
+<Credits />
+</Unstyled>

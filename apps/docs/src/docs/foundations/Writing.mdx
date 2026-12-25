@@ -1,0 +1,44 @@
+import { Meta, Story, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, DoDont, Credits } from '../kit.jsx'
+import * as S from './Writing.stories.js'
+
+<Meta title="Fundamentos/Escrita" />
+
+<Unstyled>
+<PageIntro eyebrow="Fundamentos" title="Escrita">
+  Frases curtas, palavras precisas, voz ativa. Diga o que aconteceu e o que fazer em seguida. O texto é parte da
+  interface: um rótulo claro dispensa a ajuda, e um erro bem escrito dispensa o suporte.
+</PageIntro>
+</Unstyled>
+
+## Tom
+
+Direto e cordial, sem jargão técnico, sem culpar a pessoa, sem exclamação. A pessoa é tratada por "você". Em cada
+projeto, os nomes do negócio (perfis, organizações, documentos) são os do cliente, sempre os mesmos em todas as telas.
+
+<Unstyled>
+<DoDont
+  good={'"E-mail inválido. Confira o endereço." · "Cadastrar projeto" · "Nenhum projeto com esses filtros."'}
+  bad={'"Erro!" · "OK" · "Clique aqui" · "Não há registros para exibir."'}
+/>
+</Unstyled>
+
+## Regras
+
+<Story of={S.Regras} />
+
+## Destaque
+
+Negrito é para a palavra que a pessoa precisa achar ao passar o olho: o prazo, o valor, o nome da coisa afetada, o que
+não tem volta. Pouco e no lugar certo, ele encurta a leitura; espalhado, vira ruído. Os outros recursos (itálico,
+sublinhado, maiúsculas, cor) têm usos próprios e não servem para destacar.
+
+<Story of={S.DestaqueNoTexto} />
+
+<Story of={S.Destaque} />
+
+## Pontuação
+
+<Story of={S.Pontuacao} />
+
+<Unstyled><Credits /></Unstyled>

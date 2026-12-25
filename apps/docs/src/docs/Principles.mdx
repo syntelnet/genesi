@@ -1,0 +1,91 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, Principle, Credits } from './kit.jsx'
+
+<Meta title="Introdução/Princípios" />
+
+<Unstyled>
+<PageIntro eyebrow="Introdução" title="Princípios">
+  Seis conceitos que não mudam com a tecnologia. Eles orientam cada componente do Genesi e resolvem as dúvidas antes
+  que apareçam: quando duas soluções parecem boas, fica a que respeita melhor estes princípios.
+</PageIntro>
+
+<Principle
+  number={1}
+  title="Clareza e objetividade"
+  practice={[
+    'Uma ação principal por tela, sempre em destaque; as demais ficam em segundo plano.',
+    'Textos curtos, em linguagem do dia a dia, que dizem o que aconteceu e o que fazer em seguida.',
+    'Nada repetido: o que já está escrito no alto da tela não aparece de novo.',
+  ]}
+>
+  Quem usa um sistema de trabalho está no meio de uma tarefa, com pouco tempo. Cada tela precisa responder, de
+  relance, onde estou, o que vejo e o que faço agora.
+</Principle>
+
+<Principle
+  number={2}
+  title="Confiabilidade dos dados"
+  practice={[
+    'Totais, posições e situações saem de uma regra única, no servidor; os componentes só mostram o resultado.',
+    'Datas e horários seguem o fuso que o projeto define, em todas as telas, filtros e planilhas.',
+    'Todo número diz o que conta e, quando há, leva ao detalhe.',
+  ]}
+>
+  Um sistema vale pelo que mostra. Se dois lugares dão números diferentes para a mesma pergunta, todos os
+  números perdem o valor.
+</Principle>
+
+<Principle
+  number={3}
+  title="Celular primeiro"
+  practice={[
+    'Todo componente é conferido no celular, no tablet, no notebook e no computador.',
+    'No celular, nada exige rolar para o lado, e a busca e a ação principal ficam sempre à mão.',
+    'Nada pula na tela enquanto ela carrega: o espaço do que vai chegar fica reservado.',
+  ]}
+>
+  Boa parte do trabalho acontece fora da mesa, pelo telefone. A tela pequena não é uma versão reduzida: é por
+  ela que o desenho começa.
+</Principle>
+
+<Principle
+  number={4}
+  title="Para diferentes públicos"
+  practice={[
+    'Contraste e estrutura no nível AA das diretrizes internacionais de acessibilidade (WCAG 2.1), no tema claro e no escuro.',
+    'Tudo funciona só com o teclado e com leitor de tela.',
+    'A cor nunca é a única pista: cada situação tem também ícone e texto.',
+  ]}
+>
+  Os sistemas são usados por pessoas de todas as idades, com visões e aparelhos diferentes. Acessibilidade não é
+  uma etapa no fim: já vem pronta em cada componente.
+</Principle>
+
+<Principle
+  number={5}
+  title="Consistência e durabilidade"
+  practice={[
+    'Cada necessidade tem um componente, e cada componente existe uma vez só.',
+    'Uma correção feita num componente chega a todos os projetos que a usam.',
+    'Testes conferem o comportamento de cada componente, e a documentação mostra todos os estados.',
+  ]}
+>
+  São muitos projetos, e várias pessoas trabalham neles ao longo dos anos. A consistência vem do sistema, não da
+  memória de quem desenha: o jeito certo é também o mais fácil.
+</Principle>
+
+<Principle
+  number={6}
+  title="Sobriedade"
+  practice={[
+    'A marca aparece sempre do mesmo jeito, como identidade.',
+    'As cores de situação (erro, alerta, sucesso) são outras, para não confundir marca com aviso.',
+    'Sem enfeite: cada elemento na tela tem uma função.',
+  ]}
+>
+  Um sistema de trabalho fala com seriedade: firme, claro e sem seguir a moda. Por isso não envelhece de uma
+  versão para a outra.
+</Principle>
+
+<Credits />
+</Unstyled>

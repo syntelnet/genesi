@@ -1,0 +1,20 @@
+{
+  "name": "genesi",
+  "private": true,
+  "license": "MIT",
+  "description": "Design system da Syntel: tokens, receitas e componentes para Vue e React",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "storybook": "pnpm --filter @syntelnet/docs storybook",
+    "build-storybook": "pnpm --filter @syntelnet/docs build-storybook",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0"
+  }
+}

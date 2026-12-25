@@ -1,0 +1,48 @@
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, DoDont, Credits } from '../kit.jsx'
+import * as S from './Typography.stories.js'
+
+<Meta title="Fundamentos/Tipografia" />
+
+<Unstyled>
+<PageIntro eyebrow="Fundamentos" title="Tipografia">
+  Duas fontes, cada uma com um trabalho. Archivo estreita dá voz aos títulos e aos números; Inter cuida da leitura.
+</PageIntro>
+</Unstyled>
+
+## Duas fontes, dois papéis
+
+**Archivo estreita** (`font-heading`) aparece em títulos, menus e números grandes. É condensada, então cabe mais
+em telas pequenas e dá peso aos números sem ocupar espaço. Os títulos `h1`, `h2` e `h3` já a usam, com um pouco
+mais de espaço entre as palavras, porque a versão estreita as aproxima demais.
+
+**Inter** (`font-sans`, a padrão) é a fonte de todo o resto: texto, campos, tabelas, botões. Foi desenhada para
+tela, com algarismos de mesma largura (`tabular-nums`), o que mantém colunas de números alinhadas.
+
+As duas são variáveis, um arquivo só para todos os pesos, e vêm instaladas no projeto, sem depender de serviço
+externo:
+
+```js
+import '@fontsource-variable/inter'
+import '@fontsource-variable/archivo/wdth.css'
+```
+
+## Escala
+
+<Canvas of={S.Escala} sourceState="none" />
+
+Nos campos, o texto tem 16 px no celular (`text-base sm:text-sm`): abaixo disso, o Safari do iPhone aproxima a tela
+ao tocar no campo.
+
+## Texto longo
+
+Respostas, termos e artigos usam o `Prose`, que limita a linha a cerca de 65 caracteres e dá aos títulos, listas e
+citações as cores do tema. Texto para ler fica alinhado à esquerda, nunca justificado.
+
+<Unstyled>
+<DoDont
+  good="Hierarquia pelo tamanho e pelo peso da escala: título da seção, texto, texto de apoio."
+  bad="Texto todo em maiúsculas, sublinhado sem ser link, ou um tamanho novo criado só para uma tela."
+/>
+<Credits />
+</Unstyled>

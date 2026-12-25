@@ -1,0 +1,33 @@
+import { Meta, Canvas, Story, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, Credits } from '../kit.jsx'
+import * as S from './Accessibility.stories.js'
+
+<Meta title="Fundamentos/Acessibilidade" />
+
+<Unstyled>
+<PageIntro eyebrow="Fundamentos" title="Acessibilidade">
+  Meta: nível AA das diretrizes de acessibilidade (WCAG 2.1) em todas as telas, no tema claro e no escuro. Os componentes e
+  os padrões já cumprem as regras; uma tela montada com eles já começa acessível.
+</PageIntro>
+</Unstyled>
+
+## Regras
+
+<Story of={S.Regras} />
+
+## Foco visível
+
+Quem usa o teclado precisa ver onde está. Todo elemento que recebe foco mostra um contorno de 2 pixels na cor de foco
+(`ring`), nos dois temas e também dentro do vidro fosco.
+
+<Canvas of={S.Foco} sourceState="none" />
+
+## Como conferir
+
+Cada exemplo deste Storybook tem a aba **Accessibility**, que roda o verificador axe na hora; troque o tema na barra
+do alto e confira de novo. Antes de pedir revisão, confira também só com o teclado: Tab chega em tudo, Esc fecha
+janelas, o foco volta para onde estava. Ligue **Preto e branco** na mesma barra: se uma situação, uma linha de gráfico
+ou um link só se reconhece pela cor, falta ícone, palavra ou sublinhado. A situação de cada garantia está em
+[Qualidade](?path=/docs/introdução-qualidade--visão-geral).
+
+<Unstyled><Credits /></Unstyled>

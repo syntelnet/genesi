@@ -1,0 +1,12 @@
+/*
+ * Base das páginas e dos exemplos: as fontes do design system e o Tailwind com o preset do Genesi
+ * (@syntelnet/tokens), que traz as variáveis dos temas claro e escuro.
+ */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { font-family: 'Inter Variable', Inter, system-ui, sans-serif; }

@@ -1,0 +1,48 @@
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, DoDont, Credits } from '../kit.jsx'
+import * as S from './Icons.stories.js'
+
+<Meta title="Fundamentos/Ícones" />
+
+<Unstyled>
+<PageIntro eyebrow="Fundamentos" title="Ícones">
+  Ícones do Lucide, de traço fino, combinando com as linhas do Carbon. A mesma figura para a mesma ação, em todas as
+  telas.
+</PageIntro>
+</Unstyled>
+
+## De onde vêm
+
+Os ícones vêm do pacote `lucide-vue-next`, que o `@syntelnet/ui-vue` já usa: cada ícone é um componente, e só os
+importados entram no projeto. A cor acompanha o texto (`currentColor`); o tamanho, as classes `h-*` e `w-*`.
+
+```js
+import { Pencil } from 'lucide-vue-next'
+// <Pencil class="h-4 w-4" aria-hidden="true" />
+```
+
+## Ações
+
+Cada ação tem o seu ícone. Ver, editar e remover aparecem sempre com as mesmas figuras, na mesma ordem.
+
+<Canvas of={S.Acoes} sourceState="none" />
+
+## Situação
+
+Ícones de situação sempre acompanham um texto: a cor e a figura ajudam, mas não carregam a informação sozinhas.
+
+<Canvas of={S.Situacao} sourceState="none" />
+
+## Tamanhos
+
+16 pixels no texto e nos botões; 20 no cabeçalho e no menu; 24 só em destaque.
+
+<Canvas of={S.Tamanhos} sourceState="none" />
+
+<Unstyled>
+<DoDont
+  good={'Ícone ao lado de texto com aria-hidden; ícone sozinho num botão com nome (aria-label) e dica ao passar o mouse.'}
+  bad="Ícone solto sem nome, ou uma figura nova para uma ação que já tem a sua."
+/>
+<Credits />
+</Unstyled>

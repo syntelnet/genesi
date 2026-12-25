@@ -1,0 +1,141 @@
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, Credits } from '../kit.jsx'
+import * as Vidro from './FrostedGlass.stories.js'
+
+<Meta title="Fundamentos/Vidro fosco" />
+
+<Unstyled>
+<PageIntro eyebrow="Fundamentos" title="Vidro fosco">
+  Superfície translúcida que desfoca o que passa atrás dela. O conteúdo de trás continua perceptível, suavizado, e o
+  que está na superfície (texto, ícones, botões) continua nítido, opaco e legível.
+</PageIntro>
+</Unstyled>
+
+Serve para o que fica por cima de um conteúdo em movimento: o cabeçalho de um site com a página rolando atrás, a
+barra de filtros que acompanha a rolagem, um painel sobre uma foto. É um material, não uma camada: o tom continua o
+de [Camadas](?path=/docs/fundamentos-camadas--visão-geral), e só o fundo fica translúcido.
+
+<Canvas of={Vidro.Cabecalho} />
+
+## Decisão
+
+O vidro é um **material de superfície**, não um tema nem uma propriedade de cada componente. Ele troca só o fundo
+de uma superfície: o tom continua sendo o do tema em uso (claro ou escuro) e o resto do componente não muda. Assim, uma
+mesma página combina superfícies sólidas e de vidro, nos dois temas, e qualquer componente pode ficar sobre ele.
+
+| Alternativa | Por que não |
+|---|---|
+| Um tema "vidro" | Tema troca a página inteira; o vidro é de uma superfície só, ao lado das sólidas. |
+| `material` em cada componente (Card, Panel, Dialog...) | Cresceria a API de muitos componentes para um uso raro. Quase sempre o vidro é a barra fixa ou um painel sobre foto. |
+| Só uma classe utilitária | Resolve o CSS, mas sem um nome no catálogo cada projeto escolheria tom e borda de um jeito. |
+| **Tokens + classe + `Surface`** (escolhida) | Os tokens guardam os valores; a classe `material-frosted` vale em qualquer elemento; `Surface` e `SiteHeader` oferecem o vidro com nome, tom e borda do Genesi. |
+
+## Como usar
+
+```vue
+<!-- Componente: superfície com tom e material -->
+<Surface material="frosted" tone="layer" bordered class="p-6">…</Surface>
+
+<!-- Padrão: cabeçalho de site de vidro, com a página rolando atrás -->
+<SiteHeader :items="links" material="frosted" position="fixed" />
+
+<!-- Em qualquer elemento, pela classe do preset -->
+<div class="material-frosted sticky top-16 border-b border-border">…</div>
+```
+
+| `Surface` | Valores | Para quê |
+|---|---|---|
+| `material` | `solid` (padrão), `frosted` | Sólida ou de vidro |
+| `tone` | `background` (padrão), `layer`, `card` | Tom da superfície; no vidro, o tom do vidro |
+| `bordered` | booleano | Linha fina em volta |
+| `as` | etiqueta HTML | `div` por padrão; `nav`, `aside`, `header` |
+
+## Como o vidro é feito
+
+O ponto de partida foram as barras de vidro comuns em sites escuros. Delas vêm o desfoque largo (22 a 24 px), a
+saturação forte (170 a 180%), que devolve a cor do que passa atrás em vez de deixá-la cinza, e o brilho leve, que dá
+corpo ao material. Ficaram de fora o reflexo em gradiente, o brilho interno e a sombra, que o Genesi não usa.
+
+Essas barras costumam deixar o fundo a 38–50% de opacidade, o que só funciona porque a página é sempre escura: com algo
+claro atrás, o texto cai para 1 a 3:1. O Genesi vale nos dois temas e sobre qualquer conteúdo, então a conta é
+outra. A opacidade deixa a página bem visível atrás, e o texto secundário, o link e o foco de dentro do vidro sobem
+um tom, como os campos sobem um tom sobre a camada (`on-layer`). O resultado foi medido com preto e branco puros
+atrás e sobre fotos claras e escuras.
+
+| Medida (pior caso, preto ou branco puro atrás) | Vidro claro | Vidro escuro |
+|---|---|---|
+| Texto | 7,2:1 | 5,6:1 |
+| Texto secundário | 4,6:1 | 4,7:1 |
+| Link | 4,6:1 | 4,7:1 |
+| O quanto da página aparece atrás (variação de luminosidade, L*) | 33 | 37 |
+
+Na primeira versão, com o fundo a 85%, apareciam só 13 a 15 de L*: a barra parecia sólida.
+
+## Tokens
+
+| Token | Claro | Escuro | Papel |
+|---|---|---|---|
+| `--glass` | `var(--background)` | `var(--background)` | Tom do vidro. O `Surface` troca pelo da camada (`tone`) |
+| `--glass-alpha` | `0.64` | `0.68` | Opacidade do fundo do vidro |
+| `--glass-blur` | `24px` | `24px` | Desfoque do que passa atrás |
+| `--glass-muted-foreground` | `#393939` (Gray 80) | `#e0e0e0` (Gray 20) | Texto secundário dentro do vidro |
+| `--glass-link` | `#750e13` (Red 80) | `#ffd7d9` (Red 20) | Link e foco dentro do vidro |
+
+O filtro é `blur(var(--glass-blur)) saturate(1.8) brightness(1.05)`. A saturação e o brilho não pioram o pior caso
+(preto continua preto, branco não passa de branco), por isso não viraram token. A borda é a de sempre
+(`border-border`), e a contingência é o próprio `--glass` opaco. Dentro do vidro, `--muted-foreground`, `--link` e
+`--ring` passam aos tons do vidro sozinhos: nenhum componente precisa saber que está sobre ele. Sobre a camada
+(`tone="layer"` ou `card`), o `Surface` deixa o vidro 6 pontos mais opaco, pela mesma conta. Para mudar o vidro num
+projeto, redefina as variáveis no CSS dele, como qualquer tema, e confira o contraste de novo: opacidade e cores de
+dentro são um par.
+
+## Sobre fundos variados
+
+<Canvas of={Vidro.Fundos} />
+
+## Sem suporte ou com menos transparência
+
+<Canvas of={Vidro.Contingencia} />
+
+Opaco, o vidro volta às cores de sempre: o texto secundário e o link ficam como numa superfície sólida.
+
+Sem `backdrop-filter` no navegador, a classe usa o fundo opaco do tema. Com "reduzir transparência" ligado no
+sistema (`prefers-reduced-transparency`), também. Nos dois casos o componente fica como uma superfície sólida, sem perder
+nada além do efeito.
+
+## Barra de filtros
+
+<Canvas of={Vidro.BarraDeFiltros} />
+
+## Quando usar
+
+- Barra fixa ou que acompanha a rolagem: cabeçalho do site, barra de filtros, barra de ferramentas sobre um conteúdo.
+- Painel pequeno sobre foto ou vídeo, quando a imagem faz parte da mensagem.
+
+## Quando não usar
+
+- Sobre uma área parada, sem nada passando atrás: a superfície sólida é mais clara.
+- Em cards de uma grade, tabelas, formulários e janelas (`Dialog`, `Sheet`): o conteúdo deles precisa de um fundo firme.
+- Uma sobre a outra: o vidro de dentro só desfoca o vidro de fora, sem efeito.
+- Com sombra, brilho, reflexo ou canto arredondado para "parecer vidro": o Genesi não usa nenhum deles.
+
+## Acessibilidade e desempenho
+
+- Só o fundo fica translúcido: a opacidade do elemento e dos filhos não muda, e o foco do teclado continua visível.
+- Contraste conferido no pior caso, nos dois temas, para o texto, o texto secundário e o link.
+- O desfoque tem custo de pintura a cada quadro da rolagem. Use em uma ou duas superfícies por tela, de altura
+  pequena (uma barra), e não em listas longas.
+  {/* Falta medir o desempenho em celulares de entrada, num aparelho de verdade. */}
+- O efeito sai com "reduzir transparência" no sistema.
+
+## Limitações
+
+- `backdrop-filter` desfoca o que está atrás dentro do mesmo contexto de empilhamento: um elemento com `transform`,
+  `filter` ou `opacity` menor que 1 entre o vidro e o fundo pode limitar o que é desfocado.
+- Um vidro dentro de outro vidro não desfoca a página: use o vidro só na superfície de fora.
+- A cor própria de um componente (um aviso em verde, uma etiqueta da marca) não muda dentro do vidro: só o texto
+  secundário, o link e o foco. Texto pequeno numa dessas cores precisa de um fundo próprio, como a etiqueta já tem.
+- Logotipo em texto sobre o vidro: a cor de link já sobe um tom e mantém o contraste; o Brain Red (`text-brand-symbol`)
+  passa no escuro, mas fica perto de 3,6:1 no claro (logotipos não entram na regra, mas o verificador aponta).
+
+<Unstyled><Credits /></Unstyled>

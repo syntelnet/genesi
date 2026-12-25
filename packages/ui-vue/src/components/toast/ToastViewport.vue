@@ -1,0 +1,29 @@
+<script setup>
+import { reactiveOmit } from "@vueuse/core";
+import { ToastViewport } from "reka-ui";
+import { cn } from '../../lib/utils';
+
+const props = defineProps({
+  hotkey: { type: Array, required: false },
+  label: { type: [String, Function], required: false },
+  asChild: { type: Boolean, required: false },
+  as: { type: null, required: false },
+  class: { type: null, required: false },
+});
+
+const delegatedProps = reactiveOmit(props, "class");
+</script>
+
+<template>
+  <!-- div, não ol: cada aviso tem role="status", e um <li> com outro papel deixa a lista inválida para o leitor de tela (axe: list) -->
+  <ToastViewport
+    v-bind="delegatedProps"
+    :as="props.as ?? 'div'"
+    :class="
+      cn(
+        'fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse gap-2 p-4 sm:bottom-20 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px] print:hidden',
+        props.class,
+      )
+    "
+  />
+</template>

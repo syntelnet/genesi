@@ -1,0 +1,143 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { Hero, HeroLink, Highlight, Values, Stats, CardGrid, Card, Layers, Credits, inventory, docsHref } from './kit.jsx'
+
+<Meta title="Introdução/Boas-vindas" />
+
+<Unstyled>
+<Hero
+  title="Genesi"
+  byline="Syntel Design System"
+  actions={<>
+    <HeroLink primary href={docsHref('Introdução/Comece aqui')}>Comece aqui</HeroLink>
+    <HeroLink href={docsHref('Introdução/Princípios')}>Conheça os princípios</HeroLink>
+    <HeroLink href={docsHref('Componentes/Button')}>Ver os componentes</HeroLink>
+  </>}
+>
+  A base comum dos sistemas da Syntel: linguagem visual, escrita e componentes, definidos uma vez, testados e
+  documentados. Cada projeto monta as telas com componentes prontos e recebe a marca do cliente como tema.
+</Hero>
+</Unstyled>
+
+## Uma base feita para durar
+
+A Syntel constrói sistemas usados todos os dias, por equipes que não podem parar para aprender uma tela nova a
+cada mudança. O Genesi reúne o que esses projetos ensinaram: o que funciona fica escrito aqui e passa a valer
+para todos.
+
+A tecnologia muda o tempo todo: aparelhos, navegadores, ferramentas. O que torna um sistema confiável não muda:
+clareza, consistência, acessibilidade e uma marca aplicada com regra. O Genesi parte desses conceitos para
+definir **como um sistema se parece, como se comporta e como fala** com quem o usa, antes de qualquer tela.
+
+<Unstyled>
+<Highlight>
+  A tecnologia muda a cada ano. Clareza, consistência e confiança, não. É sobre elas que os sistemas da Syntel
+  crescem.
+</Highlight>
+</Unstyled>
+
+## Um sistema construtivo
+
+Na construção civil, um sistema construtivo define os materiais, as medidas e a maneira de encaixar cada parte.
+Com ele, toda obra nova sai firme e coerente com as anteriores, qualquer que seja a equipe. O design system faz
+o mesmo pelo software: define os componentes, as regras de uso e a forma de montar cada tela. Uma tela nova já nasce
+no padrão, e o sistema cresce sem perder a unidade.
+
+É o caminho das organizações que não podem errar com quem atendem: a IBM com o Carbon, o Google com o Material,
+o governo federal com o padrão digital do gov.br e o governo britânico com o GOV.UK. O Genesi segue os mesmos
+fundamentos, com a identidade da Syntel na documentação e a de cada cliente no seu projeto.
+
+Genesi é a palavra italiana para gênese, derivada do grego *génesis*, associada ao nascimento, à origem e à
+formação. A história do nome está em [A origem da criação](?path=/docs/marca-origem--visão-geral).
+
+## O que um projeto ganha
+
+<Unstyled>
+<Values items={[
+  ['Começa pronto', 'Uma tela nova parte de componentes e modelos já testados. A equipe gasta o tempo com o problema do cliente, não com botões, janelas e formulários.'],
+  ['A marca do cliente, com regra', 'Cada cliente é um tema: a cor e o logotipo mudam, a forma e o comportamento ficam. A marca aparece sempre do mesmo jeito, no tema claro e no escuro.'],
+  ['Quem aprende uma tela aprende todas', 'O mesmo botão, a mesma data e o mesmo aviso em todo o sistema. São menos dúvidas para quem usa e menos chamados para o suporte.'],
+  ['Acessível desde o primeiro componente', 'Contraste, foco visível, uso só com o teclado e leitor de tela fazem parte de cada componente, não de uma etapa no fim.'],
+  ['Feito para o celular', 'Cada componente é pensado primeiro para a tela pequena e conferida nas larguras de celular, tablet, notebook e computador.'],
+  ['Melhoria que chega a todos', 'Uma correção feita num componente vale para todos os projetos que a usam. A documentação e os testes protegem o que já funciona.'],
+]} />
+</Unstyled>
+
+## Do conceito à tela
+
+Os conceitos viram regras visuais simples, aplicadas do mesmo jeito em todos os componentes.
+
+- **Forma do IBM Carbon**, o design system da IBM, conhecido pela clareza em sistemas com muitos dados: cantos retos, linhas finas, os cinzas neutros da escala Gray e ritmo de 8 pixels.
+- **Cores por nome** (`bg-primary`, `text-muted-foreground`), nunca por valor: trocar o tema troca tudo.
+- **Cor da marca só para identidade**: as cores de situação (erro, alerta, sucesso) são outras, para não confundir marca com aviso.
+- **Duas fontes**: Archivo estreita nos títulos, menus e números grandes; Inter no texto, feita para leitura em tela.
+- **Temas claro e escuro** em todos os componentes.
+
+## Como está organizado
+
+Como numa obra, cada camada se apoia só nas de baixo. Uma cor muda nos fundamentos e muda em todas as telas; uma
+componente corrigido uma vez fica certo em todos os lugares onde aparece.
+
+<Unstyled><Layers /></Unstyled>
+
+A divisão em pacotes está em [Arquitetura](?path=/docs/introdução-arquitetura--visão-geral).
+
+## Em números
+
+<Unstyled>
+<Stats items={[
+  ['Componentes', inventory.components, 'controles básicos'],
+  ['Padrões', inventory.patterns, 'componentes combinados'],
+  ['Modelos', inventory.templates, 'exemplos de tela'],
+  ['Exemplos ao vivo', inventory.stories, 'no tema claro e no escuro'],
+]} />
+</Unstyled>
+
+<Unstyled><p className="text-xs text-muted-foreground">Números contados a partir das próprias histórias, a cada publicação.</p></Unstyled>
+
+## Pacotes
+
+| Pacote | O que tem | Situação |
+|---|---|---|
+| `@syntelnet/brand` | Logotipos em SVG, cores da identidade e o Brain-Red animado | Disponível |
+| `@syntelnet/tokens` | Cores, forma e movimento dos temas claro e escuro, com o preset do Tailwind | Disponível |
+| `@syntelnet/recipes` | Variantes de cada componente, em funções que devolvem classes | Disponível |
+| `@syntelnet/ui-vue` | Componentes e padrões para Vue | Disponível |
+| `@syntelnet/ui-react` | Componentes para React | Planejado |
+
+## Por onde começar
+
+<Unstyled>
+<CardGrid>
+  <Card eyebrow="Para todos" title="Princípios" href={docsHref('Introdução/Princípios')}>
+    Os seis conceitos que guiam cada componente: clareza, dados confiáveis, celular primeiro, diferentes públicos, consistência e sobriedade.
+  </Card>
+  <Card eyebrow="Para todos" title="Qualidade" href={docsHref('Introdução/Qualidade')}>
+    O que o Genesi garante e como cada garantia é conferida.
+  </Card>
+  <Card eyebrow="Para quem desenha" title="Marca" href={docsHref('Marca/Origem')}>
+    A origem do Brain-Red, as versões do logotipo e as cores da Syntel.
+  </Card>
+  <Card eyebrow="Para quem desenha" title="Fundamentos" href={docsHref('Fundamentos/Cores')}>
+    Cores por papel, tipografia, espaçamento, camadas, vidro fosco, movimento, ícones, acessibilidade, escrita e impressão.
+  </Card>
+  <Card eyebrow="Para quem desenvolve" title="Arquitetura" href={docsHref('Introdução/Arquitetura')}>
+    Marca, tokens, receitas e componentes: o que cada pacote faz e onde entra cada framework.
+  </Card>
+  <Card eyebrow="Para quem desenvolve" title="Componentes" href={docsHref('Componentes/Button')}>
+    Os controles básicos, com todos os estados e as propriedades de cada um.
+  </Card>
+  <Card eyebrow="Para quem desenvolve" title="Padrões" href={docsHref('Padrões/FormField')}>
+    Componentes combinados: campo com rótulo, cabeçalho de página, listas, envio de arquivo e conversa.
+  </Card>
+</CardGrid>
+</Unstyled>
+
+## Como rodar
+
+```bash
+nvm use
+corepack pnpm install
+corepack pnpm storybook   # http://localhost:6006
+```
+
+<Unstyled><Credits /></Unstyled>

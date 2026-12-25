@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - apps/*
+
+# Pacotes autorizados a rodar script de instalação (o esbuild baixa o binário da plataforma)
+allowBuilds:
+  esbuild: true

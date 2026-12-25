@@ -1,0 +1,51 @@
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, DoDont, Credits } from '../kit.jsx'
+import * as S from './Spacing.stories.js'
+
+<Meta title="Fundamentos/Espaçamento e grade" />
+
+<Unstyled>
+<PageIntro eyebrow="Fundamentos" title="Espaçamento e grade">
+  Distâncias em múltiplos de 4 pixels, da escala do Carbon. Com poucos tamanhos possíveis, as telas ficam alinhadas
+  sem esforço e o olho reconhece o ritmo de uma tela para outra.
+</PageIntro>
+</Unstyled>
+
+## Escala
+
+Use só os passos abaixo. Espaço pequeno junta o que é do mesmo assunto; espaço grande separa assuntos.
+
+<Canvas of={S.Escala} sourceState="none" />
+
+## Densidade
+
+Duas densidades, na mesma escala. A **padrão** é a das telas de trabalho: alvos de toque confortáveis, texto de 14 a
+16 px, respiro entre as partes. A **de documento** é a do que se lê de uma vez ou se imprime, como currículo,
+relatório, ficha e comprovante: passos menores da escala (4, 8 e 16 px em vez de 16, 24 e 32 px), texto de 12 px e
+etiquetas de 20 px, para caber mais numa folha sem perder a ordem.
+
+Os componentes que aparecem em documentos têm `size="sm"` para a densidade de documento, como `Timeline` e `Tag`. A
+densidade vale para a página inteira: misturar as duas na mesma tela desalinha o ritmo. O
+[currículo de exemplo](?path=/story/modelos-documentos--curriculo) usa a de documento.
+
+## Larguras de tela
+
+Cada componente é conferido em quatro larguras, prontas na barra do alto: 390 px (celular), 768 px (tablet), 1024 px
+(notebook) e 1440 px (computador). Comece pelo celular e acrescente a partir de cada largura (`sm:`, `lg:`).
+
+<Canvas of={S.Larguras} sourceState="none" />
+
+## Medidas de página
+
+As medidas fixas ficam nos componentes e nos padrões; uma tela nunca as repete. O conteúdo começa na margem do título,
+nunca numa coluna estreita no meio da tela; só o texto para ler limita a largura, alinhado à esquerda.
+
+<Canvas of={S.Medidas} sourceState="none" />
+
+<Unstyled>
+<DoDont
+  good="Container para a largura e a margem lateral; gap e space nos passos da escala; a altura do cabeçalho reservada pelo Hero com offset."
+  bad="Um p-[13px] ou um gap-7 criado para uma tela, ou a altura do cabeçalho repetida à mão no conteúdo."
+/>
+<Credits />
+</Unstyled>

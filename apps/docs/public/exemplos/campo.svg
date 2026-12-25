@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <title>Imagem de exemplo: campo</title>
+  <rect width="800" height="1000" fill="#f4f4f4"/>
+  <rect y="620" width="800" height="380" fill="#c6c6c6"/>
+  <path d="M0 620 L260 380 L460 560 L620 420 L800 600 L800 620 Z" fill="#8d8d8d"/>
+  <circle cx="600" cy="220" r="90" fill="#ff8389"/>
+</svg>

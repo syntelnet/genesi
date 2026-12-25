@@ -1,0 +1,70 @@
+{
+  "$description": "Tema escuro: só o que muda em relação ao claro.",
+  "surface": {
+    "$type": "color",
+    "background": { "$value": "{palette.gray-100}" },
+    "layer": { "$value": "{palette.gray-90}" },
+    "layer-hover": { "$value": "{palette.gray-90-hover}" },
+    "layer-accent": { "$value": "{palette.gray-80}" },
+    "field-on-layer": { "$value": "{palette.gray-80}" },
+    "page": { "$value": "{surface.background}" },
+    "card": { "$value": "{palette.gray-90}" },
+    "popover": { "$value": "{palette.gray-90}" }
+  },
+  "text": {
+    "$type": "color",
+    "foreground": { "$value": "{palette.gray-10}" },
+    "muted-foreground": { "$value": "{palette.gray-30}" },
+    "placeholder": { "$value": "{palette.gray-40}" },
+    "link": { "$value": "{palette.red-40}", "$description": "Red 40, 7,6:1 com o Carbon Black" }
+  },
+  "action": {
+    "$type": "color",
+    "primary": { "$value": "{palette.gray-10}", "$description": "No escuro, a ação principal é clara, com texto preto" },
+    "primary-hover": { "$value": "{palette.gray-30}" },
+    "primary-foreground": { "$value": "{palette.gray-100}" },
+    "accent": { "$value": "{palette.red-90}", "$description": "Red 90" },
+    "accent-foreground": { "$value": "{palette.red-30}", "$description": "Red 30" }
+  },
+  "syntax": {
+    "$type": "color",
+    "syntax-keyword": { "$value": "{palette.purple-40}" },
+    "syntax-string": { "$value": "{palette.green-30}" },
+    "syntax-tag": { "$value": "{palette.blue-40}" },
+    "syntax-attr": { "$value": "{palette.cyan-30}" },
+    "syntax-number": { "$value": "{palette.magenta-40}" },
+    "syntax-comment": { "$value": "{palette.cool-gray-40}" },
+    "syntax-function": { "$value": "{palette.teal-30}" },
+    "syntax-meta": { "$value": "{palette.orange-30}" }
+  },
+  "line": {
+    "$type": "color",
+    "border": { "$value": "{palette.gray-80}" },
+    "border-strong": { "$value": "{palette.gray-60}" },
+    "ring": { "$value": "{palette.red-40}" }
+  },
+  "status": {
+    "$type": "color",
+    "success": { "$value": "{palette.green-40}" },
+    "warning": { "$value": "{palette.yellow-30}" },
+    "error": { "$value": "{palette.red-40}" },
+    "info": { "$value": "{palette.blue-40}" }
+  },
+  "chart": {
+    "$type": "color",
+    "$description": "Séries de um gráfico, nesta ordem. Conferidas para daltonismo, contraste e distância entre vizinhas; nenhuma é cor de situação",
+    "chart-1": { "$value": "{palette.red-50}" },
+    "chart-2": { "$value": "{palette.cyan-50}" },
+    "chart-3": { "$value": "{palette.orange-50}" },
+    "chart-4": { "$value": "{palette.purple-50}" },
+    "chart-5": { "$value": "{palette.teal-50}" }
+  },
+  "shape": {
+    "shadow-float": { "$type": "shadow", "$value": "0 2px 6px rgb(0 0 0 / 0.6)" }
+  },
+  "material": {
+    "glass-alpha": { "$type": "number", "$value": "0.68", "$description": "Um pouco mais opaco que no claro: com branco atrás, o texto claro precisa de mais fundo" },
+    "glass-muted-foreground": { "$type": "color", "$value": "{palette.gray-20}", "$description": "Gray 20" },
+    "glass-link": { "$type": "color", "$value": "{palette.red-20}", "$description": "Red 20" }
+  }
+}

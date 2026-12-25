@@ -1,0 +1,58 @@
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, DoDont, Credits } from '../kit.jsx'
+import * as S from './Motion.stories.js'
+
+<Meta title="Fundamentos/Movimento" />
+
+<Unstyled>
+<PageIntro eyebrow="Fundamentos" title="Movimento">
+  Movimento curto e funcional: mostra de onde algo veio e para onde foi. Nunca enfeita, nunca faz esperar.
+</PageIntro>
+</Unstyled>
+
+## Velocidades
+
+Duas velocidades cobrem quase tudo: 100 ms para respostas pequenas (passar o mouse, marcar) e 200 ms para o que
+entra e sai da tela (janela, painel lateral). A curva do Carbon, entrada rápida e chegada suave, já é a padrão de
+todo `transition` no preset; a saída usa a curva de saída do Carbon.
+
+<Canvas of={S.Velocidades} sourceState="none" />
+
+## Retorno das ações
+
+Cada ação mostra que deu certo, no lugar onde aconteceu, sem fazer esperar:
+
+- **Janela de confirmação** cresce do centro da tela e some do mesmo jeito (`Dialog`, `ConfirmDialog`).
+- **Salvo**: o ✓ do `InlineLoading` entra com um pequeno salto (`animate-pop`).
+- **Linha salva** acende em verde e volta à cor dela (`highlight` do `SortableList`, com `useHighlight`); se estiver
+  fora da vista, a lista rola até ela.
+- **Item excluído** esmaece e desliza para o lado, e os de baixo sobem para o lugar dele (`leaveItem`, de
+  `lib/motion`, já no `DataTable` e no `SortableList`). Lista nova, de busca ou ordem, troca de uma vez, sem movimento.
+- **Mudar a ordem pelo teclado**: o item desliza até a posição nova.
+
+<Canvas of={S.Retorno} sourceState="none" />
+
+## Animações explicativas
+
+Para mostrar um processo passo a passo, como funciona um produto ou um cadastro, o `MotionPlayer` toca uma animação
+narrada, com legendas, pausa e capítulos. É o único lugar em que o movimento conta uma história. As legendas dizem
+tudo o que a cena mostra, e com menos movimento pedido no sistema a animação não começa sozinha e mostra um quadro
+parado por legenda.
+
+## Menos movimento
+
+Quem pede menos movimento nas configurações do aparelho não vê animação: o preset zera as transições e animações
+de todos os componentes. O que é animado em JavaScript consulta `reducedMotion()`, de `@syntelnet/ui-vue/lib/motion`.
+
+## Nada pula
+
+Nada pode mexer no layout enquanto a tela carrega. Números, gráficos, imagens e listas reservam a altura do que vai
+chegar (`Skeleton`, `width` e `height` nas imagens); a meta é CLS abaixo de 0,1.
+
+<Unstyled>
+<DoDont
+  good="Movimento que liga causa e efeito: a linha excluída sai, a salva acende, a janela cresce do centro e some do mesmo jeito."
+  bad="Animação de entrada em cada seção ao rolar, efeito em laço, ou espera artificial antes de mostrar o resultado."
+/>
+<Credits />
+</Unstyled>

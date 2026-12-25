@@ -1,0 +1,47 @@
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, DoDont, Credits } from '../kit.jsx'
+import * as S from './Layers.stories.js'
+
+<Meta title="Fundamentos/Camadas" />
+
+<Unstyled>
+<PageIntro eyebrow="Fundamentos" title="Camadas">
+  Como no Carbon, a profundidade vem do tom do fundo, não da sombra. Cada camada sobe um tom: a tela fica organizada
+  sem caixas, bordas pesadas nem efeitos.
+</PageIntro>
+</Unstyled>
+
+## Tons
+
+Página (`bg-background`), faixa ou barra (`bg-layer`), destaque dentro dela (`bg-layer-accent`). Um campo sobre uma
+faixa usa o tom de cima, para continuar visível: a classe `on-layer` na faixa faz isso sozinha.
+
+Em telas com vários painéis (configurações, detalhe, números), o fundo é o `bg-page`, como no tema claro de fundo
+cinza do Carbon (g10): cinza-claro no tema claro e o fundo de sempre no escuro. Os painéis (`Panel`,
+`Section bordered`, `card`) ficam por cima e se destacam pelo tom. Os campos acompanham com `on-page` no fundo e
+`on-card` dentro do painel. Uma lista que vai de ponta a ponta não precisa disso: a tabela já é a superfície.
+
+<Canvas of={S.Tons} sourceState="none" />
+
+<Unstyled>
+<DoDont
+  good="Separar partes da tela com um tom de fundo ou uma linha fina."
+  bad="Sombra em cartões e painéis que não flutuam, ou cantos arredondados."
+/>
+</Unstyled>
+
+## Material
+
+O tom diz a altura; o material diz do que a superfície é feita. Quase tudo é sólido. O
+[vidro fosco](?path=/docs/fundamentos-vidro-fosco--visão-geral) é a exceção, para o que fica por cima de um conteúdo
+em movimento: o cabeçalho de um site com a página rolando atrás, a barra de filtros que acompanha a rolagem. O tom
+continua o mesmo; só o fundo fica translúcido.
+
+## Ordem de sobreposição
+
+Sombra só no que flutua sobre a tela: menu aberto, janela, aviso rápido (`shadow-md`). A ordem de quem fica por cima
+é fixa, e as janelas cuidam da delas sozinhas: a que abre por último fica acima das que já estavam abertas.
+
+<Canvas of={S.Sobreposicao} sourceState="none" />
+
+<Unstyled><Credits /></Unstyled>

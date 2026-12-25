@@ -1,0 +1,119 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, CardGrid, Card, Credits, docsHref } from './kit.jsx'
+
+<Meta title="Introdução/Comece aqui" />
+
+<Unstyled>
+<PageIntro eyebrow="Introdução" title="Comece aqui">
+  Do projeto vazio à primeira tela em cinco passos. Os componentes vão em código-fonte e o Vite do projeto compila;
+  não há folha de estilo para copiar.
+</PageIntro>
+</Unstyled>
+
+## 1. Instale os pacotes
+
+Os pacotes ficam no GitHub Packages, no escopo `@syntelnet`. Aponte o escopo para lá no `.npmrc` do projeto, com um
+token de leitura de pacotes:
+
+```ini
+@syntelnet:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+```sh
+pnpm add @syntelnet/ui-vue @syntelnet/tokens @syntelnet/recipes reka-ui lucide-vue-next @vueuse/core
+pnpm add @fontsource-variable/inter @fontsource-variable/archivo
+```
+
+Os componentes que dependem de uma biblioteca a mais (tabela, calendário, editor, gráfico) pedem a dela só quando
+usados: a lista está no README, em Dependências opcionais.
+
+## 2. Ligue os estilos
+
+O Tailwind do projeto lê os tokens e as receitas, de onde vem a forma de cada componente.
+
+```css
+/* app.css, com o Tailwind 4 */
+@import 'tailwindcss';
+@import '@syntelnet/tokens/theme.css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/archivo/wdth.css';
+@source '../node_modules/@syntelnet/ui-vue/src';
+@source '../node_modules/@syntelnet/recipes/src';
+```
+
+Com o Tailwind 3, use o preset `@syntelnet/tokens/tailwind` e inclua as duas pastas em `content`. O tema escuro vale
+com a classe `dark` no `<html>`; o `useTheme` guarda a escolha da pessoa.
+
+## 3. Configure o app
+
+Uma chamada, ao criar o app: o link do roteador, o fuso dos dias e horas e, se o projeto não for em português, os
+textos.
+
+```js
+// app.js
+import { genesi } from '@syntelnet/ui-vue'
+
+app.use(genesi({
+  link: Link,                         // o link do Inertia ou do Vue Router
+  visit: (href) => router.visit(href),
+  timeZone: 'America/Sao_Paulo',
+}))
+```
+
+Em outro idioma, passe `messages: { locale: 'en-US' }` e os textos que mudam: as datas passam a seguir o formato
+dele (mm/dd/yyyy), com o valor sempre em `AAAA-MM-DD`.
+
+Com o Inertia, o adaptador traz o link, a visita e a guarda de saída prontos: `genesi({ ...inertiaNavigation() })`,
+de `@syntelnet/ui-vue/inertia`. Ali também ficam a lista com rolagem infinita e o aviso rápido a partir da mensagem
+do servidor.
+
+## 4. Use o primeiro componente
+
+Cada componente tem o próprio caminho; importe só o que a tela usa.
+
+```vue
+<script setup>
+import { ref } from 'vue'
+import { Button } from '@syntelnet/ui-vue/button'
+import { Input } from '@syntelnet/ui-vue/input'
+import { FormField } from '@syntelnet/ui-vue/form-field'
+
+const name = ref('')
+</script>
+
+<template>
+  <FormField label="Nome do projeto" v-slot="{ field }">
+    <Input v-bind="field" v-model="name" />
+  </FormField>
+  <Button>Salvar projeto</Button>
+</template>
+```
+
+O `FormField` liga o rótulo, a ajuda e o erro ao campo, para quem usa leitor de tela. O texto do botão segue a
+Escrita: verbo e o quê.
+
+## 5. Monte a primeira tela
+
+Toda tela do app fica dentro do `AppLayout`, com o menu, a conta e o logotipo vindos do projeto. Comece pelo modelo
+mais parecido em Modelos › Telas do app (lista, detalhe, configurações, cadastro em etapas, números) e troque os
+dados de exemplo pelos do projeto.
+
+```vue
+<AppLayout title="Projetos" :menu="menu" :breadcrumbs="[{ label: 'Início', href: '/' }]">
+  <template #logo="{ collapsed }"><MeuLogo :symbol="collapsed" /></template>
+  <template #account><AccountMenu :user="user" @logout="sair" /></template>
+  …
+</AppLayout>
+```
+
+## Próximos passos
+
+<Unstyled>
+<CardGrid>
+  <Card title="Qual controle usar" href={docsHref('Introdução/Qual controle usar')}>Entre Select e Combobox, Checkbox e Switch, aviso e janela: qual serve a cada tarefa.</Card>
+  <Card title="Escrita" href={docsHref('Fundamentos/Escrita')}>Como escrever botões, erros, avisos e listas vazias.</Card>
+  <Card title="Catálogo" href={docsHref('Introdução/Catálogo')}>Todos os componentes e padrões, com a situação de cada um.</Card>
+</CardGrid>
+<Credits />
+</Unstyled>

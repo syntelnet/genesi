@@ -1,0 +1,18 @@
+{
+  "//": "Tipos (.d.ts) das funções de lib/ e composables/, gerados dos comentários JSDoc: pnpm build. A pasta types/ não vai para o git.",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "types",
+    "rootDir": "src",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["src/lib/*.js", "src/composables/*.js"],
+  "exclude": ["src/**/*.test.js"]
+}

@@ -1,0 +1,43 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, Checks, Stats, Credits, inventory } from './kit.jsx'
+
+<Meta title="Introdução/Qualidade" />
+
+<Unstyled>
+<PageIntro eyebrow="Introdução" title="Qualidade">
+  Qualidade que se confere, não que se promete. Cada garantia abaixo diz como é verificada.
+</PageIntro>
+</Unstyled>
+
+## O que garantimos
+
+<Unstyled>
+<Checks rows={[
+  ['Componentes que fazem o que prometem', 'Testes de componente conferem o que cada componente entrega a quem a usa: tipos e tamanhos de arquivo aceitos, ordem pelo teclado, foco, avisos ao leitor de tela e erros vindos do servidor.', 'test'],
+  ['Regras escritas uma vez', 'Formatos de entrada, navegação, tempo das animações explicativas e o desenho e o ritmo do Brain-Red têm testes próprios, fora de qualquer tela.', 'test'],
+  ['Tema claro e escuro', 'Cada exemplo desta documentação pode ser visto nos dois temas, pela barra do alto, e é conferido nos dois antes de cada versão.', 'review'],
+  ['Celular, tablet, notebook e computador', 'As quatro larguras ficam prontas na barra do alto, e cada componente é conferido nelas antes de cada versão.', 'review'],
+  ['Teclado e leitor de tela', 'Foco, teclado e ARIA dos componentes complexos vêm do reka-ui, uma biblioteca feita para isso. Os componentes próprios são conferidos só com o teclado e com leitor de tela.', 'review'],
+  ['Contraste e estrutura no nível AA', 'O verificador axe percorre todos os exemplos, nos dois temas, a cada pull request, e reprova o que for grave: contraste, nome acessível, estrutura. Cada exemplo também tem o painel de acessibilidade, para a revisão.', 'test'],
+  ['Camadas, forma e cores respeitadas', 'Uma regra automática reprova o componente que importa um padrão, o canto arredondado, a sombra fora do que flutua, a cor fora dos tokens e o mapa de classes escrito no .vue em vez da receita.', 'test'],
+  ['Nomes trocados sem quebrar', 'O nome antigo de uma propriedade continua valendo por uma versão, com aviso no console; um teste confere que o nome antigo e o novo desenham a mesma coisa.', 'test'],
+  ['Catálogo completo', 'Todo componente, padrão e extra tem página, diz a situação (estável, prévia ou descontinuado), traz o guia de uso (quando usar, quando não, teclado e textos) e fica fora do vocabulário de qualquer cliente; um teste confere.', 'test'],
+  ['Sem mudança visual por acaso', 'A cada pull request, as capturas de todos os exemplos são comparadas com as da versão principal, e as diferenças aparecem no resumo para a revisão.', 'review'],
+]} />
+</Unstyled>
+
+**Teste automático**: coberto pelos testes dos pacotes (`pnpm test`) ou pela verificação de acessibilidade, que rodam a cada pull request. **Revisão**: conferido pela equipe antes de
+cada versão.
+
+## Em números
+
+<Unstyled>
+<Stats items={[
+  ['Componentes', inventory.components, 'controles básicos'],
+  ['Padrões', inventory.patterns, 'componentes combinados'],
+  ['Extras', inventory.extras, 'casos específicos e marca'],
+  ['Modelos', inventory.templates, 'exemplos de tela'],
+  ['Exemplos ao vivo', inventory.stories, 'no tema claro e no escuro'],
+]} />
+<Credits />
+</Unstyled>

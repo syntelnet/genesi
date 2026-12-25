@@ -1,0 +1,107 @@
+/*
+ * Páginas de documentação com a cara do design system: mesmas fontes, cores do tema (claro e escuro),
+ * cantos retos e linhas finas. Usa só os nomes de cor de frame.css.
+ */
+.sbdocs.sbdocs-wrapper {
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  padding: 3rem 2rem 6rem;
+}
+.sbdocs.sbdocs-content { max-width: 68rem; }
+
+/* Texto escrito em Markdown nas páginas (os blocos do kit, dentro de .sb-unstyled, têm o próprio estilo) */
+.sbdocs-content :is(h1, h2, h3, h4):not(.sb-unstyled *) {
+  font-family: 'Archivo Variable', 'Arial Narrow', sans-serif !important;
+  font-variation-settings: 'wdth' 75;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  color: rgb(var(--foreground)) !important;
+}
+.sbdocs-content h1:not(.sb-unstyled *) { font-size: 2.75rem !important; line-height: 1.05 !important; }
+.sbdocs-content h2:not(.sb-unstyled *) {
+  font-size: 1.75rem !important; line-height: 1.15 !important;
+  border-bottom: 1px solid rgb(var(--border)) !important;
+  padding-bottom: 0.5rem !important; margin-top: 3.5rem !important;
+}
+.sbdocs-content h3:not(.sb-unstyled *) { font-size: 1.25rem !important; margin-top: 2rem !important; border: 0 !important; }
+
+.sbdocs-content :is(p, li):not(.sb-unstyled *) { color: rgb(var(--foreground)) !important; font-size: 15px !important; line-height: 1.65 !important; }
+.sbdocs-content p:not(.sb-unstyled *) { max-width: 46rem; }
+.sbdocs-content a:not(.sb-unstyled *) { color: rgb(var(--link)) !important; text-decoration: underline; text-underline-offset: 3px; }
+.sbdocs-content blockquote:not(.sb-unstyled *) { border-left: 3px solid rgb(var(--link)) !important; color: rgb(var(--muted-foreground)) !important; background: rgb(var(--layer)); padding: 1rem 1.25rem !important; }
+.sbdocs-content hr:not(.sb-unstyled *) { border-color: rgb(var(--border)) !important; }
+
+.sbdocs-content :not(pre) > code:not(.sb-unstyled *) {
+  background: rgb(var(--layer)) !important; border: 1px solid rgb(var(--border)) !important; border-radius: 0 !important;
+  color: rgb(var(--foreground)) !important; font-size: 0.85em !important;
+  /* Nome longo de código no meio do texto quebra a linha no celular, em vez de empurrar a página para o lado */
+  white-space: normal !important; overflow-wrap: anywhere;
+}
+.sbdocs-content table:not(.sb-unstyled *):not(.docblock-argstable) { border-collapse: collapse; width: 100%; font-size: 14px; }
+.sbdocs-content table:not(.sb-unstyled *):not(.docblock-argstable) tr { background: rgb(var(--background)) !important; border-top: 1px solid rgb(var(--border)) !important; }
+.sbdocs-content table:not(.sb-unstyled *):not(.docblock-argstable) tr:nth-of-type(2n) { background: rgb(var(--layer)) !important; }
+.sbdocs-content table:not(.sb-unstyled *):not(.docblock-argstable) :is(th, td) { border: 1px solid rgb(var(--border)) !important; color: rgb(var(--foreground)) !important; text-align: left; padding: 0.6rem 0.9rem !important; }
+.sbdocs-content table:not(.sb-unstyled *):not(.docblock-argstable) th { font-weight: 600; background: rgb(var(--layer-accent)) !important; }
+/* No celular, a tabela larga rola dentro dela mesma, sem empurrar a página para o lado */
+@media (max-width: 640px) {
+  .sbdocs-content table:not(.sb-unstyled *):not(.docblock-argstable) { display: block; overflow-x: auto; }
+}
+
+/* Exemplos ao vivo: moldura fina, sem sombra nem canto */
+.sbdocs.sbdocs-preview, .sbdocs-preview {
+  border-radius: 0 !important; box-shadow: none !important;
+  border: 1px solid rgb(var(--border)) !important;
+  background: rgb(var(--background)) !important;
+}
+.docs-story { background: rgb(var(--background)); }
+.docblock-source { border-radius: 0 !important; border-color: rgb(var(--border)) !important; }
+
+/* Tabela de propriedades (Controls) no tema */
+.docblock-argstable { border-radius: 0; }
+.docblock-argstable-head th { color: rgb(var(--muted-foreground)) !important; }
+.docblock-argstable-body { box-shadow: 0 0 0 1px rgb(var(--border)) !important; border-radius: 0 !important; }
+.docblock-argstable-body tr, .docblock-argstable-body td { background: rgb(var(--background)) !important; color: rgb(var(--foreground)) !important; border-color: rgb(var(--border)) !important; }
+
+/* Sumário "Nesta página" */
+.toc-wrapper { font-family: 'Inter Variable', Inter, system-ui, sans-serif; color: rgb(var(--foreground)) !important; }
+.toc-wrapper :is(h1, h2, h3, h4, h5, p, span):not(.toc-link *) { color: rgb(var(--foreground)) !important; }
+#table-of-contents { font-family: 'Archivo Variable', Archivo, sans-serif; color: rgb(var(--foreground)) !important; }
+.toc-wrapper .toc-link { color: rgb(var(--muted-foreground)) !important; }
+.toc-wrapper .toc-link:hover, .toc-wrapper .is-active-link { color: rgb(var(--link)) !important; }
+.toc-wrapper .toc-link::before { background-color: rgb(var(--border)) !important; }
+.toc-wrapper .is-active-link::before { background-color: rgb(var(--link)) !important; }
+
+/* Chave verdadeiro/falso dos controles: o texto da opção apagada no Storybook não chega a 4,5:1 */
+.docblock-argstable input[role='switch'] ~ span { color: rgb(var(--muted-foreground)) !important; }
+.docblock-argstable input[role='switch']:checked ~ span:last-of-type,
+.docblock-argstable input[role='switch']:not(:checked) ~ span:first-of-type { color: rgb(var(--foreground)) !important; }
+
+/* Logotipos e amostras de cor das páginas de Marca */
+.brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); border-top: 1px solid rgb(var(--border)); border-left: 1px solid rgb(var(--border)); margin: 1.5rem 0; }
+/* Linha à direita e embaixo de cada item: a última fileira incompleta não deixa área cinza */
+.brand-tile { display: flex; flex-direction: column; background: rgb(var(--background)); border-right: 1px solid rgb(var(--border)); border-bottom: 1px solid rgb(var(--border)); }
+.brand-tile figure { display: flex; align-items: center; justify-content: center; height: 10rem; margin: 0; padding: 1.5rem; }
+.brand-tile figure.on-light { background: #ffffff; }
+.brand-tile figure.on-dark { background: #161616; }
+.brand-tile img { max-height: 100%; max-width: 100%; }
+.brand-tile figcaption { border-top: 1px solid rgb(var(--border)); padding: 0.75rem 1rem; font-size: 14px; color: rgb(var(--foreground)); }
+.brand-tile figcaption code { display: block; margin-top: 0.25rem; font-size: 12px; color: rgb(var(--muted-foreground)); background: none !important; border: 0 !important; padding: 0 !important; }
+.brand-swatch { height: 6rem; }
+
+/* Origem: o Brain-Red em brasa sobre o Carbon Black, com o brilho pulsando devagar */
+.origin-hero {
+  display: flex; align-items: center; justify-content: center;
+  height: 18rem; margin: 2rem 0 2.5rem;
+  background: radial-gradient(circle at 50% 50%, rgb(150 0 24 / 0.5), rgb(150 0 24 / 0.12) 24%, transparent 46%) rgb(22 22 22);
+}
+.origin-hero img {
+  height: 9rem; width: auto;
+  filter: drop-shadow(0 0 12px rgb(251 44 54 / 0.55)) drop-shadow(0 0 32px rgb(150 0 24 / 0.6));
+  animation: ember 4.5s ease-in-out infinite alternate;
+}
+@keyframes ember {
+  from { filter: drop-shadow(0 0 8px rgb(251 44 54 / 0.4)) drop-shadow(0 0 24px rgb(150 0 24 / 0.45)); }
+  to { filter: drop-shadow(0 0 16px rgb(251 44 54 / 0.7)) drop-shadow(0 0 44px rgb(150 0 24 / 0.75)); }
+}
+@media (prefers-reduced-motion: reduce) { .origin-hero img { animation: none; } }
