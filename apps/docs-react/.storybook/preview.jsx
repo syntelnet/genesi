@@ -10,9 +10,13 @@ const StoryLink = ({ href, children, onClick, ...rest }) => (
 )
 
 /** @type { import('@storybook/react-vite').Preview } */
+// Sem espalhar o objeto comum (...shared) aqui: o Storybook lê as tags sem rodar o arquivo (ver a do Vue)
 export default {
   tags: ['autodocs'],
-  ...shared,
+  // Para a página de cada componente apontar para a versão Vue, onde fica o guia de uso
+  parameters: { ...shared.parameters, framework: 'React' },
+  globalTypes: shared.globalTypes,
+  initialGlobals: shared.initialGlobals,
   decorators: [
     (Story, { globals }) => {
       applyTheme(globals)

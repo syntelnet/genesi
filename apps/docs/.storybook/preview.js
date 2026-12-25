@@ -11,9 +11,13 @@ const StoryLink = (_, { attrs, slots }) =>
 setup((app) => app.use(genesi({ link: StoryLink, visit: () => {} })))
 
 /** @type { import('@storybook/vue3-vite').Preview } */
+// Sem espalhar o objeto comum (...shared): o Storybook lê as tags daqui sem rodar o arquivo, e com o espalhamento não
+// as encontra, e as páginas dos componentes (autodocs) somem
 export default {
   tags: ['autodocs'],
-  ...shared,
+  parameters: shared.parameters,
+  globalTypes: shared.globalTypes,
+  initialGlobals: shared.initialGlobals,
   decorators: [
     (story, { globals }) => {
       applyTheme(globals)
