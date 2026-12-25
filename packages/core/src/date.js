@@ -90,6 +90,7 @@ export const parseDay = (text, locale = LOCALE) => {
 // planilhas, de onde quer que se acesse. Padrão: horário de Brasília. Outro fuso, uma vez, no início do app:
 //   configureDates({ timeZone: 'America/Manaus' })
 export let TIME_ZONE = 'America/Sao_Paulo'
+/** @param {{ timeZone?: string, locale?: string }} [options] */
 export const configureDates = ({ timeZone, locale } = {}) => {
   if (timeZone) TIME_ZONE = timeZone
   if (locale) LOCALE = locale
