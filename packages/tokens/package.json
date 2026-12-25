@@ -1,6 +1,6 @@
 {
   "name": "@syntelnet/tokens",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Tokens do Genesi: paleta de referência e cores por papel dos temas claro e escuro, em CSS, JavaScript, tipos, preset do Tailwind 3 e tema do Tailwind 4",
   "type": "module",
   "license": "MIT",

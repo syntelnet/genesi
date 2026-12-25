@@ -1,6 +1,6 @@
 {
   "name": "@syntelnet/recipes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Receitas do Genesi: variantes de cada componente em funções que devolvem classes do Tailwind, para Vue e React",
   "type": "module",
   "license": "MIT",

@@ -1,5 +1,11 @@
 # @syntelnet/recipes
 
+## 0.2.1
+
+### Patch Changes
+
+- b643c21: Licença MIT em `tokens`, `recipes` e `ui-vue`. O `brand` (nome, logotipos e Brain-Red da Syntel) segue com todos os direitos reservados, com uso permitido para identificar a Syntel: veja `packages/brand/LICENSE`.
+
 ## 0.2.0
 
 ### Minor Changes

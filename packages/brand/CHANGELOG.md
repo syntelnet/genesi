@@ -1,5 +1,15 @@
 # @syntelnet/brand
 
+## 0.3.0
+
+### Minor Changes
+
+- b643c21: Saem as cópias com nomes em português dos logotipos (`syntel-simbolo*.svg`, `syntel-assinatura*.svg`), descontinuadas na 0.2.0. Use `syntel-symbol*.svg` e `syntel-signature*.svg`. O pacote cai de 137 KB para 82 KB.
+
+### Patch Changes
+
+- b643c21: Licença MIT em `tokens`, `recipes` e `ui-vue`. O `brand` (nome, logotipos e Brain-Red da Syntel) segue com todos os direitos reservados, com uso permitido para identificar a Syntel: veja `packages/brand/LICENSE`.
+
 ## 0.2.0
 
 ### Minor Changes

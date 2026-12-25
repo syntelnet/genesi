@@ -1,5 +1,16 @@
 # @syntelnet/ui-vue
 
+## 0.3.1
+
+### Patch Changes
+
+- b643c21: Licença MIT em `tokens`, `recipes` e `ui-vue`. O `brand` (nome, logotipos e Brain-Red da Syntel) segue com todos os direitos reservados, com uso permitido para identificar a Syntel: veja `packages/brand/LICENSE`.
+- b643c21: Os dados inventados das histórias da casca (`shell/examples.js`) não vão mais no pacote.
+- Updated dependencies [b643c21]
+- Updated dependencies [b643c21]
+  - @syntelnet/recipes@0.2.1
+  - @syntelnet/brand@0.3.0
+
 ## 0.3.0
 
 ### Minor Changes
