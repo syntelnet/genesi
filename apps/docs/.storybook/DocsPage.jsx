@@ -80,8 +80,17 @@ const Guide = ({ guide }) => (
   </>
 )
 
+// A mesma página no outro framework. As histórias React entram na documentação do Vue como o grupo React (ids com
+// react_); a documentação do React, sozinha na porta 6007 durante o desenvolvimento, aponta para a do Vue na 6006
+const VUE_DOCS = import.meta.env.DEV ? 'http://localhost:6006/' : '../'
+const otherFramework = (framework, id) =>
+  framework === 'React'
+    ? { href: `${VUE_DOCS}?path=/docs/${id}--visão-geral`, label: 'Guia de uso e versão Vue' }
+    : { href: `./?path=/docs/react_${id}--visão-geral`, label: 'Versão React' }
+
 export const DocsPage = () => {
   const { preparedMeta } = useOf('meta')
+  const other = otherFramework(preparedMeta.parameters?.framework, preparedMeta.id)
   const layer = preparedMeta.title.split('/')[0]
   const status = Object.keys(STATUS).find((tag) => preparedMeta.tags?.includes(tag))
   const guide = preparedMeta.parameters?.docs?.guide
@@ -94,6 +103,9 @@ export const DocsPage = () => {
             {STATUS[status].label}
           </span>
         )}
+        <a href={other.href} target="_top" className="ml-auto font-normal text-link underline-offset-2 hover:underline">
+          {other.label} <span aria-hidden="true">→</span>
+        </a>
       </div>
       <Title />
       <Subtitle />

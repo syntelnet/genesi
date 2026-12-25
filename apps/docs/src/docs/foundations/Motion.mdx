@@ -42,7 +42,8 @@ parado por legenda.
 ## Menos movimento
 
 Quem pede menos movimento nas configurações do aparelho não vê animação: o preset zera as transições e animações
-de todos os componentes. O que é animado em JavaScript consulta `reducedMotion()`, de `@syntelnet/ui-vue/lib/motion`.
+de todos os componentes. O que é animado em JavaScript consulta a mesma preferência: no Vue, `reducedMotion()`, de
+`@syntelnet/ui-vue/lib/motion`; no React, o hook `useReducedMotion()`, de `@syntelnet/ui-react`.
 
 ## Nada pula
 

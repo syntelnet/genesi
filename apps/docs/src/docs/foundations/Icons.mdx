@@ -1,5 +1,5 @@
 import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
-import { PageIntro, DoDont, Credits } from '../kit.jsx'
+import { PageIntro, DoDont, Credits, Framework, Frameworks } from '../kit.jsx'
 import * as S from './Icons.stories.js'
 
 <Meta title="Fundamentos/Ícones" />
@@ -13,13 +13,28 @@ import * as S from './Icons.stories.js'
 
 ## De onde vêm
 
-Os ícones vêm do pacote `lucide-vue-next`, que o `@syntelnet/ui-vue` já usa: cada ícone é um componente, e só os
-importados entram no projeto. A cor acompanha o texto (`currentColor`); o tamanho, as classes `h-*` e `w-*`.
+Os ícones vêm do Lucide: o pacote `lucide-vue-next`, que o `@syntelnet/ui-vue` já usa, e o `lucide-react`, que o
+`@syntelnet/ui-react` já usa, com os mesmos nomes e desenhos. Cada ícone é um componente, e só os importados entram
+no projeto. A cor acompanha o texto (`currentColor`); o tamanho, as classes `h-*` e `w-*`.
+
+<Frameworks>
+<Framework name="Vue">
 
 ```js
 import { Pencil } from 'lucide-vue-next'
 // <Pencil class="h-4 w-4" aria-hidden="true" />
 ```
+
+</Framework>
+<Framework name="React">
+
+```tsx
+import { Pencil } from 'lucide-react'
+// <Pencil className="h-4 w-4" aria-hidden="true" />
+```
+
+</Framework>
+</Frameworks>
 
 ## Ações
 

@@ -1,5 +1,5 @@
 // Partes das páginas de texto (.mdx). As mesmas regras dos componentes: só cores do tema, cantos retos, linhas finas.
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import { createApp, h } from 'vue'
 import { colors, neutrals } from '@syntelnet/brand'
 import { BrainRed, SyntelCredit } from '@syntelnet/ui-vue'
@@ -17,6 +17,108 @@ const sanitize = (text) =>
     .replace(/^-+|-+$/g, '')
 
 export const docsHref = (title) => `./?path=/docs/${sanitize(title)}--visão-geral`
+
+/* Vue ou React: a escolha vale para todos os exemplos e links das páginas e fica guardada no navegador */
+
+const FRAMEWORK_KEY = 'genesi-framework'
+const readFramework = () => {
+  try {
+    return localStorage.getItem(FRAMEWORK_KEY) === 'React' ? 'React' : 'Vue'
+  } catch {
+    return 'Vue'
+  }
+}
+
+export const useFramework = () => {
+  const [framework, setFramework] = useState(readFramework)
+  useEffect(() => {
+    const sync = () => setFramework(readFramework())
+    window.addEventListener(FRAMEWORK_KEY, sync)
+    window.addEventListener('storage', sync)
+    return () => {
+      window.removeEventListener(FRAMEWORK_KEY, sync)
+      window.removeEventListener('storage', sync)
+    }
+  }, [])
+  const choose = (next) => {
+    try {
+      localStorage.setItem(FRAMEWORK_KEY, next)
+    } catch {}
+    window.dispatchEvent(new Event(FRAMEWORK_KEY))
+  }
+  return [framework, choose]
+}
+
+// Página de um componente na documentação do framework escolhido (as histórias React ficam no grupo React)
+export const componentHref = (title, framework) =>
+  framework === 'React' ? `./?path=/docs/react_${sanitize(title)}--visão-geral` : docsHref(title)
+
+// Escolha do framework sem abas, para páginas de links (Catálogo)
+export const FrameworkSwitch = () => {
+  const [framework, choose] = useFramework()
+  return (
+    <div role="group" aria-label="Framework das páginas" className="sb-unstyled my-6 inline-flex border border-border">
+      {['Vue', 'React'].map((name) => (
+        <button
+          key={name}
+          type="button"
+          aria-pressed={framework === name}
+          onClick={() => choose(name)}
+          className={`px-4 py-1.5 text-sm font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring ${framework === name ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-layer-hover hover:text-foreground'}`}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+// Um exemplo em cada framework, em abas:
+// <Frameworks><Framework name="Vue">…</Framework><Framework name="React">…</Framework></Frameworks>
+export const Framework = ({ children }) => children
+
+export const Frameworks = ({ children }) => {
+  const [framework, choose] = useFramework()
+  const id = useId()
+  const panels = React.Children.toArray(children).filter((child) => child.props?.name)
+  const names = panels.map((panel) => panel.props.name)
+  const current = names.includes(framework) ? framework : names[0]
+  const onKeyDown = (event) => {
+    const moves = { ArrowLeft: -1, ArrowRight: 1, Home: -names.length, End: names.length }
+    if (!(event.key in moves)) return
+    event.preventDefault()
+    const next = Math.min(Math.max(names.indexOf(current) + moves[event.key], 0), names.length - 1)
+    choose(names[next])
+    event.currentTarget.children[next]?.focus()
+  }
+  return (
+    <div className="my-6">
+      <div role="tablist" aria-label="Framework" onKeyDown={onKeyDown} className="sb-unstyled flex border-b border-border">
+        {names.map((name) => {
+          const selected = name === current
+          return (
+            <button
+              key={name}
+              type="button"
+              role="tab"
+              id={`${id}-${name}-tab`}
+              aria-selected={selected}
+              aria-controls={`${id}-panel`}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => choose(name)}
+              className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring ${selected ? 'border-b-primary text-foreground' : 'border-b-transparent text-muted-foreground hover:bg-layer-hover hover:text-foreground'}`}
+            >
+              {name}
+            </button>
+          )
+        })}
+      </div>
+      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${current}-tab`}>
+        {panels[names.indexOf(current)]?.props.children}
+      </div>
+    </div>
+  )
+}
 
 // Primeira frase da descrição, sem a marcação de código e negrito. Um "Assunto: detalhe." curto entra inteiro.
 const summary = (text = '') => {
@@ -163,7 +265,9 @@ const CATALOG_GROUPS = ['Componentes', 'Padrões', 'Extras']
 const STATUS_LABEL = { stable: 'Estável', preview: 'Prévia', deprecated: 'Descontinuado' }
 const statusOf = (tags) => STATUS_LABEL[Object.keys(STATUS_LABEL).find((tag) => tags.includes(tag))] ?? ''
 
-export const Catalog = () => (
+export const Catalog = () => {
+  const [framework] = useFramework()
+  return (
   <>
     {CATALOG_GROUPS.map((group) => {
       const items = catalog.filter((item) => item.layer === group)
@@ -179,7 +283,7 @@ export const Catalog = () => (
               <tbody>
                 {items.map((item) => (
                   <tr key={item.title} className="border-t border-border align-top">
-                    <td className="px-4 py-2.5 font-medium"><a href={docsHref(item.title)} target="_top" className="text-link underline-offset-2 hover:underline">{item.name}</a></td>
+                    <td className="px-4 py-2.5 font-medium"><a href={componentHref(item.title, framework)} target="_top" className="text-link underline-offset-2 hover:underline">{item.name}</a></td>
                     <td className="px-4 py-2.5 leading-relaxed text-muted-foreground">{item.summary}</td>
                     <td className="whitespace-nowrap px-4 py-2.5 text-muted-foreground">{statusOf(item.tags)}</td>
                   </tr>
@@ -191,7 +295,8 @@ export const Catalog = () => (
       )
     })}
   </>
-)
+  )
+}
 
 /* Novidades: lidas dos CHANGELOG.md dos pacotes */
 

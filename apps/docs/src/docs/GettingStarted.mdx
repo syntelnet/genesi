@@ -1,20 +1,34 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
-import { PageIntro, CardGrid, Card, Credits, docsHref } from './kit.jsx'
+import { PageIntro, CardGrid, Card, Credits, Framework, Frameworks, docsHref } from './kit.jsx'
 
 <Meta title="Introdução/Comece aqui" />
 
 <Unstyled>
 <PageIntro eyebrow="Introdução" title="Comece aqui">
-  Do projeto vazio à primeira tela em cinco passos. Os componentes vão em código-fonte e o Vite do projeto compila;
-  não há folha de estilo para copiar.
+  Do projeto vazio à primeira tela em cinco passos, em Vue ou em React. Os componentes são os mesmos nos dois: escolha
+  o seu nas abas, e a escolha vale para todos os exemplos da documentação. Não há folha de estilo pronta para copiar:
+  o Tailwind do projeto gera só as classes usadas.
 </PageIntro>
 </Unstyled>
 
 ## 1. Instale
 
+<Frameworks>
+<Framework name="Vue">
+
 ```sh
 npm install @syntelnet/ui-vue
 ```
+
+</Framework>
+<Framework name="React">
+
+```sh
+npm install @syntelnet/ui-react
+```
+
+</Framework>
+</Frameworks>
 
 O pacote traz junto os tokens, as receitas, a marca, as fontes e as bibliotecas de base. Algumas peças (tabela,
 calendário, editor, gráfico) pedem uma biblioteca a mais, só quando usadas: a lista está no README, em Peças com
@@ -22,21 +36,39 @@ biblioteca própria.
 
 ## 2. Importe os estilos
 
+<Frameworks>
+<Framework name="Vue">
+
 ```css
 /* app.css */
 @import 'tailwindcss';
 @import '@syntelnet/ui-vue/styles.css';
 ```
 
+</Framework>
+<Framework name="React">
+
+```css
+/* app.css */
+@import 'tailwindcss';
+@import '@syntelnet/ui-react/styles.css';
+```
+
+</Framework>
+</Frameworks>
+
 Essa linha traz o tema claro e escuro, as fontes, os plugins do Tailwind e as pastas que ele precisa ler. Com o
-Tailwind 3, use o preset `@syntelnet/tokens/tailwind`, inclua as pastas do ui-vue e das receitas em `content` e
+Tailwind 3, use o preset `@syntelnet/tokens/tailwind`, inclua as pastas do pacote de componentes e das receitas em `content` e
 importe `@syntelnet/tokens/fonts.css` no app. O tema escuro vale com a classe `dark` no `<html>`; o `useTheme` guarda
 a escolha da pessoa.
 
 ## 3. Configure o app
 
-Uma chamada, ao criar o app: o link do roteador, o fuso dos dias e horas e, se o projeto não for em português, os
-textos.
+Uma configuração, ao criar o app: o link do roteador, o fuso dos dias e horas e, se o projeto não for em português,
+os textos. No Vue, é o plugin `genesi`; no React, o `GenesiProvider`, em volta do app.
+
+<Frameworks>
+<Framework name="Vue">
 
 ```js
 // app.js
@@ -49,16 +81,39 @@ app.use(genesi({
 }))
 ```
 
-Em outro idioma, passe `messages: { locale: 'en-US' }` e os textos que mudam: as datas passam a seguir o formato
+</Framework>
+<Framework name="React">
+
+```tsx
+// app.tsx
+import { GenesiProvider } from '@syntelnet/ui-react'
+
+<GenesiProvider
+  link={Link}                         // o link do Inertia ou do React Router
+  visit={(href) => router.visit(href)}
+  timeZone="America/Sao_Paulo"
+>
+  <App />
+</GenesiProvider>
+```
+
+</Framework>
+</Frameworks>
+
+Em outro idioma, passe `messages` com `{ locale: 'en-US' }` e os textos que mudam: as datas passam a seguir o formato
 dele (mm/dd/yyyy), com o valor sempre em `AAAA-MM-DD`.
 
-Com o Inertia, o adaptador traz o link, a visita e a guarda de saída prontos: `genesi({ ...inertiaNavigation() })`,
-de `@syntelnet/ui-vue/inertia`. Ali também ficam a lista com rolagem infinita e o aviso rápido a partir da mensagem
-do servidor.
+Com o Inertia, o adaptador traz o link, a visita e a guarda de saída prontos, em `@syntelnet/ui-vue/inertia` ou
+`@syntelnet/ui-react/inertia`: `genesi({ ...inertiaNavigation() })` no Vue, `<GenesiProvider {...inertiaNavigation()}>`
+no React (chamado fora do componente). Ali também ficam a lista com rolagem infinita e o aviso rápido a partir da
+mensagem do servidor.
 
 ## 4. Use o primeiro componente
 
 Cada componente tem o próprio caminho; importe só o que a tela usa.
+
+<Frameworks>
+<Framework name="Vue">
 
 ```vue
 <script setup>
@@ -78,6 +133,31 @@ const name = ref('')
 </template>
 ```
 
+</Framework>
+<Framework name="React">
+
+```tsx
+import { useState } from 'react'
+import { Button } from '@syntelnet/ui-react/button'
+import { Input } from '@syntelnet/ui-react/input'
+import { FormField } from '@syntelnet/ui-react/form-field'
+
+export function NovoProjeto() {
+  const [name, setName] = useState('')
+  return (
+    <>
+      <FormField label="Nome do projeto">
+        {(field) => <Input {...field} value={name} onChange={(event) => setName(event.target.value)} />}
+      </FormField>
+      <Button>Salvar projeto</Button>
+    </>
+  )
+}
+```
+
+</Framework>
+</Frameworks>
+
 O `FormField` liga o rótulo, a ajuda e o erro ao campo, para quem usa leitor de tela. O texto do botão segue a
 Escrita: verbo e o quê.
 
@@ -87,6 +167,9 @@ Toda tela do app fica dentro do `AppLayout`, com o menu, a conta e o logotipo vi
 mais parecido em Modelos › Telas do app (lista, detalhe, configurações, cadastro em etapas, números) e troque os
 dados de exemplo pelos do projeto.
 
+<Frameworks>
+<Framework name="Vue">
+
 ```vue
 <AppLayout title="Projetos" :menu="menu" :breadcrumbs="[{ label: 'Início', href: '/' }]">
   <template #logo="{ collapsed }"><MeuLogo :symbol="collapsed" /></template>
@@ -94,6 +177,24 @@ dados de exemplo pelos do projeto.
   …
 </AppLayout>
 ```
+
+</Framework>
+<Framework name="React">
+
+```tsx
+<AppLayout
+  title="Projetos"
+  menu={menu}
+  breadcrumbs={[{ label: 'Início', href: '/' }]}
+  logo={(collapsed) => <MeuLogo symbol={collapsed} />}
+  account={<AccountMenu user={user} onLogout={sair} />}
+>
+  …
+</AppLayout>
+```
+
+</Framework>
+</Frameworks>
 
 ## Próximos passos
 

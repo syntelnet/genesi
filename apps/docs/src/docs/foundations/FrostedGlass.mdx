@@ -1,5 +1,5 @@
 import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
-import { PageIntro, Credits } from '../kit.jsx'
+import { PageIntro, Credits, Framework, Frameworks } from '../kit.jsx'
 import * as Vidro from './FrostedGlass.stories.js'
 
 <Meta title="Fundamentos/Vidro fosco" />
@@ -32,6 +32,9 @@ mesma página combina superfícies sólidas e de vidro, nos dois temas, e qualqu
 
 ## Como usar
 
+<Frameworks>
+<Framework name="Vue">
+
 ```vue
 <!-- Componente: superfície com tom e material -->
 <Surface material="frosted" tone="layer" bordered class="p-6">…</Surface>
@@ -42,6 +45,23 @@ mesma página combina superfícies sólidas e de vidro, nos dois temas, e qualqu
 <!-- Em qualquer elemento, pela classe do preset -->
 <div class="material-frosted sticky top-16 border-b border-border">…</div>
 ```
+
+</Framework>
+<Framework name="React">
+
+```tsx
+{/* Componente: superfície com tom e material */}
+<Surface material="frosted" tone="layer" bordered className="p-6">…</Surface>
+
+{/* Padrão: cabeçalho de site de vidro, com a página rolando atrás */}
+<SiteHeader items={links} material="frosted" position="fixed" />
+
+{/* Em qualquer elemento, pela classe do preset */}
+<div className="material-frosted sticky top-16 border-b border-border">…</div>
+```
+
+</Framework>
+</Frameworks>
 
 | `Surface` | Valores | Para quê |
 |---|---|---|
