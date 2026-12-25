@@ -1,0 +1,9 @@
+/*
+ * Genesi para o Tailwind 4: tema, fontes e as pastas que o Tailwind precisa ler. No CSS do app, depois do Tailwind:
+ *   @import 'tailwindcss';
+ *   @import '@syntelnet/ui-vue/styles.css';
+ */
+@import '@syntelnet/tokens/theme.css';
+@import '@syntelnet/tokens/fonts.css';
+@import '@syntelnet/recipes/source.css';
+@source './src';

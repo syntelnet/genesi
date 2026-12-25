@@ -117,11 +117,13 @@
       "default": "./src/composables/*.js"
     },
     "./explainer/*": "./src/explainer/*",
+    "./styles.css": "./styles.css",
     "./*": "./src/components/*/index.js"
   },
   "files": [
     "src",
     "types",
+    "styles.css",
     "!src/**/*.test.js",
     "!src/**/*.stories.js",
     "!src/**/examples.js"
@@ -137,11 +139,8 @@
     "@tiptap/extensions": "^3.22.3",
     "@tiptap/starter-kit": "^3.22.3",
     "@tiptap/vue-3": "^3.22.3",
-    "@vueuse/core": "^13.9.0",
     "chart.js": "^4.4.0",
     "highlight.js": "^11.13.0",
-    "lucide-vue-next": "^0.544.0",
-    "reka-ui": "^2.5.0",
     "sortablejs": "^1.15.6",
     "vue": "^3.5.0"
   },
@@ -177,7 +176,11 @@
   "dependencies": {
     "@syntelnet/brand": "workspace:*",
     "@syntelnet/recipes": "workspace:*",
+    "@syntelnet/tokens": "workspace:*",
+    "@vueuse/core": "^13.9.0",
     "clsx": "^2.1.1",
+    "lucide-vue-next": "^0.544.0",
+    "reka-ui": "^2.5.0",
     "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
@@ -189,12 +192,9 @@
     "@tiptap/vue-3": "^3.22.3",
     "@vitejs/plugin-vue": "^6.0.0",
     "@vue/test-utils": "^2.4.6",
-    "@vueuse/core": "^13.9.0",
     "chart.js": "^4.6.4",
     "highlight.js": "^11.13.0",
     "jsdom": "^29.1.1",
-    "lucide-vue-next": "^0.544.0",
-    "reka-ui": "^2.5.0",
     "sortablejs": "^1.15.6",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12",

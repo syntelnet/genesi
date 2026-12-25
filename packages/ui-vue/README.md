@@ -5,7 +5,13 @@ Vue 3: acessíveis, com a forma do IBM Carbon e temas claro e escuro. O comporta
 [reka-ui](https://reka-ui.com); a forma, das receitas de `@syntelnet/recipes`.
 
 ```sh
-pnpm add @syntelnet/ui-vue @syntelnet/tokens @syntelnet/recipes reka-ui lucide-vue-next @vueuse/core
+npm install @syntelnet/ui-vue
+```
+
+```css
+/* app.css */
+@import 'tailwindcss';
+@import '@syntelnet/ui-vue/styles.css';
 ```
 
 ```vue
@@ -18,9 +24,9 @@ import { Button } from '@syntelnet/ui-vue/button'
 </template>
 ```
 
-Os componentes vão em código-fonte (`.vue`), compilados pelo bundler do projeto, e o Tailwind precisa ler
-`node_modules/@syntelnet/ui-vue/src` e `node_modules/@syntelnet/recipes/src`. O passo a passo, com o Tailwind 3 ou 4,
-o plugin `genesi` e as dependências opcionais, está no
+O pacote traz junto os tokens, as receitas, a marca e as fontes, e os componentes vão em código-fonte (`.vue`),
+compilados pelo bundler do projeto. O passo a passo, com o Tailwind 3, o plugin `genesi` e as peças que pedem uma
+biblioteca a mais, está no
 [README do repositório](https://github.com/syntelnet/genesi#começando) e na
 [documentação](https://syntelnet.github.io/genesi/).
 

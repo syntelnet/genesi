@@ -10,34 +10,28 @@ import { PageIntro, CardGrid, Card, Credits, docsHref } from './kit.jsx'
 </PageIntro>
 </Unstyled>
 
-## 1. Instale os pacotes
-
-Os pacotes ficam no npm, no escopo `@syntelnet`, sem token nem configuração:
+## 1. Instale
 
 ```sh
-pnpm add @syntelnet/ui-vue @syntelnet/tokens @syntelnet/recipes reka-ui lucide-vue-next @vueuse/core
-pnpm add @fontsource-variable/inter @fontsource-variable/archivo
+npm install @syntelnet/ui-vue
 ```
 
-Os componentes que dependem de uma biblioteca a mais (tabela, calendário, editor, gráfico) pedem a dela só quando
-usados: a lista está no README, em Dependências opcionais.
+O pacote traz junto os tokens, as receitas, a marca, as fontes e as bibliotecas de base. Algumas peças (tabela,
+calendário, editor, gráfico) pedem uma biblioteca a mais, só quando usadas: a lista está no README, em Peças com
+biblioteca própria.
 
-## 2. Ligue os estilos
-
-O Tailwind do projeto lê os tokens e as receitas, de onde vem a forma de cada componente.
+## 2. Importe os estilos
 
 ```css
-/* app.css, com o Tailwind 4 */
+/* app.css */
 @import 'tailwindcss';
-@import '@syntelnet/tokens/theme.css';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/archivo/wdth.css';
-@source '../node_modules/@syntelnet/ui-vue/src';
-@source '../node_modules/@syntelnet/recipes/src';
+@import '@syntelnet/ui-vue/styles.css';
 ```
 
-Com o Tailwind 3, use o preset `@syntelnet/tokens/tailwind` e inclua as duas pastas em `content`. O tema escuro vale
-com a classe `dark` no `<html>`; o `useTheme` guarda a escolha da pessoa.
+Essa linha traz o tema claro e escuro, as fontes, os plugins do Tailwind e as pastas que ele precisa ler. Com o
+Tailwind 3, use o preset `@syntelnet/tokens/tailwind`, inclua as pastas do ui-vue e das receitas em `content` e
+importe `@syntelnet/tokens/fonts.css` no app. O tema escuro vale com a classe `dark` no `<html>`; o `useTheme` guarda
+a escolha da pessoa.
 
 ## 3. Configure o app
 

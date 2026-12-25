@@ -6,7 +6,7 @@ variação (variantes, tamanhos, tons) em funções que devolvem classes do Tail
 das mesmas.
 
 ```sh
-pnpm add @syntelnet/recipes
+npm install @syntelnet/recipes
 ```
 
 ```js
@@ -15,7 +15,7 @@ import { buttonVariants } from '@syntelnet/recipes'
 buttonVariants({ variant: 'outline', size: 'sm' }) // classes do botão com borda, pequeno
 ```
 
-O Tailwind do projeto precisa ler `node_modules/@syntelnet/recipes/src`, com o preset ou o tema de
-`@syntelnet/tokens`.
+O Tailwind do projeto precisa ler as classes das receitas: no Tailwind 4, `@import '@syntelnet/recipes/source.css'`;
+no 3, `node_modules/@syntelnet/recipes/src` em `content`. Com o `@syntelnet/ui-vue`, isso já vem em `styles.css`.
 
 Licença [MIT](LICENSE).

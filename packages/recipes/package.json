@@ -17,10 +17,12 @@
   ],
   "exports": {
     ".": "./src/index.js",
+    "./source.css": "./source.css",
     "./*": "./src/*.js"
   },
   "files": [
-    "src"
+    "src",
+    "source.css"
   ],
   "dependencies": {
     "class-variance-authority": "^0.7.1"

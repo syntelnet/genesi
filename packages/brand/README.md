@@ -5,7 +5,7 @@ animado. Usado pelo [Genesi](https://github.com/syntelnet/genesi) no crédito "f
 `BrainRed`.
 
 ```sh
-pnpm add @syntelnet/brand
+npm install @syntelnet/brand
 ```
 
 ```js

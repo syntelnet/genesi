@@ -23,13 +23,15 @@
     },
     "./css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
+    "./fonts.css": "./fonts.css",
     "./tailwind": "./tailwind-preset.js",
     "./src/*": "./src/*"
   },
   "files": [
     "dist",
     "src",
-    "tailwind-preset.js"
+    "tailwind-preset.js",
+    "fonts.css"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -44,6 +46,8 @@
     }
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
     "@tailwindcss/forms": "^0.5.7",
     "@tailwindcss/typography": "^0.5.10",
     "tailwindcss-animate": "^1.0.7"

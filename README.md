@@ -76,32 +76,29 @@ O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.
 
 ## Começando
 
-**Requisitos:** Vue 3.5+, Tailwind CSS 3.4 ou 4 e um bundler que compile `.vue` (Vite, por exemplo).
+**Requisitos:** Vue 3.5+, Tailwind CSS 4 (ou 3.4) e um bundler que compile `.vue`, como o Vite.
 
 ### 1. Instale
 
-Os pacotes ficam no [npm](https://www.npmjs.com/org/syntelnet), no escopo `@syntelnet`:
-
 ```sh
-pnpm add @syntelnet/ui-vue @syntelnet/tokens @syntelnet/recipes reka-ui lucide-vue-next @vueuse/core
-pnpm add @fontsource-variable/inter @fontsource-variable/archivo
+npm install @syntelnet/ui-vue
 ```
 
-### 2. Ligue os estilos
+O pacote traz junto os tokens, as receitas, a marca, as fontes e as bibliotecas de base (reka-ui, Lucide, VueUse).
 
-O Tailwind precisa ler os componentes e as receitas, porque é de lá que vem a forma de cada peça.
-
-Com o Tailwind 4:
+### 2. Importe os estilos
 
 ```css
 /* app.css */
 @import 'tailwindcss';
-@import '@syntelnet/tokens/theme.css';
-@source '../node_modules/@syntelnet/ui-vue/src';
-@source '../node_modules/@syntelnet/recipes/src';
+@import '@syntelnet/ui-vue/styles.css';
 ```
 
-Com o Tailwind 3:
+Essa linha traz o tema claro e escuro, as fontes Inter e Archivo, os plugins do Tailwind e as pastas que ele precisa
+ler.
+
+<details>
+<summary>Com o Tailwind 3</summary>
 
 ```js
 // tailwind.config.js
@@ -117,14 +114,11 @@ export default {
 }
 ```
 
-As fontes são a Inter, no texto, e a Archivo, em títulos e números:
+E as fontes, no `main.js`: `import '@syntelnet/tokens/fonts.css'`.
 
-```js
-import '@fontsource-variable/inter'
-import '@fontsource-variable/archivo/wdth.css'
-```
+</details>
 
-### 3. Configure o app
+### 3. Registre o plugin
 
 ```js
 // main.js
@@ -162,19 +156,19 @@ import { Input } from '@syntelnet/ui-vue/input'
 O guia completo, até a primeira tela, está em
 [Comece aqui](https://syntelnet.github.io/genesi/?path=/docs/introdu%C3%A7%C3%A3o-comece-aqui--vis%C3%A3o-geral).
 
-### Dependências opcionais
+### Peças com biblioteca própria
 
-Algumas peças dependem de uma biblioteca a mais, instalada só pelo projeto que as usa:
+Estas pedem uma biblioteca a mais, que só o projeto que as usa instala:
 
-| Peça | Instalar |
+| Peça | Instale |
 |---|---|
-| `data-table` | `@tanstack/vue-table` |
-| `sortable-list` | `sortablejs` |
-| `date-picker`, `calendar`, `date-range-field` | `@internationalized/date` |
-| `rich-text-editor`, `message-composer` | `@tiptap/vue-3`, `@tiptap/starter-kit` e `@tiptap/extensions` |
-| `code-snippet` com `language="auto"` | `highlight.js` |
-| `chart-panel` | `chart.js` 4.4+ |
-| `inertia` (adaptador) | `@inertiajs/vue3` 2.x |
+| `data-table` | `npm install @tanstack/vue-table` |
+| `sortable-list` | `npm install sortablejs` |
+| `date-picker`, `calendar`, `date-range-field` | `npm install @internationalized/date` |
+| `rich-text-editor`, `message-composer` | `npm install @tiptap/vue-3 @tiptap/starter-kit @tiptap/extensions` |
+| `code-snippet` com `language="auto"` | `npm install highlight.js` |
+| `chart-panel` | `npm install chart.js` |
+| `inertia` (adaptador) | `npm install @inertiajs/vue3` |
 
 ## Temas
 

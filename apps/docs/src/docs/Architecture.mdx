@@ -108,10 +108,12 @@ as regras do design system e, com o NativeWind, o mesmo preset do Tailwind. Os c
 
 ## Publicação
 
-Os pacotes são públicos, no npm, e um projeto instala só os de que precisa:
+Os pacotes são públicos, no npm. Um app Vue instala só o `@syntelnet/ui-vue`, que traz os outros; um projeto sem
+Vue (Blade, React, HTML puro) instala só os tokens:
 
 ```bash
-pnpm add @syntelnet/tokens @syntelnet/ui-vue
+npm install @syntelnet/ui-vue    # app Vue
+npm install @syntelnet/tokens    # qualquer outro
 ```
 
 As versões vêm do Changesets: cada mudança que alguém de fora vai notar ganha um arquivo em `.changeset`, junto com
