@@ -10,7 +10,8 @@
   },
   "scripts": {
     "storybook": "pnpm --filter @syntelnet/docs storybook",
-    "build-storybook": "pnpm --filter @syntelnet/docs build-storybook",
+    "storybook:react": "pnpm --filter @syntelnet/docs-react storybook",
+    "build-storybook": "pnpm --filter @syntelnet/docs build-storybook && pnpm --filter @syntelnet/docs-react build-storybook:pages",
     "build": "pnpm -r build",
     "test": "pnpm -r test"
   },

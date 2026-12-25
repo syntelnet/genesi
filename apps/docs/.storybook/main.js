@@ -29,6 +29,11 @@ export default {
     { from: `${pkg('@fontsource-variable/archivo')}/files`, to: '/fonts/archivo' },
   ],
   docs: { defaultName: 'Visão geral' },
+  // As histórias React, no mesmo menu: no desenvolvimento, o Storybook delas (corepack pnpm storybook:react); no site,
+  // a cópia publicada em /react, ao lado desta
+  refs: (config, { configType }) => ({
+    react: { title: 'React', url: configType === 'DEVELOPMENT' ? 'http://localhost:6007' : './react', expanded: false },
+  }),
   storySorts: [{ order: ['Introdução', ['Boas-vindas', 'Comece aqui', 'Qual controle usar', 'Princípios', 'Qualidade', 'Arquitetura', 'Catálogo', 'Novidades'], 'Marca', ['Origem', 'Logotipo', 'Paleta'], 'Fundamentos', ['Cores', 'Tipografia', 'Espaçamento e grade', 'Camadas', 'Vidro fosco', 'Movimento', 'Ícones', 'Acessibilidade', 'Escrita', 'Impressão'], 'Componentes', 'Padrões', 'Extras', 'Modelos'] }],
   // Sem a lista de primeiros passos do próprio Storybook: esta documentação tem a sua
   features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false },

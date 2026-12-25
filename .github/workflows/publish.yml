@@ -3,7 +3,8 @@
 # o que ainda não está no registro; cria uma tag e uma release por pacote publicado, com o texto do CHANGELOG; e
 # publica a documentação de novo, com as novidades.
 # Publica pelo trusted publishing do npm (OIDC): nenhum token guardado, e cada versão sai com a prova de origem
-# (provenance). Cada pacote, no npmjs.com, tem este repositório e este workflow como publicador confiável.
+# (provenance). Cada pacote, no npmjs.com, tem este repositório e este workflow como publicador confiável; um pacote
+# novo sai a primeira vez à mão (o npm só deixa ligar o publicador a um pacote que já existe).
 name: Pacotes
 
 on:
@@ -50,7 +51,7 @@ jobs:
       - name: Publicação
         run: |
           mkdir -p "$RUNNER_TEMP/pacotes"
-          for dir in packages/brand packages/tokens packages/recipes packages/ui-vue; do
+          for dir in packages/brand packages/tokens packages/core packages/recipes packages/ui-vue packages/ui-react; do
             name=$(node -p "require('./$dir/package.json').name")
             version=$(node -p "require('./$dir/package.json').version")
             if npm view "$name@$version" version > /dev/null 2>&1; then echo "$name@$version já está no npm"; continue; fi

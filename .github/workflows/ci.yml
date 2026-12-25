@@ -1,6 +1,7 @@
-# Confere cada mudança antes de chegar à main: testes, build dos pacotes e do Storybook, acessibilidade de todas
-# as histórias nos dois temas (axe) e, num pull request, a comparação visual com a main. Diferença visual reprova,
-# a não ser que o pull request tenha o rótulo "mudança visual": quem revisa confere as imagens e põe o rótulo.
+# Confere cada mudança antes de chegar à main: testes, build dos pacotes e dos dois Storybooks (Vue e React),
+# acessibilidade de todas as histórias nos dois temas (axe), a paridade do React com o Vue e, num pull request, a
+# comparação visual com a main. Diferença visual reprova, a não ser que o pull request tenha o rótulo "mudança
+# visual": quem revisa confere as imagens e põe o rótulo.
 name: Conferência
 
 on:
@@ -32,15 +33,29 @@ jobs:
       - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
       # Reprova com violação grave ou crítica; o relatório completo fica nos artefatos
       - run: pnpm --filter @syntelnet/docs a11y --report a11y.json
+      - run: pnpm --filter @syntelnet/docs a11y --dir storybook-static/react --report a11y-react.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: acessibilidade
-          path: apps/docs/a11y.json
+          path: apps/docs/a11y*.json
           if-no-files-found: ignore
       - name: Fotos da mudança
-        if: github.event_name == 'pull_request'
         run: pnpm --filter @syntelnet/docs visual shoot --out shots/head
+      # Cada história React ao lado da mesma do Vue. Só relata, no resumo da execução: as diferenças conhecidas
+      # (o NumberInput vazio, que o Ark não deixa diminuir abaixo do mínimo, e o serrilhado dos gráficos) não reprovam
+      - name: Paridade React × Vue
+        working-directory: apps/docs
+        run: |
+          node scripts/visual.mjs shoot --dir storybook-static/react --out shots/react
+          mkdir -p shots/vue
+          for file in shots/react/*.png; do cp "shots/head/$(basename "$file")" shots/vue/ 2>/dev/null || echo "sem par no Vue: $(basename "$file")"; done
+          node scripts/visual.mjs compare --base shots/vue --head shots/react --out shots/paridade >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paridade-react
+          path: apps/docs/shots/paridade
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
         with:

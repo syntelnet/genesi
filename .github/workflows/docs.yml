@@ -1,6 +1,7 @@
-# Publica o Storybook (apps/docs) no GitHub Pages, só com os testes passando. Sai junto com os pacotes (o workflow
-# Pacotes dispara este), para o site descrever sempre a versão que se instala; uma correção só de texto sai à mão
-# (Actions → Documentação → Run workflow).
+# Publica o Storybook (apps/docs) no GitHub Pages, só com os testes passando, com as histórias React (apps/docs-react)
+# em /react, ligadas ao menu principal. Sai junto com os pacotes (o workflow Pacotes dispara este), para o site
+# descrever sempre a versão que se instala; uma correção só de texto sai à mão (Actions → Documentação → Run
+# workflow).
 name: Documentação
 
 on:
