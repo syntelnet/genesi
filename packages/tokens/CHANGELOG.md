@@ -1,5 +1,13 @@
 # @syntelnet/tokens
 
+## 0.2.2
+
+### Patch Changes
+
+- Os pacotes passam a sair no npm público, sem token nem `.npmrc`: `pnpm add @syntelnet/ui-vue`. Cada um ganha um README. As versões anteriores continuam no GitHub Packages, que não recebe as novas.
+  
+  **Ação no projeto:** tire a linha `@syntelnet:registry=https://npm.pkg.github.com` (e o token do GitHub Packages) do `.npmrc`.
+
 ## 0.2.1
 
 ### Patch Changes

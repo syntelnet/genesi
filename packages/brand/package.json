@@ -1,9 +1,19 @@
 {
   "name": "@syntelnet/brand",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Marca da Syntel: logotipos em SVG e cores da identidade",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://syntelnet.github.io/genesi/",
+  "bugs": {
+    "url": "https://github.com/syntelnet/genesi/issues"
+  },
+  "keywords": [
+    "syntel",
+    "brand",
+    "logo",
+    "svg"
+  ],
   "exports": {
     ".": {
       "types": "./types/index.d.ts",
@@ -37,6 +47,7 @@
     "directory": "packages/brand"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   }
 }

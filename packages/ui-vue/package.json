@@ -1,9 +1,24 @@
 {
   "name": "@syntelnet/ui-vue",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Componentes e padrões do Genesi em Vue 3, com o comportamento do reka-ui e a forma das receitas",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://syntelnet.github.io/genesi/",
+  "bugs": {
+    "url": "https://github.com/syntelnet/genesi/issues"
+  },
+  "keywords": [
+    "design-system",
+    "vue",
+    "vue3",
+    "components",
+    "tailwind",
+    "reka-ui",
+    "accessibility",
+    "carbon",
+    "genesi"
+  ],
   "exports": {
     ".": "./src/index.js",
     "./explainer": "./src/explainer/index.js",
@@ -191,6 +206,7 @@
     "directory": "packages/ui-vue"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   }
 }
