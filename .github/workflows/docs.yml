@@ -1,9 +1,9 @@
-# Publica o Storybook (apps/docs) no GitHub Pages a cada envio para a main, só com os testes passando.
+# Publica o Storybook (apps/docs) no GitHub Pages, só com os testes passando. Sai junto com os pacotes (o workflow
+# Pacotes dispara este), para o site descrever sempre a versão que se instala; uma correção só de texto sai à mão
+# (Actions → Documentação → Run workflow).
 name: Documentação
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

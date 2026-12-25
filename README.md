@@ -227,7 +227,7 @@ site.
 
 ## Documentação
 
-A documentação é um Storybook, publicado a cada envio para a `main` em
+A documentação é um Storybook, publicado junto com cada versão dos pacotes em
 **[syntelnet.github.io/genesi](https://syntelnet.github.io/genesi/)**:
 
 | Seção | O que tem |
@@ -280,10 +280,10 @@ O Genesi segue o [SemVer](https://semver.org/lang/pt-BR/) e ainda está na séri
 mudanças incompatíveis, sempre descritas no `CHANGELOG.md`. Um nome que muda continua valendo por uma versão, com
 um aviso no console durante o desenvolvimento, antes de sair.
 
-As mudanças são registradas com o [Changesets](https://github.com/changesets/changesets). O Storybook é publicado a
-cada envio para a `main`. Os pacotes saem pelo workflow Pacotes, disparado à mão: com os testes passando, ele junta
-os changesets pendentes numa versão, publica no GitHub Packages e cria uma tag e uma release por pacote, com o texto
-do `CHANGELOG.md`.
+As mudanças são registradas com o [Changesets](https://github.com/changesets/changesets). Os pacotes saem pelo
+workflow Pacotes, disparado à mão: com os testes passando, ele junta os changesets pendentes numa versão, publica no
+GitHub Packages, cria uma tag e uma release por pacote, com o texto do `CHANGELOG.md`, e publica a documentação, que
+assim descreve sempre a versão que se instala.
 
 ## Contribuir
 

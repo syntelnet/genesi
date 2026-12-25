@@ -193,26 +193,14 @@ export const Catalog = () => (
   </>
 )
 
-/* Novidades: lidas dos changesets (a publicar) e dos CHANGELOG.md dos pacotes (publicado) */
+/* Novidades: lidas dos CHANGELOG.md dos pacotes */
 
-const changesets = import.meta.glob('../../../../.changeset/*.md', { query: '?raw', import: 'default', eager: true })
 const changelogs = import.meta.glob('../../../../packages/*/CHANGELOG.md', { query: '?raw', import: 'default', eager: true })
-const manifests = import.meta.glob('../../../../packages/*/package.json', { import: 'default', eager: true })
 
 const PACKAGE_ORDER = ['@syntelnet/ui-vue', '@syntelnet/tokens', '@syntelnet/recipes', '@syntelnet/brand']
 const byPackage = (a, b) => PACKAGE_ORDER.indexOf(a) - PACKAGE_ORDER.indexOf(b) || a.localeCompare(b)
 const shortName = (name) => name.replace('@syntelnet/', '')
-const BUMPS = ['patch', 'minor', 'major']
 const KIND = { 'Major Changes': 'Muda o uso', 'Minor Changes': 'Novidades', 'Patch Changes': 'Correções' }
-const ACTION = /^\*\*Ação no projeto:\*\*\s*/
-
-const currentVersion = Object.fromEntries(Object.values(manifests).map((item) => [item.name, item.version]))
-const nextVersion = (version, bump) => {
-  const [major, minor, patch] = version.split('.').map(Number)
-  if (bump === 'major') return major === 0 ? `0.${minor + 1}.0` : `${major + 1}.0.0`
-  if (bump === 'minor') return `${major}.${minor + 1}.0`
-  return `${major}.${minor}.${patch + 1}`
-}
 
 // Lista em Markdown: o primeiro parágrafo é o resumo; cada "- " é um item, e "  - " um subitem
 const parseItems = (lines) => {
@@ -221,43 +209,11 @@ const parseItems = (lines) => {
     const sub = line.match(/^\s{2,}- (.*)/)
     const top = line.match(/^- (.*)/)
     if (sub && items.length) items.at(-1).sub.push(sub[1])
-    else if (top) items.push({ text: top[1], sub: [] })
+    else if (top) items.push({ text: top[1].replace(/^[0-9a-f]{7,}: /, ''), sub: [] })
     else if (line.trim() && items.length) items.at(-1).text += ` ${line.trim()}`
   }
   return items
 }
-
-const changes = Object.entries(changesets)
-  .filter(([path]) => !path.endsWith('/README.md'))
-  .map(([, raw]) => {
-    const [, head = '', body = raw] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? []
-    const packages = [...head.matchAll(/^["']?([^"':]+)["']?\s*:\s*(\w+)/gm)].map(([, name, bump]) => ({ name, bump }))
-    const [lead, ...rest] = body.trim().split(/\n\s*\n/)
-    const items = parseItems(rest.join('\n').split('\n'))
-    return {
-      packages: packages.sort((a, b) => byPackage(a.name, b.name)),
-      lead: lead.replace(/\n/g, ' '),
-      items: items.filter((item) => !ACTION.test(item.text)),
-      actions: items.filter((item) => ACTION.test(item.text)).map((item) => item.text.replace(ACTION, '').replace(/^./, (letter) => letter.toUpperCase())),
-    }
-  })
-  .filter((change) => change.packages.length)
-  .sort((a, b) => byPackage(a.packages[0].name, b.packages[0].name))
-
-// Próxima versão de cada pacote: a maior mudança pedida entre os changesets
-const pendingReleases = Object.entries(
-  changes.flatMap((change) => change.packages).reduce((all, { name, bump }) => {
-    all[name] = BUMPS.indexOf(bump) > BUMPS.indexOf(all[name] ?? 'patch') ? bump : (all[name] ?? bump)
-    return all
-  }, {}),
-)
-  .map(([name, bump]) => ({
-    name,
-    current: currentVersion[name] ?? '—',
-    next: currentVersion[name] ? nextVersion(currentVersion[name], bump) : '—',
-    count: changes.filter((change) => change.packages.some((item) => item.name === name)).length,
-  }))
-  .sort((a, b) => byPackage(a.name, b.name))
 
 // CHANGELOG.md: "## versão", "### tipo" e os itens de cada tipo
 const releasedChanges = Object.values(changelogs)
@@ -276,10 +232,6 @@ const releasedChanges = Object.values(changelogs)
   .filter((item) => item.name)
   .sort((a, b) => byPackage(a.name, b.name))
 
-const PackageTag = ({ name }) => (
-  <span className="border border-border bg-layer px-1.5 py-0.5 font-mono text-xs text-foreground">{shortName(name)}</span>
-)
-
 const ItemList = ({ items }) => (
   <ul className="mt-3 grid gap-2">
     {items.map((item) => (
@@ -297,41 +249,6 @@ const ItemList = ({ items }) => (
     ))}
   </ul>
 )
-
-// A publicar: a versão que cada pacote ganha, o que fazer no projeto e uma entrada por changeset
-export const PendingChanges = () => {
-  if (changes.length === 0) return <p className="sb-unstyled text-[15px] text-foreground">Nada a publicar: tudo o que mudou já saiu.</p>
-  const actions = changes.flatMap((change) => change.actions)
-  return (
-    <div className="sb-unstyled my-6">
-      <RefTable
-        head={['Pacote', 'Versão atual', 'Próxima versão', 'Mudanças']}
-        rows={pendingReleases.map((item) => [item.name, item.current, item.next, String(item.count)])}
-      />
-      {actions.length > 0 && (
-        <div className="my-6 border-l-4 border-l-warning bg-layer px-5 py-4">
-          <p className="text-sm font-semibold text-foreground">Antes de atualizar</p>
-          <ul className="mt-2 grid gap-2">
-            {actions.map((text) => <li key={text} className="text-sm leading-relaxed text-foreground">{inline(text)}</li>)}
-          </ul>
-        </div>
-      )}
-      <div className="border-b border-border">
-        {changes.map((change) => (
-          <article key={change.lead} className="grid gap-3 border-t border-border py-6 sm:grid-cols-[9rem_1fr] sm:gap-8">
-            <div className="flex flex-wrap content-start gap-1.5">
-              {change.packages.map((item) => <PackageTag key={item.name} name={item.name} />)}
-            </div>
-            <div className="max-w-3xl">
-              <p className="text-[15px] leading-relaxed text-foreground">{inline(change.lead)}</p>
-              {change.items.length > 0 && <ItemList items={change.items} />}
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 // Publicado: um bloco por pacote, com as versões da mais nova para a mais antiga
 export const ReleasedChanges = () => (
