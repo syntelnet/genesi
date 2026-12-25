@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { Check, Copy, X } from 'lucide-vue-next'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../tooltip'
-import { copyText } from './copy'
+import { copyText } from '@syntelnet/core/clipboard'
 import { message, useMessages } from '../../lib/messages.js'
 const m = useMessages()
 

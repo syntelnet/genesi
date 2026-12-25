@@ -175,13 +175,12 @@
   },
   "dependencies": {
     "@syntelnet/brand": "workspace:*",
+    "@syntelnet/core": "workspace:*",
     "@syntelnet/recipes": "workspace:*",
     "@syntelnet/tokens": "workspace:*",
     "@vueuse/core": "^13.9.0",
-    "clsx": "^2.1.1",
     "lucide-vue-next": "^0.544.0",
-    "reka-ui": "^2.5.0",
-    "tailwind-merge": "^3.3.1"
+    "reka-ui": "^2.5.0"
   },
   "devDependencies": {
     "@inertiajs/vue3": "^2.3.29",

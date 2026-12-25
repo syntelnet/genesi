@@ -1,26 +1,2 @@
-import { clsx } from 'clsx'
-import { extendTailwindMerge } from 'tailwind-merge'
-
-// O tailwind-merge 3 segue o Tailwind 4, em que `outline` e `outline-2` são a mesma coisa.
-// Aqui, no 3, `outline` liga o traço: sem ele, somem o foco do teclado e a borda de erro.
-const twMerge = extendTailwindMerge({
-    override: { classGroups: { 'outline-w': [{ outline: ['0', '1', '2', '4', '8'] }] } },
-    extend: { classGroups: { 'outline-style': ['outline'] } },
-})
-
-export function cn (...inputs) {
-    return twMerge(clsx(inputs))
-}
-
-/** Quantos caracteres se leem num HTML do RichTextEditor, sem as marcas; o servidor deve contar do mesmo jeito. */
-export function textLength(html) {
-  if (!html) return 0
-  return new DOMParser().parseFromString(html, 'text/html').body.textContent.length
-}
-
-// Tamanho de arquivo como a tela mostra: "240 KB", "1,5 MB"; vazio quando não se sabe
-export function formatBytes(bytes) {
-  if (bytes == null) return ''
-  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`
-  return `${(bytes / 1024 / 1024).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB`
-}
+// As regras ficam em @syntelnet/core, comuns ao Vue e ao React
+export * from '@syntelnet/core/utils'

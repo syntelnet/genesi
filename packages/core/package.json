@@ -1,0 +1,62 @@
+{
+  "name": "@syntelnet/core",
+  "version": "0.0.0",
+  "description": "Regras do Genesi sem framework, comuns ao Vue e ao React: datas, máscaras, horário de funcionamento, linha do tempo, paleta, busca e os textos fixos dos componentes",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://syntelnet.github.io/genesi/",
+  "bugs": {
+    "url": "https://github.com/syntelnet/genesi/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntelnet/genesi.git",
+    "directory": "packages/core"
+  },
+  "keywords": [
+    "design-system",
+    "genesi"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./*": {
+      "types": "./types/*.d.ts",
+      "default": "./src/*.js"
+    }
+  },
+  "files": [
+    "src",
+    "types",
+    "!src/**/*.test.js"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.types.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "highlight.js": "^11.13.0"
+  },
+  "peerDependenciesMeta": {
+    "highlight.js": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "highlight.js": "^11.13.0",
+    "jsdom": "^29.1.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
