@@ -1,9 +1,11 @@
 # Confere cada mudança antes de chegar à main: testes, build dos pacotes e do Storybook, acessibilidade de todas
-# as histórias nos dois temas (axe) e, num pull request, a comparação visual com a main.
+# as histórias nos dois temas (axe) e, num pull request, a comparação visual com a main. Diferença visual reprova,
+# a não ser que o pull request tenha o rótulo "mudança visual": quem revisa confere as imagens e põe o rótulo.
 name: Conferência
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches-ignore: [main]
 
@@ -46,7 +48,7 @@ jobs:
           path: apps/docs/shots/head
 
   visual:
-    # A mesma foto da main, e a diferença; só relata, porque a diferença pode ser a mudança pedida
+    # A mesma foto da main, e a diferença. Reprova se alguma história mudou sem o rótulo "mudança visual"
     if: github.event_name == 'pull_request'
     needs: check
     runs-on: ubuntu-latest
@@ -72,8 +74,10 @@ jobs:
         with:
           name: storybook-head
           path: apps/docs/shots/head
-      - run: pnpm --filter @syntelnet/docs exec node scripts/visual.mjs compare --base shots/base --head shots/head --out shots/diff >> "$GITHUB_STEP_SUMMARY"
+      - name: Comparação
+        run: pnpm --filter @syntelnet/docs exec node scripts/visual.mjs compare --base shots/base --head shots/head --out shots/diff ${{ !contains(github.event.pull_request.labels.*.name, 'mudança visual') && '--fail' || '' }} >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: diferencas-visuais
           path: apps/docs/shots/diff

@@ -86,5 +86,6 @@ corepack pnpm --filter @syntelnet/docs a11y          # acessibilidade de todas a
 corepack pnpm changeset                              # se alguém de fora vai notar a mudança
 ```
 
-O workflow Conferência roda o mesmo em cada pull request, mais a comparação visual com a main (as diferenças ficam
-nos artefatos). Commits em português, um assunto por commit: `feat:`, `fix:`, `test:`, `chore:`.
+O workflow Conferência roda o mesmo em cada pull request, mais a comparação visual com a main. Se alguma história
+mudou, a conferência reprova: confira as imagens no artefato `diferencas-visuais` e, se a mudança é a pedida, ponha
+o rótulo `mudança visual` no pull request, que a conferência roda de novo e passa. Commits em português, um assunto por commit: `feat:`, `fix:`, `test:`, `chore:`.
