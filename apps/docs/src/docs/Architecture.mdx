@@ -14,6 +14,7 @@ o design system é dividido em camadas, cada uma num pacote, e cada camada usa s
 | Marca | `@syntelnet/brand` | Todos os projetos |
 | Tokens | `@syntelnet/tokens` | Vue, React, React Native, Blade e HTML puro |
 | Receitas | `@syntelnet/recipes` | Vue e React na web |
+| Funções | `@syntelnet/core` | Vue e React: datas, máscaras, horários, a animação explicativa |
 | Componentes | `@syntelnet/ui-vue`, `@syntelnet/ui-react` | Cada framework |
 
 Regras de negócio (CNPJ, CEP, telefone, cidades do IBGE) não entram no design system: ficam em cada projeto.
@@ -42,6 +43,19 @@ O comportamento das peças complexas (janela, menu, lista de escolha, calendári
 reka-ui no Vue e Ark UI no React. Elas cuidam do foco, do teclado, do ARIA e do posicionamento. Nenhum projeto
 importa essas bibliotecas diretamente: importa o componente do design system, com a interface dele. Assim, a
 biblioteca por baixo pode mudar sem quebrar quem usa.
+
+Os dois pacotes têm os mesmos componentes, com os mesmos nomes, propriedades e histórias, e o mesmo resultado na
+tela: a cada mudança, a integração contínua fotografa as histórias do React e compara com as do Vue. O que muda é o
+jeito de cada framework, como mostra a tabela abaixo. As histórias do React ficam no grupo React do menu.
+
+| No Vue | No React |
+|---|---|
+| `v-model` | `value` e `onValueChange` |
+| `v-model:open` | `open` e `onOpenChange` |
+| Slot `#actions` | Propriedade `actions` |
+| Slot com dados (`#cell-name="{ row }"`) | Função (`cells={{ name: (row) => … }}`) |
+| Evento (`@retry`) | Função (`onRetry`) |
+| Plugin `genesi` | `GenesiProvider` |
 
 ## Documentação
 
@@ -96,9 +110,9 @@ A mesma ideia tem o mesmo nome em todo componente. Componente novo segue esta li
 | Linha que separa | `divider` | Uma linha só, em cima ou embaixo |
 | Sem recuo | `flush` | `inset` no menu é a exceção: recua o item para alinhar com os que têm ícone |
 | Mais junto | `compact` | |
-| Lista vazia | `emptyText` e o slot `#empty` | Para o aviso completo, `EmptyState` no slot |
-| Valor que muda | `v-model` ou `v-model:<nome>` | Evento `update:<nome>`: `update:open`, `update:page` |
-| Eventos | camelCase no `defineEmits` | No template, com hífen: `@remove-current` |
+| Lista vazia | `emptyText` e o slot `#empty` | Para o aviso completo, `EmptyState` no slot (no React, a propriedade `empty`) |
+| Valor que muda | `v-model` ou `v-model:<nome>` | Evento `update:<nome>`: `update:open`, `update:page`. No React, `on<Nome>Change`: `onOpenChange`, `onPageChange` |
+| Eventos | camelCase no `defineEmits` | No template, com hífen: `@remove-current`. No React, `onRemoveCurrent` |
 
 ## React Native
 
@@ -108,12 +122,13 @@ as regras do design system e, com o NativeWind, o mesmo preset do Tailwind. Os c
 
 ## Publicação
 
-Os pacotes são públicos, no npm. Um app Vue instala só o `@syntelnet/ui-vue`, que traz os outros; um projeto sem
-Vue (Blade, React, HTML puro) instala só os tokens:
+Os pacotes são públicos, no npm. Um app Vue instala só o `@syntelnet/ui-vue`, e um app React só o
+`@syntelnet/ui-react`: cada um traz os outros. Um projeto sem componentes (Blade, HTML puro) instala só os tokens:
 
 ```bash
-npm install @syntelnet/ui-vue    # app Vue
-npm install @syntelnet/tokens    # qualquer outro
+npm install @syntelnet/ui-vue      # app Vue
+npm install @syntelnet/ui-react    # app React
+npm install @syntelnet/tokens      # qualquer outro
 ```
 
 As versões vêm do Changesets: cada mudança que alguém de fora vai notar ganha um arquivo em `.changeset`, junto com

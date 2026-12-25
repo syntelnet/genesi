@@ -5,15 +5,17 @@
 <h1 align="center">Genesi</h1>
 
 <p align="center">
-  O design system da Syntel: tokens, receitas e componentes Vue acessíveis,<br>
+  O design system da Syntel: tokens, receitas e componentes Vue e React acessíveis,<br>
   com a forma do IBM Carbon, temas claro e escuro e um tema por cliente.
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@syntelnet/ui-vue"><img src="https://img.shields.io/npm/v/@syntelnet/ui-vue?label=ui-vue" alt="Versão do @syntelnet/ui-vue no npm"></a>
+  <a href="https://www.npmjs.com/package/@syntelnet/ui-react"><img src="https://img.shields.io/npm/v/@syntelnet/ui-react?label=ui-react" alt="Versão do @syntelnet/ui-react no npm"></a>
   <a href="https://github.com/syntelnet/genesi/actions/workflows/docs.yml"><img src="https://github.com/syntelnet/genesi/actions/workflows/docs.yml/badge.svg" alt="Documentação"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue" alt="Licença MIT"></a>
   <img src="https://img.shields.io/badge/Vue-3.5-42b883" alt="Vue 3.5">
+  <img src="https://img.shields.io/badge/React-19-58c4dc" alt="React 19">
   <img src="https://img.shields.io/badge/Tailwind-3.4%20%7C%204-38bdf8" alt="Tailwind 3.4 e 4">
   <img src="https://img.shields.io/badge/WCAG-2.1%20AA-5a3fc0" alt="WCAG 2.1 AA">
 </p>
@@ -53,8 +55,9 @@
 - **Componentes, padrões e extras.** Mais de 90 peças, de botões e campos a tabelas com rolagem infinita, horário de
   funcionamento, linha do tempo, editor de texto e a casca completa de um app, cada uma com seus estados e o guia
   de quando usar.
-- **Receitas independentes de framework.** A forma de cada variação vive em funções (cva) que devolvem classes: o
-  Vue usa hoje, e o React partirá das mesmas.
+- **Vue e React, com o mesmo resultado.** A forma de cada variação vive em funções (cva) que devolvem classes, e as
+  regras sem framework (datas, máscaras, textos, linha do tempo) num pacote comum: as duas versões partem delas, e
+  cada história do React é comparada, imagem por imagem, com a mesma do Vue.
 - **Leve no projeto.** Os componentes vão em código-fonte e entram um a um, pelo próprio caminho: uma tela de
   formulário acrescenta cerca de 18 KB (gzip) ao Vue.
 - **Do celular ao papel.** Densidade de documento, impressão e conferência em preto e branco fazem parte dos
@@ -66,17 +69,18 @@
 
 | Pacote | Versão | O que tem |
 |---|---|---|
-| [`@syntelnet/ui-vue`](packages/ui-vue) | 0.3 | Componentes, padrões e extras para Vue 3, sobre o [reka-ui](https://reka-ui.com) |
-| [`@syntelnet/tokens`](packages/tokens) | 0.2 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
+| [`@syntelnet/ui-vue`](packages/ui-vue) | 0.4 | Componentes, padrões e extras para Vue 3, sobre o [reka-ui](https://reka-ui.com) |
+| [`@syntelnet/ui-react`](packages/ui-react) | 0.1 | Os mesmos componentes, padrões e extras para React 19, sobre o [Ark UI](https://ark-ui.com) |
+| [`@syntelnet/core`](packages/core) | 0.1 | As regras sem framework que o Vue e o React dividem: datas, máscaras, horário de funcionamento, linha do tempo e os textos fixos |
+| [`@syntelnet/tokens`](packages/tokens) | 0.3 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
 | [`@syntelnet/recipes`](packages/recipes) | 0.2 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
-| [`@syntelnet/brand`](packages/brand) | 0.2 | Logotipos da Syntel em SVG, cores da identidade e o Brain-Red animado, sem framework |
-| `@syntelnet/ui-react` | — | Os mesmos componentes em React (Ark UI). Planejado |
+| [`@syntelnet/brand`](packages/brand) | 0.3 | Logotipos da Syntel em SVG, cores da identidade e o Brain-Red animado, sem framework |
 
 O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.
 
 ## Começando
 
-**Requisitos:** Vue 3.5+, Tailwind CSS 4 (ou 3.4) e um bundler que compile `.vue`, como o Vite.
+**Requisitos:** Vue 3.5+ (ou React 19+), Tailwind CSS 4 (ou 3.4) e um bundler, como o Vite; no Vue, que compile `.vue`.
 
 ### 1. Instale
 
@@ -155,6 +159,37 @@ import { Input } from '@syntelnet/ui-vue/input'
 
 O guia completo, até a primeira tela, está em
 [Comece aqui](https://syntelnet.github.io/genesi/?path=/docs/introdu%C3%A7%C3%A3o-comece-aqui--vis%C3%A3o-geral).
+
+<details>
+<summary>Com React</summary>
+
+```sh
+npm install @syntelnet/ui-react
+```
+
+```css
+/* app.css */
+@import 'tailwindcss';
+@import '@syntelnet/ui-react/styles.css';
+```
+
+```tsx
+import { GenesiProvider } from '@syntelnet/ui-react'
+import { Button } from '@syntelnet/ui-react/button'
+import { FormField } from '@syntelnet/ui-react/form-field'
+import { Input } from '@syntelnet/ui-react/input'
+
+<GenesiProvider timeZone="America/Sao_Paulo">
+  <FormField label="Nome">{(field) => <Input {...field} />}</FormField>
+  <Button>Salvar</Button>
+</GenesiProvider>
+```
+
+Os nomes, as propriedades e o visual são os do Vue: `v-model` vira `value` e `onValueChange`, e um slot vira uma
+propriedade ou uma função. A tabela completa e as peças com biblioteca própria estão no
+[README do pacote](packages/ui-react).
+
+</details>
 
 ### Peças com biblioteca própria
 
@@ -236,8 +271,9 @@ escuro.
 tokens  →  recipes  →  componentes  →  padrões  →  extras  →  modelos
 ```
 
-Cada camada usa só as de baixo, e um teste confere. Os tokens e as receitas não dependem de framework. Os
-componentes e padrões são Vue 3 sobre o reka-ui, que cuida do teclado, do foco e dos atributos ARIA. A explicação
+Cada camada usa só as de baixo, e um teste confere. Os tokens, as receitas e o `core` não dependem de framework. Os
+componentes e padrões existem em Vue 3, sobre o reka-ui, e em React 19, sobre o Ark UI; as duas bibliotecas cuidam
+do teclado, do foco e dos atributos ARIA. A explicação
 completa, com a regra de idioma e o glossário de propriedades, está em
 [Introdução › Arquitetura](https://syntelnet.github.io/genesi/?path=/docs/introdu%C3%A7%C3%A3o-arquitetura--vis%C3%A3o-geral).
 
@@ -248,7 +284,8 @@ Node 24 (`.nvmrc`) e pnpm pelo Corepack.
 ```sh
 nvm use
 corepack pnpm install
-corepack pnpm storybook          # http://localhost:6006
+corepack pnpm storybook          # http://localhost:6006 (Vue)
+corepack pnpm storybook:react    # http://localhost:6007 (React), que aparece também dentro do de cima
 corepack pnpm test               # testes de todos os pacotes
 corepack pnpm build              # tokens, logotipos e tipos
 corepack pnpm build-storybook && corepack pnpm --filter @syntelnet/docs a11y   # acessibilidade de todas as histórias
@@ -258,9 +295,12 @@ corepack pnpm build-storybook && corepack pnpm --filter @syntelnet/docs a11y   #
 |---|---|
 | `packages/tokens` | Paleta e papéis de cor dos temas |
 | `packages/recipes` | Receitas (cva) de cada variação |
+| `packages/core` | Regras sem framework, comuns ao Vue e ao React |
 | `packages/ui-vue` | Componentes, padrões, extras, casca e adaptador do Inertia |
+| `packages/ui-react` | Os mesmos, em React |
 | `packages/brand` | Logotipos e Brain-Red; os originais ficam em `source/` |
 | `apps/docs` | Storybook, páginas de fundamentos e modelos |
+| `apps/docs-react` | Storybook das histórias React, publicado em `/react` e ligado ao principal |
 
 ## Versionamento
 
