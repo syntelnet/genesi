@@ -1,0 +1,19 @@
+/* Editor de texto (RichTextEditor): altura mínima, exemplo no campo vazio e margens das pontas */
+.rich-text .ProseMirror {
+  min-height: var(--rich-text-min-height, 10rem);
+  outline: none;
+}
+/* Texto de exemplo no campo vazio, na cor de texto auxiliar */
+.rich-text .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: rgb(var(--muted-foreground));
+}
+.rich-text .ProseMirror > :first-child {
+  margin-top: 0;
+}
+.rich-text .ProseMirror > :last-child {
+  margin-bottom: 0;
+}

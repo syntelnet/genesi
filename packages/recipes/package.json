@@ -16,12 +16,19 @@
     "genesi"
   ],
   "exports": {
-    ".": "./src/index.js",
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
     "./source.css": "./source.css",
-    "./*": "./src/*.js"
+    "./*": {
+      "types": "./types/*.d.ts",
+      "default": "./src/*.js"
+    }
   },
   "files": [
     "src",
+    "types",
     "source.css"
   ],
   "dependencies": {
@@ -35,5 +42,11 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.types.json"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,515 @@
+{
+  "name": "@syntelnet/ui-react",
+  "version": "0.0.0",
+  "description": "Componentes e padrões do Genesi em React, com o comportamento do Ark UI e a forma das receitas",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://syntelnet.github.io/genesi/",
+  "bugs": {
+    "url": "https://github.com/syntelnet/genesi/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntelnet/genesi.git",
+    "directory": "packages/ui-react"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "components",
+    "tailwind",
+    "ark-ui",
+    "accessibility",
+    "carbon",
+    "genesi"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./rich-text.css": "./rich-text.css",
+    "./shell": {
+      "types": "./dist/shell/index.d.ts",
+      "default": "./dist/shell/index.js"
+    },
+    "./explainer": {
+      "types": "./dist/explainer/index.d.ts",
+      "default": "./dist/explainer/index.js"
+    },
+    "./inertia": {
+      "types": "./dist/inertia/index.d.ts",
+      "default": "./dist/inertia/index.js"
+    },
+    "./accordion": {
+      "types": "./dist/components/accordion/index.d.ts",
+      "default": "./dist/components/accordion/index.js"
+    },
+    "./avatar": {
+      "types": "./dist/components/avatar/index.d.ts",
+      "default": "./dist/components/avatar/index.js"
+    },
+    "./badge": {
+      "types": "./dist/components/badge/index.d.ts",
+      "default": "./dist/components/badge/index.js"
+    },
+    "./brain-red": {
+      "types": "./dist/components/brain-red/index.d.ts",
+      "default": "./dist/components/brain-red/index.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/components/breadcrumb/index.d.ts",
+      "default": "./dist/components/breadcrumb/index.js"
+    },
+    "./button": {
+      "types": "./dist/components/button/index.d.ts",
+      "default": "./dist/components/button/index.js"
+    },
+    "./calendar": {
+      "types": "./dist/components/calendar/index.d.ts",
+      "default": "./dist/components/calendar/index.js"
+    },
+    "./card": {
+      "types": "./dist/components/card/index.d.ts",
+      "default": "./dist/components/card/index.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/checkbox/index.d.ts",
+      "default": "./dist/components/checkbox/index.js"
+    },
+    "./chip-group": {
+      "types": "./dist/components/chip-group/index.d.ts",
+      "default": "./dist/components/chip-group/index.js"
+    },
+    "./code-snippet": {
+      "types": "./dist/components/code-snippet/index.d.ts",
+      "default": "./dist/components/code-snippet/index.js"
+    },
+    "./color-picker": {
+      "types": "./dist/components/color-picker/index.d.ts",
+      "default": "./dist/components/color-picker/index.js"
+    },
+    "./combobox": {
+      "types": "./dist/components/combobox/index.d.ts",
+      "default": "./dist/components/combobox/index.js"
+    },
+    "./container": {
+      "types": "./dist/components/container/index.d.ts",
+      "default": "./dist/components/container/index.js"
+    },
+    "./content-switcher": {
+      "types": "./dist/components/content-switcher/index.d.ts",
+      "default": "./dist/components/content-switcher/index.js"
+    },
+    "./copy-button": {
+      "types": "./dist/components/copy-button/index.d.ts",
+      "default": "./dist/components/copy-button/index.js"
+    },
+    "./date-picker": {
+      "types": "./dist/components/date-picker/index.d.ts",
+      "default": "./dist/components/date-picker/index.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/dialog/index.d.ts",
+      "default": "./dist/components/dialog/index.js"
+    },
+    "./dropdown-menu": {
+      "types": "./dist/components/dropdown-menu/index.d.ts",
+      "default": "./dist/components/dropdown-menu/index.js"
+    },
+    "./icon-tile": {
+      "types": "./dist/components/icon-tile/index.d.ts",
+      "default": "./dist/components/icon-tile/index.js"
+    },
+    "./inline-loading": {
+      "types": "./dist/components/inline-loading/index.d.ts",
+      "default": "./dist/components/inline-loading/index.js"
+    },
+    "./input": {
+      "types": "./dist/components/input/index.d.ts",
+      "default": "./dist/components/input/index.js"
+    },
+    "./label": {
+      "types": "./dist/components/label/index.d.ts",
+      "default": "./dist/components/label/index.js"
+    },
+    "./locale-switcher": {
+      "types": "./dist/components/locale-switcher/index.d.ts",
+      "default": "./dist/components/locale-switcher/index.js"
+    },
+    "./masked-input": {
+      "types": "./dist/components/masked-input/index.d.ts",
+      "default": "./dist/components/masked-input/index.js"
+    },
+    "./number-input": {
+      "types": "./dist/components/number-input/index.d.ts",
+      "default": "./dist/components/number-input/index.js"
+    },
+    "./password-input": {
+      "types": "./dist/components/password-input/index.d.ts",
+      "default": "./dist/components/password-input/index.js"
+    },
+    "./pin-input": {
+      "types": "./dist/components/pin-input/index.d.ts",
+      "default": "./dist/components/pin-input/index.js"
+    },
+    "./popover": {
+      "types": "./dist/components/popover/index.d.ts",
+      "default": "./dist/components/popover/index.js"
+    },
+    "./print-button": {
+      "types": "./dist/components/print-button/index.d.ts",
+      "default": "./dist/components/print-button/index.js"
+    },
+    "./progress-bar": {
+      "types": "./dist/components/progress-bar/index.d.ts",
+      "default": "./dist/components/progress-bar/index.js"
+    },
+    "./prose": {
+      "types": "./dist/components/prose/index.d.ts",
+      "default": "./dist/components/prose/index.js"
+    },
+    "./radio-group": {
+      "types": "./dist/components/radio-group/index.d.ts",
+      "default": "./dist/components/radio-group/index.js"
+    },
+    "./rich-text-editor": {
+      "types": "./dist/components/rich-text-editor/index.d.ts",
+      "default": "./dist/components/rich-text-editor/index.js"
+    },
+    "./search-input": {
+      "types": "./dist/components/search-input/index.d.ts",
+      "default": "./dist/components/search-input/index.js"
+    },
+    "./select": {
+      "types": "./dist/components/select/index.d.ts",
+      "default": "./dist/components/select/index.js"
+    },
+    "./separator": {
+      "types": "./dist/components/separator/index.d.ts",
+      "default": "./dist/components/separator/index.js"
+    },
+    "./sheet": {
+      "types": "./dist/components/sheet/index.d.ts",
+      "default": "./dist/components/sheet/index.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/skeleton/index.d.ts",
+      "default": "./dist/components/skeleton/index.js"
+    },
+    "./surface": {
+      "types": "./dist/components/surface/index.d.ts",
+      "default": "./dist/components/surface/index.js"
+    },
+    "./swatch-picker": {
+      "types": "./dist/components/swatch-picker/index.d.ts",
+      "default": "./dist/components/swatch-picker/index.js"
+    },
+    "./switch": {
+      "types": "./dist/components/switch/index.d.ts",
+      "default": "./dist/components/switch/index.js"
+    },
+    "./syntel-credit": {
+      "types": "./dist/components/syntel-credit/index.d.ts",
+      "default": "./dist/components/syntel-credit/index.js"
+    },
+    "./table": {
+      "types": "./dist/components/table/index.d.ts",
+      "default": "./dist/components/table/index.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/tabs/index.d.ts",
+      "default": "./dist/components/tabs/index.js"
+    },
+    "./text-link": {
+      "types": "./dist/components/text-link/index.d.ts",
+      "default": "./dist/components/text-link/index.js"
+    },
+    "./textarea": {
+      "types": "./dist/components/textarea/index.d.ts",
+      "default": "./dist/components/textarea/index.js"
+    },
+    "./time-input": {
+      "types": "./dist/components/time-input/index.d.ts",
+      "default": "./dist/components/time-input/index.js"
+    },
+    "./toast": {
+      "types": "./dist/components/toast/index.d.ts",
+      "default": "./dist/components/toast/index.js"
+    },
+    "./toggletip": {
+      "types": "./dist/components/toggletip/index.d.ts",
+      "default": "./dist/components/toggletip/index.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/tooltip/index.d.ts",
+      "default": "./dist/components/tooltip/index.js"
+    },
+    "./attachment": {
+      "types": "./dist/blocks/attachment/index.d.ts",
+      "default": "./dist/blocks/attachment/index.js"
+    },
+    "./business-hours-field": {
+      "types": "./dist/blocks/business-hours-field/index.d.ts",
+      "default": "./dist/blocks/business-hours-field/index.js"
+    },
+    "./business-hours-summary": {
+      "types": "./dist/blocks/business-hours-summary/index.d.ts",
+      "default": "./dist/blocks/business-hours-summary/index.js"
+    },
+    "./carousel": {
+      "types": "./dist/blocks/carousel/index.d.ts",
+      "default": "./dist/blocks/carousel/index.js"
+    },
+    "./chart-panel": {
+      "types": "./dist/blocks/chart-panel/index.d.ts",
+      "default": "./dist/blocks/chart-panel/index.js"
+    },
+    "./confirm-dialog": {
+      "types": "./dist/blocks/confirm-dialog/index.d.ts",
+      "default": "./dist/blocks/confirm-dialog/index.js"
+    },
+    "./content-section": {
+      "types": "./dist/blocks/content-section/index.d.ts",
+      "default": "./dist/blocks/content-section/index.js"
+    },
+    "./count-filter": {
+      "types": "./dist/blocks/count-filter/index.d.ts",
+      "default": "./dist/blocks/count-filter/index.js"
+    },
+    "./data-table": {
+      "types": "./dist/blocks/data-table/index.d.ts",
+      "default": "./dist/blocks/data-table/index.js"
+    },
+    "./date-range-field": {
+      "types": "./dist/blocks/date-range-field/index.d.ts",
+      "default": "./dist/blocks/date-range-field/index.js"
+    },
+    "./detail-list": {
+      "types": "./dist/blocks/detail-list/index.d.ts",
+      "default": "./dist/blocks/detail-list/index.js"
+    },
+    "./empty-state": {
+      "types": "./dist/blocks/empty-state/index.d.ts",
+      "default": "./dist/blocks/empty-state/index.js"
+    },
+    "./field-group": {
+      "types": "./dist/blocks/field-group/index.d.ts",
+      "default": "./dist/blocks/field-group/index.js"
+    },
+    "./file-upload": {
+      "types": "./dist/blocks/file-upload/index.d.ts",
+      "default": "./dist/blocks/file-upload/index.js"
+    },
+    "./form-actions": {
+      "types": "./dist/blocks/form-actions/index.d.ts",
+      "default": "./dist/blocks/form-actions/index.js"
+    },
+    "./form-dialog": {
+      "types": "./dist/blocks/form-dialog/index.d.ts",
+      "default": "./dist/blocks/form-dialog/index.js"
+    },
+    "./form-field": {
+      "types": "./dist/blocks/form-field/index.d.ts",
+      "default": "./dist/blocks/form-field/index.js"
+    },
+    "./hero": {
+      "types": "./dist/blocks/hero/index.d.ts",
+      "default": "./dist/blocks/hero/index.js"
+    },
+    "./icon-picker": {
+      "types": "./dist/blocks/icon-picker/index.d.ts",
+      "default": "./dist/blocks/icon-picker/index.js"
+    },
+    "./identity": {
+      "types": "./dist/blocks/identity/index.d.ts",
+      "default": "./dist/blocks/identity/index.js"
+    },
+    "./lightbox": {
+      "types": "./dist/blocks/lightbox/index.d.ts",
+      "default": "./dist/blocks/lightbox/index.js"
+    },
+    "./list-toolbar": {
+      "types": "./dist/blocks/list-toolbar/index.d.ts",
+      "default": "./dist/blocks/list-toolbar/index.js"
+    },
+    "./message-composer": {
+      "types": "./dist/blocks/message-composer/index.d.ts",
+      "default": "./dist/blocks/message-composer/index.js"
+    },
+    "./message-thread": {
+      "types": "./dist/blocks/message-thread/index.d.ts",
+      "default": "./dist/blocks/message-thread/index.js"
+    },
+    "./metric": {
+      "types": "./dist/blocks/metric/index.d.ts",
+      "default": "./dist/blocks/metric/index.js"
+    },
+    "./metric-group": {
+      "types": "./dist/blocks/metric-group/index.d.ts",
+      "default": "./dist/blocks/metric-group/index.js"
+    },
+    "./notice": {
+      "types": "./dist/blocks/notice/index.d.ts",
+      "default": "./dist/blocks/notice/index.js"
+    },
+    "./page-header": {
+      "types": "./dist/blocks/page-header/index.d.ts",
+      "default": "./dist/blocks/page-header/index.js"
+    },
+    "./pagination": {
+      "types": "./dist/blocks/pagination/index.d.ts",
+      "default": "./dist/blocks/pagination/index.js"
+    },
+    "./panel": {
+      "types": "./dist/blocks/panel/index.d.ts",
+      "default": "./dist/blocks/panel/index.js"
+    },
+    "./ranking-list": {
+      "types": "./dist/blocks/ranking-list/index.d.ts",
+      "default": "./dist/blocks/ranking-list/index.js"
+    },
+    "./repeatable-list": {
+      "types": "./dist/blocks/repeatable-list/index.d.ts",
+      "default": "./dist/blocks/repeatable-list/index.js"
+    },
+    "./row-actions": {
+      "types": "./dist/blocks/row-actions/index.d.ts",
+      "default": "./dist/blocks/row-actions/index.js"
+    },
+    "./section": {
+      "types": "./dist/blocks/section/index.d.ts",
+      "default": "./dist/blocks/section/index.js"
+    },
+    "./site-header": {
+      "types": "./dist/blocks/site-header/index.d.ts",
+      "default": "./dist/blocks/site-header/index.js"
+    },
+    "./sortable-list": {
+      "types": "./dist/blocks/sortable-list/index.d.ts",
+      "default": "./dist/blocks/sortable-list/index.js"
+    },
+    "./status-indicator": {
+      "types": "./dist/blocks/status-indicator/index.d.ts",
+      "default": "./dist/blocks/status-indicator/index.js"
+    },
+    "./stepper": {
+      "types": "./dist/blocks/stepper/index.d.ts",
+      "default": "./dist/blocks/stepper/index.js"
+    },
+    "./switch-field": {
+      "types": "./dist/blocks/switch-field/index.d.ts",
+      "default": "./dist/blocks/switch-field/index.js"
+    },
+    "./tag": {
+      "types": "./dist/blocks/tag/index.d.ts",
+      "default": "./dist/blocks/tag/index.js"
+    },
+    "./timeline": {
+      "types": "./dist/blocks/timeline/index.d.ts",
+      "default": "./dist/blocks/timeline/index.js"
+    },
+    "./video-preview": {
+      "types": "./dist/blocks/video-preview/index.d.ts",
+      "default": "./dist/blocks/video-preview/index.js"
+    },
+    "./lib/*": {
+      "types": "./dist/lib/*.d.ts",
+      "default": "./dist/lib/*.js"
+    },
+    "./hooks/*": {
+      "types": "./dist/hooks/*.d.ts",
+      "default": "./dist/hooks/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "rich-text.css",
+    "!dist/**/*.test.*",
+    "!dist/**/*.stories.*",
+    "!dist/**/examples.*"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ark-ui/react": "^5.40.3",
+    "@syntelnet/brand": "workspace:*",
+    "@syntelnet/core": "workspace:*",
+    "@syntelnet/recipes": "workspace:*",
+    "@syntelnet/tokens": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^0.544.0"
+  },
+  "peerDependencies": {
+    "@inertiajs/react": "^2.0.0",
+    "@tanstack/react-table": "^8.21.0",
+    "@tiptap/extensions": "^3.22.3",
+    "@tiptap/react": "^3.22.3",
+    "@tiptap/starter-kit": "^3.22.3",
+    "chart.js": "^4.4.0",
+    "highlight.js": "^11.13.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sortablejs": "^1.15.6"
+  },
+  "devDependencies": {
+    "@inertiajs/react": "^2.3.29",
+    "@storybook/react-vite": "^11.0.7",
+    "@tanstack/react-table": "^8.21.3",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@tiptap/extensions": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/sortablejs": "^1.15.9",
+    "@vitejs/plugin-react": "^5.2.0",
+    "chart.js": "^4.6.4",
+    "highlight.js": "^11.13.0",
+    "jsdom": "^29.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sortablejs": "^1.15.7",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "peerDependenciesMeta": {
+    "@inertiajs/react": {
+      "optional": true
+    },
+    "@tanstack/react-table": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "@tiptap/react": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "chart.js": {
+      "optional": true
+    },
+    "highlight.js": {
+      "optional": true
+    },
+    "sortablejs": {
+      "optional": true
+    }
+  }
+}

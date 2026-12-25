@@ -1,0 +1,13 @@
+{
+  "//": "Saída em dist/: um .js por arquivo, com o 'use client' preservado, e os tipos ao lado",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "noEmit": false,
+    "types": []
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.tsx", "src/**/*.test.ts", "src/**/*.stories.tsx", "src/**/examples.ts", "src/**/examples.tsx"]
+}
