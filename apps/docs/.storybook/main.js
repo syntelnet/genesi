@@ -6,16 +6,11 @@ const here = dirname(fileURLToPath(import.meta.url))
 // Pasta do pacote instalado (o pnpm liga cada dependência em node_modules do app)
 const pkg = (name) => join(here, '../node_modules', name)
 
-// Páginas de trabalho (src/internal, fora do repositório) só no Storybook local, que liga
-// GENESI_INTERNAL (pnpm storybook). Sem ela, como na publicação do GitHub Pages, o site é público e não as leva.
-const internal = process.env.GENESI_INTERNAL === '1'
-
 /** @type { import('@storybook/vue3-vite').StorybookConfig } */
 export default {
   stories: [
     '../src/docs/*.mdx',
     '../src/docs/foundations/*.mdx',
-    ...(internal ? ['../src/internal/*.mdx'] : []),
     '../src/**/*.stories.js',
     '../../../packages/ui-vue/src/**/*.stories.js',
   ],
@@ -34,7 +29,7 @@ export default {
     { from: `${pkg('@fontsource-variable/archivo')}/files`, to: '/fonts/archivo' },
   ],
   docs: { defaultName: 'Visão geral' },
-  storySorts: [{ order: ['Introdução', ['Boas-vindas', 'Comece aqui', 'Qual controle usar', 'Princípios', 'Qualidade', 'Arquitetura', 'Catálogo', 'Novidades', 'Pendências'], 'Marca', ['Origem', 'Logotipo', 'Cores'], 'Fundamentos', ['Cores', 'Tipografia', 'Espaçamento e grade', 'Camadas', 'Vidro fosco', 'Movimento', 'Ícones', 'Acessibilidade', 'Escrita', 'Impressão'], 'Componentes', 'Padrões', 'Extras', 'Modelos'] }],
+  storySorts: [{ order: ['Introdução', ['Boas-vindas', 'Comece aqui', 'Qual controle usar', 'Princípios', 'Qualidade', 'Arquitetura', 'Catálogo', 'Novidades'], 'Marca', ['Origem', 'Logotipo', 'Cores'], 'Fundamentos', ['Cores', 'Tipografia', 'Espaçamento e grade', 'Camadas', 'Vidro fosco', 'Movimento', 'Ícones', 'Acessibilidade', 'Escrita', 'Impressão'], 'Componentes', 'Padrões', 'Extras', 'Modelos'] }],
   // Sem a lista de primeiros passos do próprio Storybook: esta documentação tem a sua
   features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false },
   core: {

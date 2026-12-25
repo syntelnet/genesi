@@ -4,7 +4,7 @@
   "description": "Documentação do design system da Syntel (Storybook)",
   "type": "module",
   "scripts": {
-    "storybook": "GENESI_INTERNAL=1 storybook dev --port 6006 --no-open",
+    "storybook": "storybook dev --port 6006 --no-open",
     "build-storybook": "storybook build --output-dir storybook-static",
     "a11y": "node scripts/a11y.mjs",
     "visual": "node scripts/visual.mjs"

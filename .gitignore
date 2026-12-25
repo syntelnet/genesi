@@ -7,6 +7,5 @@ debug-storybook.log
 shots
 a11y.json
 
-# Anotações de trabalho, só na máquina: os relatórios (docs/) e as páginas do Storybook local (GENESI_INTERNAL)
+# Anotações de trabalho, só na máquina
 /docs/
-apps/docs/src/internal/
