@@ -18,6 +18,7 @@ import forms from '@tailwindcss/forms'
 import typography from '@tailwindcss/typography'
 import animate from 'tailwindcss-animate'
 import { vars } from './dist/tokens.js'
+import { proseColors } from './src/prose.js'
 
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`
 const withForeground = (name) => ({ DEFAULT: token(name), foreground: token(`${name}-foreground`) })
@@ -28,14 +29,7 @@ const rgb = (name, alpha) => (alpha ? `rgb(var(--${name}) / ${alpha})` : `rgb(va
 const frosted = 'blur(var(--glass-blur)) saturate(1.8) brightness(1.05)'
 
 // Texto longo (Prose): as cores do plugin de tipografia seguem o tema
-const prose = Object.fromEntries(
-  Object.entries({
-    body: 'foreground', headings: 'foreground', lead: 'muted-foreground', links: 'link', bold: 'foreground',
-    counters: 'muted-foreground', bullets: 'border-strong', hr: 'border', quotes: 'foreground',
-    'quote-borders': 'border-strong', captions: 'muted-foreground', code: 'foreground', 'pre-code': 'foreground',
-    'pre-bg': 'layer', 'th-borders': 'border-strong', 'td-borders': 'border',
-  }).map(([key, name]) => [`--tw-prose-${key}`, rgb(name)]),
-)
+const prose = Object.fromEntries(Object.entries(proseColors).map(([key, name]) => [`--tw-prose-${key}`, rgb(name)]))
 
 // Código colorido (CodeSnippet): as classes do highlight.js nas cores do tema. Na base, que o Tailwind não
 // descarta: as classes hljs-* só aparecem na hora, não nos arquivos que ele lê.

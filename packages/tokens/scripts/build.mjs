@@ -2,12 +2,13 @@
 //   dist/tokens.css   variáveis CSS do tema claro (:root) e do escuro (.dark), para qualquer projeto web
 //   dist/tokens.js    os mesmos valores em JavaScript: hex para o React Native, variáveis para o preset do Tailwind 3
 //   dist/tokens.d.ts  os tipos de tokens.js, com o nome de cada token
-//   dist/theme.css    o tema do Tailwind 4 (@theme e utilitários), com as mesmas variáveis
+//   dist/theme.css    o tema do Tailwind 4 (@theme, plugins e utilitários), com as mesmas variáveis
 // A paleta é a referência (os tons do Carbon): os tokens por papel apontam para ela, e ela não vira variável CSS.
 // Cores viram "r g b" nas variáveis, para o Tailwind aplicar transparência: rgb(var(--primary) / 0.5).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { proseColors } from '../src/prose.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (name) => JSON.parse(readFileSync(join(root, 'src', name), 'utf8'))
@@ -143,7 +144,8 @@ writeFileSync(
 )
 
 // Tailwind 4: o mesmo tema do preset, em CSS. Cores pelo nome (bg-primary, text-muted-foreground), cantos retos,
-// sombra só como linha ou no que flutua, curva do Carbon, fontes e o vidro fosco. O projeto importa depois do Tailwind:
+// sombra só como linha ou no que flutua, curva do Carbon, fontes, os mesmos plugins e o vidro fosco. Com o ui-vue, entra
+// por @syntelnet/ui-vue/styles.css; sem ele, o projeto importa depois do Tailwind:
 //   @import 'tailwindcss';
 //   @import '@syntelnet/tokens/theme.css';
 const internal = (name) => name.startsWith('syntax-') || name.startsWith('glass') || name === 'field-on-layer'
@@ -151,6 +153,11 @@ const colorNames = Object.values(light).filter((t) => t.type === 'color' && !int
 const frosted = 'blur(var(--glass-blur)) saturate(1.8) brightness(1.05)'
 const theme = `${header}/* Tema do Genesi para o Tailwind 4. As variáveis dos dois temas vêm de tokens.css; o escuro vale com .dark no <html>. */
 @import './tokens.css';
+
+/* Os mesmos plugins do preset do Tailwind 3: campos, texto longo (Prose) e as entradas e saídas das janelas */
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+@plugin 'tailwindcss-animate';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -173,7 +180,17 @@ ${colorNames.map((name) => `  --color-${name}: rgb(var(--${name}));`).join('\n')
   --ease-carbon: cubic-bezier(0.2, 0, 0.38, 0.9);
   --animate-pop: pop 0.3s cubic-bezier(0.2, 0, 0.38, 0.9);
   --animate-saved: saved 1.6s ease-out;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
 
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--reka-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--reka-accordion-content-height); }
+    to { height: 0; }
+  }
   @keyframes pop {
     0% { transform: scale(0.4); opacity: 0; }
     60% { transform: scale(1.2); opacity: 1; }
@@ -218,6 +235,36 @@ ${colorNames.map((name) => `  --color-${name}: rgb(var(--${name}));`).join('\n')
     --link: inherit;
     --ring: inherit;
   }
+}
+
+/* Texto longo (Prose): as cores do plugin de tipografia seguem o tema */
+@utility prose-genesi {
+${Object.entries(proseColors).map(([key, name]) => `  --tw-prose-${key}: rgb(var(--${name}));`).join('\n')}
+  & :where(h1, h2, h3, h4):not(:where(.not-prose *)) {
+    font-family: var(--font-heading);
+    font-variation-settings: 'wdth' 75;
+    font-weight: 600;
+  }
+  & :where(a):not(:where(.not-prose *)) { font-weight: 400; text-underline-offset: 4px; }
+}
+
+/* Item que acompanha o ponteiro ao arrastar (SortableList) */
+@utility sortable-dragging {
+  cursor: grabbing;
+  background-color: rgb(var(--layer));
+  box-shadow: var(--shadow-float);
+  opacity: 1 !important;
+}
+
+/* Barra fina enquanto a lista busca dados no servidor */
+@utility loading-bar {
+  background: linear-gradient(90deg, transparent, rgb(var(--ring)), transparent) 0 0 / 40% 100% no-repeat;
+  animation: loading-bar 1.1s ease-in-out infinite;
+}
+
+@keyframes loading-bar {
+  from { background-position: -70% 0; }
+  to { background-position: 170% 0; }
 }
 
 @utility scrollbar-thin {
