@@ -197,7 +197,7 @@ export const Catalog = () => (
 
 const changelogs = import.meta.glob('../../../../packages/*/CHANGELOG.md', { query: '?raw', import: 'default', eager: true })
 
-const PACKAGE_ORDER = ['@syntelnet/ui-vue', '@syntelnet/tokens', '@syntelnet/recipes', '@syntelnet/brand']
+const PACKAGE_ORDER = ['@syntelnet/ui-vue', '@syntelnet/ui-react', '@syntelnet/core', '@syntelnet/tokens', '@syntelnet/recipes', '@syntelnet/brand']
 const byPackage = (a, b) => PACKAGE_ORDER.indexOf(a) - PACKAGE_ORDER.indexOf(b) || a.localeCompare(b)
 const shortName = (name) => name.replace('@syntelnet/', '')
 const KIND = { 'Major Changes': 'Muda o uso', 'Minor Changes': 'Novidades', 'Patch Changes': 'Correções' }
