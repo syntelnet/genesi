@@ -56,7 +56,7 @@ export const NaLista = {
     template: `<ul class="max-w-2xl divide-y divide-border border-y border-border">
       <li v-for="person in people" :key="person.id" class="flex items-center justify-between gap-4 py-3">
         <Identity :name="person.name" :detail="person.email" href="#pessoa" />
-        <span class="flex shrink-0 items-center gap-6 text-sm"><span class="hidden text-muted-foreground sm:inline">{{ person.role }}</span><StatusIndicator :variant="person.active ? 'success' : 'neutral'">{{ person.active ? 'Ativa' : 'Inativa' }}</StatusIndicator></span>
+        <span class="flex shrink-0 items-center gap-6 text-sm"><span class="hidden text-muted-foreground sm:inline">{{ person.role }}</span><StatusIndicator :status="person.active ? 'success' : 'neutral'">{{ person.active ? 'Ativa' : 'Inativa' }}</StatusIndicator></span>
       </li>
     </ul>`,
   }),

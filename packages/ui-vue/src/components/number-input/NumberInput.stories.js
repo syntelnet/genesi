@@ -26,7 +26,7 @@ export default {
 
 const render = (props = {}) => () => ({
   components: { NumberInput, FormField },
-  setup: () => ({ value: ref(props.value ?? 1), props }),
+  setup: () => ({ value: ref('value' in props ? props.value : 1), props }),
   template: `
     <div class="max-w-xs">
       <FormField :label="props.label ?? 'Ordem no site'" :description="props.description" :error="props.error" v-slot="{ field }">

@@ -42,7 +42,7 @@ export const Livre = {
 
 export const PaginaUnica = {
   name: 'Uma página só',
-  args: { current: 1, last: 1, perPage: 25, total: 12 },
+  args: { page: 1, last: 1, perPage: 25, total: 12 },
   parameters: { docs: { description: { story: 'Com uma página, fica só o total, sem seletor nem setas.' } } },
   render: Livre.render,
 }
