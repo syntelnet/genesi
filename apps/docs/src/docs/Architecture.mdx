@@ -108,15 +108,7 @@ as regras do design system e, com o NativeWind, o mesmo preset do Tailwind. Os c
 
 ## Publicação
 
-Os pacotes são publicados no GitHub Packages da Syntel, com acesso restrito à organização. Um projeto instala só
-os pacotes de que precisa. Para isso, aponta o escopo `@syntelnet` para o registro do GitHub e usa um token com
-permissão de leitura de pacotes (`read:packages`), guardado fora do repositório:
-
-```ini
-# .npmrc do projeto
-@syntelnet:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
+Os pacotes são públicos, no npm, e um projeto instala só os de que precisa:
 
 ```bash
 pnpm add @syntelnet/tokens @syntelnet/ui-vue
@@ -124,4 +116,5 @@ pnpm add @syntelnet/tokens @syntelnet/ui-vue
 
 As versões vêm do Changesets: cada mudança que alguém de fora vai notar ganha um arquivo em `.changeset`, junto com
 o código. Na hora de publicar, os arquivos viram o `CHANGELOG.md` de cada pacote (a página Novidades mostra os dois),
-e o fluxo "Pacotes" publica, só com os testes passando. Antes da 1.0, mudança que quebra sobe a versão menor.
+e o fluxo "Pacotes" publica, só com os testes passando, pelo trusted publishing do npm: sem token guardado, e cada
+versão com a prova de origem (provenance) que liga o pacote a este repositório. Antes da 1.0, mudança que quebra sobe a versão menor.

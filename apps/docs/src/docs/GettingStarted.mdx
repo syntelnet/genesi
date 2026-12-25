@@ -12,13 +12,7 @@ import { PageIntro, CardGrid, Card, Credits, docsHref } from './kit.jsx'
 
 ## 1. Instale os pacotes
 
-Os pacotes ficam no GitHub Packages, no escopo `@syntelnet`. Aponte o escopo para lá no `.npmrc` do projeto, com um
-token de leitura de pacotes:
-
-```ini
-@syntelnet:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
+Os pacotes ficam no npm, no escopo `@syntelnet`, sem token nem configuração:
 
 ```sh
 pnpm add @syntelnet/ui-vue @syntelnet/tokens @syntelnet/recipes reka-ui lucide-vue-next @vueuse/core

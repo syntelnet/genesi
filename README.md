@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@syntelnet/ui-vue"><img src="https://img.shields.io/npm/v/@syntelnet/ui-vue?label=ui-vue" alt="Versão do @syntelnet/ui-vue no npm"></a>
   <a href="https://github.com/syntelnet/genesi/actions/workflows/docs.yml"><img src="https://github.com/syntelnet/genesi/actions/workflows/docs.yml/badge.svg" alt="Documentação"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue" alt="Licença MIT"></a>
   <img src="https://img.shields.io/badge/Vue-3.5-42b883" alt="Vue 3.5">
@@ -79,14 +80,7 @@ O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.
 
 ### 1. Instale
 
-Os pacotes ficam no GitHub Packages, no escopo `@syntelnet`. O registro do GitHub pede um token com permissão
-`read:packages`, mesmo para pacotes públicos:
-
-```ini
-# .npmrc do projeto
-@syntelnet:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
+Os pacotes ficam no [npm](https://www.npmjs.com/org/syntelnet), no escopo `@syntelnet`:
 
 ```sh
 pnpm add @syntelnet/ui-vue @syntelnet/tokens @syntelnet/recipes reka-ui lucide-vue-next @vueuse/core
@@ -282,7 +276,7 @@ um aviso no console durante o desenvolvimento, antes de sair.
 
 As mudanças são registradas com o [Changesets](https://github.com/changesets/changesets). Os pacotes saem pelo
 workflow Pacotes, disparado à mão: com os testes passando, ele junta os changesets pendentes numa versão, publica no
-GitHub Packages, cria uma tag e uma release por pacote, com o texto do `CHANGELOG.md`, e publica a documentação, que
+npm com a prova de origem (provenance), cria uma tag e uma release por pacote, com o texto do `CHANGELOG.md`, e publica a documentação, que
 assim descreve sempre a versão que se instala.
 
 ## Contribuir

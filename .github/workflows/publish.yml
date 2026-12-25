@@ -1,8 +1,9 @@
 # Versão e publicação dos pacotes @syntelnet, quando pedido (Actions → Pacotes → Run workflow).
-# Com os testes passando: junta os changesets pendentes (changeset version) e grava a versão na main; publica no
-# GitHub Packages o que ainda não está no registro (changeset publish); cria uma tag e uma release por pacote
-# publicado, com o texto do CHANGELOG; e publica a documentação de novo, com as novidades.
-# Usa o token do próprio repositório: ninguém precisa de token pessoal para publicar.
+# Com os testes passando: junta os changesets pendentes (changeset version) e grava a versão na main; publica no npm
+# o que ainda não está no registro; cria uma tag e uma release por pacote publicado, com o texto do CHANGELOG; e
+# publica a documentação de novo, com as novidades.
+# Publica pelo trusted publishing do npm (OIDC): nenhum token guardado, e cada versão sai com a prova de origem
+# (provenance). Cada pacote, no npmjs.com, tem este repositório e este workflow como publicador confiável.
 name: Pacotes
 
 on:
@@ -10,8 +11,8 @@ on:
 
 permissions:
   contents: write
-  packages: write
   actions: write
+  id-token: write
 
 # Uma publicação por vez, sem cancelar a que já começou
 concurrency:
@@ -26,8 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          registry-url: https://npm.pkg.github.com
-          scope: '@syntelnet'
+          registry-url: https://registry.npmjs.org
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
@@ -46,10 +46,18 @@ jobs:
             echo 'Nenhum changeset pendente: publica só o que ainda não está no registro.'
           fi
 
+      # O pnpm empacota (troca workspace:* pela versão) e o npm publica: é ele que faz o trusted publishing
       - name: Publicação
-        run: pnpm changeset publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pacotes"
+          for dir in packages/brand packages/tokens packages/recipes packages/ui-vue; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version > /dev/null 2>&1; then echo "$name@$version já está no npm"; continue; fi
+            file=$(cd "$dir" && pnpm pack --pack-destination "$RUNNER_TEMP/pacotes" | tail -1)
+            npm publish "$file" --access public --provenance
+            git tag "$name@$version"
+          done
 
       - name: Tags e releases
         run: |
