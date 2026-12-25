@@ -1,6 +1,6 @@
 {
   "name": "@syntelnet/ui-vue",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Componentes e padrões do Genesi em Vue 3, com o comportamento do reka-ui e a forma das receitas",
   "type": "module",
   "license": "MIT",
