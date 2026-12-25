@@ -7,7 +7,7 @@ pronto antes de um pull request. A versão com exemplos está no Storybook, em I
 
 | Camada | Pasta | Grupo no Storybook |
 |---|---|---|
-| Marca | `packages/brand` | Introdução › Logotipo e Cores |
+| Marca | `packages/brand` | Marca › Origem, Logotipo e Paleta |
 | Tokens (paleta e papéis) | `packages/tokens/src` | Fundamentos |
 | Receitas (a forma de cada variação) | `packages/recipes/src` | — |
 | Componentes (uma peça, uma função) | `packages/ui-vue/src/components/<nome>` | Componentes |

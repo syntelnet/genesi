@@ -1,13 +1,15 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { colors, neutrals } from '@syntelnet/brand'
 
-<Meta title="Marca/Cores" />
+<Meta title="Marca/Paleta" />
 
-# Cores da marca
+# Paleta da marca
 
 A paleta parte do logotipo e da linguagem dos esportivos: preto carbono, vermelho carmim e cinzas neutros. Matéria e
 energia, como a brasa que dá nome à Syntel ([A origem da criação](?path=/docs/marca-origem--visão-geral)).
 Os neutros são os da escala Gray do IBM Carbon, a mesma base da forma do design system.
+
+Esta página é a identidade da Syntel: os valores e os nomes de cada cor, para a marca em qualquer meio.
 
 export const Swatches = ({ list }) => (
   <div className="brand-grid sb-unstyled">
@@ -38,29 +40,20 @@ export const Swatches = ({ list }) => (
 
 <Swatches list={neutrals.map((neutral) => ({ ...neutral, use: neutral.carbon + ' do Carbon' }))} />
 
-## Na interface
+## Uso
 
-- **Ação principal em Carbon Black.** O botão principal é preto, com o carmim nos detalhes. Em interface, vermelho
-  também significa erro e exclusão: um botão principal carmim ficaria parecido com o botão de excluir.
-- **Carmine Red** em links, item selecionado, contorno de foco e destaques da marca.
-- **Tema escuro:** o carmim vira o Red 40 do Carbon (`#ff8389`), porque o carmim sobre o preto não chega ao
-  contraste mínimo.
-- **Brain Red** só no logotipo: é o vermelho do Brain-Red, o símbolo. Ele não tem contraste para texto pequeno sobre o branco.
-- **Erro** tem o vermelho próprio da situação e sempre vem com ícone e texto, nunca só pela cor.
-- **Fundos e linhas:** Porcelain no fundo das páginas, branco nos painéis, Silver nas linhas; Graphite nas
-  superfícies do tema escuro.
+O carmim é a cor da marca: na interface, vai em links, seleção e foco, e não no botão principal, que é preto.
+O Brain Red fica só no logotipo. A regra completa, com o tema escuro e as cores de situação, está em
+[Fundamentos › Cores](?path=/docs/fundamentos-cores--visão-geral).
 
-## Contraste
+## Contraste fora da interface
 
-O mínimo para texto é 4,5:1 (3:1 para texto grande e elementos de interface).
+Os pares que a interface usa (carmim e preto sobre branco, carmim no escuro) estão em
+[Fundamentos › Cores](?path=/docs/fundamentos-cores--visão-geral), medidos pelos papéis nos dois temas. Aqui ficam os
+que só aparecem na marca, em apresentação, material impresso ou imagem.
 
 | Combinação | Contraste | Serve para |
 |---|---|---|
-| Carmine Red sobre branco | 9,1:1 | Texto, links e botões |
-| Carmine Red sobre Porcelain | 8,3:1 | Texto e links sobre o fundo da página |
-| Carbon Black sobre branco | 18,1:1 | Texto e botão principal |
-| Silver sobre Carbon Black | 10,6:1 | Texto secundário no tema escuro |
-| Carmine no escuro sobre Carbon Black | 7,6:1 | Links e seleção no tema escuro |
 | Brain Red sobre branco | 3,8:1 | Só logotipo e elementos grandes |
 | Carmine Red sobre Carbon Black | 2,0:1 | Não usar |
 | Silver sobre branco | 1,7:1 | Só linhas e bordas, nunca texto |

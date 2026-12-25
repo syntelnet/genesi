@@ -29,7 +29,7 @@ export default {
     { from: `${pkg('@fontsource-variable/archivo')}/files`, to: '/fonts/archivo' },
   ],
   docs: { defaultName: 'Visão geral' },
-  storySorts: [{ order: ['Introdução', ['Boas-vindas', 'Comece aqui', 'Qual controle usar', 'Princípios', 'Qualidade', 'Arquitetura', 'Catálogo', 'Novidades'], 'Marca', ['Origem', 'Logotipo', 'Cores'], 'Fundamentos', ['Cores', 'Tipografia', 'Espaçamento e grade', 'Camadas', 'Vidro fosco', 'Movimento', 'Ícones', 'Acessibilidade', 'Escrita', 'Impressão'], 'Componentes', 'Padrões', 'Extras', 'Modelos'] }],
+  storySorts: [{ order: ['Introdução', ['Boas-vindas', 'Comece aqui', 'Qual controle usar', 'Princípios', 'Qualidade', 'Arquitetura', 'Catálogo', 'Novidades'], 'Marca', ['Origem', 'Logotipo', 'Paleta'], 'Fundamentos', ['Cores', 'Tipografia', 'Espaçamento e grade', 'Camadas', 'Vidro fosco', 'Movimento', 'Ícones', 'Acessibilidade', 'Escrita', 'Impressão'], 'Componentes', 'Padrões', 'Extras', 'Modelos'] }],
   // Sem a lista de primeiros passos do próprio Storybook: esta documentação tem a sua
   features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false },
   core: {
