@@ -1,5 +1,7 @@
-# Publica os pacotes @syntelnet no GitHub Packages da organização, quando pedido (Actions → Pacotes → Run workflow).
-# Publica a versão escrita no package.json de cada pacote; a versão que já está no registro fica como está.
+# Versão e publicação dos pacotes @syntelnet, quando pedido (Actions → Pacotes → Run workflow).
+# Com os testes passando: junta os changesets pendentes (changeset version) e grava a versão na main; publica no
+# GitHub Packages o que ainda não está no registro (changeset publish); cria uma tag e uma release por pacote
+# publicado, com o texto do CHANGELOG; e publica a documentação de novo, com as novidades.
 # Usa o token do próprio repositório: ninguém precisa de token pessoal para publicar.
 name: Pacotes
 
@@ -7,8 +9,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   packages: write
+  actions: write
 
 # Uma publicação por vez, sem cancelar a que já começou
 concurrency:
@@ -27,9 +30,41 @@ jobs:
           scope: '@syntelnet'
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      # Só publica com os testes passando
       - run: pnpm test
       - run: pnpm build
-      - run: pnpm -r publish --no-git-checks
+
+      - name: Versão
+        run: |
+          if ls .changeset/*.md | grep -qv '/README.md$'; then
+            pnpm changeset version
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -A
+            git commit -m 'chore: versão dos pacotes'
+            git push
+          else
+            echo 'Nenhum changeset pendente: publica só o que ainda não está no registro.'
+          fi
+
+      - name: Publicação
+        run: pnpm changeset publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tags e releases
+        run: |
+          git push origin --tags
+          for tag in $(git tag --points-at HEAD); do
+            gh release view "$tag" > /dev/null 2>&1 && continue
+            name=${tag%@*}; version=${tag##*@}
+            notes=$(awk -v head="## $version" '$0 == head { on = 1; next } /^## / { on = 0 } on' "packages/${name#@syntelnet/}/CHANGELOG.md")
+            gh release create "$tag" --title "$tag" --notes "$notes"
+          done
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # O envio feito pelo token do repositório não dispara outros workflows: a documentação vai a pedido
+      - name: Documentação
+        run: gh workflow run docs.yml --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

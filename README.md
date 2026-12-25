@@ -281,7 +281,9 @@ mudanças incompatíveis, sempre descritas no `CHANGELOG.md`. Um nome que muda c
 um aviso no console durante o desenvolvimento, antes de sair.
 
 As mudanças são registradas com o [Changesets](https://github.com/changesets/changesets). O Storybook é publicado a
-cada envio para a `main`, e os pacotes, pelo workflow Pacotes, com os testes passando.
+cada envio para a `main`. Os pacotes saem pelo workflow Pacotes, disparado à mão: com os testes passando, ele junta
+os changesets pendentes numa versão, publica no GitHub Packages e cria uma tag e uma release por pacote, com o texto
+do `CHANGELOG.md`.
 
 ## Contribuir
 
