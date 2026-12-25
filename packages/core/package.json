@@ -1,6 +1,6 @@
 {
   "name": "@syntelnet/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Regras do Genesi sem framework, comuns ao Vue e ao React: datas, máscaras, horário de funcionamento, linha do tempo, paleta, busca e os textos fixos dos componentes",
   "type": "module",
   "license": "MIT",
