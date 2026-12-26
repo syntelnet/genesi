@@ -43,7 +43,7 @@ export function Switch({ checked, defaultChecked, onCheckedChange, disabled, req
       )}
     >
       <Ark.Control className="flex h-full w-full items-center">
-        <Ark.Thumb className="pointer-events-none block h-5 w-5 rounded-full bg-on-color ring-0 transition-transform data-[state=checked]:translate-x-5">{thumb}</Ark.Thumb>
+        <Ark.Thumb className="pointer-events-none block h-5 w-5 rounded-full bg-on-color ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=checked]:bg-primary-foreground">{thumb}</Ark.Thumb>
       </Ark.Control>
       {/* Sem aria-labelledby, o Ark aponta para um rótulo próprio que não usamos: null tira a referência, e vale o
           <label> em volta ou o do campo */}
