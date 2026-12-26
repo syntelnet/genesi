@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useId, useState } from 'react'
 import {
-  OFF, LOGO_DELAYS, BOX_SIZE, PATHS, OUTLINE, BRAND_COLORS, ACTIVE_WINDOW_MS, LOGO_SIZE, OUTLINE_PERIMETER, TRACK_COUNT,
+  OFF, LOGO_DELAYS, BOX_SIZE, PATHS, OUTLINE, BRAND_COLORS, ACTIVE_WINDOW_MS, LOGO_SIZE, OUTLINE_PERIMETER, PAD_RADIUS, PAD_WIDTH, TRACK_COUNT,
   TRACKS, LOGO_VIEWBOX, LIGHT_LOOP_MS, lightLayers, sparkColor, current, circuitEnergy, impulse, randomFiring, randomInterval,
 } from '@syntelnet/brand/brain-red'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -84,16 +84,20 @@ export function BrainRed({ size = 48, animated = true, circuitColor = '' }: { si
         {TRACKS.map((trail) => (
           <path key={trail.d} d={trail.d} stroke={`url(#energy${id})`} strokeWidth="0.5" fill="none" strokeOpacity={TRACK_REST} />
         ))}
+        {TRACKS.map((trail) => (
+          <circle key={`pad${trail.d}`} cx={trail.pad[0]} cy={trail.pad[1]} r={PAD_RADIUS} stroke={`url(#energy${id})`} strokeWidth={PAD_WIDTH} fill="none" strokeOpacity={TRACK_REST} />
+        ))}
         {pulsing &&
           TRACKS.map((track, i) => {
             const { traveled, lit } = current(phase, delays[i] ?? OFF)
             const L = track.length
-            const end = TRACK_REST + (traveled >= 1 ? (TRACK_PEAK - TRACK_REST) * lit : 0)
+            // O anel acende quando a faísca chega, sobre o anel em repouso
+            const end = traveled >= 1 ? (TRACK_PEAK - TRACK_REST) * lit : 0
             return (
               <g key={track.d}>
                 <path d={track.d} stroke={`url(#energy${id})`} strokeWidth="0.6" fill="none" strokeDasharray={L} strokeDashoffset={L * (1 - traveled)} strokeOpacity={TRACK_PEAK * lit} />
                 <path d={track.d} stroke={spark} strokeWidth="0.8" strokeLinecap="round" fill="none" strokeDasharray={`${SPARK} ${L + SPARK}`} strokeDashoffset={SPARK - (L + SPARK) * traveled} strokeOpacity={traveled > 0 && traveled < 1 ? 0.85 : 0} />
-                <circle cx={track.tip[0]} cy={track.tip[1]} r="1" fill={`url(#energy${id})`} fillOpacity={end} />
+                <circle cx={track.pad[0]} cy={track.pad[1]} r={PAD_RADIUS} stroke={`url(#energy${id})`} strokeWidth={PAD_WIDTH} fill="none" strokeOpacity={end} />
               </g>
             )
           })}

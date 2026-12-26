@@ -11,6 +11,8 @@ import {
   ACTIVE_WINDOW_MS,
   LOGO_SIZE,
   OUTLINE_PERIMETER,
+  PAD_RADIUS,
+  PAD_WIDTH,
   TRACK_COUNT,
   TRACKS,
   LOGO_VIEWBOX,
@@ -115,7 +117,8 @@ const trails = computed(() =>
       ...track,
       lit: { dasharray: L, dashoffset: L * (1 - traveled), opacity: TRACK_PEAK * lit },
       spark: { dasharray: `${SPARK} ${L + SPARK}`, dashoffset: SPARK - (L + SPARK) * traveled, opacity: traveled > 0 && traveled < 1 ? 0.85 : 0 },
-      end: TRACK_REST + (traveled >= 1 ? (TRACK_PEAK - TRACK_REST) * lit : 0),
+      // O anel acende quando a faísca chega, sobre o anel em repouso
+      end: traveled >= 1 ? (TRACK_PEAK - TRACK_REST) * lit : 0,
     }
   }),
 )
@@ -136,11 +139,12 @@ const halo = computed(() => {
         </radialGradient>
       </defs>
       <path v-for="trail in TRACKS" :key="trail.d" :d="trail.d" :stroke="`url(#energy${id})`" stroke-width="0.5" fill="none" :stroke-opacity="TRACK_REST" />
+      <circle v-for="trail in TRACKS" :key="`pad${trail.d}`" :cx="trail.pad[0]" :cy="trail.pad[1]" :r="PAD_RADIUS" :stroke="`url(#energy${id})`" :stroke-width="PAD_WIDTH" fill="none" :stroke-opacity="TRACK_REST" />
       <template v-if="pulsing">
         <g v-for="trail in trails" :key="trail.d">
           <path :d="trail.d" :stroke="`url(#energy${id})`" stroke-width="0.6" fill="none" :stroke-dasharray="trail.lit.dasharray" :stroke-dashoffset="trail.lit.dashoffset" :stroke-opacity="trail.lit.opacity" />
           <path :d="trail.d" :stroke="spark" stroke-width="0.8" stroke-linecap="round" fill="none" :stroke-dasharray="trail.spark.dasharray" :stroke-dashoffset="trail.spark.dashoffset" :stroke-opacity="trail.spark.opacity" />
-          <circle :cx="trail.tip[0]" :cy="trail.tip[1]" r="1" :fill="`url(#energy${id})`" :fill-opacity="trail.end" />
+          <circle :cx="trail.pad[0]" :cy="trail.pad[1]" :r="PAD_RADIUS" :stroke="`url(#energy${id})`" :stroke-width="PAD_WIDTH" fill="none" :stroke-opacity="trail.end" />
         </g>
       </template>
     </svg>

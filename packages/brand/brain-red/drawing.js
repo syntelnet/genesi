@@ -100,7 +100,8 @@ export const LOGO_DELAYS = (() => {
 export const OUTLINE = PATHS[0].slice(0, PATHS[0].indexOf(' z') + 2)
 export const OUTLINE_PERIMETER = lengthOf(pathPoints(OUTLINE))
 
-// Um lado, apontando para cima: [deslocamento do pino, saída reta, desvio a 45°, reta final].
+// Um lado, apontando para cima: [deslocamento do pino, saída reta, desvio a 45°, reta final]. Nenhuma trilha cruza
+// ou encosta em outra, nem o anel da ponta: o teste confere a folga.
 const PINS = [
   [
     [-7, 4, -6, 5],
@@ -112,7 +113,7 @@ const PINS = [
     [-7, 6, -5, 3],
     [-2.5, 9, 0, 0],
     [2.5, 4, 5, 10],
-    [7, 13, 0, 0],
+    [7, 3, 6, 6],
   ],
   [
     [-7, 3, -7, 8],
@@ -121,12 +122,19 @@ const PINS = [
     [7, 5, 4, 6],
   ],
   [
-    [-7, 10, 0, 0],
+    [-7, 4, -5, 7],
     [-2.5, 5, -4, 9],
     [2.5, 15, 0, 0],
     [7, 3, 6, 4],
   ],
 ]
+
+/**
+ * O anel vazado da ponta (o pad do circuito), na proporção dos nós do próprio cérebro: espessura e furo da largura do
+ * fio. Por fora, mede o mesmo que a bolinha cheia de antes.
+ */
+export const PAD_WIDTH = 0.5
+export const PAD_RADIUS = PAD_WIDTH * 1.5
 
 export const SIDES = PINS.length
 export const PINS_PER_SIDE = PINS[0].length
@@ -134,7 +142,8 @@ export const TRACK_EDGE = LOGO_SIZE / 2 + 0.6
 
 /**
  * As trilhas do processador, na ordem lado × pino, centradas em (0, 0): retas ou com uma dobra a 45°.
- * Cada trilha: { d, comprimento, ponta }.
+ * Cada trilha: { d, length, tip, pad }. O fio termina em `tip`, na borda do anel; `pad` é o centro do anel, na
+ * mesma linha do fio, um raio adiante, para o fio chegar pela borda sem entrar no furo, como num circuito impresso.
  */
 export const TRACKS = PINS.flatMap((side, l) => {
   const [cos, sin] = [
@@ -154,10 +163,14 @@ export const TRACKS = PINS.flatMap((side, l) => {
       points.push([pin + bend, top], [pin + bend, top - last])
     }
     const rotated = points.map(rotate)
+    const [tip, before] = [rotated[rotated.length - 1], rotated[rotated.length - 2]]
+    const run = Math.hypot(tip[0] - before[0], tip[1] - before[1])
+    const pad = [0, 1].map((axis) => Number((tip[axis] + ((tip[axis] - before[axis]) / run) * PAD_RADIUS).toFixed(2)))
     return {
       d: rotated.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' '),
       length: lengthOf(rotated),
-      tip: rotated[rotated.length - 1],
+      tip,
+      pad,
     }
   })
 })
