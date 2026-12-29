@@ -1,5 +1,12 @@
 # @syntelnet/ui-react
 
+## 0.2.1
+
+### Patch Changes
+
+- daa2ebb: `Accordion` responde ao clique e às setas também quando o botão já tinha o foco antes de o JavaScript carregar, e ao clique
+  que chega sem foco (leitor de tela, automação). Antes, a pergunta não abria.
+
 ## 0.2.0
 
 ### Minor Changes
