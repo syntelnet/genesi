@@ -103,4 +103,10 @@ describe('SiteHeader', () => {
     expect(wrapper.find('[data-panel] .extra').exists()).toBe(true)
     expect(header().find('[data-top]').exists()).toBe(false)
   })
+
+  it('surfaceClass põe o fundo da marca na barra e no painel do menu', () => {
+    const wrapper = header({ surfaceClass: 'woven' })
+    expect(wrapper.find('header > div').classes()).toContain('woven')
+    expect(wrapper.find('[data-panel]').classes()).toContain('woven')
+  })
 })

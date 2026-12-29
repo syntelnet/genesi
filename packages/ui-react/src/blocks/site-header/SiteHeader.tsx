@@ -33,9 +33,9 @@ function useScrolled(threshold: number) {
  * frosted (vidro fosco). position: sticky (padrão), fixed (sobre a abertura da página) ou static. A linha de baixo
  * aparece quando a página rola ou com bordered; no vidro, fica sempre. As ações vão na barra a partir de 640 px;
  * abaixo disso, no fim do painel do menu. top: faixa estreita acima da navegação (contato, idioma), só a partir de
- * 1024 px. panel: conteúdo extra no fim do painel do menu. Telas de sistema usam o cabeçalho do layout do app.
+ * 1024 px. panel: conteúdo extra no fim do painel do menu. surfaceClassName: fundo da marca na barra e no painel. Telas de sistema usam o cabeçalho do layout do app.
  */
-export function SiteHeader({ items, label, material = 'solid', position = 'sticky', size = 'default', bordered = false, threshold = 8, openLabel, closeLabel, brand, actions, top, panel }: {
+export function SiteHeader({ items, label, material = 'solid', position = 'sticky', size = 'default', bordered = false, threshold = 8, openLabel, closeLabel, brand, actions, top, panel, surfaceClassName }: {
   items: SiteLink[]
   label?: string
   material?: 'solid' | 'frosted'
@@ -50,6 +50,8 @@ export function SiteHeader({ items, label, material = 'solid', position = 'stick
   actions?: ReactNode
   top?: ReactNode
   panel?: ReactNode
+  /** Fundo da marca (gradiente, textura) na barra e no painel do menu */
+  surfaceClassName?: string
 }) {
   const m = useMessages()
   const { link: Link } = useNavigation()
@@ -63,7 +65,7 @@ export function SiteHeader({ items, label, material = 'solid', position = 'stick
     if (desktop) setOpen(false)
   }, [desktop])
 
-  const surface = material === 'frosted' ? 'material-frosted' : 'bg-background'
+  const surface = cn(material === 'frosted' ? 'material-frosted' : 'bg-background', surfaceClassName)
   // No vidro, a linha fica sempre: é a borda da placa, com a página passando por trás desde o alto
   const line = bordered || material === 'frosted' || scrolled || open
   const onKeyDown = (event: KeyboardEvent) => {
@@ -85,7 +87,7 @@ export function SiteHeader({ items, label, material = 'solid', position = 'stick
             <Container size={size} className="flex h-9 items-center justify-between gap-6 text-xs text-muted-foreground">{top}</Container>
           </div>
         )}
-        <Container size={size} className="flex h-16 items-center gap-4 lg:gap-8">
+        <Container size={size} className="flex h-16 items-center gap-4 xl:gap-8">
           <div className="flex shrink-0 items-center">{brand}</div>
 
           <nav aria-label={name} className="hidden h-full min-w-0 flex-1 lg:block print:!hidden">
@@ -93,7 +95,7 @@ export function SiteHeader({ items, label, material = 'solid', position = 'stick
               {items.map((item) => (
                 <li key={item.href} className="flex">
                   {link(item, cn(
-                    'inline-flex items-center whitespace-nowrap border-b-2 px-3 pt-0.5 text-sm transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+                    'inline-flex items-center whitespace-nowrap border-b-2 px-2 pt-0.5 xl:px-3 text-sm transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
                     item.current ? 'border-link font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:border-border-strong hover:text-foreground',
                   ))}
                 </li>

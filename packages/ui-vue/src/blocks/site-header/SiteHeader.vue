@@ -36,6 +36,8 @@ const props = defineProps({
   position: { type: String, default: 'sticky', validator: (value) => ['sticky', 'fixed', 'static'].includes(value) },
   size: { type: String, default: 'default' },
   bordered: { type: Boolean, default: false },
+  // Fundo da marca (gradiente, textura) na barra e no painel do menu
+  surfaceClass: { type: String, default: '' },
   // Quantos pixels de rolagem até a linha de baixo aparecer
   threshold: { type: Number, default: 8 },
   openLabel: { type: String, default: message('siteHeader.open') },
@@ -50,7 +52,7 @@ const scrolled = computed(() => y.value > props.threshold)
 const desktop = useMediaQuery('(min-width: 1024px)')
 watch(desktop, (now) => { if (now) open.value = false })
 
-const surface = computed(() => (props.material === 'frosted' ? 'material-frosted' : 'bg-background'))
+const surface = computed(() => [props.material === 'frosted' ? 'material-frosted' : 'bg-background', props.surfaceClass])
 // No vidro, a linha fica sempre: é a borda da placa, com a página passando por trás desde o alto
 const line = computed(() => props.bordered || props.material === 'frosted' || scrolled.value || open.value)
 const positions = { sticky: 'sticky top-0', fixed: 'fixed inset-x-0 top-0', static: 'relative' }
@@ -79,7 +81,7 @@ const onKeydown = (event) => {
       <div v-if="$slots.top" class="hidden border-b border-border lg:block" data-top>
         <Container :size="size" class="flex h-9 items-center justify-between gap-6 text-xs text-muted-foreground"><slot name="top" /></Container>
       </div>
-      <Container :size="size" class="flex h-16 items-center gap-4 lg:gap-8">
+      <Container :size="size" class="flex h-16 items-center gap-4 xl:gap-8">
         <div class="flex shrink-0 items-center"><slot name="brand" /></div>
 
         <nav :aria-label="label" class="hidden h-full min-w-0 flex-1 lg:block print:!hidden">
@@ -89,7 +91,7 @@ const onKeydown = (event) => {
                 :is="linkOf(item)"
                 :href="item.href"
                 :aria-current="item.current ? 'page' : undefined"
-                class="inline-flex items-center whitespace-nowrap border-b-2 px-3 pt-0.5 text-sm transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                class="inline-flex items-center whitespace-nowrap border-b-2 px-2 pt-0.5 xl:px-3 text-sm transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                 :class="item.current ? 'border-link font-semibold text-foreground' : 'border-transparent text-muted-foreground hover:border-border-strong hover:text-foreground'"
               >
                 {{ item.label }}

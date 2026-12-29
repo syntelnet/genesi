@@ -96,4 +96,10 @@ describe('SiteHeader', () => {
     expect(root.querySelector('[data-panel] .extra')).not.toBeNull()
     expect(header().querySelector('[data-top]')).toBeNull()
   })
+
+  it('surfaceClassName põe o fundo da marca na barra e no painel do menu', () => {
+    const root = header({ surfaceClassName: 'woven' })
+    expect(root.querySelector(':scope > div')!.classList).toContain('woven')
+    expect(root.querySelector('[data-panel]')!.classList).toContain('woven')
+  })
 })
