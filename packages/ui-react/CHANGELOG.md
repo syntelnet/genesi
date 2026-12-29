@@ -1,5 +1,26 @@
 # @syntelnet/ui-react
 
+## 0.2.0
+
+### Minor Changes
+
+- 5a03988: O canto passa a ter um papel, e o tema de cada projeto decide o valor: `--corner-control` (botão, campo, etiqueta),
+  `--corner-surface` (cartão, lista que abre) e `--corner-window` (janela), com as classes `rounded-control`,
+  `rounded-surface` e `rounded-window`. No Genesi valem zero: os cantos continuam retos e nada muda para quem não os
+  define. Com canto arredondado, `--field-outline: 1px` dá ao campo o contorno inteiro, no lugar da linha embaixo.
+- 95e5cf3: `SiteHeader` recebe o fundo da marca (gradiente, textura) na barra e no painel do menu: `surfaceClassName` no React,
+  `surfaceClass` no Vue. Entre 1024 e 1280 px, os itens do menu ficam mais próximos, para caber um menu maior em notebook.
+- d1fde2d: `Pagination` sem `total` nem `perPage` mostra só as páginas, para a lista que não divulga quantos itens tem.
+
+### Patch Changes
+
+- 4298073: `Select` e `Combobox` dentro do `FormField` abrem presos ao campo. O `id` que o `FormField` dá ao botão escondia o botão da
+  lista, e ela abria fora da tela. O `Popover` ganha `ids`, para o botão que tem `id` próprio.
+- Updated dependencies [5a03988]
+  - @syntelnet/tokens@0.4.0
+  - @syntelnet/recipes@0.3.0
+  - @syntelnet/core@0.1.1
+
 ## 0.1.2
 
 ### Patch Changes
