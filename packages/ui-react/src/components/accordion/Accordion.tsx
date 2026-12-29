@@ -1,6 +1,6 @@
 'use client'
-import type { CSSProperties, ReactNode } from 'react'
-import { Accordion as Ark } from '@ark-ui/react/accordion'
+import { createContext, useContext, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react'
+import { Accordion as Ark, useAccordionContext } from '@ark-ui/react/accordion'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
@@ -14,11 +14,27 @@ export function Accordion({ onValueChange, ...rest }: Omit<Ark.RootProps, 'onVal
   return <Ark.Root {...rest} onValueChange={(details) => onValueChange?.(details.value)} />
 }
 
+const ItemContext = createContext<{ value: string; disabled?: boolean }>({ value: '' })
+
 export function AccordionItem({ className, ...rest }: Ark.ItemProps) {
-  return <Ark.Item className={cn('border-t border-border last:border-b', className)} {...rest} />
+  return (
+    <ItemContext.Provider value={rest}>
+      <Ark.Item className={cn('border-t border-border last:border-b', className)} {...rest} />
+    </ItemContext.Provider>
+  )
 }
 
-export function AccordionTrigger({ className, icon, children, ...rest }: Ark.ItemTriggerProps & { icon?: ReactNode }) {
+export function AccordionTrigger({ className, icon, children, onClickCapture, onKeyDownCapture, ...rest }: Ark.ItemTriggerProps & { icon?: ReactNode }) {
+  const accordion = useAccordionContext()
+  const { value, disabled } = useContext(ItemContext)
+
+  // O Ark só responde ao botão de que viu o foco chegar. O foco anterior ao JavaScript e o clique sem foco (leitor de
+  // tela, automação) não passam por ali: antes de cada ação, o foco é posto no botão e avisado de novo.
+  const ensureFocus = (event: SyntheticEvent<HTMLButtonElement>) => {
+    if (!event.currentTarget.matches(':focus')) event.currentTarget.focus()
+    accordion.getItemTriggerProps({ value, disabled }).onFocus?.(event as never)
+  }
+
   return (
     <h3 className="flex">
       <Ark.ItemTrigger
@@ -26,6 +42,8 @@ export function AccordionTrigger({ className, icon, children, ...rest }: Ark.Ite
           'flex min-h-12 flex-1 items-center justify-between gap-4 px-4 py-3 text-left font-sans text-sm text-foreground transition-colors duration-100 hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180',
           className,
         )}
+        onClickCapture={(event) => { onClickCapture?.(event); ensureFocus(event) }}
+        onKeyDownCapture={(event) => { onKeyDownCapture?.(event); ensureFocus(event) }}
         {...rest}
       >
         {children}
