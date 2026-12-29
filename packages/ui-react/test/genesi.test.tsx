@@ -16,6 +16,12 @@ describe('GenesiProvider', () => {
     expect(container.textContent).toContain('11–20 de 50')
   })
 
+  it('sem total, a paginação mostra as páginas e nenhum intervalo', () => {
+    const { container } = render(<Pagination page={2} last={5} />)
+    expect(container.textContent).not.toMatch(/–/)
+    expect(container.querySelector('select')!.value).toBe('2')
+  })
+
   it('messages troca só o que foi passado, também no texto com valor', () => {
     const { container } = render(
       <GenesiProvider messages={{ locale: 'en-US', pagination: { label: 'Pagination', of: (total: string) => `of ${total}` } }}>

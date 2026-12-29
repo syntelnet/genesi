@@ -47,6 +47,13 @@ export const PaginaUnica = {
   render: Livre.render,
 }
 
+export const SemTotal = {
+  name: 'Sem o total',
+  args: { perPage: undefined, total: undefined },
+  parameters: { docs: { description: { story: 'Quando a quantidade não pode aparecer, como num site público: só a página e as setas.' } } },
+  render: Livre.render,
+}
+
 export const NoCelular = {
   name: 'No celular',
   parameters: { viewport: { defaultViewport: 'mobile' } },

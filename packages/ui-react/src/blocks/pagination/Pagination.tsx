@@ -4,20 +4,23 @@ import { useMessages } from '../../lib/messages'
 import { cn } from '../../lib/utils'
 
 /**
- * Posição na lista. Com rolagem infinita, a página acompanha a que está à vista.
+ * Posição na lista. Com rolagem infinita, a página acompanha a que está à vista. Sem total, mostra só as páginas.
  *   <Pagination page={page} onPageChange={setPage} last={22} perPage={30} total={647} />
  */
-export function Pagination({ page = 1, onPageChange, last, perPage, total, className }: { page?: number; onPageChange?: (page: number) => void; last: number; perPage: number; total: number; className?: string }) {
+export function Pagination({ page = 1, onPageChange, last, perPage, total, className }: { page?: number; onPageChange?: (page: number) => void; last: number; perPage?: number; total?: number; className?: string }) {
   const m = useMessages()
   const number = new Intl.NumberFormat(m.locale)
-  const from = Math.min((page - 1) * perPage + 1, total)
-  const to = Math.min(page * perPage, total)
-  const range = `${number.format(from)}–${number.format(to)} ${m.pagination.of(number.format(total))}`
+  const range = () => {
+    if (total === undefined || !perPage) return ''
+    const from = Math.min((page - 1) * perPage + 1, total)
+    const to = Math.min(page * perPage, total)
+    return `${number.format(from)}–${number.format(to)} ${m.pagination.of(number.format(total))}`
+  }
   const go = (next: number) => onPageChange?.(next)
   const arrow = 'flex h-12 w-12 items-center justify-center border-l border-border transition-colors duration-100 hover:bg-layer-hover disabled:pointer-events-none disabled:text-placeholder disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
   return (
     <nav className={cn('flex h-12 shrink-0 items-center border-t border-border bg-layer pl-[var(--gutter)] text-sm print:!hidden', className)} aria-label={m.pagination.label}>
-      <span className="text-muted-foreground">{range}</span>
+      <span className="text-muted-foreground">{range()}</span>
       {last > 1 && (
         <div className="ml-auto flex h-full items-center">
           <span className="hidden pr-3 text-muted-foreground sm:block">{m.pagination.page}</span>

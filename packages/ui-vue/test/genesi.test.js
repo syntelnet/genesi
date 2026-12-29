@@ -16,6 +16,12 @@ describe('genesi', () => {
     expect(wrapper.text()).toContain('11–20 de 50')
   })
 
+  it('sem total, a paginação mostra as páginas e nenhum intervalo', () => {
+    const wrapper = mount(Pagination, { props: { page: 2, last: 5 } })
+    expect(wrapper.text()).not.toMatch(/–/)
+    expect(wrapper.find('select').element.value).toBe('2')
+  })
+
   it('messages troca só o que foi passado, também no texto com valor', () => {
     const plugin = genesi({ messages: { locale: 'en-US', pagination: { label: 'Pagination', of: (total) => `of ${total}` } } })
     const wrapper = mount(Pagination, { props: pagination, global: { plugins: [plugin] } })

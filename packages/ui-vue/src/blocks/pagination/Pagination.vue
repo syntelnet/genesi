@@ -6,7 +6,7 @@ import { useMessages } from '../../lib/messages.js'
 const m = useMessages()
 
 /**
- * Posição na lista. Com rolagem infinita, a página acompanha a que está à vista.
+ * Posição na lista. Com rolagem infinita, a página acompanha a que está à vista. Sem total, mostra só as páginas.
  *   <Pagination v-model:page="page" :last="22" :per-page="30" :total="647" />
  * current e o evento go são os nomes antigos de page e update:page: ainda valem, com aviso no console.
  */
@@ -15,8 +15,8 @@ const props = defineProps({
   /** Descontinuado: use page (v-model:page) */
   current: { type: Number, default: undefined },
   last: { type: Number, required: true },
-  perPage: { type: Number, required: true },
-  total: { type: Number, required: true },
+  perPage: { type: Number, default: undefined },
+  total: { type: Number, default: undefined },
 })
 const emit = defineEmits(['update:page', 'go'])
 const current = renamed(props, 'current', 'page', 'Pagination')
@@ -28,6 +28,7 @@ const go = (page) => {
 
 const number = new Intl.NumberFormat(m.locale)
 const range = computed(() => {
+  if (props.total === undefined || !props.perPage) return ''
   const from = Math.min((current.value - 1) * props.perPage + 1, props.total)
   const to = Math.min(current.value * props.perPage, props.total)
   return `${number.format(from)}–${number.format(to)} ${m.pagination.of(number.format(props.total))}`
