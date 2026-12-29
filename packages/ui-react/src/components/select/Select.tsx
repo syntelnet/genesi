@@ -48,8 +48,11 @@ export function Select({ value, defaultValue, onValueChange, open, onOpenChange,
     [items, children],
   )
   const collection = useMemo(() => createListCollection({ items: options, isItemDisabled: (item) => !!item.disabled }), [options])
+  // O id do FormField fica no SelectTrigger, e é por ele que a lista acha onde abrir
+  const triggerId = findElements<{ id?: string }>(children, SelectTrigger)[0]?.props.id
   return (
     <Ark.Root
+      ids={triggerId ? { trigger: triggerId } : undefined}
       collection={collection}
       // Texto vazio e null valem como nenhuma escolha, para o exemplo (placeholder) aparecer
       value={value === undefined ? undefined : value ? [value] : []}

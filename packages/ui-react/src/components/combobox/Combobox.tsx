@@ -129,6 +129,8 @@ export function Combobox<T extends ComboboxValue>(props: ComboboxProps<T>) {
 
   return (
     <Popover
+      // O id do FormField fica no botão, e é por ele que a lista acha onde abrir
+      ids={attrs.id ? { anchor: attrs.id } : undefined}
       open={open}
       onOpenChange={setOpen}
       align="start"

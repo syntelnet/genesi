@@ -14,10 +14,11 @@ import { positioning, slideIn, type PositionProps } from '../../lib/positioning'
  *     <PopoverContent aria-label="Exemplo">Conteúdo preso ao botão. Esc fecha.</PopoverContent>
  *   </Popover>
  *
- * side e align dizem onde abre (o padrão: embaixo, no centro).
+ * side e align dizem onde abre (o padrão: embaixo, no centro). Botão com id próprio: diga em ids ({ trigger: id } ou
+ * { anchor: id }), senão o Popover não o encontra e abre fora da tela.
  */
 export function Popover({ open, defaultOpen, onOpenChange, modal, side, align, sideOffset, alignOffset, children, ...rest }: PositionProps &
-  Pick<Ark.RootProps, 'initialFocusEl' | 'finalFocusEl' | 'onInteractOutside' | 'autoFocus' | 'closeOnInteractOutside' | 'closeOnEscape'> & {
+  Pick<Ark.RootProps, 'ids' | 'initialFocusEl' | 'finalFocusEl' | 'onInteractOutside' | 'autoFocus' | 'closeOnInteractOutside' | 'closeOnEscape'> & {
     open?: boolean
     defaultOpen?: boolean
     onOpenChange?: (open: boolean) => void
