@@ -2,7 +2,7 @@ import { cva } from "class-variance-authority";
 
 /** Etiqueta que classifica (tipo, categoria, papel). tone: neutral, brand ou outline. size: md ou sm. */
 export const tagVariants = cva(
-  "inline-flex max-w-full items-center text-xs [&_svg]:shrink-0",
+  "inline-flex max-w-full items-center rounded-control text-xs [&_svg]:shrink-0",
   {
     variants: {
       // sm: a densidade de documento (currículo, relatório), 20 px de altura

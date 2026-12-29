@@ -5,7 +5,8 @@ import { extendTailwindMerge } from 'tailwind-merge'
 // Aqui, no 3, `outline` liga o traço: sem ele, somem o foco do teclado e a borda de erro.
 const twMerge = extendTailwindMerge({
     override: { classGroups: { 'outline-w': [{ outline: ['0', '1', '2', '4', '8'] }] } },
-    extend: { classGroups: { 'outline-style': ['outline'] } },
+    // Cantos por papel (tokens corner-*), para rounded-none e afins substituírem
+    extend: { classGroups: { 'outline-style': ['outline'], rounded: [{ rounded: ['control', 'surface', 'window'] }] } },
 })
 
 export function cn (...inputs) {

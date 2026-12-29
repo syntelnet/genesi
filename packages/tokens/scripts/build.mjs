@@ -143,7 +143,7 @@ writeFileSync(
     `/** Paleta de referência */\nexport declare const palette: Record<PaletteName, string>\n`,
 )
 
-// Tailwind 4: o mesmo tema do preset, em CSS. Cores pelo nome (bg-primary, text-muted-foreground), cantos retos,
+// Tailwind 4: o mesmo tema do preset, em CSS. Cores pelo nome (bg-primary, text-muted-foreground), cantos por papel,
 // sombra só como linha ou no que flutua, curva do Carbon, fontes, os mesmos plugins e o vidro fosco. Com o ui-vue, entra
 // por @syntelnet/ui-vue/styles.css; sem ele, o projeto importa depois do Tailwind:
 //   @import 'tailwindcss';
@@ -171,6 +171,9 @@ ${colorNames.map((name) => `  --color-${name}: rgb(var(--${name}));`).join('\n')
   --radius-lg: var(--radius);
   --radius-xl: var(--radius);
   --radius-2xl: var(--radius);
+  --radius-control: var(--corner-control);
+  --radius-surface: var(--corner-surface);
+  --radius-window: var(--corner-window);
   --shadow-xs: var(--shadow-line);
   --shadow-sm: var(--shadow-line);
   --shadow-md: var(--shadow-float);

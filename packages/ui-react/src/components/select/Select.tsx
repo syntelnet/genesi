@@ -94,7 +94,7 @@ export function SelectContent({ className, children, ...rest }: Ark.ContentProps
       <Ark.Positioner>
         <Ark.Content
           className={cn(
-            'relative z-[200] max-h-96 min-w-32 overflow-y-auto bg-popover py-1 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
+            'relative z-[200] max-h-96 min-w-32 rounded-surface overflow-y-auto bg-popover py-1 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
             slideIn,
             className,
           )}

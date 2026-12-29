@@ -15,13 +15,13 @@ export function Card({ href, className, children, ...rest }: Props & { href?: st
     return (
       <Link
         href={href}
-        className={cn('block break-inside-avoid border border-border bg-card text-card-foreground transition-colors duration-100 hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring', className)}
+        className={cn('block break-inside-avoid rounded-surface border border-border bg-card text-card-foreground transition-colors duration-100 hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring', className)}
         {...rest}
       >
         {children}
       </Link>
     )
-  return <div className={cn('break-inside-avoid border border-border bg-card text-card-foreground', className)} {...rest}>{children}</div>
+  return <div className={cn('break-inside-avoid rounded-surface border border-border bg-card text-card-foreground', className)} {...rest}>{children}</div>
 }
 
 export const CardHeader = ({ className, ...rest }: Props) => <div className={cn('flex flex-col gap-y-1 p-4', className)} {...rest} />

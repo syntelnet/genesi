@@ -44,7 +44,9 @@ Componente novo segue o glossário da página Arquitetura: `loading`, `descripti
   a receita e não guarda mapa de classes.
 - Cor só por papel (`bg-layer`, `text-muted-foreground`, `text-on-color`); nunca a paleta do Tailwind, `black`,
   `white` ou valor escrito (`bg-[#…]`).
-- Cantos retos (`rounded-full` só para círculo). Sombra só no que flutua (menu, janela, lista); no resto, linha fina.
+- Cantos retos no Genesi, sempre pelo papel: `rounded-control` (botão, campo), `rounded-surface` (cartão, lista que abre)
+  e `rounded-window` (janela). Valem zero; o tema de um projeto muda `--corner-control`, `--corner-surface` e
+  `--corner-window`, com `--field-outline: 1px` nos campos. `rounded-full` só para círculo. Sombra só no que flutua (menu, janela, lista); no resto, linha fina.
 - Texto fixo da interface vem de `useMessages()` (ou `message('grupo.texto')` no default de uma propriedade).
 
 O teste `packages/ui-vue/test/design-rules.test.js` confere tudo isso.

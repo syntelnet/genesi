@@ -44,8 +44,8 @@ describe('camadas', () => {
 })
 
 describe('forma', () => {
-  it('cantos retos: só círculo (rounded-full) ou nenhum', () => {
-    expect(offenders(styled, /\brounded(?!-full\b|-none\b)(-[\w[\]]+)?\b/, ILLUSTRATIONS)).toEqual([])
+  it('canto por papel (rounded-control, -surface, -window, em zero no Genesi), círculo (rounded-full) ou nenhum', () => {
+    expect(offenders(styled, /\brounded(?!-(?:full|none|control|surface|window)\b)(-[\w[\]]+)?\b/, ILLUSTRATIONS)).toEqual([])
   })
   it('sombra só no que flutua; no resto, a linha fina (shadow, shadow-sm)', () => {
     expect(offenders(styled, /\bshadow-(md|lg|xl|2xl|float|\[)/, FLOATING)).toEqual([])

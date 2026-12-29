@@ -10,6 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 execFileSync(process.execPath, [join(root, 'scripts/build.mjs')], { stdio: 'ignore' })
 const { light, dark, vars } = await import(join(root, 'dist/tokens.js'))
 const css = readFileSync(join(root, 'dist/tokens.css'), 'utf8')
+const theme = readFileSync(join(root, 'dist/theme.css'), 'utf8')
 
 test('o vidro tem tom, opacidade e desfoque, com o tom vindo do fundo do tema', () => {
   assert.equal(vars.light['--glass'], 'var(--background)')
@@ -84,6 +85,18 @@ test('material-frosted: opaco sem suporte, translúcido com desfoque e opaco com
 test('o vidro não usa canto, sombra nem gradiente', () => {
   const text = JSON.stringify(collected.utilities['.material-frosted'])
   assert.doesNotMatch(text, /radius|shadow|gradient/i)
+})
+
+test('os cantos são retos por padrão, com um token por papel para o tema de cada projeto', () => {
+  for (const name of ['--radius', '--corner-control', '--corner-surface', '--corner-window', '--field-outline']) {
+    assert.equal(vars.light[name], '0px', name)
+    // Fora do .dark: o valor que o projeto põe no :root vale também num trecho escuro
+    assert.ok(!(name in vars.dark), `${name} no .dark`)
+  }
+  for (const role of ['control', 'surface', 'window']) {
+    assert.match(theme, new RegExp(`--radius-${role}: var\\(--corner-${role}\\);`))
+    assert.equal(preset.theme.extend.borderRadius[role], `var(--corner-${role})`)
+  }
 })
 
 test('impressão: o tema escuro volta ao claro e o fundo da página fica branco, no CSS e no preset', () => {

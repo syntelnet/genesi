@@ -19,11 +19,11 @@ const props = defineProps({
     :is="navigation.link"
     v-if="href"
     :href="href"
-    :class="cn('block break-inside-avoid border border-border bg-card text-card-foreground transition-colors duration-100 hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring', props.class)"
+    :class="cn('block break-inside-avoid rounded-surface border border-border bg-card text-card-foreground transition-colors duration-100 hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring', props.class)"
   >
     <slot />
   </component>
-  <div v-else :class="cn('break-inside-avoid border border-border bg-card text-card-foreground', props.class)">
+  <div v-else :class="cn('break-inside-avoid rounded-surface border border-border bg-card text-card-foreground', props.class)">
     <slot />
   </div>
 </template>

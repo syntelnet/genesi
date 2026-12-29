@@ -173,7 +173,7 @@ export default {
         brand: { DEFAULT: token('brand'), symbol: token('brand-symbol') },
         chart: { 1: token('chart-1'), 2: token('chart-2'), 3: token('chart-3'), 4: token('chart-4'), 5: token('chart-5') },
       },
-      borderRadius: { DEFAULT: 'var(--radius)', sm: 'var(--radius)', md: 'var(--radius)', lg: 'var(--radius)', xl: 'var(--radius)' },
+      borderRadius: { DEFAULT: 'var(--radius)', sm: 'var(--radius)', md: 'var(--radius)', lg: 'var(--radius)', xl: 'var(--radius)', control: 'var(--corner-control)', surface: 'var(--corner-surface)', window: 'var(--corner-window)' },
       boxShadow: { sm: 'var(--shadow-line)', DEFAULT: 'var(--shadow-line)', md: 'var(--shadow-float)', lg: 'var(--shadow-float)', xl: 'var(--shadow-float)' },
       // Curva de movimento do Carbon: entrada rápida, chegada suave
       transitionTimingFunction: { DEFAULT: 'cubic-bezier(0.2, 0, 0.38, 0.9)' },
