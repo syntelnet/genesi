@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@syntelnet/brand": "workspace:*",
+    "@syntelnet/core": "workspace:*",
+    "@syntelnet/recipes": "workspace:*",
     "@syntelnet/tokens": "workspace:*",
     "@syntelnet/ui-react": "workspace:*",
     "react": "^19.3.1",

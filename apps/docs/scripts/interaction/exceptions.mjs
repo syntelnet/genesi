@@ -1,0 +1,26 @@
+// O que a conferência de uso encontra e está certo como está, caso a caso. Nunca uma regra inteira nem um componente inteiro.
+//   story, rule   a história e a regra, como o relatório escreve        side   'vue' ou 'react', quando só um dos lados tem
+//   browser       'webkit' ou 'firefox', quando só um navegador tem
+//   why           por que não é defeito                                 review quando olhar de novo
+// Uma exceção que não explica mais nada reprova: apague.
+export const EXCEPTIONS = [
+  {
+    story: 'modelos-animação-explicativa--navegador',
+    rule: 'não cabe em 320 px',
+    why: 'É o palco solto, de 960 × 540, para ver a moldura de perto. Um desenho em duas dimensões é a exceção prevista em 1.4.10; na tela de verdade, o MotionPlayer encolhe o palco.',
+    review: 'Se o palco passar a ser usado sem o MotionPlayer.',
+  },
+  {
+    story: 'modelos-páginas-de-site--institucional',
+    rule: 'erro no console',
+    browser: 'webkit',
+    why: 'É o aviso "ResizeObserver loop", e não uma falha: ao alargar a janela, o carrossel que passou a caber esconde as setas, a página encurta no mesmo quadro, e o navegador entrega a medida nova no quadro seguinte. Acontece uma vez e para.',
+    review: 'Se aparecer sem ninguém mudar a largura da janela, ou em outro navegador.',
+  },
+  {
+    story: 'padrões-lightbox--imagem-que-nao-carrega',
+    rule: 'erro no console',
+    why: 'É o próprio assunto da história: a imagem não existe, e o navegador registra o 404.',
+    review: 'Se a história deixar de pedir uma imagem que não existe.',
+  },
+]
