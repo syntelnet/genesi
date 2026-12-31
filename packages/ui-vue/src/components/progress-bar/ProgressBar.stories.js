@@ -1,4 +1,5 @@
-import { onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
+import { reducedMotion } from '@syntelnet/core/motion'
 import { ProgressBar } from '.'
 
 // Quando usar, quando não, teclado e textos: aparece antes dos exemplos
@@ -26,7 +27,12 @@ export const Animado = {
     components: { ProgressBar },
     setup: () => {
       const value = ref(0)
-      const timer = setInterval(() => (value.value = value.value >= 100 ? 0 : value.value + 5), 300)
+      let timer
+      onMounted(() => {
+        // Com menos movimento, e nas fotos, a barra fica parada
+        if (reducedMotion()) value.value = 60
+        else timer = setInterval(() => (value.value = value.value >= 100 ? 0 : value.value + 5), 300)
+      })
       onUnmounted(() => clearInterval(timer))
       return { value }
     },

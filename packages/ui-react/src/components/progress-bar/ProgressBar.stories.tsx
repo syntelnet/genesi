@@ -1,4 +1,5 @@
 import { useEffect, useState, type ComponentProps } from 'react'
+import { reducedMotion } from '@syntelnet/core/motion'
 import { ProgressBar } from '.'
 import { reactDocs } from '../../lib/story'
 
@@ -15,6 +16,8 @@ export const Animado = {
   render: () => {
     const [value, setValue] = useState(0)
     useEffect(() => {
+      // Com menos movimento, e nas fotos, a barra fica parada
+      if (reducedMotion()) return setValue(60)
       const timer = setInterval(() => setValue((old) => (old >= 100 ? 0 : old + 5)), 300)
       return () => clearInterval(timer)
     }, [])
