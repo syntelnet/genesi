@@ -12,6 +12,12 @@ Muda para todos:
 
 - **Série só de zeros ou de negativos é desenhada.** Antes aparecia "Nenhum registro no período". Para continuar com o aviso, passe `series`
   vazia, ou `null` em cada valor.
+
+  ```js
+  series: [{ name: 'Pedidos', data: [0, 0, 0] }]          // antes, o aviso; depois, o gráfico em zero
+  series: [{ name: 'Pedidos', data: [null, null, null] }] // depois, o aviso
+  ```
+
 - **`null`, `undefined` e valor que falta aparecem como "Sem dado"** na tabela, e não como zero. A mensagem é `chart.missing`.
 - **Com mais de cinco séries, um aviso diz quais ficaram só na tabela** (`chart.omitted`).
 - **Impresso, o gráfico é redesenhado** em cores claras, na largura da folha, sem os botões, numa folha só, com traço ou trama em cada série.

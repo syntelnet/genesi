@@ -1,7 +1,7 @@
 # Como contribuir com o Genesi
 
-O Genesi é o design system da Syntel. Esta página diz onde cada coisa mora, como se chama e o que precisa estar
-pronto antes de um pull request. A versão com exemplos está no Storybook, em Introdução › Arquitetura.
+O Genesi é uma base em React e Vue para construir design systems. Esta página diz onde cada coisa mora, como se chama e o que precisa estar
+pronto antes de um pull request. A versão com exemplos está no Storybook, em Contribuir › Arquitetura.
 
 ## Pedir ou propor
 
@@ -42,19 +42,20 @@ Proposta, junto com a escala da visão, até a mantenedora confirmar.
 
 ## Onde cada coisa mora
 
-| Camada | Pasta | Grupo no Storybook |
+| Camada | Pasta | Parte do menu |
 |---|---|---|
-| Marca | `packages/brand` | Marca › Origem, Logotipo e Paleta |
+| Marca de quem mantém o Genesi | `packages/brand` e `apps/docs/src/brand` | Só no de compatibilidade: Marca |
 | Tokens (paleta e papéis) | `packages/tokens/src` | Fundamentos |
 | Receitas (a forma de cada variação) | `packages/recipes/src` | — |
-| Componentes (uma peça, uma função) | `packages/ui-vue/src/components/<nome>` | Componentes |
-| Padrões (componentes juntos, para uma tarefa) | `packages/ui-vue/src/blocks/<nome>` | Padrões |
-| Extras (para um tipo de projeto) | onde a peça mora, com o título `Extras/...` | Extras |
-| Animação explicativa | `packages/ui-vue/src/explainer` | Extras |
+| Componentes (uma peça, uma função) | `packages/ui-vue/src/components/<nome>` | Componentes, no grupo da função dela |
+| Padrões (componentes juntos, para uma tarefa) | `packages/ui-vue/src/blocks/<nome>` | Componentes ou Padrões e exemplos, no grupo da função |
+| Animação explicativa | `packages/ui-vue/src/explainer` | Outros formatos |
 | O que muda sem a marca (raiz, casca, sugestões de cor) | `packages/ui-*/src/neutral` | — |
-| Rota de transição: as mesmas peças, com a marca de hoje | `packages/ui-*/src/legacy` | Padrões e Componentes |
-| Telas e páginas montadas | `apps/docs/src/demos` | Modelos |
-| Experimentos do framework | `apps/docs/src/playground` (Vue e o que é comum) e `apps/docs-react/src/playground` | Framework Playground |
+| Rota de transição: as mesmas peças, com a marca de hoje | `packages/ui-*/src/legacy` | Só no de compatibilidade: Compatibilidade |
+| Telas e páginas montadas | `apps/docs/src/demos` | Padrões e exemplos |
+| Páginas de texto, para as duas tecnologias | `apps/docs/src/docs` | Conforme o `title` |
+| Menu, endereços que mudaram e tecnologias | `apps/docs/.storybook/navigation.js` | — |
+| Experimentos do framework | `apps/docs/src/playground` (Vue e o que é comum) e `apps/docs-react/src/playground` | Playground |
 
 Cada camada usa só as de baixo: componente não importa padrão, e padrão não importa a animação explicativa.
 Cada pasta de componente ou padrão tem o `.vue`, o `index.js` que o exporta, as histórias (`.stories.js`) e, quando
@@ -69,7 +70,7 @@ lugar vazio não deixa rastro.
 | O quê | Idioma |
 |---|---|
 | Pacote, pasta, arquivo, componente, propriedade, evento, slot, token, classe, função | Inglês |
-| Nomes próprios da marca (`Brain-Red`, `Genesi`) | Como são |
+| Nomes próprios (`Genesi`, `Brain-Red`) | Como são |
 | Documentação, nome das histórias, comentários, mensagens de commit | Português |
 | Textos da interface | Português, em `lib/messages.js`, traduzíveis pelo plugin |
 
@@ -78,7 +79,7 @@ Os exemplos não usam o vocabulário de um cliente: empresa, pessoa, pedido, pro
 
 ## Nomes de propriedade
 
-Componente novo segue o glossário da página Arquitetura: `loading`, `description`, `error` e `invalid`,
+Componente novo segue o glossário de Referência › API em comum: `loading`, `description`, `error` e `invalid`,
 `headingLevel`, `variant`, `tone`, `status`, `size` (`sm`, `md`, `lg`), `iconOnly`, `bordered`, `divider`, `flush`,
 `compact`, `emptyText` e `#empty`, `v-model:<nome>`. Eventos em camelCase no `defineEmits`.
 
@@ -102,7 +103,8 @@ diante, o componente não pode mais escrever cor, espaço nem tamanho.
 
 ## Trocar um nome
 
-Nome trocado continua aceito por uma versão, com aviso no console, e sai na seguinte:
+Nome trocado continua aceito, com aviso no console, por no mínimo uma versão. O aviso não diz quando ele sai: a versão de saída só é
+anunciada quando os [critérios do roteiro](ROADMAP.md#critérios-para-retirar-contratos-antigos) estiverem cumpridos.
 
 ```js
 import { renamed } from '../../lib/deprecate.js'
@@ -115,14 +117,17 @@ const props = defineProps({
 const busy = renamed(props, 'processing', 'loading', 'ConfirmDialog')
 ```
 
-O nome antigo entra no `test/deprecated-names.test.js`, que confere que ele dá o mesmo resultado do novo.
+O nome antigo entra no `test/deprecated-names.test.js`, que confere que ele dá o mesmo resultado do novo, e em
+[architecture/deprecations.json](architecture/deprecations.json), com o substituto, a versão em que foi trocado e o que falta para sair. Um teste
+(`node --test architecture/*.test.mjs`) reprova nome antigo sem registro e saída anunciada antes da hora.
 
 ## Documentar
 
 Cada componente tem uma história por estado (vazio, preenchido, erro, carregando, desabilitado), nos dois temas.
 O `export default` da história leva:
 
-- `title` no grupo certo (`Componentes/Button`, `Padrões/FormField`, `Extras/MotionPlayer`);
+- `title` no grupo da função, dentro das partes de `ORDER` (`Componentes/Ações/Button`, `Padrões e exemplos/Site/SiteHeader`), o mesmo em Vue e em React;
+- `id`, com o endereço (`componentes-button`). Não muda quando a peça troca de grupo: links de fora, pares e fotos dependem dele;
 - `tags` com a situação: `stable`, `preview` ou `deprecated`;
 - `parameters.docs.description.component`, cuja primeira frase vira o resumo no catálogo;
 - `parameters.docs.guide`, com o que a página mostra antes dos exemplos: `use` (quando usar), `avoid` (quando não
@@ -132,16 +137,33 @@ A peça que lê receitas leva também, no mesmo guia, `recipe` (o nome dela em `
 escolha do desenho e a propriedade que a escreve) e `limits` (o que não se personaliza). E um exemplo em [`examples`](examples/README.md), nos dois
 frameworks, com o nome da peça.
 
+As histórias mostram a peça sem marca: importam de `../neutral/shell` e `../neutral/color-picker`, e não da entrada publicada, que soma a marca. O que só existe na
+publicada tem história em `src/legacy`.
+
+### Os dois Storybooks
+
+As mesmas histórias saem em duas aparências:
+
+| | Site público | Compatibilidade |
+|---|---|---|
+| Comando | `build-storybook` | `build-storybook:compat` |
+| Exemplos | Identidade neutra (`distribution/identity.json`), fonte do sistema | O tema publicado, com as fontes dele |
+| Marca e rota de transição | Não entram, nem como arquivo | Entram |
+| Para quê | Conhecer e usar o Genesi | Conferir que nada mudou para quem já instalou. Nunca se publica |
+
+A moldura das páginas tem as próprias cores (`doc-*` no Tailwind, `--doc-*` no CSS) e não lê as dos exemplos. Num exemplo, use os papéis de sempre; numa página de
+texto, as peças de `apps/docs/src/docs/kit.jsx`.
+
 Nada disso se copia para outra lista. `apps/docs/scripts/catalog.mjs` monta, a partir das histórias, dos `exports` e dos tipos, o índice que agentes e
 scripts leem (`llms.txt` e `catalog.json`, na raiz do Storybook). Com `--check`, ele reprova nome que não existe, propriedade inventada ou descontinuada,
-link quebrado e biblioteca opcional fora da tabela. Também reprova valor que a propriedade não aceita e seção que fica vazia na versão em texto.
+link quebrado e biblioteca opcional fora da tabela. O que é da marca é conferido também, mas sai à parte, em `legacy`; o que ainda não está no npm, em `experimental`. Também reprova valor que a propriedade não aceita e seção que fica vazia na versão em texto.
 
 Mudança grande na documentação se confere com quem nunca a leu: o [teste de adoção](experiments/adoption/README.md) tem a tarefa e a rubrica.
 
 ## Framework Playground
 
 Onde se experimentam as capacidades novas do framework, com identidades fictícias. Usa só entradas públicas: o que ainda não
-existe não é simulado. A exceção é a página Casca, que lê `src/neutral` até a distribuição neutra ter nome. Quem entrega algo visível leva junto:
+existe não é simulado. As exceções são a Casca e a entrada geral das peças, que leem `src/neutral` até a distribuição neutra ter nome. Quem entrega algo visível leva junto:
 
 - a peça ou a opção em `Specimen` (e em `PieceSet`, do exemplo, se ela lê receitas), nos dois frameworks;
 - a seção do papel novo em `SECTIONS` (`lab.js`): o teste acusa o que faltar;
@@ -153,19 +175,23 @@ existe não é simulado. A exceção é a página Casca, que lê `src/neutral` a
 corepack pnpm test                                   # testes de todos os pacotes
 corepack pnpm --filter @syntelnet/docs test:browser  # se mexeu nas conferências: cada uma contra um defeito de propósito
 corepack pnpm build && corepack pnpm build-storybook
+corepack pnpm --filter @syntelnet/docs site          # o site sem marca, e a moldura separada dos exemplos (React: --dir storybook-static/react)
+corepack pnpm --filter @syntelnet/docs navigation    # escolher a tecnologia, buscar, trocar, voltar e abrir endereços antigos
 corepack pnpm --filter @syntelnet/docs a11y          # acessibilidade de todas as histórias, nos dois temas
 corepack pnpm --filter @syntelnet/docs interaction   # cada história só com o teclado e em 320 px (React: --side react --dir storybook-static/react)
 corepack pnpm --filter @syntelnet/docs server --side vue   # cada história no servidor, sem DOM, e hidratada (e --side react)
 corepack pnpm --filter @syntelnet/docs visual parity # o React igual ao Vue, pixel a pixel
 corepack pnpm --filter @syntelnet/docs playground    # o Framework Playground (React: --dir storybook-static/react)
 corepack pnpm --filter @syntelnet/docs catalog --check   # a documentação contra a API (depois do build)
+corepack pnpm build-storybook:compat && corepack pnpm --filter @syntelnet/docs compat   # o que os pacotes publicados têm e o site não mostra (React: --dir compat-static/react)
 node examples/check.mjs --out ~/exemplos              # os exemplos e os tutoriais, num projeto instalado
 node quality/size.mjs --out ~/peso                    # quanto pesa cada peça no projeto de quem instala
 node distribution/check.mjs --out ~/ensaio            # se mexeu em entradas, casca ou dependências: as duas instalações
+node distribution/candidate.mjs --out ~/candidato     # se mexeu no que vai nos pacotes: o candidato, e a prova dele em distribution/RELEASE.md
 corepack pnpm changeset                              # se alguém de fora vai notar a mudança
 ```
 
-O workflow Conferência roda o mesmo em cada pull request, mais a comparação visual com a main. Se alguma história
+O workflow Conferência roda o mesmo em cada pull request, mais a comparação visual com a main, feita com o tema publicado. Se alguma história
 mudou, a conferência reprova: confira as imagens no artefato `diferencas-visuais` e, se a mudança é a pedida, ponha
 o rótulo `mudança visual` no pull request, que a conferência roda de novo e passa. O
 rótulo não vale para a diferença entre o React e o Vue. O que cada conferência protege, como registrar uma exceção e o que só roda à

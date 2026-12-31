@@ -31,3 +31,9 @@ Novo em `@syntelnet/core`: `formatDate` e `formatTime` aceitam o idioma como seg
 
 **Confira se você usa `MessageThread`:** as datas seguem o idioma dos textos (`messages`, no `GenesiProvider` do React, no plugin do Vue ou em `configureMessages`), como já fazia o `DatePicker`, e não o de
 `configureDates`. Quem só chamou `configureDates({ locale })` passa a ver as datas no idioma dos textos. O fuso continua em `configureDates`.
+
+```js
+configureDates({ locale: 'en-US', timeZone })                                   // antes
+genesi({ messages: { locale: 'en-US' }, timeZone })                             // depois, no Vue
+<GenesiProvider messages={{ locale: 'en-US' }} timeZone={timeZone}>…            // depois, no React
+```

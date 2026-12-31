@@ -11,8 +11,8 @@ import { DAYS, isLegacyHours, normalizeHours, toLegacyHours } from '../../lib/bu
  * O valor segue o que o servidor grava: [{ day: 'monday', open: true, opens: 'HH:MM', closes: 'HH:MM' }],
  * um item por intervalo; dia fechado não entra na lista.
  * errors: os erros do form (form.errors); as chaves "hours.N.opens" aparecem no intervalo certo (errorKey muda "hours").
- * O formato antigo, em português ({ dia, aberto, abertura, fechamento }, erros em "horarios.N.abertura"), vale até a
- * próxima versão: a lista volta no formato em que chegou.
+ * O formato antigo, em português ({ dia, aberto, abertura, fechamento }, erros em "horarios.N.abertura"), ainda é
+ * aceito: a lista volta no formato em que chegou.
  */
 const model = defineModel({ type: Array, default: () => [] })
 const props = defineProps({

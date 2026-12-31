@@ -1,6 +1,6 @@
 // Horário de funcionamento, no formato que o servidor grava:
 // [{ day: 'monday', open: true, opens: '08:00', closes: '12:00' }], um item por intervalo; dia fechado não entra.
-// O formato antigo, em português ({ dia: 'segunda', aberto, abertura, fechamento }), vale até a próxima versão:
+// O formato antigo, em português ({ dia: 'segunda', aberto, abertura, fechamento }), ainda é aceito:
 // é lido do mesmo jeito, e o BusinessHoursField devolve a lista no formato em que a recebeu.
 
 export const DAYS = [
