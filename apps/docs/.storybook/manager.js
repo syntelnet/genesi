@@ -32,4 +32,6 @@ addons.setConfig({
     },
   },
   panelPosition: 'bottom',
+  // O Framework Playground tem o próprio editor e usa a tela inteira
+  layoutCustomisations: { showPanel: ({ storyId }, usual) => (storyId?.startsWith('framework-playground') ? false : usual) },
 })

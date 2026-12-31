@@ -148,7 +148,7 @@ const year = 2026
         <ul class="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           <li v-for="item in page.services" :key="item.title" class="flex">
             <!-- O card inteiro é o link; o destaque usa a linha e a etiqueta da marca, sem fundo próprio -->
-            <Card :href="item.href" class="group flex w-full flex-col border-0 p-6" :class="item.featured && 'relative shadow-[inset_0_0_0_2px_rgb(var(--link))]'">
+            <Card :href="item.href" class="group flex w-full flex-col border-0 p-6" :class="item.featured && 'relative shadow-[inset_0_0_0_2px_rgb(var(--link))] focus-visible:-outline-offset-4'">
               <div class="flex items-center gap-3">
                 <span class="flex size-10 items-center justify-center bg-layer text-link"><component :is="item.icon" class="size-5" aria-hidden="true" /></span>
                 <Tag v-if="item.featured" tone="brand">Destaque</Tag>

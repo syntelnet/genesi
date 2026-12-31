@@ -23,6 +23,8 @@ tela não precisa fazer nada para o caso comum:
 - **Endereço dos links.** Link externo do `TextLink` e do `Prose` mostra o endereço entre parênteses, para quem lê no
   papel.
 - **Sem efeito de tela.** Vidro fosco vira cor sólida e animações param.
+- **Gráfico inteiro.** O `ChartPanel` se redesenha para o papel: cores claras, largura da folha, uma folha só e traço ou trama em cada série.
+- **Estado à vista.** Caixa marcada, opção escolhida e chave ligada mantêm a cor de fundo, que o navegador tiraria.
 
 <Canvas of={S.Relatorio} sourceState="none" />
 
@@ -57,6 +59,14 @@ no papel, ou esconder algo só nele, use as classes `print:` do Tailwind.
   ]}
 />
 </Unstyled>
+
+A margem da folha e o número da página são do projeto, numa regra `@page`: ela vale para o documento inteiro, e não para um trecho. No Chromium, uma página
+nomeada (`@page slide` e `page: slide` no bloco) dá outro papel só a ele, como nos slides do Framework Playground. Firefox e Safari não foram
+testados.
+
+- **Título solto no pé da folha:** dentro de uma grade, o Chromium ignora o pedido de não separar. Use `print:block` na seção.
+- **Gráfico com muitas barras:** até umas 40 cabem numa folha. Acima disso, imprima a tabela.
+- **Animação:** esconda o player com `print:hidden` e mostre no papel os quadros parados, com o mesmo texto.
 
 ## Conferir
 

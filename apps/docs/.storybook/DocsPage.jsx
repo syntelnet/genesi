@@ -1,8 +1,11 @@
 // Página de cada componente (autodocs), em português e com a camada acima do nome
 import React, { useEffect, useState } from 'react'
-import { Controls, Description, DocsContainer, Heading, Markdown, Primary, Stories, Subtitle, Title, useOf } from '@storybook/addon-docs/blocks'
+import { Controls, Description, DocsContainer, Heading, Markdown, Primary, Source, Stories, Subtitle, Title, useOf } from '@storybook/addon-docs/blocks'
 import { addons } from 'storybook/preview-api'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
+import { ANATOMY } from '@syntelnet/recipes/experimental-check'
+import { exampleOf } from '../src/docs/examples.js'
+import { stateList, writeProps } from '../src/docs/guide.js'
 import { syntel, syntelDark } from './theme.js'
 
 // Moldura das páginas: segue o tema escolhido na barra (claro ou escuro), também na tabela de propriedades
@@ -28,7 +31,15 @@ export const STATUS = {
   deprecated: { label: 'Descontinuado', hint: 'Vai sair; a descrição diz o que usar no lugar.' },
 }
 
-// Guia antes dos exemplos (parameters.docs.guide): quando usar, quando não, teclado e textos
+const Table = ({ head, rows }) => (
+  <table>
+    <thead><tr>{head.map((title) => <th key={title}>{title}</th>)}</tr></thead>
+    <tbody>{rows.map((row, at) => <tr key={at}>{row.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
+  </table>
+)
+
+// Guia antes dos exemplos (parameters.docs.guide): quando usar, quando não, teclado e textos. Nas peças que leem receitas, também as
+// partes, como cada escolha do desenho se escreve e o que não se personaliza
 const Guide = ({ guide }) => (
   <>
     {guide.use && (
@@ -41,6 +52,24 @@ const Guide = ({ guide }) => (
       <>
         <Heading>Quando não usar</Heading>
         <Markdown>{guide.avoid}</Markdown>
+      </>
+    )}
+    {guide.anatomy && (
+      <>
+        <Heading>Partes</Heading>
+        <Table head={['Parte', 'O que é', 'Estados que pode tratar']} rows={Object.entries(guide.anatomy).map(([part, text]) => [<code style={{ whiteSpace: 'nowrap' }}>{part}</code>, <Markdown>{text}</Markdown>, stateList(ANATOMY[guide.recipe][part]?.states)])} />
+      </>
+    )}
+    {guide.choices && (
+      <>
+        <Heading>Do desenho à propriedade</Heading>
+        <Table head={['No desenho', 'Vue', 'React']} rows={guide.choices.map(([label, props, owner]) => [label, ...['vue', 'react'].map((side) => <code>{owner && `${owner} `}{writeProps(props, side)}</code>)])} />
+      </>
+    )}
+    {guide.limits && (
+      <>
+        <Heading>Limites</Heading>
+        <Markdown>{guide.limits}</Markdown>
       </>
     )}
     {guide.keyboard?.length > 0 && (
@@ -94,6 +123,7 @@ export const DocsPage = () => {
   const layer = preparedMeta.title.split('/')[0]
   const status = Object.keys(STATUS).find((tag) => preparedMeta.tags?.includes(tag))
   const guide = preparedMeta.parameters?.docs?.guide
+  const example = exampleOf(preparedMeta.title.split('/')[1])?.[preparedMeta.parameters?.framework === 'React' ? 'React' : 'Vue']
   return (
     <>
       <div className="sb-unstyled mb-1 flex items-center gap-2 text-sm font-medium">
@@ -112,6 +142,13 @@ export const DocsPage = () => {
       <Description />
       {guide && <Guide guide={guide} />}
       <Primary />
+      {example && (
+        <>
+          <Heading>Exemplo completo</Heading>
+          <p>Para copiar. É compilado e usado pelo teclado num projeto instalado, a cada mudança.</p>
+          <Source code={example.code} language={example.language} />
+        </>
+      )}
       {preparedMeta.component && (
         <>
           <Heading>Propriedades</Heading>

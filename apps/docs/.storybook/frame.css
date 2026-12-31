@@ -4,9 +4,16 @@
  */
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/archivo/wdth.css';
+/* A forma das identidades do Framework Playground, na camada components daqui */
+@import '../../../experiments/identity/shared/norte.css';
+@import '../../../experiments/identity/shared/sul.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body { font-family: 'Inter Variable', Inter, system-ui, sans-serif; }
+
+/* Sobras do Storybook no fim da página: no papel, viravam uma folha em branco depois dos slides. O svg guarda os filtros de cor da
+   barra, que seguem valendo com ele escondido */
+@media print { #storybook-highlights-root, #storybook-a11y-vision-filters { display: none !important; } }

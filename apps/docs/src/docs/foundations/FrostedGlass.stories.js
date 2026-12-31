@@ -37,7 +37,7 @@ export const Cabecalho = {
   render: () => ({
     components: { SiteHeader, Button },
     setup: () => ({ items, material: ref('frosted'), symbol, symbolWhite }),
-    template: `<div class="h-[460px] overflow-y-auto" tabindex="0" aria-label="Exemplo com rolagem">
+    template: `<div class="h-[460px] overflow-y-auto focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring" tabindex="0" aria-label="Exemplo com rolagem">
       <SiteHeader :items="items" :material="material" bordered>${brand}
         <template #actions><Button size="sm" variant="outline" @click="material = material === 'frosted' ? 'solid' : 'frosted'">{{ material === 'frosted' ? 'Ver sólido' : 'Ver vidro' }}</Button></template>
       </SiteHeader>${scroller}
@@ -90,7 +90,7 @@ export const BarraDeFiltros = {
       options: [{ value: 'all', label: 'Todos' }, { value: 'm', label: 'Modelos' }, { value: 'g', label: 'Guias' }, { value: 'f', label: 'Ferramentas' }],
       covers: ['painel', 'agenda', 'mapa', 'relatorio', 'apresentacao', 'calculadora'],
     }),
-    template: `<div class="h-[420px] overflow-y-auto bg-background" tabindex="0" aria-label="Catálogo de exemplo">
+    template: `<div class="h-[420px] overflow-y-auto bg-background focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring" tabindex="0" aria-label="Catálogo de exemplo">
       <Surface material="frosted" class="sticky top-0 z-10 border-b border-border px-4 py-3"><ContentSwitcher v-model="filter" label="Tipo" :options="options" size="sm" /></Surface>
       <ul class="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3"><li v-for="cover in covers" :key="cover"><img :src="'./exemplos/capas/' + cover + '.svg'" alt="" class="aspect-video w-full object-cover" /><Tag class="mt-2">Exemplo</Tag></li></ul>
     </div>`,

@@ -13,15 +13,15 @@ export const Tons = {
           <div class="on-layer mt-4 bg-layer p-6">
             <p class="text-sm">Faixa, barra de busca, cabeçalho de tabela · <code>bg-layer</code></p>
             <div class="mt-4 bg-layer-accent p-6"><p class="text-sm">Destaque dentro da faixa · <code>bg-layer-accent</code></p></div>
-            <input aria-label="Campo sobre a faixa" class="mt-4 h-10 w-full max-w-64 border-0 border-b border-border-strong bg-field px-3 text-sm placeholder:text-placeholder" placeholder="Campo com on-layer" />
+            <input aria-label="Campo sobre a faixa" class="mt-4 h-10 w-full max-w-64 border-0 border-b border-border-strong bg-field px-3 text-sm placeholder:text-placeholder focus:border-border-strong focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-ring focus:ring-0" placeholder="Campo com on-layer" />
           </div>
         </div>
         <div class="on-page border border-border bg-page p-6">
           <p class="text-sm">Fundo cinza da página · <code>bg-page</code></p>
-          <input aria-label="Campo sobre o fundo" class="mt-4 h-10 w-full max-w-64 border-0 border-b border-border-strong bg-field px-3 text-sm placeholder:text-placeholder" placeholder="Campo com on-page" />
+          <input aria-label="Campo sobre o fundo" class="mt-4 h-10 w-full max-w-64 border-0 border-b border-border-strong bg-field px-3 text-sm placeholder:text-placeholder focus:border-border-strong focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-ring focus:ring-0" placeholder="Campo com on-page" />
           <div class="on-card mt-4 border border-border bg-card p-6">
             <p class="text-sm">Painel · <code>bg-card</code></p>
-            <input aria-label="Campo dentro do painel" class="mt-4 h-10 w-full max-w-64 border-0 border-b border-border-strong bg-field px-3 text-sm placeholder:text-placeholder" placeholder="Campo com on-card" />
+            <input aria-label="Campo dentro do painel" class="mt-4 h-10 w-full max-w-64 border-0 border-b border-border-strong bg-field px-3 text-sm placeholder:text-placeholder focus:border-border-strong focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-ring focus:ring-0" placeholder="Campo com on-card" />
           </div>
         </div>
         <div class="w-64 border border-border bg-popover p-4 text-sm shadow-md">Flutua sobre a tela: <code>shadow-md</code></div>

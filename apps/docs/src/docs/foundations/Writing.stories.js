@@ -46,7 +46,9 @@ const punctuation = [
 // **assim** vira <strong>; o resto é texto
 const rich = (text) => text.split(/(\*\*[^*]+\*\*)/).map((part) => part.startsWith('**') ? { strong: part.slice(2, -2) } : { text: part })
 
+// parameters.text: a mesma lista, para a versão em texto da página
 const ruleList = (items) => ({
+  parameters: { text: items },
   render: () => ({
     setup: () => ({ items: items.map(([name, rule]) => ({ name, parts: rich(rule) })) }),
     template: `

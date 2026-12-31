@@ -3,6 +3,8 @@ import React, { useEffect, useId, useRef, useState } from 'react'
 import { createApp, h } from 'vue'
 import { colors, neutrals } from '@syntelnet/brand'
 import { BrainRed, SyntelCredit } from '@syntelnet/ui-vue'
+import { Source } from '@storybook/addon-docs/blocks'
+import { exampleOf } from './examples.js'
 
 /* Acervo: lido das próprias histórias, para os números e o catálogo nunca ficarem desatualizados */
 
@@ -117,6 +119,17 @@ export const Frameworks = ({ children }) => {
         {panels[names.indexOf(current)]?.props.children}
       </div>
     </div>
+  )
+}
+
+// O arquivo de um exemplo público (examples/), nas mesmas abas: <Example name="Button" /> ou <Example name="project/main" />
+export const Example = ({ name }) => {
+  const example = exampleOf(name)
+  if (!example) throw new Error(`Não há exemplo ${name} em examples/`)
+  return (
+    <Frameworks>
+      {Object.entries(example).map(([side, { code, language }]) => <Framework key={side} name={side}><Source code={code} language={language} /></Framework>)}
+    </Frameworks>
   )
 }
 
