@@ -1,4 +1,4 @@
-// Nomes antigos: valem por uma versão depois da troca, com o mesmo resultado do nome novo e um aviso no console.
+// Nomes antigos: dão o mesmo resultado do nome novo, com um aviso no console, até a versão de saída ser anunciada.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -24,6 +24,7 @@ import { FormDialog } from '../src/blocks/form-dialog'
 import { MessageComposer } from '../src/blocks/message-composer'
 import { SwitchField } from '../src/blocks/switch-field'
 import { DialogFooter, DialogHeader } from '../src/components/dialog'
+import { warnDeprecated } from '../src/lib/deprecate.js'
 
 const html = (component, props, slots) => {
   const wrapper = mount(component, { props, slots, attachTo: document.body })
@@ -68,6 +69,13 @@ describe('nomes antigos', () => {
     expect(warn).not.toHaveBeenCalled()
     expect(html(component, old, slots)).toBe(before)
     expect(warn.mock.calls.flat().join(' ')).toMatch(/\[Genesi\].*descontinuado/)
+  })
+
+  it('o aviso diz o que usar e não promete quando sai: a janela está em architecture/deprecations.json', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    warnDeprecated('Peça', 'antigo', 'novo')
+    expect(warn.mock.calls.flat().join(' ')).toMatch(/Use "novo"/)
+    expect(warn.mock.calls.flat().join(' ')).not.toMatch(/próxima versão/)
   })
 
   it('ConfirmDialog processing ainda deixa o botão esperando', async () => {

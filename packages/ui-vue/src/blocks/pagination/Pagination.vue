@@ -20,7 +20,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:page', 'go'])
 const current = renamed(props, 'current', 'page', 'Pagination')
-// go sai junto com update:page até a próxima versão
+// go, o nome antigo, é avisado junto com update:page
 const go = (page) => {
   emit('update:page', page)
   emit('go', page)

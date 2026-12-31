@@ -34,7 +34,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
       - run: pnpm test
-      - run: node --test quality/*.test.mjs
+      - run: node --test quality/*.test.mjs architecture/*.test.mjs
       - run: pnpm --filter @syntelnet/docs test:browser
       - run: pnpm build
       # A documentação contra a API: nomes, propriedades, links e bibliotecas opcionais. Lê os tipos do build

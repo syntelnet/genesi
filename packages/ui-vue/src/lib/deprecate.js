@@ -1,5 +1,5 @@
-// Nomes antigos de propriedade, aceitos por uma versão depois da troca. Avisam uma vez no console, só no
-// desenvolvimento, e dizem o nome novo. A regra: avisar numa versão e remover na seguinte.
+// Nomes antigos de propriedade, ainda aceitos. Avisam uma vez no console, só no desenvolvimento, e dizem o nome novo.
+// O aviso não promete quando saem: a versão de saída só é anunciada com um substituto publicado e a volta ensaiada.
 import { computed } from 'vue'
 
 const warned = new Set()
@@ -9,7 +9,7 @@ export function warnDeprecated(component, old, replacement) {
   const key = `${component}.${old}`
   if (!dev || warned.has(key)) return
   warned.add(key)
-  console.warn(`[Genesi] ${component}: "${old}" foi descontinuado e sai na próxima versão. Use "${replacement}".`)
+  console.warn(`[Genesi] ${component}: "${old}" foi descontinuado. Use "${replacement}". O nome antigo vale até a versão que o CHANGELOG anunciar.`)
 }
 
 /**
