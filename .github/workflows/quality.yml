@@ -1,0 +1,88 @@
+# O que é caro demais para cada pull request: o uso com o teclado no tema escuro, no Firefox e no WebKit, as duas
+# distribuições instaladas de fora e as identidades fictícias nos quatro consumidores. Roda toda segunda-feira, na
+# main, e à mão, em qualquer branch (Actions → Qualidade → Run workflow): antes de publicar e ao mexer em foco,
+# janelas, identidade, entradas ou impressão. O que cada parte protege está em quality/README.md.
+name: Qualidade
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm build-storybook
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storybook
+          path: apps/docs/storybook-static
+          retention-days: 3
+
+  usage:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [vue, react]
+        mode:
+          - { browser: chromium, theme: dark }
+          - { browser: firefox, theme: light }
+          - { browser: webkit, theme: light }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps ${{ matrix.mode.browser }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook
+          path: apps/docs/storybook-static
+      - run: pnpm --filter @syntelnet/docs interaction --side ${{ matrix.side }} --dir ${{ matrix.side == 'react' && 'storybook-static/react' || 'storybook-static' }} --browser ${{ matrix.mode.browser }} --theme ${{ matrix.mode.theme }} --report uso.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uso-${{ matrix.side }}-${{ matrix.mode.browser }}-${{ matrix.mode.theme }}
+          path: apps/docs/uso.json
+          if-no-files-found: ignore
+
+  consumers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      - run: pnpm build
+      # Cada passo roda mesmo que o anterior reprove: são perguntas diferentes
+      - run: node distribution/check.mjs --out "$RUNNER_TEMP/distribuicao"
+      - if: always()
+        run: node experiments/identity/install.mjs --out "$RUNNER_TEMP/ensaio"
+      - if: always()
+        run: node experiments/identity/check.mjs --out "$RUNNER_TEMP/ensaio"
+      - if: always()
+        run: node experiments/planning/check.mjs --out "$RUNNER_TEMP/ensaio"
+      - if: always()
+        run: node experiments/formats/check.mjs --out "$RUNNER_TEMP/ensaio"

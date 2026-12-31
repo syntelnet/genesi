@@ -1,5 +1,6 @@
-// Acessibilidade de todas as histórias, nos dois temas, com o axe-core (as regras WCAG 2.1 A e AA).
-// Reprova com violação grave ou crítica; as moderadas e leves só aparecem no relatório.
+// Acessibilidade de todas as histórias, nos dois temas, com o axe-core (as regras automáticas da WCAG 2.2 A e AA).
+// Reprova com violação grave ou crítica; as moderadas e leves só aparecem no relatório. Também reprova se não houver o que conferir.
+// O axe acha uma parte dos problemas: passar aqui não é conformidade. O que falta está em quality/README.md.
 //   pnpm --filter @syntelnet/docs build-storybook && pnpm --filter @syntelnet/docs a11y
 //   --dir storybook-static   --only button (só as histórias com esse trecho no id)   --report a11y.json
 import { createRequire } from 'node:module'
@@ -22,7 +23,7 @@ await pool(list.flatMap((story) => ['light', 'dark'].map((theme) => ({ story, th
     const { violations } = await retry(async () => {
       await open(page, server.url, story.id, theme)
       await page.addScriptTag({ path: axe })
-      return page.evaluate(() => window.axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }))
+      return page.evaluate(() => window.axe.run(document.body, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }))
     })
     for (const violation of violations) {
       results.push({ id: story.id, title: `${story.title} › ${story.name}`, theme, rule: violation.id, impact: violation.impact, help: violation.help, nodes: violation.nodes.map((node) => node.target.join(' ')) })
@@ -41,4 +42,5 @@ const blocking = results.filter((result) => BLOCKING.includes(result.impact))
 if (option('report')) await writeFile(option('report'), JSON.stringify(results, null, 2))
 for (const result of blocking) console.log(`✗ ${result.title} (${result.theme}): ${result.rule}, ${result.help}\n    ${result.nodes.slice(0, 3).join('\n    ')}`)
 console.log(`\n${list.length} histórias × 2 temas: ${blocking.length} violações graves, ${results.length - blocking.length} menores.`)
-process.exit(blocking.length ? 1 : 0)
+if (!list.length) console.log('Nenhuma história para conferir.')
+process.exit(blocking.length || !list.length ? 1 : 0)

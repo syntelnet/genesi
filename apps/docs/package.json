@@ -4,13 +4,20 @@
   "description": "Documentação do design system da Syntel (Storybook)",
   "type": "module",
   "scripts": {
-    "storybook": "storybook dev --port 6006 --no-open",
-    "build-storybook": "storybook build --output-dir storybook-static",
+    "catalog": "node scripts/catalog.mjs",
+    "storybook": "node scripts/catalog.mjs && storybook dev --port 6006 --no-open",
+    "build-storybook": "node scripts/catalog.mjs && storybook build --output-dir storybook-static",
+    "test": "node --test src/playground/*.test.mjs scripts/*/*.test.mjs",
     "a11y": "node scripts/a11y.mjs",
+    "interaction": "node scripts/interaction.mjs",
+    "server": "node scripts/server.mjs",
+    "playground": "node scripts/playground.mjs",
     "visual": "node scripts/visual.mjs"
   },
   "dependencies": {
     "@syntelnet/brand": "workspace:*",
+    "@syntelnet/core": "workspace:*",
+    "@syntelnet/recipes": "workspace:*",
     "@syntelnet/tokens": "workspace:*",
     "@syntelnet/ui-vue": "workspace:*",
     "@vueuse/core": "^13.9.0",

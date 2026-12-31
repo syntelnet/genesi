@@ -1,0 +1,461 @@
+{
+  "vue": {
+    "vazio": {
+      "js": {
+        "bytes": 64795,
+        "gzip": 25631
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 36256,
+        "gzip": 6767
+      },
+      "packages": [
+        "@vue/reactivity",
+        "@vue/runtime-core",
+        "@vue/runtime-dom",
+        "@vue/shared"
+      ],
+      "downloaded": []
+    },
+    "folha": {
+      "js": {
+        "bytes": 64795,
+        "gzip": 25631
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 128765,
+        "gzip": 21763
+      },
+      "packages": [
+        "@vue/reactivity",
+        "@vue/runtime-core",
+        "@vue/runtime-dom",
+        "@vue/shared"
+      ],
+      "downloaded": [
+        "archivo-latin-wdth-normal.woff2"
+      ]
+    },
+    "button": {
+      "js": {
+        "bytes": 109796,
+        "gzip": 39780
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 128765,
+        "gzip": 21763
+      },
+      "packages": [
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-vue",
+        "@vue/reactivity",
+        "@vue/runtime-core",
+        "@vue/runtime-dom",
+        "@vue/shared",
+        "class-variance-authority",
+        "clsx",
+        "lucide-vue-next",
+        "reka-ui",
+        "tailwind-merge"
+      ],
+      "downloaded": [
+        "inter-latin-wght-normal.woff2"
+      ]
+    },
+    "button, pela entrada geral": {
+      "js": {
+        "bytes": 124495,
+        "gzip": 45849
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 128765,
+        "gzip": 21763
+      },
+      "packages": [
+        "@syntelnet/brand",
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-vue",
+        "@vue/reactivity",
+        "@vue/runtime-core",
+        "@vue/runtime-dom",
+        "@vue/shared",
+        "@vueuse/core",
+        "@vueuse/shared",
+        "class-variance-authority",
+        "clsx",
+        "lucide-vue-next",
+        "reka-ui",
+        "tailwind-merge"
+      ],
+      "downloaded": [
+        "inter-latin-wght-normal.woff2"
+      ]
+    },
+    "data-table": {
+      "js": {
+        "bytes": 263787,
+        "gzip": 91272
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 128765,
+        "gzip": 21763
+      },
+      "packages": [
+        "@floating-ui/core",
+        "@floating-ui/dom",
+        "@floating-ui/utils",
+        "@floating-ui/vue",
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-vue",
+        "@tanstack/store",
+        "@tanstack/table-core",
+        "@tanstack/vue-table",
+        "@vue/reactivity",
+        "@vue/runtime-core",
+        "@vue/runtime-dom",
+        "@vue/shared",
+        "@vueuse/core",
+        "@vueuse/shared",
+        "aria-hidden",
+        "class-variance-authority",
+        "clsx",
+        "lucide-vue-next",
+        "ohash",
+        "reka-ui",
+        "tailwind-merge"
+      ],
+      "downloaded": [
+        "inter-latin-wght-normal.woff2"
+      ]
+    },
+    "chart-panel": {
+      "js": {
+        "bytes": 422890,
+        "gzip": 147631
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 128765,
+        "gzip": 21763
+      },
+      "packages": [
+        "@floating-ui/core",
+        "@floating-ui/dom",
+        "@floating-ui/utils",
+        "@floating-ui/vue",
+        "@kurkle/color",
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-vue",
+        "@vue/reactivity",
+        "@vue/runtime-core",
+        "@vue/runtime-dom",
+        "@vue/shared",
+        "@vueuse/core",
+        "@vueuse/shared",
+        "aria-hidden",
+        "chart.js",
+        "class-variance-authority",
+        "clsx",
+        "lucide-vue-next",
+        "ohash",
+        "reka-ui",
+        "tailwind-merge"
+      ],
+      "downloaded": [
+        "archivo-latin-wdth-normal.woff2",
+        "inter-latin-wght-normal.woff2"
+      ]
+    },
+    "neutro, com escopo": {
+      "js": {
+        "bytes": 110557,
+        "gzip": 40027
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 124081,
+        "gzip": 20718
+      },
+      "packages": [
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-vue",
+        "@vue/reactivity",
+        "@vue/runtime-core",
+        "@vue/runtime-dom",
+        "@vue/shared",
+        "class-variance-authority",
+        "clsx",
+        "lucide-vue-next",
+        "reka-ui",
+        "tailwind-merge"
+      ],
+      "downloaded": []
+    }
+  },
+  "react": {
+    "vazio": {
+      "js": {
+        "bytes": 221998,
+        "gzip": 69107
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 35711,
+        "gzip": 6658
+      },
+      "packages": [
+        "react",
+        "react-dom",
+        "scheduler"
+      ],
+      "downloaded": []
+    },
+    "folha": {
+      "js": {
+        "bytes": 221998,
+        "gzip": 69107
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 127614,
+        "gzip": 21670
+      },
+      "packages": [
+        "react",
+        "react-dom",
+        "scheduler"
+      ],
+      "downloaded": [
+        "archivo-latin-wdth-normal.woff2"
+      ]
+    },
+    "button": {
+      "js": {
+        "bytes": 266165,
+        "gzip": 83269
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 127614,
+        "gzip": 21670
+      },
+      "packages": [
+        "@ark-ui/react",
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-react",
+        "@zag-js/core",
+        "@zag-js/utils",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "scheduler",
+        "tailwind-merge"
+      ],
+      "downloaded": [
+        "inter-latin-wght-normal.woff2"
+      ]
+    },
+    "button, pela entrada geral": {
+      "js": {
+        "bytes": 266165,
+        "gzip": 83271
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 127614,
+        "gzip": 21670
+      },
+      "packages": [
+        "@ark-ui/react",
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-react",
+        "@zag-js/core",
+        "@zag-js/utils",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "scheduler",
+        "tailwind-merge"
+      ],
+      "downloaded": [
+        "inter-latin-wght-normal.woff2"
+      ]
+    },
+    "data-table": {
+      "js": {
+        "bytes": 432004,
+        "gzip": 135632
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 127614,
+        "gzip": 21670
+      },
+      "packages": [
+        "@ark-ui/react",
+        "@floating-ui/core",
+        "@floating-ui/dom",
+        "@floating-ui/utils",
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-react",
+        "@tanstack/react-table",
+        "@tanstack/table-core",
+        "@zag-js/anatomy",
+        "@zag-js/collection",
+        "@zag-js/core",
+        "@zag-js/dismissable",
+        "@zag-js/dom-query",
+        "@zag-js/focus-visible",
+        "@zag-js/interact-outside",
+        "@zag-js/popper",
+        "@zag-js/presence",
+        "@zag-js/react",
+        "@zag-js/select",
+        "@zag-js/types",
+        "@zag-js/utils",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "scheduler",
+        "tailwind-merge"
+      ],
+      "downloaded": [
+        "inter-latin-wght-normal.woff2"
+      ]
+    },
+    "chart-panel": {
+      "js": {
+        "bytes": 577102,
+        "gzip": 191310
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 127614,
+        "gzip": 21670
+      },
+      "packages": [
+        "@ark-ui/react",
+        "@floating-ui/core",
+        "@floating-ui/dom",
+        "@floating-ui/utils",
+        "@kurkle/color",
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-react",
+        "@zag-js/anatomy",
+        "@zag-js/collection",
+        "@zag-js/core",
+        "@zag-js/dismissable",
+        "@zag-js/dom-query",
+        "@zag-js/focus-visible",
+        "@zag-js/interact-outside",
+        "@zag-js/popper",
+        "@zag-js/presence",
+        "@zag-js/react",
+        "@zag-js/select",
+        "@zag-js/types",
+        "@zag-js/utils",
+        "chart.js",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "scheduler",
+        "tailwind-merge"
+      ],
+      "downloaded": [
+        "archivo-latin-wdth-normal.woff2",
+        "inter-latin-wght-normal.woff2"
+      ]
+    },
+    "neutro, com escopo": {
+      "js": {
+        "bytes": 266551,
+        "gzip": 83406
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 122579,
+        "gzip": 20527
+      },
+      "packages": [
+        "@ark-ui/react",
+        "@syntelnet/core",
+        "@syntelnet/recipes",
+        "@syntelnet/ui-react",
+        "@zag-js/core",
+        "@zag-js/utils",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "scheduler",
+        "tailwind-merge"
+      ],
+      "downloaded": []
+    }
+  }
+}

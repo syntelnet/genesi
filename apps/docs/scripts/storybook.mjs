@@ -45,7 +45,8 @@ export class StoryError extends Error {}
 
 /** Abre uma história num tema, com o movimento reduzido e sem animações, e espera ela desenhar. */
 export async function open(page, base, id, theme = 'light') {
-  await page.goto(`${base}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story&globals=theme:${theme}`, { waitUntil: 'domcontentloaded' })
+  // a11y.manual: o axe do painel do Storybook não roda junto. Dois ao mesmo tempo derrubavam a conferência, de vez em quando
+  await page.goto(`${base}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story&globals=theme:${theme};a11y.manual:!true`, { waitUntil: 'domcontentloaded' })
   // O Storybook marca o body quando a história terminou de desenhar (ou deu erro); janelas vão para fora do root
   // (o body do erro fica escondido: esperar só que a classe exista)
   await page.waitForSelector('body.sb-show-main, body.sb-show-errordisplay', { state: 'attached', timeout: 20000 })
