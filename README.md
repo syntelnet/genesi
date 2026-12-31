@@ -69,12 +69,12 @@
 
 | Pacote | Versão | O que tem |
 |---|---|---|
-| [`@syntelnet/ui-vue`](packages/ui-vue) | 0.4 | Componentes, padrões e extras para Vue 3, sobre o [reka-ui](https://reka-ui.com) |
-| [`@syntelnet/ui-react`](packages/ui-react) | 0.1 | Os mesmos componentes, padrões e extras para React 19, sobre o [Ark UI](https://ark-ui.com) |
+| [`@syntelnet/ui-vue`](packages/ui-vue) | 0.5 | Componentes, padrões e extras para Vue 3, sobre o [reka-ui](https://reka-ui.com) |
+| [`@syntelnet/ui-react`](packages/ui-react) | 0.2 | Os mesmos componentes, padrões e extras para React 19, sobre o [Ark UI](https://ark-ui.com) |
 | [`@syntelnet/core`](packages/core) | 0.1 | As regras sem framework que o Vue e o React dividem: datas, máscaras, horário de funcionamento, linha do tempo e os textos fixos |
-| [`@syntelnet/tokens`](packages/tokens) | 0.3 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
-| [`@syntelnet/recipes`](packages/recipes) | 0.2 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
-| [`@syntelnet/brand`](packages/brand) | 0.3 | Logotipos da Syntel em SVG, cores da identidade e o Brain-Red animado, sem framework |
+| [`@syntelnet/tokens`](packages/tokens) | 0.4 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
+| [`@syntelnet/recipes`](packages/recipes) | 0.3 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
+| [`@syntelnet/brand`](packages/brand) | 0.4 | Logotipos da Syntel em SVG, cores da identidade e o Brain-Red animado, sem framework |
 
 O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.
 
@@ -203,7 +203,7 @@ Estas pedem uma biblioteca a mais, que só o projeto que as usa instala:
 | `rich-text-editor`, `message-composer` | `npm install @tiptap/vue-3 @tiptap/starter-kit @tiptap/extensions` |
 | `code-snippet` com `language="auto"` | `npm install highlight.js` |
 | `chart-panel` | `npm install chart.js` |
-| `inertia` (adaptador) | `npm install @inertiajs/vue3` |
+| `inertia` (adaptador, com a lista) | `npm install @inertiajs/vue3 @tanstack/vue-table` |
 
 ## Temas
 
@@ -255,7 +255,7 @@ A documentação é um Storybook, publicado junto com cada versão dos pacotes e
 
 | Seção | O que tem |
 |---|---|
-| Introdução | Comece aqui, princípios, arquitetura, qual controle usar e novidades |
+| Introdução | Comece aqui, os três caminhos abaixo, princípios, arquitetura, qual controle usar e novidades |
 | Fundamentos | Cores, tipografia, espaçamento e densidade, camadas, movimento, ícones, impressão, acessibilidade e escrita |
 | Componentes | As peças básicas, cada uma com uma função |
 | Padrões | Componentes combinados para uma tarefa: formulário, lista, cabeçalho de página |
@@ -264,6 +264,12 @@ A documentação é um Storybook, publicado junto com cada versão dos pacotes e
 
 Cada componente traz quando usar e quando não usar, o teclado, os textos e todos os estados, no tema claro e no
 escuro.
+
+Três caminhos curtos, na Introdução, com a saída esperada de cada passo: **Primeira tela**, para quem desenvolve; **Do desenho à peça**, para quem
+desenha; **Da tela ao slide**, para quem comunica. Os [exemplos](examples/README.md) deles compilam num projeto de fora a cada pull request.
+
+Agentes e scripts leem o mesmo conteúdo sem navegador: `llms.txt`, na raiz do Storybook, aponta a ficha de cada peça em Markdown, e `catalog.json` traz
+tudo em dados. Os dois são gerados dos `exports`, dos tipos e das histórias.
 
 ## Arquitetura
 
