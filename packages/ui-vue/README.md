@@ -25,7 +25,8 @@ import { Button } from '@syntelnet/ui-vue/button'
 ```
 
 O pacote traz junto os tokens, as receitas, a marca e as fontes, e os componentes vão em código-fonte (`.vue`),
-compilados pelo bundler do projeto. O passo a passo, com o Tailwind 3, o plugin `genesi` e as peças que pedem uma
+compilados pelo bundler do projeto. No Nuxt, acrescente `build: { transpile: ['@syntelnet/ui-vue'] }`: sem isso, o servidor
+responde 500. O passo a passo, com o Tailwind 3, o plugin `genesi` e as peças que pedem uma
 biblioteca a mais, está no
 [README do repositório](https://github.com/syntelnet/genesi#começando) e na
 [documentação](https://syntelnet.github.io/genesi/).
