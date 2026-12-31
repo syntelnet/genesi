@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import Sortable from 'sortablejs'
-import { GripVertical } from 'lucide-react'
+import { ChevronDown, ChevronUp, GripVertical } from 'lucide-react'
 import { reducedMotion } from '@syntelnet/core/motion'
 import { useListMotion } from '../../hooks/useListMotion'
 import { cn } from '../../lib/utils'
@@ -11,7 +11,8 @@ type Key = string | number
 
 /**
  * Lista em que a ordem importa (categorias, perguntas frequentes, destaques): arrastar pela alça ou, pelo teclado,
- * focar a alça e usar as setas para cima e para baixo. Cada troca é anunciada ao leitor de tela e chama
+ * focar a alça e usar as setas para cima e para baixo. Quem não arrasta usa os botões Subir e Descer, ao lado da alça;
+ * eles ficam fora do Tab, porque a alça já faz o mesmo com as setas. Cada troca é anunciada ao leitor de tela e chama
  * onValueChange com a lista nova, para salvar. O arrasto é desenhado pela própria lista (forceFallback): funciona
  * igual no Chrome, no Safari, no Firefox e no toque. Item excluído sai deslizando, e os de baixo sobem; highlight
  * (a chave do item) acende em verde a linha recém-salva e a traz para a vista.
@@ -55,17 +56,25 @@ export function SortableList<T extends Record<string, unknown>>({ value, onValue
     onValueChange?.(next)
     setAnnouncement(`${itemLabel(item)}: posição ${to + 1} de ${next.length}.`)
   }
-  const focusAt = useRef<number | null>(null)
+  const focusAt = useRef<{ index: number; button?: 'up' | 'down' } | null>(null)
   useEffect(() => {
     if (focusAt.current === null) return
-    ;(list.current?.querySelectorAll('[data-handle]')[focusAt.current] as HTMLElement | undefined)?.focus()
+    const { index, button } = focusAt.current
+    const row = list.current?.querySelectorAll(':scope > li')[index]
+    // O foco segue o item. Na ponta, o botão usado desliga, e o foco passa para o outro
+    const target = button && (row?.querySelector<HTMLElement>(`[data-move="${button}"]:not(:disabled)`) ?? row?.querySelector<HTMLElement>('[data-move]:not(:disabled)'))
+    ;(target || row?.querySelector<HTMLElement>('[data-handle]'))?.focus()
     focusAt.current = null
   })
-  const move = (from: number, to: number) => {
+  const move = (from: number, to: number, button?: 'up' | 'down') => {
     if (to < 0 || to >= value.length) return
     reorder(from, to)
-    focusAt.current = to
+    focusAt.current = { index: to, button }
   }
+  const steps = [
+    { key: 'up', by: -1, icon: ChevronUp, label: m.sortableList.moveUp },
+    { key: 'down', by: 1, icon: ChevronDown, label: m.sortableList.moveDown },
+  ] as const
   const onKeyDown = (event: KeyboardEvent, index: number) => {
     if (event.key === 'ArrowUp') {
       event.preventDefault()
@@ -124,7 +133,7 @@ export function SortableList<T extends Record<string, unknown>>({ value, onValue
       {/* Título das colunas: só visual; cada linha já diz o que é */}
       {header && (
         <div aria-hidden="true" className={cn('sticky top-[var(--sticky-top,0px)] z-10 flex h-12 items-center gap-2 bg-layer-accent text-sm font-semibold text-foreground', inset)}>
-          <span className="w-10 shrink-0" />
+          <span className="w-[4.5rem] shrink-0 [@media(pointer:coarse)]:w-20" />
           <div className="min-w-0 flex-1">{header}</div>
         </div>
       )}
@@ -146,6 +155,22 @@ export function SortableList<T extends Record<string, unknown>>({ value, onValue
               >
                 <GripVertical className="h-4 w-4" aria-hidden="true" />
               </button>
+              <div className="-ml-2 shrink-0 print:hidden">
+                {steps.map(({ key: step, by, icon: Icon, label: name }) => (
+                  <button
+                    key={step}
+                    type="button"
+                    tabIndex={-1}
+                    data-move={step}
+                    disabled={disabled || index < 0 || index + by < 0 || index + by >= value.length}
+                    aria-label={name(itemLabel(item))}
+                    className="flex h-6 w-8 items-center justify-center text-muted-foreground hover:bg-layer-hover hover:text-foreground disabled:pointer-events-none disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [@media(pointer:coarse)]:h-8 [@media(pointer:coarse)]:w-10"
+                    onClick={() => move(index, index + by, step)}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
               <div className="min-w-0 flex-1 py-2 text-sm">{children?.(item, index)}</div>
             </li>
           )

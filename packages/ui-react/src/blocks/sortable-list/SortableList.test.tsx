@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { SortableList } from '.'
 
 type Item = { id: number; name: string }
@@ -37,6 +38,31 @@ describe('SortableList', () => {
     fireEvent.keyDown(handles(container)[0], { key: 'ArrowUp' })
     fireEvent.keyDown(handles(container)[2], { key: 'ArrowDown' })
     expect(onValueChange).not.toHaveBeenCalled()
+  })
+
+  it('sem arrastar: um clique sobe ou desce, e o foco segue o item', () => {
+    const seen = vi.fn()
+    const List = () => {
+      const [value, setValue] = useState(items)
+      return <SortableList value={value} onValueChange={(next) => { seen(next.map((item) => item.id)); setValue(next) }} label="Ordem">{(item) => item.name}</SortableList>
+    }
+    const { container } = render(<List />)
+    fireEvent.click(screen.getByRole('button', { name: 'Descer Moda' }))
+    expect(seen).toHaveBeenLastCalledWith([2, 1, 3])
+    expect(container.querySelector('[aria-live]')!.textContent).toBe('Moda: posição 2 de 3.')
+    expect(document.activeElement!.getAttribute('aria-label')).toBe('Descer Moda')
+    fireEvent.click(screen.getByRole('button', { name: 'Descer Moda' }))
+    expect(seen).toHaveBeenLastCalledWith([2, 3, 1])
+    // Na ponta, o Descer desliga, e o foco passa para o Subir
+    expect(document.activeElement!.getAttribute('aria-label')).toBe('Subir Moda')
+  })
+
+  it('Subir e Descer param nas pontas, somem do Tab e desligam com a lista', () => {
+    const buttons = (container: HTMLElement) => [...container.querySelectorAll<HTMLButtonElement>('[data-move]')]
+    const { container } = renderList()
+    expect(buttons(container).map((button) => button.disabled)).toEqual([true, false, false, false, false, true])
+    expect(buttons(container).every((button) => button.tabIndex === -1)).toBe(true)
+    expect(buttons(renderList({ disabled: true }).container).every((button) => button.disabled)).toBe(true)
   })
 
   it('desativada (busca ou outra ordem) desliga as alças', () => {

@@ -8,7 +8,7 @@ const meta = {
   title: 'Padrões/SortableList',
   tags: ['stable'],
   component: SortableList,
-  parameters: reactDocs('Lista em que a ordem importa. Arrastar pela alça; pelo teclado, Tab até a alça e setas para cima e para baixo. Cada troca é anunciada e chama `onValueChange` com a lista nova, para salvar no servidor. Item excluído sai deslizando; `highlight` acende a linha recém-salva.'),
+  parameters: reactDocs('Lista em que a ordem importa. Arrastar pela alça ou clicar em Subir e Descer; pelo teclado, Tab até a alça e setas para cima e para baixo. Cada troca é anunciada e chama `onValueChange` com a lista nova, para salvar no servidor. Item excluído sai deslizando; `highlight` acende a linha recém-salva.'),
   args: { label: 'Ordem', value: [] },
 } satisfies Meta<typeof SortableList>
 export default meta

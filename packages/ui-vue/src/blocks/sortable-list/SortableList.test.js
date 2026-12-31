@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { nextTick, ref } from 'vue'
 import SortableList from './SortableList.vue'
 
 const items = [
@@ -43,6 +43,29 @@ describe('SortableList', () => {
     await handles(wrapper)[0].trigger('keydown', { key: 'ArrowUp' })
     await handles(wrapper)[2].trigger('keydown', { key: 'ArrowDown' })
     expect(wrapper.emitted('change')).toBeUndefined()
+  })
+
+  it('sem arrastar: um clique sobe ou desce, e o foco segue o item', async () => {
+    const order = ref(items)
+    const wrapper = mount({ components: { SortableList }, setup: () => ({ order }), template: '<SortableList v-model="order" label="Ordem"><template #item="{ item }">{{ item.name }}</template></SortableList>' }, { attachTo: document.body, global: { stubs: { 'transition-group': false } } })
+    const press = async (name) => { await wrapper.get(`button[aria-label="${name}"]`).trigger('click'); await nextTick() }
+    await press('Descer Moda')
+    expect(order.value.map((item) => item.id)).toEqual([2, 1, 3])
+    expect(wrapper.find('[aria-live]').text()).toBe('Moda: posição 2 de 3.')
+    expect(document.activeElement.getAttribute('aria-label')).toBe('Descer Moda')
+    await press('Descer Moda')
+    expect(order.value.map((item) => item.id)).toEqual([2, 3, 1])
+    // Na ponta, o Descer desliga, e o foco passa para o Subir
+    expect(document.activeElement.getAttribute('aria-label')).toBe('Subir Moda')
+    wrapper.unmount()
+  })
+
+  it('Subir e Descer param nas pontas, somem do Tab e desligam com a lista', () => {
+    const buttons = (wrapper) => wrapper.findAll('[data-move]')
+    const wrapper = mountList()
+    expect(buttons(wrapper).map((button) => button.element.disabled)).toEqual([true, false, false, false, false, true])
+    expect(buttons(wrapper).every((button) => button.element.tabIndex === -1)).toBe(true)
+    expect(buttons(mountList({ disabled: true })).every((button) => button.element.disabled)).toBe(true)
   })
 
   it('desativada (busca ou outra ordem) desliga as alças', () => {

@@ -140,7 +140,10 @@ export const defaultMessages = {
   rankingList: { current: 'Você', empty: 'Nenhum resultado ainda.', loading: 'Carregando o ranking', retry: 'Tentar de novo', all: 'Ver todos' },
   repeatableList: { add: 'Adicionar', empty: 'Nenhum item ainda.' },
   siteHeader: { label: 'Menu principal', open: 'Abrir menu', close: 'Fechar menu' },
-  sortableList: { help: 'Para mudar a ordem, foque a alça de um item e use as setas para cima e para baixo.' },
+  sortableList: {
+    help: 'Para mudar a ordem, foque a alça de um item e use as setas para cima e para baixo.',
+    moveUp: (name) => `Subir ${name}`, moveDown: (name) => `Descer ${name}`,
+  },
   stepper: { label: 'Etapas', done: 'concluída', current: 'etapa atual', next: 'a fazer' },
 }
 

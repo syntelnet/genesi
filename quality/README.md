@@ -61,7 +61,7 @@ Fora do CI, por serem de uma fase: `reference/`, que congela o que estava public
 | Teclado, Escape, foco visível e não encoberto, 320 px, movimento reduzido | `interaction`, em toda história |
 | Nome acessível, contraste, tamanho do alvo | `a11y`, em toda história e nos dois temas |
 | Erro associado ao campo | Testes do `FormField` e de cada campo, nos dois lados: `aria-invalid` e `aria-describedby` |
-| Alternativa ao arrastar | Teclado testado na `SortableList`. Sem arrastar, com cliques, **não existe**: é a primeira lacuna |
+| Alternativa ao arrastar | Testes da `SortableList`, nos dois lados: setas na alça, e cliques em Subir e Descer |
 | Portais | Janelas abertas pelo teclado em `interaction`; identidade dentro da janela em `playground` e `experiments/identity` |
 | Localização | `server` desenha toda história em dois idiomas; `experiments/planning` confere o inglês na tela e no papel |
 | Impressão | PDF lido em `experiments/planning` e `experiments/formats` |
@@ -116,15 +116,13 @@ Três conferências que já existiam passavam sem conferir nada: `a11y` com um f
 
 ## Lacunas abertas
 
-Em ordem de risco. As duas primeiras são defeitos conhecidos.
+Em ordem de risco. A primeira é um defeito conhecido.
 
-1. **`SortableList` sem alternativa de ponteiro ao arrastar** (WCAG 2.5.7). As setas do teclado funcionam, mas quem usa só cliques ou toque precisa arrastar. A
-   solução muda o desenho da peça (por exemplo, botões de subir e descer), e quem escolhe é a mantenedora.
-2. **O botão em espera perde o foco,** porque fica `disabled` ([D07](../architecture/decisions.md#d07--comportamento)).
-3. **O fuso horário é do módulo inteiro.** Num servidor com pedidos em fusos diferentes, um pode mudar a data do outro.
-4. **Importar o `dist` direto no Node falha** nos dois adaptadores: os componentes React importam pastas, e o Vue distribui `.vue`.
-5. **O segundo nível de uma janela** (menu dentro da janela, por exemplo) só é usado nos testes das peças, com DOM simulado.
-6. **Zoom de texto em 200 % e espaçamento de texto** (1.4.4 e 1.4.12) não têm conferência.
+1. **O botão em espera perde o foco,** porque fica `disabled` ([D07](../architecture/decisions.md#d07--comportamento)).
+2. **O fuso horário é do módulo inteiro.** Num servidor com pedidos em fusos diferentes, um pode mudar a data do outro.
+3. **Importar o `dist` direto no Node falha** nos dois adaptadores: os componentes React importam pastas, e o Vue distribui `.vue`.
+4. **O segundo nível de uma janela** (menu dentro da janela, por exemplo) só é usado nos testes das peças, com DOM simulado.
+5. **Zoom de texto em 200 % e espaçamento de texto** (1.4.4 e 1.4.12) não têm conferência.
 
 ## Falta uma pessoa
 

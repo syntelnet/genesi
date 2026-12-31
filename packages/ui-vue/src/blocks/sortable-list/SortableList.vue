@@ -1,14 +1,15 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import Sortable from 'sortablejs'
-import { GripVertical } from 'lucide-vue-next'
+import { ChevronDown, ChevronUp, GripVertical } from 'lucide-vue-next'
 import { leaveItem, reducedMotion } from '../../lib/motion'
 import { useMessages } from '../../lib/messages.js'
 const m = useMessages()
 
 /**
  * Lista em que a ordem importa (categorias, perguntas frequentes, destaques): arrastar pela alça
- * ou, pelo teclado, focar a alça e usar as setas para cima e para baixo.
+ * ou, pelo teclado, focar a alça e usar as setas para cima e para baixo. Quem não arrasta usa os botões
+ * Subir e Descer, ao lado da alça; eles ficam fora do Tab, porque a alça já faz o mesmo com as setas.
  * Cada troca é anunciada ao leitor de tela. Emite `change` com a lista nova, para salvar.
  * O arrasto é desenhado pela própria lista (forceFallback), não pelo do navegador: assim funciona
  * igual no Chrome, no Safari, no Firefox e no toque, mesmo com a alça sendo um botão.
@@ -56,12 +57,19 @@ const reorder = (from, to) => {
   emit('change', next)
   announce(item, to)
 }
-const move = async (from, to) => {
+const move = async (from, to, button) => {
   if (to < 0 || to >= model.value.length) return
   reorder(from, to)
   await nextTick()
-  element()?.querySelectorAll('[data-handle]')[to]?.focus()
+  const row = element()?.querySelectorAll(':scope > li')[to]
+  // O foco segue o item. Na ponta, o botão usado desliga, e o foco passa para o outro
+  const target = button && (row?.querySelector(`[data-move="${button}"]:not(:disabled)`) ?? row?.querySelector('[data-move]:not(:disabled)'))
+  ;(target || row?.querySelector('[data-handle]'))?.focus()
 }
+const steps = [
+  { key: 'up', by: -1, icon: ChevronUp, label: (name) => m.sortableList.moveUp(name) },
+  { key: 'down', by: 1, icon: ChevronDown, label: (name) => m.sortableList.moveDown(name) },
+]
 
 let sortable = null
 onMounted(() => {
@@ -111,7 +119,7 @@ watch(
       aria-hidden="true"
       :class="['sticky top-[var(--sticky-top,0px)] z-10 flex h-12 items-center gap-2 bg-layer-accent text-sm font-semibold text-foreground', inset]"
     >
-      <span class="w-10 shrink-0" />
+      <span class="w-[4.5rem] shrink-0 [@media(pointer:coarse)]:w-20" />
       <div class="min-w-0 flex-1"><slot name="header" /></div>
     </div>
     <p :id="`${id}-help`" class="sr-only">{{ m.sortableList.help }}</p>
@@ -142,6 +150,21 @@ watch(
         >
           <GripVertical class="h-4 w-4" aria-hidden="true" />
         </button>
+        <div class="-ml-2 shrink-0 print:hidden">
+          <button
+            v-for="step in steps"
+            :key="step.key"
+            type="button"
+            tabindex="-1"
+            :data-move="step.key"
+            :disabled="disabled || index + step.by < 0 || index + step.by >= model.length"
+            :aria-label="step.label(itemLabel(item))"
+            class="flex h-6 w-8 items-center justify-center text-muted-foreground hover:bg-layer-hover hover:text-foreground disabled:pointer-events-none disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [@media(pointer:coarse)]:h-8 [@media(pointer:coarse)]:w-10"
+            @click="move(index, index + step.by, step.key)"
+          >
+            <component :is="step.icon" class="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
         <div class="min-w-0 flex-1 py-2 text-sm"><slot name="item" :item="item" :index="index" /></div>
       </li>
     </TransitionGroup>
