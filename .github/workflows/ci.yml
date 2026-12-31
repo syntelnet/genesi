@@ -4,7 +4,8 @@
 # comparação visual com a main. Diferença visual reprova, a não ser que o pull request tenha o rótulo "mudança
 # visual": quem revisa confere as imagens e põe o rótulo. Diferença entre o React e o Vue reprova sempre: a que tem
 # explicação fica, caso a caso, em apps/docs/scripts/visual/exceptions.mjs.
-# O que cada passo protege, e o que nenhum deles vê: quality/README.md. O que é mais caro roda no workflow Qualidade.
+# O que cada passo protege, e o que nenhum deles vê: quality/README.md. O que é mais caro roda à mão, no workflow Qualidade.
+# As histórias se dividem em trabalhos ao mesmo tempo, para o resultado sair em poucos minutos; cada um tem um teto.
 name: Conferência
 
 on:
@@ -23,6 +24,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,10 +32,10 @@ jobs:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      # Antes dos testes: os das conferências abrem o navegador
       - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
       - run: pnpm test
       - run: node --test quality/*.test.mjs
+      - run: pnpm --filter @syntelnet/docs test:browser
       - run: pnpm build
       # A documentação contra a API: nomes, propriedades, links e bibliotecas opcionais. Lê os tipos do build
       - run: pnpm --filter @syntelnet/docs catalog --check
@@ -46,48 +48,37 @@ jobs:
           name: storybook
           path: apps/docs/storybook-static
           retention-days: 3
-      # Os tutoriais e os exemplos públicos, instalados dos pacotes deste checkout num projeto fora do workspace
-      - run: node examples/check.mjs --out "$RUNNER_TEMP/exemplos"
-      # Quanto pesa cada peça e o que vem junto, com os mesmos pacotes, contra quality/size.json
-      - run: node quality/size.mjs --out "$RUNNER_TEMP/peso" --packages "$RUNNER_TEMP/exemplos/pacotes"
-      # Reprova com violação grave ou crítica; o relatório completo fica nos artefatos
-      - run: pnpm --filter @syntelnet/docs a11y --report a11y.json
-      - run: pnpm --filter @syntelnet/docs a11y --dir storybook-static/react --report a11y-react.json
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: acessibilidade
-          path: apps/docs/a11y*.json
-          if-no-files-found: ignore
-      - run: pnpm --filter @syntelnet/docs playground
-      - run: pnpm --filter @syntelnet/docs playground --dir storybook-static/react
-      - name: Fotos da mudança
-        run: pnpm --filter @syntelnet/docs visual shoot --out shots/head
-      # Cada história React ao lado da mesma do Vue, com as fotos do passo anterior. Reprova diferença sem explicação,
-      # história sem par e comparação vazia
-      - name: Paridade React × Vue
-        run: pnpm --filter @syntelnet/docs --silent visual parity --vue storybook-static --react storybook-static/react --photos shots/head --out shots/paridade >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: paridade-react
-          path: apps/docs/shots/paridade
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request'
-        with:
-          name: storybook-head
-          path: apps/docs/shots/head
 
-  usage:
-    # Cada história usada só com o teclado e numa tela de 320 px. Em quatro partes: é a conferência mais demorada
+  stories:
     needs: check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        side: [vue, react]
-        shard: [1, 2]
+        include:
+          # Reprova com violação grave ou crítica; o relatório completo fica nos artefatos
+          - name: acessibilidade-vue
+            run: pnpm --filter @syntelnet/docs a11y --report resultado.json && pnpm --filter @syntelnet/docs playground
+          - name: acessibilidade-react
+            run: pnpm --filter @syntelnet/docs a11y --dir storybook-static/react --report resultado.json && pnpm --filter @syntelnet/docs playground --dir storybook-static/react
+          # Cada história usada só com o teclado e numa tela de 320 px
+          - name: uso-vue
+            run: pnpm --filter @syntelnet/docs interaction --side vue --report resultado.json
+          - name: uso-react
+            run: pnpm --filter @syntelnet/docs interaction --side react --dir storybook-static/react --report resultado.json
+          # Cada história React ao lado da mesma do Vue. Reprova diferença sem explicação, história sem par e comparação vazia
+          - name: paridade
+            run: |
+              pnpm --filter @syntelnet/docs visual shoot --out shots/head
+              pnpm --filter @syntelnet/docs --silent visual parity --vue storybook-static --react storybook-static/react --photos shots/head --out shots/paridade >> "$GITHUB_STEP_SUMMARY"
+          # Os tutoriais e os exemplos, num projeto de fora; com os mesmos pacotes, o peso contra quality/size.json
+          - name: exemplos-e-peso
+            run: |
+              pnpm build
+              node examples/check.mjs --out "$RUNNER_TEMP/exemplos"
+              node quality/size.mjs --out "$RUNNER_TEMP/peso" --packages "$RUNNER_TEMP/exemplos/pacotes"
+    name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -100,18 +91,26 @@ jobs:
         with:
           name: storybook
           path: apps/docs/storybook-static
-      - run: pnpm --filter @syntelnet/docs interaction --side ${{ matrix.side }} --dir ${{ matrix.side == 'react' && 'storybook-static/react' || 'storybook-static' }} --shard ${{ matrix.shard }}/2 --report uso.json
+      - run: ${{ matrix.run }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: uso-${{ matrix.side }}-${{ matrix.shard }}
-          path: apps/docs/uso.json
+          name: ${{ matrix.name }}
+          path: |
+            apps/docs/resultado.json
+            apps/docs/shots/paridade
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' && matrix.name == 'paridade'
+        with:
+          name: storybook-head
+          path: apps/docs/shots/head
 
   visual:
     # A mesma foto da main, e a diferença. Reprova se alguma história mudou sem o rótulo "mudança visual"
     if: github.event_name == 'pull_request'
-    needs: check
+    needs: stories
+    timeout-minutes: 12
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

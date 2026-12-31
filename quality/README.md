@@ -24,10 +24,10 @@ Para o React, `--dir storybook-static/react`.
 | Risco | Proteção | Comando | Evidência | Limitação |
 |---|---|---|---|---|
 | A peça deixa de fazer o que promete; a marcação perde nome, papel ou erro associado | Testes dos pacotes, no Vue e no React, e o contrato publicado | `pnpm test` | `packages/*/src/**/*.test.*` e `packages/*/test` | DOM simulado: não mede foco visível, tamanho nem cor |
-| Uma conferência fica verde sem conferir nada | Uso, servidor, fotos e peso são testados com um defeito de propósito em cada regra. Zero casos reprova, também no axe | `pnpm test` e `node --test quality/*.test.mjs` | `apps/docs/scripts/*/*.test.mjs` e `quality/size-rules.test.mjs` | Cobre as regras listadas aqui, não as que ninguém escreveu |
-| Contraste, nome acessível, estrutura e tamanho de alvo (24 px) | axe com as regras A e AA, até a 2.2, em toda história, nos dois temas | `… a11y` | Artefato `acessibilidade` | Página parada, no estado inicial. Só reprova o que é grave ou crítico. O axe não vê a maior parte dos critérios |
-| Foco invisível, fraco ou encoberto; teclado preso; Esc que não fecha; foco perdido; página que rola para o lado em 320 px; movimento que ignora a preferência; erro ao usar | Cada história percorrida com Tab e Shift+Tab, com foto de cada parada, e cada botão aberto e fechado | `… interaction --side vue` | Artefatos `uso-*`: cada problema, por história | Chromium, tema claro. Até 40 paradas por história. Só o primeiro nível de cada janela. Não julga se a ordem do foco faz sentido |
-| O React e o Vue se afastam; uma história fica sem par | Paridade, pixel a pixel, sem tolerância | `… visual parity --vue … --react …` | Resumo da execução e artefato `paridade-react` | Tema claro, 1024 px, no estado inicial |
+| Uma conferência fica verde sem conferir nada | Uso, servidor, fotos e peso são testados com um defeito de propósito em cada regra. Zero casos reprova, também no axe | `… test:browser` e `node --test quality/*.test.mjs` | `apps/docs/scripts/*/*.browser-test.mjs` e `quality/size-rules.test.mjs` | Cobre as regras listadas aqui, não as que ninguém escreveu |
+| Contraste, nome acessível, estrutura e tamanho de alvo (24 px) | axe com as regras A e AA, até a 2.2, em toda história, nos dois temas | `… a11y` | Artefatos `acessibilidade-*` | Página parada, no estado inicial. Só reprova o que é grave ou crítico. O axe não vê a maior parte dos critérios |
+| Foco invisível, fraco ou encoberto; teclado preso; Esc que não fecha; foco perdido; página que rola para o lado em 320 px; movimento que ignora a preferência; erro ao usar | Cada história percorrida com Tab e Shift+Tab, com foto de cada parada, e cada botão aberto e fechado | `… interaction --side vue` | Artefatos `uso-vue` e `uso-react`: cada problema, por história | Chromium, tema claro. Até 40 paradas por história. Só o primeiro nível de cada janela. Não julga se a ordem do foco faz sentido |
+| O React e o Vue se afastam; uma história fica sem par | Paridade, pixel a pixel, sem tolerância | `… visual parity --vue … --react …` | Resumo da execução e artefato `paridade` | Tema claro, 1024 px, no estado inicial |
 | Mudança visual sem querer | Regressão contra a main | `… visual compare … --fail` | Resumo e artefato `diferencas-visuais` | Tema claro, 1024 px, no estado inicial |
 | Usar `window` no servidor; HTML que o navegador refaz; o idioma ou o estado de um pedido passar para outro | Cada história desenhada no Node, sem DOM, junto com as outras e em dois idiomas, e depois hidratada | `… server --side vue` | Saída do passo, por história | Passa pelo Vite. Importar o `dist` direto no Node continua sem suporte. O fuso ainda é do módulo inteiro ([D10](../architecture/decisions.md#d10--configuração-do-app-e-estado-global)) |
 | Uma peça fica pesada; uma biblioteca opcional, uma fonte ou a marca vem sem ninguém pedir | Projeto de fora, com os pacotes deste checkout, contra a linha de base | `node quality/size.mjs --out ~/peso` | [size.json](size.json), a linha de base | Vite e Tailwind 4. Sete casos por lado; as outras peças não têm limite |
@@ -35,10 +35,10 @@ Para o React, `--dir storybook-static/react`.
 | A documentação cita o que não existe | Páginas contra os exports, os tipos e as histórias | `… catalog --check` | Saída do passo; `apps/docs/scripts/catalog/` | Não julga se o texto é claro |
 | Uma identidade vaza para a outra, no trecho ou na janela | Roteiro do Framework Playground, nos dois lados | `… playground` | `apps/docs/scripts/playground.mjs` | Só as oito peças que leem receitas |
 
-## Uma vez por semana e à mão
+## À mão, antes de publicar
 
-Workflow [Qualidade](../.github/workflows/quality.yml), na main, toda segunda-feira, ou em qualquer branch por *Run workflow*. São as combinações caras:
-rode antes de publicar e ao mexer em foco, janelas, identidade, entradas ou impressão.
+Workflow [Qualidade](../.github/workflows/quality.yml), em qualquer branch, por *Run workflow*. São as combinações caras, e não têm agenda: rode
+antes de publicar e ao mexer em foco, janelas, identidade, entradas ou impressão.
 
 | Risco | Proteção | Comando | Evidência | Limitação |
 |---|---|---|---|---|

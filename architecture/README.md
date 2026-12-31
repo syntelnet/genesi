@@ -291,7 +291,7 @@ direita diz o que falta para subir.
 
 | Área | Suportado | Experimental | Fora do escopo | O que falta |
 |---|---|---|---|---|
-| Navegador | Chromium atual, conferido a cada pull request | WebKit, com o uso pelo teclado conferido por semana; Firefox, na mesma conferência, ainda sem a primeira execução | Navegador sem `:where`, `dvh` ou propriedades personalizadas | Uma execução limpa no Firefox, e o Safari de verdade |
+| Navegador | Chromium atual, conferido a cada pull request | WebKit, com o uso pelo teclado conferido à mão, antes de publicar; Firefox, na mesma conferência, ainda sem a primeira execução | Navegador sem `:where`, `dvh` ou propriedades personalizadas | Uma execução limpa no Firefox, e o Safari de verdade |
 | Frameworks | Vue 3.5 e React 19 | Nenhum | Vue 2, React 18 ou anterior, outros frameworks, Web Components | Os mínimos vêm dos manifestos |
 | SSR no React | Nenhum | Empacotado, com `'use client'` (M4). Toda história desenha no servidor e hidrata, a cada pull request | Importar o `dist` direto no Node, enquanto importar pastas | Um projeto com Next.js |
 | SSR no Vue | Nenhum | Empacotado. Toda história desenha no servidor e hidrata, a cada pull request | Importar o `dist` direto no Node, por distribuir `.vue` | Um projeto com Nuxt |
