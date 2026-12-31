@@ -6,6 +6,8 @@ storybook-static
 debug-storybook.log
 shots
 a11y.json
+# Índice gerado das histórias e dos tipos (apps/docs/scripts/catalog.mjs)
+.catalog
 
 # Anotações de trabalho, só na máquina
 /docs/

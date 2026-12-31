@@ -1,0 +1,102 @@
+import { Canvas, Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, RefTable, Example, Credits } from './kit.jsx'
+import * as S from './Paths.stories.js'
+
+<Meta title="Introdução/Do desenho à peça" />
+
+<Unstyled>
+<PageIntro eyebrow="Para quem desenha" title="Do desenho à peça">
+  Uma decisão visual vira código sem perda quando diz qual parte muda, em qual estado e por qual caminho. Aqui, uma decisão
+  inteira, da frase até a tela.
+</PageIntro>
+</Unstyled>
+
+A decisão do exemplo: **na escolha do plano, cada opção é um cartão, e o escolhido tem contorno forte.**
+
+## 1. Ache a parte
+
+Abra a página da peça e procure a tabela **Partes**. No [RadioGroup](?path=/docs/componentes-radiogroup--visão-geral), "cada opção" é a
+parte `item`: a opção inteira, com texto e círculo. O círculo é outra parte, `control`.
+
+## 2. Escolha o caminho mais curto
+
+Pare no primeiro que resolve.
+
+<Unstyled>
+<RefTable
+  head={['A decisão é', 'Caminho', 'Situação']}
+  rows={[
+    ['Uma escolha que já existe (ação secundária, janela larga)', 'A propriedade, na tabela **Do desenho à propriedade** da peça', 'Estável'],
+    ['Cor, canto ou fonte de tudo', 'Um papel do tema: página [Cores](?path=/docs/fundamentos-cores--visão-geral)', 'Estável'],
+    ['Onde a peça fica, ou a largura dela', 'A classe de quem usa', 'Estável'],
+    ['A forma de uma parte, em toda a organização', 'A receita da parte, numa identidade', 'Experimental: ainda não está no npm e pode mudar'],
+    ['Nenhum dos anteriores', 'Um pedido', '—'],
+  ]}
+/>
+</Unstyled>
+
+Não há propriedade de cartão no RadioGroup, e a decisão vale para todas as escolhas da organização: é uma receita de `radioGroup.item`. O que levar num pedido está em
+[Como contribuir](https://github.com/syntelnet/genesi/blob/main/CONTRIBUTING.md#pedir-ou-propor).
+
+## 3. Escreva a ficha
+
+Uma linha por estado. A coluna **Estados que pode tratar**, na página da peça, diz quais existem para cada parte; os que a ficha não
+citar ficam sem resposta, e alguém vai perguntar.
+
+<Unstyled>
+<RefTable
+  head={['Estado da opção', 'Decisão', 'Papel']}
+  rows={[
+    ['Desmarcado', 'Contorno fino, fundo da página', '`border`'],
+    ['Marcado', 'Contorno da cor principal, fundo um degrau acima', '`primary` e `layer`'],
+    ['Foco', 'O anel fica no círculo, como já é', '`ring`'],
+    ['Desabilitado', 'Metade da opacidade, sem clique', '—'],
+    ['Com erro', 'O cartão não muda: o círculo e a frase já mostram', '`error`'],
+    ['Cursor em cima', 'Não muda', '—'],
+  ]}
+/>
+</Unstyled>
+
+**Papel, e não valor:** `primary`, nunca `#0F62FE`. É o que faz a decisão valer no tema escuro e em outra marca. Marcado e desmarcado não podem
+diferir só pela cor: aqui, o círculo preenchido também muda.
+
+## 4. Confira na tela
+
+A ficha, em código. A tela não mudou: continua um `RadioGroup` comum.
+
+<Example name="OptionCard" />
+
+**Saída esperada:** o contorno acompanha a escolha pelo clique em qualquer ponto do cartão e pelas setas, nos dois temas (troque na barra
+do alto).
+
+<Canvas of={S.CartaoDeOpcao} sourceState="none" />
+
+Para experimentar com outra identidade, abra a página Receitas do
+[Framework Playground](?path=/docs/framework-playground-visão-geral--visão-geral).
+
+## Um erro comum
+
+A receita está escrita, e a tela continua igual. Quase sempre é o nome da parte: `itens`, no lugar de `item`. Nada quebra, porque a parte
+desconhecida é ignorada. A conferência acusa e sugere:
+
+```js
+import { validateRecipes } from '@syntelnet/recipes/experimental-check'
+
+validateRecipes(identity).errors // ['radioGroup.itens: não existe; você quis dizer "item"?']
+```
+
+Peça que ela rode nos testes do projeto. Ela lê só os nomes e as classes: contraste se confere na tela, no painel de acessibilidade.
+
+## Sua ficha
+
+```text
+Decisão:     (uma frase, com o porquê)
+Peça e parte: (nome da página e da tabela Partes)
+Caminho:     propriedade | papel do tema | classe | receita | pedido
+Estados:     desmarcado, marcado, foco, desabilitado, com erro, cursor em cima
+Papéis:      (nomes, não valores)
+Tema escuro: conferido?
+Só pela cor? (o que mais muda, além da cor)
+```
+
+<Unstyled><Credits /></Unstyled>

@@ -125,7 +125,7 @@ const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior:
         <p class="flex flex-wrap items-center gap-2.5">
           <img :src="brand.logo" alt="" width="18" height="18" class="dark:hidden" /><img :src="brand.logoWhite" alt="" width="18" height="18" class="hidden dark:block" />
           {{ brand.name }} {{ brand.section }} © 2026, modelos e ferramentas para equipes.
-          <a href="#site" class="text-foreground underline-offset-4 hover:underline">Site da {{ brand.name }}</a>
+          <a href="#site" class="text-foreground underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Site da {{ brand.name }}</a>
         </p>
         <Button variant="ghost" size="sm" class="self-start sm:self-auto" @click="scrollTo('topo')">Voltar ao topo <ArrowUp aria-hidden="true" /></Button>
       </Container>

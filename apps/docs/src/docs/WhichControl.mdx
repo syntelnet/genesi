@@ -16,8 +16,8 @@ import { PageIntro, RefTable, Credits } from './kit.jsx'
 <RefTable
   head={['Quando', 'Use', 'Em vez de']}
   rows={[
-    ['Uma entre até 5 opções, todas à vista', '`RadioGroup`', '`Select`, que esconde as opções'],
-    ['Uma entre umas 6 e 15 opções conhecidas', '`Select`', '`RadioGroup`, que ocupa a tela'],
+    ['Uma entre até 6 opções, todas à vista', '`RadioGroup`', '`Select`, que esconde as opções'],
+    ['Uma entre umas 7 e 15 opções conhecidas', '`Select`', '`RadioGroup`, que ocupa a tela'],
     ['Uma entre muitas opções, ou que pedem busca', '`Combobox`', '`Select` com rolagem longa'],
     ['Várias opções ao mesmo tempo', '`ChipGroup` (poucas, curtas) ou `Checkbox` em `FieldGroup`', 'vários `Select`'],
     ['Trocar a vista da mesma informação', '`ContentSwitcher`', '`Tabs`, que separam conteúdos diferentes'],
@@ -78,7 +78,7 @@ import { PageIntro, RefTable, Credits } from './kit.jsx'
 <RefTable
   head={['Quando', 'Use', 'Em vez de']}
   rows={[
-    ['Resultado de uma ação (salvo, enviado)', 'aviso rápido (`Toast`)', '`Notice`, que fica na tela'],
+    ['Resultado de uma ação (salvo, enviado)', 'aviso rápido (`toast`, com um `Toaster` no app)', '`Notice`, que fica na tela'],
     ['Algo que vale para a tela inteira e continua valendo', '`Notice`', 'aviso rápido, que some'],
     ['Antes do que não dá para desfazer', '`ConfirmDialog`', '`Dialog` montado na tela'],
     ['Formulário curto sem sair da lista', '`FormDialog`; ao lado da lista, `FormDialog panel`', 'uma tela nova'],
@@ -94,7 +94,8 @@ import { PageIntro, RefTable, Credits } from './kit.jsx'
 <RefTable
   head={['Quando', 'Use', 'Em vez de']}
   rows={[
-    ['Registros com as mesmas colunas', '`DataTable`', 'cartões soltos'],
+    ['Poucos dados prontos, só para ler', '`Table`', '`DataTable`, que pede uma biblioteca a mais'],
+    ['Registros com as mesmas colunas, com ordem e busca', '`DataTable`', 'cartões soltos'],
     ['Poucos itens com ordem manual', '`SortableList`', '`DataTable`'],
     ['Pares de nome e valor de um item', '`DetailList`', 'tabela de duas colunas'],
     ['Um número para acompanhar', '`Metric`, em `MetricGroup`', 'texto grande solto'],

@@ -163,7 +163,8 @@ Escrita: verbo e o quê.
 
 ## 5. Monte a primeira tela
 
-Toda tela do app fica dentro do `AppLayout`, com o menu, a conta e o logotipo vindos do projeto. Comece pelo modelo
+Num app com menu, toda tela fica dentro do `AppLayout`, com o menu, a conta e o logotipo vindos do projeto. Uma página solta dispensa a casca:
+um `<main>` com o `<h1>` basta. Comece pelo modelo
 mais parecido em Modelos › Telas do app (lista, detalhe, configurações, cadastro em etapas, números) e troque os
 dados de exemplo pelos do projeto.
 
@@ -200,6 +201,7 @@ dados de exemplo pelos do projeto.
 
 <Unstyled>
 <CardGrid>
+  <Card title="Primeira tela" href={docsHref('Introdução/Primeira tela')}>O mesmo começo, arquivo por arquivo, até um formulário com janela funcionando.</Card>
   <Card title="Qual controle usar" href={docsHref('Introdução/Qual controle usar')}>Entre Select e Combobox, Checkbox e Switch, aviso e janela: qual serve a cada tarefa.</Card>
   <Card title="Escrita" href={docsHref('Fundamentos/Escrita')}>Como escrever botões, erros, avisos e listas vazias.</Card>
   <Card title="Catálogo" href={docsHref('Introdução/Catálogo')}>Todos os componentes e padrões, com a situação de cada um.</Card>

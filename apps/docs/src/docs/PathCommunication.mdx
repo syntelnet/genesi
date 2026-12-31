@@ -1,0 +1,66 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, RefTable, Credits } from './kit.jsx'
+
+<Meta title="Introdução/Da tela ao slide" />
+
+<Unstyled>
+<PageIntro eyebrow="Para quem comunica" title="Da tela ao slide">
+  Uma data mudou. O slide da reunião e o memorando precisam dizer a mesma coisa que a tela. Aqui, a informação muda em um lugar,
+  e os dois acompanham. Não é preciso programar.
+</PageIntro>
+</Unstyled>
+
+O exemplo é fictício, e é uma demonstração: três slides e um memorando feitos com o Genesi, em HTML e PDF. Não há PowerPoint nem Word.
+
+## 1. Abra o exemplo sozinho
+
+[Abrir o Planejamento em uma aba só dele](./iframe.html?id=framework-playground-planejamento--playground&viewMode=story). Ele mostra a mesma
+informação em duas identidades fictícias, Norte e Sul. O item que mudou é **Manual de montagem**, com prazo em 12/03/2027.
+
+## 2. Veja os dois formatos
+
+Em **Visualização**, escolha **Slides** e depois **Memorando**.
+
+**Saída esperada:** nos dois, **Manual de montagem passa para 19/03/2027** e **+7 dias**. O slide diz isso e pouco mais; o memorando
+explica o motivo e lista todos os itens. O conteúdo é um só, e a quantidade é de cada formato.
+
+## 3. Mude a informação
+
+Em **Nova previsão**, escreva `25/03/2027`.
+
+**Saída esperada:** em todas as visualizações, a data nova e **+13 dias**. Ninguém refez a conta nem reescreveu o título.
+
+## 4. Leve para fora
+
+Em **Slides**, use **Imprimir** e escolha salvar em PDF. Repita em **Memorando**.
+
+**Saída esperada:** seis páginas largas, três por identidade; e duas folhas A4, uma por identidade. O texto do PDF pode ser selecionado.
+
+## Um erro comum
+
+O PDF saiu com uma página só e o menu da documentação em volta. É o que acontece com o atalho **Ctrl+P** (**⌘P** no Mac) dentro desta
+documentação: ele imprime a moldura. Abra o exemplo sozinho, pelo link do passo 1, e imprima de lá.
+
+Outro, depois que o PDF já circulou: a data muda de novo, e o arquivo continua com a antiga. O PDF é uma fotografia. Mude a informação e
+gere outro; não corrija o número no arquivo.
+
+## O que dizer em cada formato
+
+<Unstyled>
+<RefTable
+  head={['Formato', 'A pessoa', 'Leva', 'Deixa de fora']}
+  rows={[
+    ['Tela', 'Consulta e compara', 'Todos os itens, com gráfico e tabela', 'Nada'],
+    ['Slide', 'Ouve alguém e olha por segundos', 'Uma mensagem por slide, em frase, e o número que a prova', 'A lista completa: o slide diz quantos itens ficaram fora'],
+    ['Memorando', 'Lê depois, sem ninguém explicar', 'O que mudou, por quê, o que se pede e a tabela inteira', 'O que só faz sentido na conversa'],
+  ]}
+/>
+</Unstyled>
+
+## Usar com a sua informação
+
+Isso ainda pede quem programa: o texto e as datas estão num arquivo do repositório, `experiments/planning/shared/content.js`, e a frase de
+cada formato, em `experiments/formats/shared/compose.js`. Os passos estão no README de `experiments/formats`. Entregue a essa pessoa a informação
+em uma lista (item, prazo, previsão, motivo, pedido) e a mensagem de cada slide em uma frase, sem número escrito à mão: ele vem do registro.
+
+<Unstyled><Credits /></Unstyled>

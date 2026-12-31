@@ -1,0 +1,106 @@
+import { Canvas, Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, RefTable, CardGrid, Card, Example, Credits, docsHref } from './kit.jsx'
+import * as S from './Paths.stories.js'
+
+<Meta title="Introdução/Primeira tela" />
+
+<Unstyled>
+<PageIntro eyebrow="Para quem desenvolve" title="Primeira tela">
+  Uma pasta vazia, quatro arquivos e uma tela com formulário e janela, em Vue ou em React. Cada arquivo daqui é instalado,
+  compilado e usado pelo teclado num projeto de fora, a cada mudança do Genesi.
+</PageIntro>
+</Unstyled>
+
+Você precisa do Node 22 ou mais novo.
+
+## 1. Instale
+
+<Example name="project/install" />
+
+**Saída esperada:** `npm ls` mostra um `@syntelnet/ui-*` e nenhum `UNMET DEPENDENCY` obrigatório. As bibliotecas opcionais ficam de fora:
+cada uma só entra com a peça que a usa.
+
+O `.gitignore` não é só para o Git: o Tailwind pula o que está nele. Sem isso, ele lê também o `dist` do build anterior e gera CSS a mais.
+
+## 2. Escreva os arquivos do projeto
+
+Na raiz, `index.html`:
+
+<Example name="project/index" />
+
+Também na raiz, `vite.config.js`:
+
+<Example name="project/vite.config" />
+
+Em `src/app.css`:
+
+<Example name="project/app" />
+
+E a entrada, `src/main.js` no Vue ou `src/main.tsx` no React:
+
+<Example name="project/main" />
+
+Só no React, para os tipos, `tsconfig.json` na raiz:
+
+<Example name="project/tsconfig" />
+
+## 3. Componha a tela
+
+Em `src/FirstScreen.vue` ou `src/FirstScreen.tsx`:
+
+<Example name="FirstScreen" />
+
+Rode `npx vite` e abra o endereço que ele mostra.
+
+**Saída esperada:** a tela **Novo projeto**, com um campo, três opções, uma caixa e dois botões.
+
+<Canvas of={S.PrimeiraTela} sourceState="none" />
+
+Só com o teclado:
+
+<Unstyled>
+<RefTable
+  head={['Faça', 'Tem de acontecer']}
+  rows={[
+    ['Enter com o nome vazio', 'Aparece **Escreva o nome do projeto.**, e o foco volta ao campo. O leitor de tela lê o erro junto com o rótulo'],
+    ['Escreva um nome, Tab, seta para cima', 'A escolha passa para **Só eu**'],
+    ['Tab, Espaço, Tab, Enter', 'A caixa fica marcada, e o aviso **Projeto criado** aparece'],
+    ['Enter em **Descartar rascunho**', 'A janela abre com o foco dentro, e o Tab não sai dela'],
+    ['Esc', 'A janela fecha, e o foco volta ao botão que a abriu'],
+  ]}
+/>
+</Unstyled>
+
+## Um erro comum
+
+O build para com uma mensagem que não diz o que fazer:
+
+```text
+"useTable" is not exported by "__vite-optional-peer-dep:@tanstack/vue-table:@syntelnet/ui-vue:false"
+```
+
+A peça usa uma biblioteca que o projeto não instalou. O nome dela está no meio da mensagem: aqui, `@tanstack/vue-table`, que a tabela
+pede. Instale e rode de novo:
+
+```sh
+npm install @tanstack/vue-table
+```
+
+Isso acontece também com `@syntelnet/ui-vue/inertia`, que traz a lista. A ficha de cada peça diz o que ela pede, em **Pede também**.
+
+## E agora
+
+- **Outra peça.** Procure a tarefa em [Qual controle usar](?path=/docs/introdução-qual-controle-usar--visão-geral) e copie o exemplo da página dela.
+  Os que têm ícone pedem `npm install lucide-vue-next` no Vue ou `lucide-react` no React.
+- **Uma variante que não existe.** Veja **Limites** na página da peça. Uma propriedade inventada não dá erro no Vue: ela vai parar no HTML,
+  sem efeito. No React, os tipos acusam.
+- **Um agente escrevendo o código.** Dê a ele o endereço de [`llms.txt`](https://syntelnet.github.io/genesi/llms.txt): as mesmas informações, em texto.
+
+<Unstyled>
+<CardGrid>
+  <Card title="Comece aqui" href={docsHref('Introdução/Comece aqui')}>Roteador, textos em outro idioma, Tailwind 3 e a casca do app.</Card>
+  <Card title="Do desenho à peça" href={docsHref('Introdução/Do desenho à peça')}>Mudar a forma de uma parte sem copiar o componente.</Card>
+  <Card title="Escrita" href={docsHref('Fundamentos/Escrita')}>Como escrever botões, erros e avisos.</Card>
+</CardGrid>
+<Credits />
+</Unstyled>
