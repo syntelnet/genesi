@@ -1,0 +1,62 @@
+{
+  "name": "sul",
+  "palette": {
+    "barro": "#963c18",
+    "pessego": "#ffb078"
+  },
+  "base": {
+    "corner-control": "1.25rem",
+    "corner-window": "2rem",
+    "control-height": "3rem",
+    "font-text": ["Georgia", "Times New Roman", "serif"]
+  },
+  "modes": {
+    "light": {
+      "background": "#fffaf3",
+      "layer": "#faecdb",
+      "layer-hover": "#f3dec5",
+      "overlay": "#3e1c10",
+      "foreground": "#3a2016",
+      "muted-foreground": "#704e3e",
+      "placeholder": "#805c4c",
+      "primary": "{palette.barro}",
+      "primary-hover": "#7a2e10",
+      "primary-foreground": "#fffaf3",
+      "border": "#e4cdb6",
+      "border-strong": "#9e745c",
+      "ring": "{primary}",
+      "error": "#aa143c",
+      "chart-1": "#1f6f78",
+      "chart-2": "#8a6a00",
+      "chart-3": "#6a4fa3",
+      "chart-4": "#b03a6a",
+      "chart-5": "#4d7038"
+    },
+    "dark": {
+      "background": "#261610",
+      "layer": "#3a241a",
+      "layer-hover": "#4e3224",
+      "overlay": "#000000",
+      "foreground": "#faecde",
+      "muted-foreground": "#d8bca6",
+      "placeholder": "#c4a690",
+      "primary": "{palette.pessego}",
+      "primary-hover": "#ffc89e",
+      "primary-foreground": "#34180a",
+      "border": "#5c3e2e",
+      "border-strong": "#ac866e",
+      "ring": "{primary}",
+      "error": "#ff9eb0",
+      "chart-1": "#62c4cc",
+      "chart-2": "#e07a4a",
+      "chart-3": "#5fe9d0",
+      "chart-4": "#fdb022",
+      "chart-5": "#a78bfa"
+    }
+  },
+  "density": {
+    "compact": {
+      "control-height": "2.5rem"
+    }
+  }
+}
