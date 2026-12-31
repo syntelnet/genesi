@@ -43,8 +43,23 @@ export async function browser() {
 /** A história não desenhou: o erro é do código, abrir de novo não resolve. */
 export class StoryError extends Error {}
 
+/** Espera a página parar de buscar arquivos por 150 ms: há peça que só carrega o ícone quando precisa. No máximo 5 s */
+function quiet(page) {
+  const pending = new Set()
+  let last = 0
+  const start = (request) => pending.add(request)
+  const end = (request) => { pending.delete(request); last = Date.now() }
+  page.on('request', start).on('requestfinished', end).on('requestfailed', end)
+  return async () => {
+    last = Date.now()
+    for (const limit = last + 5000; Date.now() < limit && (pending.size || Date.now() - last < 150);) await page.waitForTimeout(25)
+    page.off('request', start).off('requestfinished', end).off('requestfailed', end)
+  }
+}
+
 /** Abre uma história num tema, com o movimento reduzido e sem animações, e espera ela desenhar. */
 export async function open(page, base, id, theme = 'light') {
+  const settled = quiet(page)
   // a11y.manual: o axe do painel do Storybook não roda junto. Dois ao mesmo tempo derrubavam a conferência, de vez em quando
   await page.goto(`${base}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story&globals=theme:${theme};a11y.manual:!true`, { waitUntil: 'domcontentloaded' })
   // O Storybook marca o body quando a história terminou de desenhar (ou deu erro); janelas vão para fora do root
@@ -56,7 +71,7 @@ export async function open(page, base, id, theme = 'light') {
   }
   await page.addStyleTag({ content: '*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }' })
   await page.evaluate(() => document.fonts?.ready)
-  await page.waitForTimeout(150)
+  await settled()
 }
 
 /** Roda a tarefa em cada item com algumas páginas em paralelo. */
