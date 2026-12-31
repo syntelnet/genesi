@@ -8,10 +8,12 @@ O mesmo código sai de duas formas:
 | Pacotes | `@framework/base`, `@framework/vue`, `@framework/react` | `@syntelnet/*`, como estão no npm |
 | Marca, fontes e crédito | Nada: nem na instalação, nem na tela, nem em pedido de rede | Continuam, com o mesmo contrato |
 | Tema de partida | Cinza e azul, fonte do sistema ([identity.json](identity.json)) | O atual |
-| Situação | Montada e conferida aqui. **Sem nome definitivo e não publicada** | Publicada |
+| Situação | Montada e conferida aqui, e entregue como [candidato](RELEASE.md). **Sem nome definitivo e não publicada** | Publicada |
 
 `@framework/*` é provisório. Os nomes ficam num só lugar, [neutral.mjs](neutral.mjs), e a escolha é a E6 da
-[arquitetura](../architecture/README.md#escolhas-humanas-antes-de-congelar-a-api). Os três pacotes são `private`: o npm recusa publicá-los.
+[arquitetura](../architecture/README.md#escolhas-humanas-antes-de-congelar-a-api). No npm, esse escopo é de outra organização. Os três pacotes são `private`: o npm recusa publicá-los.
+
+Para levar o framework a outra máquina, gerar os tarballs com resumo e saber o que falta para publicar: [RELEASE.md](RELEASE.md).
 
 ## Por que separada
 
@@ -91,6 +93,6 @@ A mesma conferência lê os dois, e foi ela que achou o carmim nas sugestões do
 ## Desfazer
 
 Apague `distribution/`, as pastas `src/neutral` e `src/legacy` dos dois adaptadores, `Shell.*` dos dois playgrounds e o changeset
-`casca-sem-marca`. Volte pelo Git os `src/index.*`, `src/shell` e `src/components/color-picker`. Em `test/design-rules.test.*`, retire
+`casca-sem-marca`. A documentação lê as entradas neutras e `identity.json`: tire também `apps/docs/.storybook/identity` e volte às publicadas. Volte pelo Git os `src/index.*`, `src/shell` e `src/components/color-picker`. Em `test/design-rules.test.*`, retire
 o bloco "entrada neutra". O exemplo `experiments/identity` e o playground leem `identity.json` daqui: devolva-o antes a
 `experiments/identity/shared/neutro.json`. Nenhum pacote publicado depende disto.

@@ -80,7 +80,8 @@ export function assemble(out) {
     save(join(dir, 'package.json'), {
       name: NAMES[kind], version: VERSION, private: true, description, license: 'MIT', type: 'module',
       repository: declared[0].repository && { ...declared[0].repository, directory: 'distribution' },
-      sideEffects: ['*.css'], exports,
+      // Sem a lista, quem empacota obedece ao .gitignore de onde a pasta estiver, e o dist/ do React não vai
+      sideEffects: ['*.css'], files: [...new Set([...files].map((file) => file.split('/')[0]))].sort(), exports,
       dependencies: { ...(wanted.includes(NAMES.base) ? { [NAMES.base]: VERSION } : {}), ...range(wanted, direct) },
       peerDependencies: range([...wanted, ...required].sort(), peers),
       peerDependenciesMeta: Object.fromEntries(wanted.filter((name) => optional[name]).map((name) => [name, optional[name]])),
