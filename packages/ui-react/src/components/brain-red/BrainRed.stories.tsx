@@ -18,7 +18,7 @@ export const Parado: Story = { name: 'Parado', args: { animated: false } }
 export const CorUnica: Story = { name: 'Circuitos de uma cor', args: { circuitColor: '#960018' } }
 export const Tamanhos: Story = {
   name: 'Tamanhos',
-  render: (args) => <div className="flex items-center gap-4">{[24, 48, 96].map((size) => <BrainRed key={size} {...args} size={size} />)}</div>,
+  render: (args) => <div className="flex flex-wrap items-center gap-4 overflow-hidden">{[24, 48, 96].map((size) => <BrainRed key={size} {...args} size={size} />)}</div>,
 }
 export const ComONome: Story = {
   name: 'Com o nome',

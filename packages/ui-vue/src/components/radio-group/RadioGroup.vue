@@ -1,7 +1,9 @@
 <script setup>
-import { provide, toRef } from 'vue'
+import { computed, provide, toRef, useAttrs } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
 import { RadioGroupRoot, useForwardPropsEmits } from 'reka-ui'
+import { useRecipes } from '../../experimental/identity.js'
+import { isInvalid } from '../../experimental/marks.js'
 import { cn } from '../../lib/utils'
 
 /**
@@ -29,12 +31,16 @@ const emits = defineEmits(['update:modelValue'])
 const forwarded = useForwardPropsEmits(reactiveOmit(props, 'class'), emits)
 // Os itens sabem que o grupo todo está desabilitado, para marcar o texto também
 provide('radioGroupDisabled', toRef(props, 'disabled'))
+// E que o erro é do grupo
+const attrs = useAttrs()
+provide('radioGroupInvalid', computed(() => isInvalid(attrs)))
+const recipes = useRecipes('radioGroup')
 </script>
 
 <template>
   <RadioGroupRoot
     v-bind="forwarded"
-    :class="cn('group/radio flex', orientation === 'horizontal' ? 'flex-wrap gap-x-6 gap-y-3' : 'flex-col gap-3', props.class)"
+    :class="cn('group/radio', recipes.root({ orientation }), props.class)"
   >
     <slot />
   </RadioGroupRoot>

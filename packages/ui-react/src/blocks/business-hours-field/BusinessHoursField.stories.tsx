@@ -22,7 +22,7 @@ const render = (initial: HoursEntry[], errors: Record<string, string> = {}): Sto
         <FieldGroup legend="Horário de funcionamento" optional description="Aparece no perfil público.">
           <BusinessHoursField value={value} onValueChange={setValue} errors={errors} />
         </FieldGroup>
-        <pre tabIndex={0} aria-label="Valor enviado" className="mt-4 max-h-40 overflow-auto bg-layer p-3 text-xs">{JSON.stringify(value)}</pre>
+        <pre tabIndex={0} aria-label="Valor enviado" className="mt-4 max-h-40 overflow-auto bg-layer p-3 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">{JSON.stringify(value)}</pre>
       </div>
     )
   },

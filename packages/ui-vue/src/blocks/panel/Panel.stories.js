@@ -43,7 +43,7 @@ export const ListaComContagem = {
     components: { Panel, Paperclip },
     setup: () => ({ Paperclip, files: ['contrato.pdf', 'tela-do-erro.png', 'contatos.xlsx'] }),
     template: `<div class="max-w-sm"><Panel title="Anexos" :icon="Paperclip" :count="files.length" flush>
-      <ul class="divide-y divide-border"><li v-for="file in files" :key="file"><a href="#" class="flex items-center gap-2 px-4 py-3 text-sm text-link hover:bg-layer-hover"><Paperclip class="h-4 w-4 text-muted-foreground" />{{ file }}</a></li></ul>
+      <ul class="divide-y divide-border"><li v-for="file in files" :key="file"><a href="#" class="flex items-center gap-2 px-4 py-3 text-sm text-link hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"><Paperclip class="h-4 w-4 text-muted-foreground" />{{ file }}</a></li></ul>
     </Panel></div>`,
   }),
 }

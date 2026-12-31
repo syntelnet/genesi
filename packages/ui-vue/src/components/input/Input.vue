@@ -1,8 +1,9 @@
 <script setup>
 import { computed } from "vue";
 import { useVModel } from "@vueuse/core";
-import { fieldVariants } from "@syntelnet/recipes";
 import { cn } from '../../lib/utils';
+import { useRecipes } from '../../experimental/identity.js';
+import { structure } from '@syntelnet/recipes/experimental';
 import { warnDeprecated } from '../../lib/deprecate.js';
 
 /**
@@ -35,13 +36,13 @@ const size = computed(() => {
   warnDeprecated('Input', 'size="default"', 'size="md"');
   return 'md';
 });
-const file = 'block file:border-0 file:bg-transparent file:text-foreground file:text-sm file:font-medium';
+const recipes = useRecipes("input");
 </script>
 
 <template>
-  <div v-if="icon" class="relative">
-    <component :is="icon" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-    <input v-bind="$attrs" v-model="modelValue" :class="cn(fieldVariants({ size }), file, 'pl-10', props.class)" />
+  <div v-if="icon" :class="structure.input.box">
+    <component :is="icon" :class="cn(structure.input.icon, recipes.icon())" aria-hidden="true" />
+    <input v-bind="$attrs" v-model="modelValue" :class="cn(recipes.root({ size }), recipes.inset(), props.class)" />
   </div>
-  <input v-else v-bind="$attrs" v-model="modelValue" :class="cn(fieldVariants({ size }), file, props.class)" />
+  <input v-else v-bind="$attrs" v-model="modelValue" :class="cn(recipes.root({ size }), props.class)" />
 </template>

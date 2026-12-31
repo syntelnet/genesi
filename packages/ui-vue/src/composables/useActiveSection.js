@@ -1,5 +1,5 @@
 import { onMounted, ref, toValue, watch } from 'vue'
-import { useEventListener } from '@vueuse/core'
+import { defaultWindow, useEventListener } from '@vueuse/core'
 
 /**
  * A seção que está sendo lida: o índice de um artigo ("Neste artigo") e a barra de âncoras de uma página longa
@@ -41,8 +41,8 @@ export function useActiveSection(ids, { offset = 0, root = null } = {}) {
     if (!frame) frame = requestAnimationFrame(measure)
   }
 
-  useEventListener(() => toValue(root) ?? window, 'scroll', schedule, { passive: true })
-  useEventListener(window, 'resize', schedule, { passive: true })
+  useEventListener(() => toValue(root) ?? defaultWindow, 'scroll', schedule, { passive: true })
+  useEventListener(defaultWindow, 'resize', schedule, { passive: true })
   watch(() => toValue(ids), schedule, { deep: true })
   onMounted(measure)
 

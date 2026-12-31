@@ -50,7 +50,7 @@ const line = (index) => {
   if (last < 1) return null
   return { top: index === 0 ? CENTER : '0', bottom: index === last ? `calc(100% - ${CENTER})` : '0' }
 }
-const when = (date) => m.messageThread.at(formatDate(date), formatTime(date))
+const when = (date) => m.messageThread.at(formatDate(date, m.locale), formatTime(date, m.locale))
 </script>
 
 <template>

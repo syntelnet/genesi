@@ -71,7 +71,7 @@ export function DetailList({ items, columns = 2, bar = false, rows = false, rend
                   {render[item.key] ? render[item.key](item) : empty(item.value) ? (
                     <span className="text-placeholder">{m.common.notInformed}</span>
                   ) : item.href ? (
-                    <a href={item.href} className="text-link underline-offset-4 hover:underline" target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{item.value}</a>
+                    <a href={item.href} className="text-link underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{item.value}</a>
                   ) : (
                     <span className="whitespace-pre-line">{item.value}</span>
                   )}

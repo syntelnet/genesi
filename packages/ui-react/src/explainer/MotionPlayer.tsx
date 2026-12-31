@@ -4,6 +4,7 @@ import { Captions, CaptionsOff, Maximize, Minimize, Pause, Play, RotateCcw, Volu
 import { reducedMotion } from '@syntelnet/core/motion'
 import { formatClock } from '@syntelnet/core/timeline'
 import { createStore } from '../hooks/store'
+import { useBrowserValue } from '../hooks/useBrowserValue'
 import { cn } from '../lib/utils'
 import { useMessages } from '../lib/messages'
 
@@ -248,7 +249,8 @@ export function MotionPlayer({ duration, chapters = [], captions = [], label, wi
   /* Tela cheia */
   const root = useRef<HTMLDivElement>(null)
   const [fullscreen, setFullscreen] = useState(false)
-  const canFullscreen = typeof document !== 'undefined' && Boolean(document.fullscreenEnabled)
+  const volumeControl = useBrowserValue(() => canSetVolume, false)
+  const canFullscreen = useBrowserValue(() => Boolean(document.fullscreenEnabled), false)
   const toggleFullscreen = () => (fullscreen ? document.exitFullscreen() : root.current?.requestFullscreen?.())
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -415,7 +417,7 @@ export function MotionPlayer({ duration, chapters = [], captions = [], label, wi
                 <button type="button" className={iconButton} aria-label={silent ? m.motionPlayer.unmute : m.motionPlayer.mute} onClick={toggleMute}>
                   {silent ? <VolumeX aria-hidden="true" /> : volume < 0.5 ? <Volume1 aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
                 </button>
-                {canSetVolume && (
+                {volumeControl && (
                   <input
                     type="range"
                     min="0"

@@ -33,6 +33,10 @@
     },
     "./styles.css": "./styles.css",
     "./rich-text.css": "./rich-text.css",
+    "./experimental": {
+      "types": "./dist/experimental/index.d.ts",
+      "default": "./dist/experimental/index.js"
+    },
     "./shell": {
       "types": "./dist/shell/index.d.ts",
       "default": "./dist/shell/index.js"

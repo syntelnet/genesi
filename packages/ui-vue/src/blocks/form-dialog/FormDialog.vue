@@ -26,13 +26,19 @@ const props = defineProps({
   description: { type: String, default: '' },
   submitLabel: { type: String, default: message('common.save') },
   cancelLabel: { type: String, default: message('common.cancel') },
+  /** O useForm do Inertia: dele saem processing e isDirty */
   form: { type: Object, default: null },
+  /** Enviando: trava os botões e não deixa fechar */
   loading: { type: Boolean, default: false },
   /** Descontinuado: use loading */
   processing: { type: Boolean, default: undefined },
+  /** Algo mudou: fechar por Esc, X ou Cancelar pergunta antes */
   dirty: { type: Boolean, default: false },
+  /** Botão de enviar na cor de risco, para uma ação sem volta */
   destructive: { type: Boolean, default: false },
+  /** Largura da janela; com panel, não vale */
   size: { type: String, default: 'md' },
+  /** Painel na lateral, da altura da janela, no lugar da janela no centro */
   panel: { type: Boolean, default: false },
 })
 const emit = defineEmits(['submit', 'cancel'])

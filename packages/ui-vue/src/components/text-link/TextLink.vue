@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { useBrowserValue } from '../../lib/hydration.js'
 import { useNavigation } from '../../lib/navigation.js'
 import { ArrowRight, ExternalLink } from 'lucide-vue-next'
 
@@ -17,7 +18,9 @@ const props = defineProps({
   // null: decide pelo endereço
   external: { type: Boolean, default: null },
 })
-const isExternal = computed(() => props.external ?? (/^https?:\/\//.test(props.href) && !props.href.startsWith(window.location.origin)))
+// O servidor não sabe o próprio endereço: até montar, endereço completo é de outro site
+const origin = useBrowserValue(() => window.location.origin, null)
+const isExternal = computed(() => props.external ?? (/^https?:\/\//.test(props.href) && !(origin.value && props.href.startsWith(origin.value))))
 const isPlain = computed(() => isExternal.value || /^(mailto|tel):/.test(props.href) || props.href.startsWith('#'))
 </script>
 

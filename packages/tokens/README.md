@@ -20,4 +20,7 @@ Quem usa o `@syntelnet/ui-vue` não precisa instalar este pacote: ele já vem ju
 `@syntelnet/ui-vue/styles.css` importa o tema e as fontes. O tema escuro vale com a classe `dark` no `<html>`; o tema de um cliente redefine as variáveis no CSS dele. Os nomes
 e os valores de cada papel estão em [Fundamentos › Cores](https://syntelnet.github.io/genesi/?path=/docs/fundamentos-cores--vis%C3%A3o-geral).
 
+As entradas `@syntelnet/tokens/experimental*` geram o CSS de outra identidade a partir de dados. São experimentais e estão no
+[guia próprio](experimental/README.md).
+
 Licença [MIT](LICENSE).

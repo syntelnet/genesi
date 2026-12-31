@@ -69,11 +69,16 @@ watch(() => props.disabled, (disabled) => editor.value?.setEditable(!disabled))
 onBeforeUnmount(() => editor.value?.destroy())
 defineExpose({ focus: () => editor.value?.commands.focus('end') })
 
+// O foco vem antes do comando. No Safari, focar no meio dele muda o texto (o parágrafo depois da última lista), e o comando se perde
+const command = () => {
+  editor.value.view.focus()
+  return editor.value.chain().focus()
+}
 const setLink = () => {
   const current = editor.value.getAttributes('link').href
   const url = window.prompt(m.richText.linkPrompt, current || 'https://')
   if (url === null) return
-  const chain = editor.value.chain().focus().extendMarkRange('link')
+  const chain = command().extendMarkRange('link')
   if (url.trim() === '') chain.unsetLink().run()
   else chain.setLink({ href: url.trim() }).run()
 }
@@ -107,13 +112,13 @@ const allGroups = [
 const BASIC_HIDDEN = ['strike', 'heading', 'subheading', 'quote', 'unlink']
 const groups = props.basic ? allGroups.map((group) => group.filter((tool) => !BASIC_HIDDEN.includes(tool.key))).filter((group) => group.length) : allGroups
 const isActive = (tool) => tool.active && editor.value.isActive(...[tool.active].flat())
-const press = (tool) => (tool.onClick ? tool.onClick() : tool.run(editor.value.chain().focus()).run())
+const press = (tool) => (tool.onClick ? tool.onClick() : tool.run(command()).run())
 </script>
 
 <template>
   <div
-    class="rich-text overflow-hidden border-b border-border-strong bg-field dark:bg-layer-hover focus-within:outline focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-ring"
-    :class="[attrs['aria-invalid'] === 'true' && 'outline outline-2 -outline-offset-2 outline-error', disabled && 'opacity-60']"
+    class="rich-text overflow-hidden border-b border-border-strong bg-field dark:bg-layer-hover focus-within:outline focus-within:outline-ring"
+    :class="[attrs['aria-invalid'] === 'true' ? 'outline outline-2 -outline-offset-2 outline-error focus-within:outline-4 focus-within:-outline-offset-4' : 'focus-within:outline-2 focus-within:-outline-offset-2', disabled && 'opacity-60']"
     :style="{ '--rich-text-min-height': minHeight }"
   >
     <div v-if="editor" role="toolbar" :aria-label="m.richText.toolbar" class="flex flex-wrap items-center border-b border-border">

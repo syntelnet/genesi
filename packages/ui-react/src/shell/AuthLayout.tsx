@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '../lib/utils'
+import { filled } from './content'
 
 /**
  * Telas de entrada (entrar, cadastrar, criar e recuperar senha, código de dois fatores, avisos de página inteira):
@@ -7,7 +8,7 @@ import { cn } from '../lib/utils'
  * direita, para o logotipo não ocupar uma linha só para ele.
  *
  *   <AuthLayout title="Entrar" description="Use o e-mail cadastrado." logo={<MeuLogo />} background={<MeuFundo />}
- *     footer={<>Ainda não tem conta? <TextLink href="/cadastro">Cadastre-se</TextLink></>} brand={<SyntelCredit … />}>
+ *     footer={<>Ainda não tem conta? <TextLink href="/cadastro">Cadastre-se</TextLink></>} brand={<MinhaAssinatura />}>
  *     <form>…</form>
  *   </AuthLayout>
  *
@@ -28,24 +29,24 @@ export function AuthLayout({ title, description = '', wide = false, logo, backgr
 }) {
   return (
     <div className="relative isolate flex min-h-dvh flex-col bg-page px-4 pb-5 pt-3 sm:px-6 sm:py-6">
-      {background && <div className="fixed inset-0 -z-10" aria-hidden="true">{background}</div>}
+      {filled(background) && <div className="fixed inset-0 -z-10" aria-hidden="true">{background}</div>}
 
       <main className="flex flex-1 items-center justify-center">
         <div className={cn('w-full bg-background px-5 py-6 text-foreground shadow-lg sm:px-10 sm:py-8', wide ? 'max-w-2xl' : 'max-w-md')}>
           <div className="flex items-center justify-between gap-4">
-            {logo && <div className="shrink-0 [&>*]:h-7 sm:[&>*]:h-9">{logo}</div>}
-            <div className={cn('min-w-0 flex-1', logo && 'text-right')}>
+            {filled(logo) && <div className="shrink-0 [&>*]:h-7 sm:[&>*]:h-9">{logo}</div>}
+            <div className={cn('min-w-0 flex-1', filled(logo) && 'text-right')}>
               <h1 className="font-heading text-xl font-semibold leading-tight sm:text-[28px]">{title}</h1>
               {description && <p className="mt-1 text-balance text-xs text-muted-foreground">{description}</p>}
             </div>
-            {aside && <div className="hidden shrink-0 sm:block">{aside}</div>}
+            {filled(aside) && <div className="hidden shrink-0 sm:block">{aside}</div>}
           </div>
           <div className="mt-6">{children}</div>
-          {footer && <div className="mt-5 text-sm text-muted-foreground sm:mt-6">{footer}</div>}
+          {filled(footer) && <div className="mt-5 text-sm text-muted-foreground sm:mt-6">{footer}</div>}
         </div>
       </main>
 
-      {brand && <footer className="flex justify-center pt-2 sm:pt-5">{brand}</footer>}
+      {filled(brand) && <footer className="flex justify-center pt-2 sm:pt-5">{brand}</footer>}
     </div>
   )
 }

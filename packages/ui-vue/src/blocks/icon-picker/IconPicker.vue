@@ -86,7 +86,7 @@ const choose = (name) => {
                   :title="item.icon"
                   :aria-label="item.icon"
                   :aria-pressed="item.icon === model"
-                  class="flex h-12 w-full items-center justify-center text-foreground transition-colors duration-100 hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                  class="flex h-12 w-full items-center justify-center text-foreground transition-colors duration-100 hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:focus-visible:-outline-offset-4 aria-pressed:focus-visible:outline-primary-foreground"
                   @click="choose(item.icon)"
                 >
                   <component :is="icons[item.icon]" class="h-5 w-5" aria-hidden="true" />

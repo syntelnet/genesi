@@ -66,10 +66,10 @@ export const ComFaixa: Story = {
         brand={brand}
         actions={actions}
         top={<>
-          <span className="flex items-center gap-4"><a href="mailto:contato@example.com" className="inline-flex items-center gap-1.5 hover:text-foreground hover:underline"><Mail className="size-3.5" aria-hidden="true" /> contato@example.com</a><span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5" aria-hidden="true" /> Brasil</span></span>
+          <span className="flex items-center gap-4"><a href="mailto:contato@example.com" className="inline-flex items-center gap-1.5 hover:text-foreground hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><Mail className="size-3.5" aria-hidden="true" /> contato@example.com</a><span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5" aria-hidden="true" /> Brasil</span></span>
           <span>Atendimento de segunda a sexta, das 9h às 18h</span>
         </>}
-        panel={<a href="mailto:contato@example.com" className="text-sm text-muted-foreground hover:text-foreground">contato@example.com</a>}
+        panel={<a href="mailto:contato@example.com" className="text-sm text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">contato@example.com</a>}
       />
       {content}
     </div>

@@ -48,7 +48,7 @@ const tried = ref(false)
 const sending = ref(null) // qual botão enviou: 'send' ou 'resolve', para o indicador de envio
 
 const length = computed(() => textLength(message.value))
-const empty = computed(() => !new DOMParser().parseFromString(message.value || '', 'text/html').body.textContent.trim())
+const empty = computed(() => (typeof DOMParser === 'undefined' ? !message.value : !new DOMParser().parseFromString(message.value || '', 'text/html').body.textContent.trim()))
 const tooLong = computed(() => length.value > props.maxLength)
 const shown = computed(
   () =>

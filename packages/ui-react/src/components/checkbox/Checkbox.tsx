@@ -1,7 +1,9 @@
 'use client'
-import type { ReactNode } from 'react'
+import { useEffect, useImperativeHandle, useRef, type FocusEventHandler, type ReactNode, type Ref } from 'react'
 import { Checkbox as Ark } from '@ark-ui/react/checkbox'
-import { Check } from 'lucide-react'
+import { Check, Minus } from 'lucide-react'
+import { structure } from '@syntelnet/recipes/experimental'
+import { useRecipes } from '../../experimental/identity'
 import { cn } from '../../lib/utils'
 
 export type CheckedState = boolean | 'indeterminate'
@@ -10,8 +12,9 @@ export type CheckedState = boolean | 'indeterminate'
  * Caixa de seleção: opção que vale ao salvar o formulário. Para o que vale na hora, Switch. Com FormField, o
  * rótulo fica ao lado (inline) e o id liga os dois:
  *   <FormField label="Receber avisos" inline>{(field) => <Checkbox {...field} checked={on} onCheckedChange={setOn} />}</FormField>
+ * checked="indeterminate" (parte dos itens marcada) mostra um traço; um clique marca tudo. ref é o do campo, que recebe o foco.
  */
-export function Checkbox({ checked, defaultChecked, onCheckedChange, disabled, required, name, value, id, className, children, ...aria }: {
+export function Checkbox({ checked, defaultChecked, onCheckedChange, disabled, required, name, value, id, className, children, ref, ...aria }: {
   checked?: CheckedState
   defaultChecked?: CheckedState
   onCheckedChange?: (checked: CheckedState) => void
@@ -21,14 +24,23 @@ export function Checkbox({ checked, defaultChecked, onCheckedChange, disabled, r
   value?: string
   id?: string
   className?: string
-  /** Ícone no lugar do ✓ */
+  /** Ícone no lugar do ✓ e do traço */
   children?: ReactNode
+  ref?: Ref<HTMLInputElement>
+  onFocus?: FocusEventHandler<HTMLInputElement>
+  onBlur?: FocusEventHandler<HTMLInputElement>
   'aria-label'?: string
   'aria-labelledby'?: string
   'aria-describedby'?: string
   'aria-invalid'?: boolean | 'true' | 'false'
 }) {
   const { 'aria-invalid': invalid, ...rest } = aria
+  const recipes = useRecipes('checkbox')
+  const input = useRef<HTMLInputElement>(null)
+  useImperativeHandle(ref, () => input.current!, [])
+  // O Ark só avisa o campo quando o estado muda: já parcial ao abrir, o leitor de tela ouviria "não marcada"
+  const mixed = (checked ?? defaultChecked) === 'indeterminate'
+  useEffect(() => { if (mixed) input.current!.indeterminate = true }, [mixed])
   return (
     <Ark.Root
       checked={checked}
@@ -40,15 +52,19 @@ export function Checkbox({ checked, defaultChecked, onCheckedChange, disabled, r
       value={value}
       invalid={invalid === true || invalid === 'true'}
       ids={id ? { hiddenInput: id } : undefined}
-      className={cn(
-        'peer inline-flex h-4 w-4 shrink-0 border border-foreground data-[focus-visible]:outline data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-ring data-[invalid]:border-error data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground',
-        className,
-      )}
+      className={cn(structure.checkbox.root, 'inline-flex', recipes.root(), className)}
     >
-      <Ark.Control className="h-full w-full text-current">
-        <Ark.Indicator indeterminate={checked === 'indeterminate' || undefined} className="flex h-full w-full items-center justify-center [&[hidden]]:hidden">{children ?? <Check className="h-4 w-4" />}</Ark.Indicator>
-      </Ark.Control>
-      <Ark.HiddenInput {...rest} />
+      <Ark.Context>
+        {({ indeterminate }) => (
+          <Ark.Control className="h-full w-full">
+            <Ark.Indicator indeterminate={indeterminate || undefined} className={cn(structure.checkbox.indicator, '[&[hidden]]:hidden')}>
+              {children ?? (indeterminate ? <Minus className={recipes.icon()} /> : <Check className={recipes.icon()} />)}
+            </Ark.Indicator>
+          </Ark.Control>
+        )}
+      </Ark.Context>
+      {/* Sem aria-labelledby, o Ark aponta para um rótulo próprio que não usamos: null tira a referência */}
+      <Ark.HiddenInput ref={input} {...rest} aria-labelledby={rest['aria-labelledby'] ?? (null as unknown as undefined)} />
     </Ark.Root>
   )
 }

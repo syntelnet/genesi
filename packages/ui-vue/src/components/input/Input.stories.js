@@ -10,6 +10,17 @@ const guide = {
     ['Enter', 'Envia o formulário (nas telas de entrada, passa ao próximo campo vazio)'],
   ],
   content: 'O rótulo diz o que é (**Nome do projeto**), sem dois-pontos. O exemplo dentro do campo (`placeholder`) não substitui o rótulo nem a ajuda: some quando a pessoa digita.',
+  recipe: 'input',
+  anatomy: {
+    root: 'O campo: fundo, contorno, altura, letra e o anel de foco.',
+    icon: 'O ícone de `icon`, à esquerda. É só reforço: o leitor de tela não o lê.',
+    inset: 'O recuo que o ícone pede ao texto. Quem muda o lado ou o tamanho do ícone muda os dois.',
+  },
+  choices: [
+    ['Campo comum', { size: 'md' }],
+    ['Campo grande, das telas de entrada', { size: 'lg' }],
+  ],
+  limits: 'O campo não desenha rótulo, ajuda nem erro: isso é do `FormField`. Não tem prefixo de texto, sufixo nem botão dentro. O erro vem de `aria-invalid`, que o `FormField` já põe; não há propriedade para ele. Os atributos nativos (`type`, `placeholder`, `autocomplete`, `disabled`) passam direto.',
 }
 
 export default {

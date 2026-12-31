@@ -70,7 +70,7 @@ const trend = computed(() => {
 
     <template v-if="loading">
       <span class="mt-3 block h-10 w-28 animate-pulse bg-layer-accent" aria-hidden="true" />
-      <span class="mt-auto block h-4 w-36 animate-pulse bg-layer-accent" aria-hidden="true" />
+      <span class="mt-auto block h-4 w-36 max-w-full animate-pulse bg-layer-accent" aria-hidden="true" />
       <span class="sr-only">{{ m.common.loading }}</span>
     </template>
     <template v-else>

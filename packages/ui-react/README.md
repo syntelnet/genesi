@@ -95,7 +95,7 @@ pelo caminho de cada uma.
 | `rich-text-editor`, `message-composer` | `npm install @tiptap/react @tiptap/starter-kit @tiptap/extensions` |
 | `code-snippet` com `language="auto"` | `npm install highlight.js` |
 | `chart-panel` | `npm install chart.js` |
-| `inertia` (adaptador) | `npm install @inertiajs/react` |
+| `inertia` (adaptador, com a lista) | `npm install @inertiajs/react @tanstack/react-table` |
 
 O guia de cada componente (quando usar, teclado, textos) é o mesmo do Vue, na
 [documentação](https://syntelnet.github.io/genesi/), que mostra as histórias React ao lado.

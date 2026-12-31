@@ -1,13 +1,21 @@
-// Gera os tokens a partir de src/palette.json, src/light.json e src/dark.json (formato do W3C, Design Tokens):
+// Gera os tokens a partir de src/palette.json, src/light.json e src/dark.json. São os valores da Syntel, escritos nos nomes
+// do contrato (experimental/roles.js). O formato é próprio, parecido com o rascunho antigo do Design Tokens; a troca com o
+// formato atual fica em experimental/dtcg.js. Saídas:
 //   dist/tokens.css   variáveis CSS do tema claro (:root) e do escuro (.dark), para qualquer projeto web
 //   dist/tokens.js    os mesmos valores em JavaScript: hex para o React Native, variáveis para o preset do Tailwind 3
 //   dist/tokens.d.ts  os tipos de tokens.js, com o nome de cada token
 //   dist/theme.css    o tema do Tailwind 4 (@theme, plugins e utilitários), com as mesmas variáveis
+//   dist/experimental.css          o que um trecho com identidade própria (GenesiScope) precisa, em qualquer CSS
+//   dist/experimental-theme.css    o tema do Tailwind 4 sem valor, fonte nem regra global da Syntel
+//   dist/experimental.d.ts         os tipos de experimental/index.js, com o nome de cada papel
 // A paleta é a referência (os tons do Carbon): os tokens por papel apontam para ela, e ela não vira variável CSS.
 // Cores viram "r g b" nas variáveis, para o Tailwind aplicar transparência: rgb(var(--primary) / 0.5).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ROLES } from '../experimental/roles.js'
+import { sheet } from '../experimental/sheet.js'
+import { channels, check, follow, target as alias } from '../experimental/values.js'
 import { proseColors } from '../src/prose.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -26,31 +34,43 @@ function flatten(tree) {
   return out
 }
 
-const alias = (value) => typeof value === 'string' && value.match(/^\{(.+)\}$/)?.[1]
-const channels = (hex) => {
-  const n = hex.replace('#', '')
-  return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16)).join(' ')
-}
-
 const palette = flatten(read('palette.json'))
 const light = flatten(read('light.json'))
 const dark = { ...light, ...flatten(read('dark.json')) }
-const names = new Set()
-for (const { name } of Object.values(light)) {
-  if (names.has(name)) throw new Error(`Token repetido: ${name}`)
-  names.add(name)
-}
-for (const [path, token] of Object.entries(dark)) if (!light[path]) throw new Error(`O escuro tem um token que o claro não tem: ${path}`)
+const names = new Set(Object.values(light).map(({ name }) => name))
 
+// Confere antes de gravar: sem isto, "#abc" virava "171 12 NaN" e "1rm" chegava ao CSS
+const problems = []
+for (const [file, tokens] of Object.entries({ palette, light })) {
+  const seen = {}
+  for (const [path, { name }] of Object.entries(tokens)) {
+    if (seen[name]) problems.push(`${file}.json, ${path}: nome repetido, já usado por ${seen[name]}`)
+    seen[name] = path
+  }
+}
+for (const name of Object.keys(ROLES)) if (!ROLES[name].fallback && !names.has(name)) problems.push(`light.json: papel ausente: ${name} (${ROLES[name].use})`)
+for (const path of Object.keys(dark)) if (!light[path]) problems.push(`dark.json, ${path}: o claro não tem este token`)
+for (const [file, tokens] of Object.entries({ palette, light, dark })) {
+  const nodes = { ...palette, ...tokens }
+  for (const [path, token] of Object.entries(tokens)) {
+    const end = follow(nodes, path)
+    const error = end.error ?? (end.type !== token.type ? `é do tipo ${token.type} e aponta para ${end.path.at(-1)}, do tipo ${end.type}`
+      : end.type === 'shadow' ? null : check(end.type, end.value).error)
+    if (error && (end.error || end.path.length === 1 || end.type !== token.type)) problems.push(`${file}.json, ${path}: ${error}`)
+  }
+}
+if (problems.length) {
+  console.error(`tokens: nada foi gravado\n${[...new Set(problems)].map((item) => `  - ${item}`).join('\n')}`)
+  process.exit(1)
+}
+
+const hex = (value) => check('color', value).value
 // Valor da variável CSS: cor em canais, apelido de outro token como var(--outro), tom da paleta pelo valor, o resto como está
 function cssValue(tokens, token) {
   const target = alias(token.value)
-  if (target && palette[target]) return channels(palette[target].value)
-  if (target) {
-    if (!tokens[target]) throw new Error(`Apelido sem destino: {${target}}`)
-    return `var(--${tokens[target].name})`
-  }
-  return token.type === 'color' ? channels(token.value) : token.value
+  if (target && palette[target]) return channels(hex(palette[target].value))
+  if (target) return `var(--${tokens[target].name})`
+  return token.type === 'color' ? channels(hex(token.value)) : token.value
 }
 // Valor final, sem apelidos (para o React Native)
 function resolved(tokens, token) {
@@ -150,9 +170,11 @@ writeFileSync(
 //   @import '@syntelnet/tokens/theme.css';
 const internal = (name) => name.startsWith('syntax-') || name.startsWith('glass') || name === 'field-on-layer'
 const colorNames = Object.values(light).filter((t) => t.type === 'color' && !internal(t.name)).map((t) => t.name)
+const curve = (name) => `var(--curve-${name}, cubic-bezier(${ROLES[`curve-${name}`].fallback.join(', ')}))`
 const frosted = 'blur(var(--glass-blur)) saturate(1.8) brightness(1.05)'
-const theme = `${header}/* Tema do Genesi para o Tailwind 4. As variáveis dos dois temas vêm de tokens.css; o escuro vale com .dark no <html>. */
-@import './tokens.css';
+// opening: comentário e import das variáveis. text, heading, headingVariation, wordSpacing: o que vale sem identidade.
+// base: as regras da camada base
+const tailwind4 = ({ opening, colors, text, heading, headingVariation, wordSpacing, base }) => `${header}${opening}
 
 /* Os mesmos plugins do preset do Tailwind 3: campos, texto longo (Prose) e as entradas e saídas das janelas */
 @plugin '@tailwindcss/forms';
@@ -161,10 +183,14 @@ const theme = `${header}/* Tema do Genesi para o Tailwind 4. As variáveis dos d
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Fora do inline: a fonte de título chega à página como variável, que uma identidade pode trocar num trecho */
+@theme {
+  --font-heading: ${heading};
+}
+
 @theme inline {
-${colorNames.map((name) => `  --color-${name}: rgb(var(--${name}));`).join('\n')}
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Archivo Variable', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
+${colors.map((name) => `  --color-${name}: rgb(var(--${name}));`).join('\n')}
+  --font-sans: var(--font-text, ${text});
   --radius-xs: var(--radius);
   --radius-sm: var(--radius);
   --radius-md: var(--radius);
@@ -179,8 +205,15 @@ ${colorNames.map((name) => `  --color-${name}: rgb(var(--${name}));`).join('\n')
   --shadow-md: var(--shadow-float);
   --shadow-lg: var(--shadow-float);
   --shadow-xl: var(--shadow-float);
-  --default-transition-timing-function: cubic-bezier(0.2, 0, 0.38, 0.9);
-  --ease-carbon: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --default-transition-timing-function: ${curve('standard')};
+  --ease-carbon: ${curve('standard')};
+  --ease-standard: ${curve('standard')};
+  --ease-entrance: ${curve('entrance')};
+  --ease-exit: ${curve('exit')};
+  --transition-duration-fast: var(--duration-fast, ${ROLES['duration-fast'].fallback});
+  --transition-duration-normal: var(--duration-normal, ${ROLES['duration-normal'].fallback});
+  --height-control: var(--control-height, calc(var(--spacing) * 10));
+  --width-control: var(--control-height, calc(var(--spacing) * 10));
   --animate-pop: pop 0.3s cubic-bezier(0.2, 0, 0.38, 0.9);
   --animate-saved: saved 1.6s ease-out;
   --animate-accordion-down: accordion-down 0.2s ease-out;
@@ -205,18 +238,13 @@ ${colorNames.map((name) => `  --color-${name}: rgb(var(--${name}));`).join('\n')
 }
 
 @layer base {
-  * { border-color: rgb(var(--border)); }
-  body { background-color: rgb(var(--background)); color: rgb(var(--foreground)); }
-  h1, h2, h3 { font-family: var(--font-heading); font-variation-settings: 'wdth' 75; word-spacing: 0.08em; }
-  @media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
+${base}
 }
 
-/* Archivo estreita: títulos, menus e números grandes */
+/* Fonte de título: títulos, menus e números grandes */
 @utility font-heading {
   font-family: var(--font-heading);
-  font-variation-settings: 'wdth' 75;
+  font-variation-settings: ${headingVariation};
 }
 
 /* Vidro fosco: só o fundo fica translúcido; o texto de apoio, o link e o foco sobem um tom. Sólido sem suporte ou com menos transparência */
@@ -245,7 +273,7 @@ ${colorNames.map((name) => `  --color-${name}: rgb(var(--${name}));`).join('\n')
 ${Object.entries(proseColors).map(([key, name]) => `  --tw-prose-${key}: rgb(var(--${name}));`).join('\n')}
   & :where(h1, h2, h3, h4):not(:where(.not-prose *)) {
     font-family: var(--font-heading);
-    font-variation-settings: 'wdth' 75;
+    font-variation-settings: ${headingVariation};
     font-weight: 600;
   }
   & :where(a):not(:where(.not-prose *)) { font-weight: 400; text-underline-offset: 4px; }
@@ -280,5 +308,81 @@ ${Object.entries(proseColors).map(([key, name]) => `  --tw-prose-${key}: rgb(var
   &::-webkit-scrollbar { display: none; }
 }
 `
-writeFileSync(join(root, 'dist/theme.css'), theme)
+
+const heading = (text, variation, spacing) => ({ text, headingVariation: `var(--font-heading-variation, ${variation})`, wordSpacing: `var(--font-heading-word-spacing, ${spacing})` })
+const system = 'ui-sans-serif, system-ui, sans-serif'
+const syntel = heading(`'Inter Variable', ${system}`, "'wdth' 75", '0.08em')
+writeFileSync(join(root, 'dist/theme.css'), tailwind4({
+  ...syntel,
+  opening: `/* Tema do Genesi para o Tailwind 4. As variáveis dos dois temas vêm de tokens.css; o escuro vale com .dark no <html>. */
+@import './tokens.css';
+`,
+  colors: colorNames,
+  heading: `'Archivo Variable', 'Arial Narrow', ${system}`,
+  base: `  * { border-color: rgb(var(--border)); }
+  body { background-color: rgb(var(--background)); color: rgb(var(--foreground)); }
+  /* Os papéis --font-heading* deixam uma identidade com outra fonte desfazer os ajustes da Archivo */
+  h1, h2, h3 { font-family: var(--font-heading); font-variation-settings: ${syntel.headingVariation}; word-spacing: ${syntel.wordSpacing}; }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }`,
+}))
+// EXPERIMENTAL: a mesma coisa sem a Syntel. Não traz valor de cor, fonte nem regra para fora dos escopos
+const neutral = heading(system, 'normal', 'normal')
+writeFileSync(join(root, 'dist/experimental-theme.css'), tailwind4({
+  ...neutral,
+  opening: `/* EXPERIMENTAL: pode mudar ou sair em qualquer versão. Entrada neutra para o Tailwind 4: só os nomes. Os valores vêm da
+   identidade, dentro de [data-genesi-scope]; para o app inteiro, ponha o atributo no <html>. Importar depois do Tailwind. */
+`,
+  colors: colorNames.filter((name) => ROLES[name]),
+  heading: `var(--font-text, ${system})`,
+  base: `  :where([data-genesi-scope], [data-genesi-scope] *) { border-color: rgb(var(--border)); }
+  :where([data-genesi-scope]) :is(h1, h2, h3) { font-family: var(--font-heading); font-variation-settings: ${neutral.headingVariation}; word-spacing: ${neutral.wordSpacing}; }`,
+}))
+
+// EXPERIMENTAL, à parte: quem não importa não recebe nada. Um apelido (--field: var(--layer)) se resolve onde é declarado:
+// sem repetir ali, o trecho com outra identidade ficaria com o valor da página
+writeFileSync(join(root, 'dist/experimental.css'), header + sheet)
+
+// Os tipos da identidade em dados. Um valor de papel nunca é "qualquer texto" sem nome: o editor completa e recusa o papel errado
+const rolesOf = (...axes) => union(Object.keys(ROLES).filter((name) => axes.includes(ROLES[name].per)))
+const required = union(Object.keys(ROLES).filter((name) => ROLES[name].per === 'mode' && !ROLES[name].fallback && !ROLES[name].group))
+writeFileSync(
+  join(root, 'dist/experimental.d.ts'),
+  `${header}/** EXPERIMENTAL: pode mudar ou sair em qualquer versão */
+export type ModeRole = ${rolesOf('mode')}
+/** Papéis que cada modo precisa declarar */
+export type RequiredRole = ${required}
+export type BaseRole = ${rolesOf('base')}
+/** Medidas: em base e, se variarem, em density */
+export type MeasureRole = ${rolesOf('measure')}
+export type RoleName = ModeRole | BaseRole | MeasureRole
+export type ShadowLayer = { x: string; y: string; blur?: string; spread?: string; color: string; alpha?: number; inset?: boolean }
+/** "#1a2b3c", "0.5rem", "200ms", "{palette.azul}", "{primary}", [0.2, 0, 0.38, 0.9], ["Georgia", "serif"]… conforme o tipo do papel */
+export type RoleValue = string | number | number[] | string[] | Record<string, number> | ShadowLayer | ShadowLayer[]
+export type ModeRoles = { [Role in RequiredRole]: RoleValue } & { [Role in ModeRole]?: RoleValue }
+/** Uma identidade em dados. name é o mesmo de Identity (@syntelnet/recipes/experimental), que traz a forma */
+export type IdentitySource = {
+  name: string
+  description?: string
+  /** Tons de referência, só desta identidade; não viram variável */
+  palette?: Record<string, string>
+  base?: { [Role in BaseRole | MeasureRole]?: RoleValue }
+  modes: { light: ModeRoles; dark?: ModeRoles }
+  density?: Record<string, { [Role in MeasureRole]?: RoleValue }>
+}
+export type ResolvedIdentity = { light: Partial<Record<RoleName, string>>; dark?: Partial<Record<RoleName, string>>; density: Record<string, Partial<Record<MeasureRole, string>>> }
+export type Role = { type: 'color' | 'dimension' | 'number' | 'duration' | 'curve' | 'fontFamily' | 'fontVariation' | 'wordSpacing' | 'shadow'; per: 'mode' | 'base' | 'measure'; use: string; group?: string; fallback?: unknown }
+export declare const ROLES: Record<RoleName, Role>
+export declare const GROUPS: Record<'status' | 'chart', string>
+/** errors impede a geração; warnings merece atenção (contraste, grupo não declarado, fonte sem família genérica) */
+export declare function validateIdentity(source: unknown): { errors: string[]; warnings: string[] }
+export declare function identityCss(source: IdentitySource | IdentitySource[]): string
+export declare function resolveIdentity(source: IdentitySource): ResolvedIdentity
+export declare function contrast(a: string, b: string): number
+export type DtcgFiles = { base?: object; light: object; dark?: object; density?: Record<string, object> }
+export declare function toDtcg(source: IdentitySource): { files: DtcgFiles; lost: string[] }
+export declare function fromDtcg(files: DtcgFiles & { name: string; roles?: Record<string, RoleName> }): { source: IdentitySource; lost: string[] }
+`,
+)
 console.log(`tokens: ${names.size} no claro, ${changed.size} trocados no escuro, ${darkNames.size} repetidos no .dark, ${Object.keys(paletteValues).length} tons na paleta`)

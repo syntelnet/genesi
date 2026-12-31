@@ -30,7 +30,7 @@ const render = (initial, errors = {}) => () => ({
       <FieldGroup legend="Horário de funcionamento" optional description="Aparece no perfil público.">
         <BusinessHoursField v-model="value" :errors="errors" />
       </FieldGroup>
-      <pre tabindex="0" aria-label="Valor enviado" class="mt-4 max-h-40 overflow-auto bg-layer p-3 text-xs">{{ JSON.stringify(value) }}</pre>
+      <pre tabindex="0" aria-label="Valor enviado" class="mt-4 max-h-40 overflow-auto bg-layer p-3 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">{{ JSON.stringify(value) }}</pre>
     </div>`,
 })
 

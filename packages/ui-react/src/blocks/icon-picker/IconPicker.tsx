@@ -90,7 +90,7 @@ export function IconPicker({ value, defaultValue = '', onValueChange, clearable 
                           title={item.icon}
                           aria-label={item.icon}
                           aria-pressed={item.icon === model}
-                          className="flex h-12 w-full items-center justify-center text-foreground transition-colors duration-100 hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                          className="flex h-12 w-full items-center justify-center text-foreground transition-colors duration-100 hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:focus-visible:-outline-offset-4 aria-pressed:focus-visible:outline-primary-foreground"
                           onClick={() => choose(item.icon)}
                         >
                           <Icon className="h-5 w-5" aria-hidden="true" />

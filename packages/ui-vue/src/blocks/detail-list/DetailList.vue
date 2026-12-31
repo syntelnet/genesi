@@ -78,7 +78,7 @@ const empty = (value) => value === null || value === undefined || value === ''
               <a
                 v-else-if="item.href"
                 :href="item.href"
-                class="text-link underline-offset-4 hover:underline"
+                class="text-link underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 :target="item.href.startsWith('http') ? '_blank' : undefined"
                 :rel="item.href.startsWith('http') ? 'noopener noreferrer' : undefined"
               >{{ item.value }}</a>

@@ -102,11 +102,11 @@ const toDate = (value) => {
   return Number.isNaN(date.getTime()) ? null : date
 }
 
-/** 21/12/2026 (no idioma das datas) */
-export const formatDate = (value) => toDate(value)?.toLocaleDateString(LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TIME_ZONE }) ?? ''
+/** 21/12/2026 (no idioma das datas, ou no que vier em locale) */
+export const formatDate = (value, locale = LOCALE) => toDate(value)?.toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TIME_ZONE }) ?? ''
 
-/** 22:53 (no idioma das datas) */
-export const formatTime = (value) => toDate(value)?.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit', timeZone: TIME_ZONE }) ?? ''
+/** 22:53 (no idioma das datas, ou no que vier em locale) */
+export const formatTime = (value, locale = LOCALE) => toDate(value)?.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: TIME_ZONE }) ?? ''
 
 // Hoje em Brasília, em AAAA-MM-DD (para max de filtro e atalhos de período)
 export const todayIso = () => new Date().toLocaleDateString('en-CA', { timeZone: TIME_ZONE })

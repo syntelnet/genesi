@@ -26,6 +26,16 @@ export const ease = {
   linear: (x) => Math.min(1, Math.max(0, x)),
 }
 
+/**
+ * A curva de uma identidade, como está no CSS dela: parseCurve('cubic-bezier(0.2, 0, 0.38, 0.9)'). Texto que não é uma curva dá a padrão.
+ * @param {string} text
+ * @param {(x: number) => number} [fallback]
+ */
+export function parseCurve(text, fallback = ease.standard) {
+  const values = text.match(/^\s*cubic-bezier\(([^)]+)\)\s*$/)?.[1].split(',').map(Number) ?? []
+  return values.length === 4 && values.every(Number.isFinite) ? cubicBezier(.../** @type {[number, number, number, number]} */ (values)) : fallback
+}
+
 // Durações (segundos): resposta, entrada e saída, deslocamento longo
 export const DURATION = { quick: 0.15, base: 0.3, slow: 0.45 }
 
@@ -38,11 +48,11 @@ export const progress = (time, start, duration = DURATION.base, curve = ease.sta
 
 /**
  * Elemento que entra em `start` e, se houver `end`, sai em `end`: posição e opacidade juntas
- * (só opacidade não basta para mudar de estado). Devolve o estilo do quadro.
+ * (só opacidade não basta para mudar de estado). Devolve o estilo do quadro. curves: as da identidade, no lugar das do Genesi.
  */
-export function presence(time, start, end = Infinity, { x = 0, y = 12, scale = 1, duration = DURATION.base, exitDuration = DURATION.quick * 1.2 } = {}) {
-  const enter = progress(time, start, duration, ease.entrance)
-  const leave = progress(time, end, exitDuration, ease.exit)
+export function presence(time, start, end = Infinity, { x = 0, y = 12, scale = 1, duration = DURATION.base, exitDuration = DURATION.quick * 1.2, curves = /** @type {{ entrance: (x: number) => number, exit: (x: number) => number }} */ (ease) } = {}) {
+  const enter = progress(time, start, duration, curves.entrance)
+  const leave = progress(time, end, exitDuration, curves.exit)
   const shown = enter * (1 - leave)
   const dx = mix(x, 0, enter) + mix(0, -x / 2, leave)
   const dy = mix(y, 0, enter) + mix(0, -y / 2, leave)

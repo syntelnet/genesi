@@ -17,6 +17,12 @@ importers:
       '@syntelnet/brand':
         specifier: workspace:*
         version: link:../../packages/brand
+      '@syntelnet/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@syntelnet/recipes':
+        specifier: workspace:*
+        version: link:../../packages/recipes
       '@syntelnet/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -99,6 +105,12 @@ importers:
       '@syntelnet/brand':
         specifier: workspace:*
         version: link:../../packages/brand
+      '@syntelnet/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@syntelnet/recipes':
+        specifier: workspace:*
+        version: link:../../packages/recipes
       '@syntelnet/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens

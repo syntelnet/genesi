@@ -6,7 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../popover'
 import { useMessages } from '../../lib/messages'
 
 // Sugestões: cores da paleta do Carbon que funcionam com texto branco
-const SWATCHES = ['#960018', '#0F62FE', '#0043CE', '#198038', '#005D5D', '#8A3FFC', '#D02670', '#DA1E28', '#B28600', '#525252']
+const SWATCHES = ['#0F62FE', '#0043CE', '#198038', '#005D5D', '#8A3FFC', '#D02670', '#DA1E28', '#B28600', '#525252']
 
 const normalize = (value: string) => {
   const hex = (value || '').trim().replace(/^#?/, '').toUpperCase()

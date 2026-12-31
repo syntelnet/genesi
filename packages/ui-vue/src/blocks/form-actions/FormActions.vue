@@ -60,6 +60,8 @@ const stop = () => {
 }
 
 watch(watching, (on) => {
+  // No servidor não há de onde sair
+  if (typeof window === 'undefined') return
   stop()
   if (!on) return
   window.addEventListener('beforeunload', onUnload)

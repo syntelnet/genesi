@@ -24,7 +24,7 @@ describe('ChartPanel', () => {
   })
 
   it('sem valores, mostra o vazio e esconde a troca para tabela', () => {
-    const { container } = chart({ series: [{ name: 'Manual', data: [0, 0] }] })
+    const { container } = chart({ series: [{ name: 'Manual', data: [null, undefined] }] })
     expect(container.textContent).toContain('Nenhum registro no período.')
     expect(container.querySelector('footer')).toBeNull()
   })
@@ -39,5 +39,33 @@ describe('ChartPanel', () => {
 
   it('o nível do título segue headingLevel', () => {
     expect(chart({ headingLevel: 3 }).container.querySelector('h3')!.textContent).toBe('Cadastros por dia')
+  })
+
+  it('zero e negativo são valores: desenha, e não diz que está vazio', () => {
+    for (const data of [[0, 0], [-3, -1]]) {
+      const { container, unmount } = chart({ series: [{ name: 'Saldo', data }] })
+      expect([Boolean(container.querySelector('canvas')), container.textContent!.includes('Nenhum registro')]).toEqual([true, false])
+      unmount()
+    }
+  })
+
+  it('valor ausente não vira zero na tabela, nem quando a série é mais curta', () => {
+    const { container } = chart({ categories: ['a', 'b', 'c'], series: [{ name: 'Saldo', data: [0, null] }] })
+    fireEvent.click(container.querySelector('footer button')!)
+    expect([...container.querySelectorAll('td')].map((cell) => cell.textContent)).toEqual(['0', 'Sem dado', 'Sem dado'])
+  })
+
+  it('format escreve o valor em toda saída, e summary toma o lugar da soma', () => {
+    const { container } = chart({ categoryLabel: 'Item', summary: 'Maior desvio: 7 dias.', format: (value) => (value === null ? 'Sem previsão' : `${value} d`), series: [{ name: 'Desvio', data: [7, null] }] })
+    expect(container.querySelector('.sr-only')!.textContent).toBe('Maior desvio: 7 dias.')
+    fireEvent.click(container.querySelector('footer button')!)
+    expect([...container.querySelectorAll('thead th, td')].map((cell) => cell.textContent)).toEqual(['Item', 'Desvio', '7 d', 'Sem previsão'])
+  })
+
+  it('a série que não cabe no desenho é avisada, e está na tabela', () => {
+    const { container } = chart({ series: [1, 2, 3, 4, 5, 6].map((n) => ({ name: `Série ${n}`, data: [n, n] })) })
+    expect(container.textContent).toContain('Mais 1 série só na tabela: Série 6.')
+    fireEvent.click(container.querySelector('footer button')!)
+    expect(container.querySelectorAll('thead th')).toHaveLength(7)
   })
 })

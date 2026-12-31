@@ -7,7 +7,7 @@ const meta = {
   title: 'Padrões/ChartPanel',
   tags: ['preview'],
   component: ChartPanel,
-  parameters: reactDocs('Gráfico com título, período e os estados de carregando, erro e vazio, sempre na mesma altura. Cores, letras e linhas vêm do tema e mudam com claro e escuro. "Ver como tabela" mostra os mesmos números, para o leitor de tela e para conferir. Instale o `chart.js` no projeto.'),
+  parameters: reactDocs('Gráfico com título, período e os estados de carregando, erro e vazio, sempre na mesma altura. Cores, letras e linhas vêm do tema e mudam com claro e escuro. "Ver como tabela" mostra os mesmos números, para o leitor de tela e para conferir. Zero é um valor; o que falta é `null`, e aparece como "Sem dado". No papel, sai claro, numa folha só, com traço ou trama em cada série. Instale o `chart.js` no projeto.'),
   args: { title: 'Cadastros por dia' },
 } satisfies Meta<typeof ChartPanel>
 export default meta
@@ -26,6 +26,9 @@ const channels: ChartSeries[] = [
   { name: 'Presencial', data: [5, 4, 6, 7, 3, 1, 6] },
 ]
 
+const steps = ['Projeto', 'Montagem', 'Treinamento de quem vai atender no primeiro dia', 'Contagem do estoque']
+const deviation: ChartSeries[] = [{ name: 'Desvio', data: [0, 7, -3, null] }]
+
 const render = (props: Partial<ComponentProps<typeof ChartPanel>> = {}, data = series): Story => ({
   render: function Render() {
     const [period, setPeriod] = useState(7)
@@ -39,7 +42,11 @@ export const Barras: Story = render({ type: 'bar', stacked: true })
 export const CincoSeries: Story = { name: 'Cinco séries', ...render({ title: 'Pedidos por canal', unit: 'pedidos' }, channels) }
 export const Carregando: Story = render({ loading: true })
 export const Erro: Story = render({ error: 'Não foi possível carregar o gráfico. Tente de novo em instantes.' })
-export const Vazio: Story = render({}, [{ name: 'Cadastro manual', data: [0, 0, 0, 0, 0, 0, 0] }])
+export const Vazio: Story = render({}, [])
+export const Desvio: Story = {
+  name: 'Deitado, com negativo, zero e ausente',
+  render: () => <div className="max-w-3xl"><ChartPanel title="Desvio por etapa" type="bar" horizontal categoryLabel="Etapa" categories={steps} series={deviation} format={(value) => (value === null ? 'Sem previsão' : `${value} dias`)} summary="Desvio por etapa, em dias. Só a montagem atrasou, 7 dias." /></div>,
+}
 export const SemPeriodo: Story = {
   name: 'Sem escolha de período',
   render: () => <div className="max-w-3xl"><ChartPanel title="Cadastros por dia" unit="cadastros" categories={days} series={series} /></div>,

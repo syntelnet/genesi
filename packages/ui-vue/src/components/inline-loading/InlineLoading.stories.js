@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 import { InlineLoading } from '.'
+import { Button } from '../button'
 
 // Quando usar, quando não, teclado e textos: aparece antes dos exemplos
 const guide = {
@@ -31,7 +32,7 @@ export const Estados = {
 export const AoSalvar = {
   name: 'Ao salvar',
   render: () => ({
-    components: { InlineLoading },
+    components: { Button, InlineLoading },
     setup() {
       const status = ref('')
       const save = () => {
@@ -42,7 +43,7 @@ export const AoSalvar = {
     },
     template: `
       <div class="flex h-10 items-center gap-6">
-        <button type="button" class="h-10 bg-primary px-4 text-sm text-primary-foreground hover:bg-primary-hover" @click="save">Salvar</button>
+        <Button @click="save">Salvar</Button>
         <InlineLoading v-if="status" :status="status" :text="status === 'active' ? 'Salvando…' : 'Salvo'" />
       </div>`,
   }),

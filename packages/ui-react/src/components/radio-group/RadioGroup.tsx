@@ -1,6 +1,8 @@
 'use client'
-import { useId, type ReactNode } from 'react'
+import { useId, type FocusEventHandler, type HTMLAttributes, type ReactNode, type Ref } from 'react'
 import { RadioGroup as Ark } from '@ark-ui/react/radio-group'
+import { structure } from '@syntelnet/recipes/experimental'
+import { useRecipes } from '../../experimental/identity'
 import { cn } from '../../lib/utils'
 
 /**
@@ -27,15 +29,20 @@ export function RadioGroup({ value, defaultValue, onValueChange, disabled, requi
   orientation?: 'vertical' | 'horizontal'
   className?: string
   children?: ReactNode
+  ref?: Ref<HTMLDivElement>
+  onBlur?: FocusEventHandler<HTMLDivElement>
   'aria-label'?: string
   'aria-labelledby'?: string
   'aria-describedby'?: string
   'aria-invalid'?: boolean | 'true' | 'false'
 }) {
   const invalid = aria['aria-invalid'] === true || aria['aria-invalid'] === 'true'
+  const recipes = useRecipes('radioGroup')
   return (
     <Ark.Root
       {...aria}
+      // Sem aria-labelledby, o Ark aponta para um rótulo próprio que não usamos: null tira a referência
+      aria-labelledby={aria['aria-labelledby'] ?? (null as unknown as undefined)}
       value={value === undefined ? undefined : value || null}
       defaultValue={defaultValue}
       onValueChange={(details) => onValueChange?.(details.value ?? '')}
@@ -44,23 +51,25 @@ export function RadioGroup({ value, defaultValue, onValueChange, disabled, requi
       name={name}
       invalid={invalid}
       orientation={orientation}
-      className={cn('flex', orientation === 'horizontal' ? 'flex-wrap gap-x-6 gap-y-3' : 'flex-col gap-3', className)}
+      className={cn(recipes.root({ orientation }), className)}
     >
       {children}
     </Ark.Root>
   )
 }
 
-export function RadioGroupItem({ value, label, description = '', disabled = false, children }: { value: string; label: string; description?: string; disabled?: boolean; children?: ReactNode }) {
+/** Uma opção. className e os outros atributos vão para o rótulo, que envolve a opção inteira e mostra o estado em data-state */
+export function RadioGroupItem({ value, label, description = '', disabled = false, className, children, ...rest }: Omit<HTMLAttributes<HTMLLabelElement>, 'onChange'> & { value: string; label: string; description?: string; disabled?: boolean }) {
   const id = useId()
+  const recipes = useRecipes('radioGroup')
   return (
-    <Ark.Item value={value} disabled={disabled} className="flex cursor-pointer items-start gap-3 text-sm leading-5 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50">
-      <Ark.ItemControl className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-foreground bg-transparent data-[focus-visible]:outline data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-ring data-[invalid]:border-error [&[data-state=checked]>span]:block">
-        <span className="hidden h-2 w-2 rounded-full bg-foreground" />
+    <Ark.Item {...rest} value={value} disabled={disabled} className={cn(recipes.item(), className)}>
+      <Ark.ItemControl className={cn(structure.radioGroup.control, recipes.control())}>
+        <Ark.ItemContext>{({ checked }) => checked && <span className={recipes.indicator()} />}</Ark.ItemContext>
       </Ark.ItemControl>
-      <span className="min-w-0">
-        <Ark.ItemText className="text-foreground">{children ?? label}</Ark.ItemText>
-        {description && <span id={`${id}-description`} className="mt-0.5 block text-xs text-muted-foreground">{description}</span>}
+      <span className={structure.radioGroup.text}>
+        <Ark.ItemText className={recipes.label()}>{children ?? label}</Ark.ItemText>
+        {description && <span id={`${id}-description`} className={recipes.description()}>{description}</span>}
       </span>
       <Ark.ItemHiddenInput aria-describedby={description ? `${id}-description` : undefined} />
     </Ark.Item>

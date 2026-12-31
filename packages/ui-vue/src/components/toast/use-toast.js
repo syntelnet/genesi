@@ -95,6 +95,10 @@ function useToast() {
   };
 }
 
+/**
+ * Aviso rápido no canto da tela. Precisa de um Toaster na página (o AppLayout já tem).
+ * @param {{ title?: string, description?: string | VNode, variant?: 'default' | 'success' | 'warning' | 'destructive', action?: VNode }} props
+ */
 function toast(props) {
   const id = genId();
 

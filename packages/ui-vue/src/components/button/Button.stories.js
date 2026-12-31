@@ -11,6 +11,28 @@ const guide = {
     ['Espaço', 'Aciona'],
   ],
   content: 'Verbo no infinitivo e o quê: **Salvar alterações**, **Baixar planilha**. Sem ponto final, sem "OK" nem "Clique aqui". Botão só com ícone (`icon-only`) leva `aria-label` com a ação, e de preferência uma dica (`Tooltip`) com o mesmo texto.',
+  recipe: 'button',
+  anatomy: {
+    root: 'O botão inteiro: fundo, contorno, altura, recuo e letra do texto e do ícone.',
+    spinner: 'O sinal de espera, antes do texto, com `loading`.',
+  },
+  choices: [
+    ['A ação principal da tela', { variant: 'default' }],
+    ['Outra ação, ao lado da principal', { variant: 'outline' }],
+    ['Outra ação, com fundo', { variant: 'secondary' }],
+    ['Ação discreta, numa barra ou numa linha', { variant: 'ghost' }],
+    ['Apagar', { variant: 'destructive' }],
+    ['Resolver um registro', { variant: 'outline-success' }],
+    ['Encaminhar um registro', { variant: 'outline-primary' }],
+    ['Reabrir um registro', { variant: 'outline-warning' }],
+    ['Ação com cara de link', { variant: 'link' }],
+    ['Baixo, para linhas e barras', { size: 'sm' }],
+    ['Altura comum', { size: 'md' }],
+    ['Alto, para o rodapé de uma janela', { size: 'lg' }],
+    ['Só o ícone', { iconOnly: true }],
+    ['Em espera: gira e impede o segundo clique', { loading: true }],
+  ],
+  limits: 'Não há outra variante nem outro tamanho, e não se cria um pelo tipo: a cor vem da variante, e a classe de fora serve para posição e largura. Uma identidade muda a forma das variantes que existem, sem acrescentar nenhuma. `loading` não funciona com a forma em outro elemento (`as-child` ou `asChild`).',
 }
 
 export default {

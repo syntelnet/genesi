@@ -34,7 +34,7 @@ const button =
     :format-options="format"
     :disabled="disabled"
     locale="pt-BR"
-    class="group/number flex h-10 w-full border-b border-border-strong bg-field has-[[aria-invalid=true]]:outline has-[[aria-invalid=true]]:outline-2 has-[[aria-invalid=true]]:-outline-offset-2 has-[[aria-invalid=true]]:outline-error has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring has-[input:disabled]:opacity-50"
+    class="group/number flex h-10 w-full border-b border-border-strong bg-field has-[[aria-invalid=true]]:outline has-[[aria-invalid=true]]:outline-2 has-[[aria-invalid=true]]:-outline-offset-2 has-[[aria-invalid=true]]:outline-error has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring has-[[aria-invalid=true]]:has-[:focus-visible]:outline-4 has-[[aria-invalid=true]]:has-[:focus-visible]:-outline-offset-4 has-[[aria-invalid=true]]:has-[:focus-visible]:outline-ring has-[input:disabled]:opacity-50"
   >
     <NumberFieldInput
       v-bind="$attrs"

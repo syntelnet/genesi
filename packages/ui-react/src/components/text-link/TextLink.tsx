@@ -1,6 +1,7 @@
 'use client'
 import type { AnchorHTMLAttributes } from 'react'
 import { ArrowRight, ExternalLink } from 'lucide-react'
+import { useBrowserValue } from '../../hooks/useBrowserValue'
 import { useNavigation } from '../../lib/navigation'
 import { cn } from '../../lib/utils'
 
@@ -16,7 +17,8 @@ export function TextLink({ href, standalone = false, external, className, childr
   external?: boolean
 }) {
   const { link: Link } = useNavigation()
-  const origin = typeof window === 'undefined' ? '' : window.location.origin
+  // O servidor não sabe o próprio endereço: até montar, endereço completo é de outro site
+  const origin = useBrowserValue(() => window.location.origin, '')
   const isExternal = external ?? (/^https?:\/\//.test(href) && !(origin && href.startsWith(origin)))
   const isPlain = isExternal || /^(mailto|tel):/.test(href) || href.startsWith('#')
   const Tag = isPlain ? 'a' : Link

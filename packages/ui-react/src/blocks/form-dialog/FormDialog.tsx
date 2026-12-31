@@ -25,13 +25,21 @@ export function FormDialog({ open, onOpenChange, title, description = '', submit
   description?: string
   submitLabel?: string
   cancelLabel?: string
+  /** O useForm do Inertia: dele saem processing e isDirty */
   form?: { processing?: boolean; isDirty?: boolean } | null
+  /** Enviando: trava os botões e não deixa fechar */
   loading?: boolean
+  /** Algo mudou: fechar por Esc, X ou Cancelar pergunta antes */
   dirty?: boolean
+  /** Botão de enviar na cor de risco, para uma ação sem volta */
   destructive?: boolean
+  /** Largura da janela; com panel, não vale */
   size?: 'sm' | 'md' | 'lg'
+  /** Painel na lateral, da altura da janela, no lugar da janela no centro */
   panel?: boolean
+  /** Enter ou o botão de enviar. Quem confere os campos e fecha é a tela */
   onSubmit?: () => void
+  /** Fechou sem enviar */
   onCancel?: () => void
   children?: ReactNode
 }) {

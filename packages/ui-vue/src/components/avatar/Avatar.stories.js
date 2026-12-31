@@ -19,7 +19,7 @@ export const Tamanhos = {
     components: { Avatar, AvatarFallback, AvatarImage },
     setup: () => ({ initials }),
     template: `
-      <div class="flex items-end gap-4">
+      <div class="flex flex-wrap items-end gap-4">
         <Avatar size="xs"><AvatarFallback>{{ initials('Ana Maria de Souza') }}</AvatarFallback></Avatar>
         <Avatar size="sm"><AvatarFallback>{{ initials('Carlos Lima') }}</AvatarFallback></Avatar>
         <Avatar size="base"><AvatarFallback>{{ initials('Beatriz dos Santos') }}</AvatarFallback></Avatar>

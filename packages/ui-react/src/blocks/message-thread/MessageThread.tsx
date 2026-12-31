@@ -56,7 +56,7 @@ export function MessageThread({ messages, events = [], label, team, onPreview }:
     .sort((a, b) => new Date(a.item.created_at).getTime() - new Date(b.item.created_at).getTime() || (a.item.kind === b.item.kind ? a.index - b.index : a.item.kind === 'message' ? -1 : 1))
     .map(({ item }) => item)
   const last = items.length - 1
-  const when = (date: string) => m.messageThread.at(formatDate(date), formatTime(date))
+  const when = (date: string) => m.messageThread.at(formatDate(date, m.locale), formatTime(date, m.locale))
   return (
     <ol aria-label={label ?? m.messageThread.label} className="grid">
       {items.map((item, index) => (

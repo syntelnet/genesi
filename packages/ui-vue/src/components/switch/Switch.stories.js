@@ -10,6 +10,12 @@ const guide = {
     ['Espaço', 'Liga e desliga'],
   ],
   content: 'O rótulo diz o que a chave liga (**Cadastro aberto**), não a ação ("Abrir cadastro"). Em tela de configuração, use o padrão `SwitchField`, que mostra o retorno de salvo.',
+  recipe: 'switch',
+  anatomy: {
+    root: 'O trilho: fundo ligado, fundo desligado e o anel de foco.',
+    thumb: 'A bolinha que desliza.',
+  },
+  limits: 'Um tamanho e nenhuma cor por propriedade. Não há estado de salvando: use `SwitchField`, que o mostra. O rótulo não vem junto: use `FormField` com `inline`.',
 }
 
 export default {

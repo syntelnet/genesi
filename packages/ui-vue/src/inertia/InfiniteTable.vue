@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { InfiniteScroll, usePage } from '@inertiajs/vue3'
 import { useMediaQuery } from '@vueuse/core'
+import { useBrowserValue } from '../lib/hydration.js'
 import { DataTable } from '../blocks/data-table'
 import { Pagination } from '../blocks/pagination'
 import { useMessages } from '../lib/messages.js'
@@ -28,7 +29,8 @@ const props = defineProps({
 const emit = defineEmits(['go'])
 
 const m = useMessages()
-const isDesktop = useMediaQuery('(min-width: 1024px)')
+const media = useMediaQuery('(min-width: 1024px)')
+const isDesktop = useBrowserValue(() => media.value, false)
 const inertia = usePage()
 const table = ref(null)
 const start = ref(null)

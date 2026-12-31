@@ -133,7 +133,7 @@ export function ListToolbar({ searchLabel, search, defaultSearch = '', onSearchC
                 <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
             ))}
-            <button type="button" className="h-8 px-2 text-xs text-link hover:underline" onClick={() => onReset?.()}>{m.listToolbar.clearAll}</button>
+            <button type="button" className="h-8 px-2 text-xs text-link hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring" onClick={() => onReset?.()}>{m.listToolbar.clearAll}</button>
           </div>
         )}
       </div>

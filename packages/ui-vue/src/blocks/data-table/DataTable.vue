@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
+import { useBrowserValue } from '../../lib/hydration.js'
 import { rowSortingFeature, tableFeatures, useTable } from '@tanstack/vue-table'
 import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-vue-next'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/select'
@@ -46,7 +47,8 @@ const emit = defineEmits(['sort'])
 const rowsElement = ref(null)
 defineExpose({ itemsElement: () => rowsElement.value?.$el ?? rowsElement.value })
 
-const isDesktop = useMediaQuery('(min-width: 1024px)')
+const media = useMediaQuery('(min-width: 1024px)')
+const isDesktop = useBrowserValue(() => media.value, false)
 
 // Uma ou outra linha saiu (exclusão): anima. Muitas de uma vez é lista nova: troca sem movimento
 let fewLeaving = false

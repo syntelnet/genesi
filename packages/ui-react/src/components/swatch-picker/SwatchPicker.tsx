@@ -33,7 +33,7 @@ export function SwatchPicker({ options, value, defaultValue = '', onValueChange,
           <label key={option.value} title={option.label} className="cursor-pointer has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
             <input type="radio" name={name} value={option.value} checked={model === option.value} disabled={disabled} className="peer sr-only" onChange={() => setModel(option.value)} />
             <span
-              className="flex h-8 w-8 items-center justify-center outline-offset-2 transition-shadow duration-100 peer-checked:ring-2 peer-checked:ring-foreground peer-checked:ring-offset-2 peer-checked:ring-offset-background peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ring"
+              className="flex h-8 w-8 items-center justify-center outline-offset-2 transition-shadow duration-100 peer-checked:ring-2 peer-checked:ring-foreground peer-checked:ring-offset-2 peer-checked:ring-offset-background peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ring peer-checked:peer-focus-visible:outline-offset-4"
               style={{ backgroundColor: option.hex }}
             >
               {option.value === model && <Check className="h-4 w-4 animate-pop text-on-color" aria-hidden="true" />}

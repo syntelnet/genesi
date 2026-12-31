@@ -279,7 +279,7 @@ const frameSrc = computed(() => {
             >
               {{ item.name }}
             </button>
-            <a v-else :href="item.url" target="_blank" rel="noopener noreferrer" class="block truncate text-sm text-link underline-offset-4 hover:underline">{{ item.name }}</a>
+            <a v-else :href="item.url" target="_blank" rel="noopener noreferrer" class="block truncate text-sm text-link underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">{{ item.name }}</a>
             <span class="block text-xs text-muted-foreground">{{ m.fileUpload.current }}<template v-if="item.size"> · {{ size(item.size) }}</template></span>
           </span>
           <button

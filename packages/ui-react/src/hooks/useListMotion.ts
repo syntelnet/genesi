@@ -51,6 +51,9 @@ export function useListMotion<T>(items: T[], keyOf: (item: T) => Key, { containe
     }
     still.current = false
     positions.current = now
+    // Sem animação, a saída termina aqui dentro, onde o flushSync não vale: um desenho só, no fim, para todas
+    let drawing = true
+    let gone = false
     for (const [key, entry] of leaving.current) {
       if (entry.started) continue
       const row = rows.find((candidate) => candidate.dataset.key === key)
@@ -62,10 +65,15 @@ export function useListMotion<T>(items: T[], keyOf: (item: T) => Key, { containe
       // A linha sai do DOM na hora (flushSync), para leaveItem medir e subir as de baixo
       leaveItem(row, () => {
         leaving.current.delete(key)
+        // Sai também do que estava desenhado: senão, o próximo desenho a trata como se acabasse de sair, para sempre
+        shown.current = shown.current.filter((item) => String(keyOf(item)) !== key)
         still.current = true
-        flushSync(rerender)
+        if (drawing) gone = true
+        else flushSync(rerender)
       })
     }
+    drawing = false
+    if (gone) rerender()
   })
 
   return {

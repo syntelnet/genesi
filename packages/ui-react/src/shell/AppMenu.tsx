@@ -19,8 +19,10 @@ const isGroup = (item: MenuItem): item is MenuGroup => 'children' in item && Arr
 const groupKey = (item: MenuItem) => ('key' in item && item.key) || item.name
 const groupActive = (group: MenuGroup) => group.children.some((child) => child.active)
 
-const row = 'flex h-[52px] w-full items-center gap-4 whitespace-nowrap px-[22px] font-heading text-lg font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
-const tone = (active?: boolean) => (active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-layer hover:text-foreground')
+const row = 'flex h-[52px] w-full items-center gap-4 whitespace-nowrap px-[22px] font-heading text-lg font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2'
+const idle = 'text-muted-foreground hover:bg-layer hover:text-foreground focus-visible:-outline-offset-2 focus-visible:outline-ring'
+// Sobre o fundo cheio do item atual, o contorno do foco usa a cor do texto: a do foco não teria contraste ali
+const tone = (active?: boolean) => (active ? 'bg-primary text-primary-foreground focus-visible:-outline-offset-4 focus-visible:outline-primary-foreground' : idle)
 
 /**
  * Menu principal, o mesmo no computador e no celular. Só desenha: os itens chegam prontos do projeto, já filtrados
@@ -100,7 +102,7 @@ export function AppMenu({ items = [], collapsed = false, label, className, onNav
             <li key={groupKey(item)}>
               <button
                 type="button"
-                className={cn(row, 'text-muted-foreground hover:bg-layer hover:text-foreground', groupActive(item) && !open && 'relative text-foreground before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-primary')}
+                className={cn(row, idle, groupActive(item) && !open && 'relative text-foreground before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-primary')}
                 aria-expanded={open}
                 aria-controls={`menu-${groupKey(item)}`}
                 onClick={() => toggle(item)}
@@ -115,7 +117,7 @@ export function AppMenu({ items = [], collapsed = false, label, className, onNav
                     <Link
                       href={child.href}
                       aria-current={child.active ? 'page' : undefined}
-                      className={cn('flex h-11 items-center whitespace-nowrap pl-[58px] pr-[22px] font-heading text-base font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring', tone(child.active))}
+                      className={cn('flex h-11 items-center whitespace-nowrap pl-[58px] pr-[22px] font-heading text-base font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2', tone(child.active))}
                       onClick={onNavigate}
                     >
                       {child.name}

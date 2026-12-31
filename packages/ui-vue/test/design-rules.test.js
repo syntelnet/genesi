@@ -3,6 +3,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { RULES } from '../../recipes/test/rules.mjs'
+import { reach } from '../../../distribution/graph.mjs'
 
 const src = join(import.meta.dirname, '../src')
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]))
@@ -19,13 +21,11 @@ const styled = [...vue, ...recipes]
 const ILLUSTRATIONS = ['explainer/ExplainerPhone.vue', 'explainer/ExplainerBrowser.vue', 'explainer/ExplainerCursor.vue']
 // O que flutua sobre a tela ou sobre uma mídia: menu, lista, janela, controles sobre imagem e vídeo
 const FLOATING = [
-  'components/combobox/Combobox.vue', 'components/dialog/DialogContent.vue', 'components/dialog/DialogScrollContent.vue',
+  'components/combobox/Combobox.vue', 'components/dialog/DialogScrollContent.vue',
   'components/dropdown-menu/DropdownMenuContent.vue', 'components/dropdown-menu/DropdownMenuSubContent.vue',
   'components/popover/PopoverContent.vue', 'components/select/SelectContent.vue', 'blocks/lightbox/Lightbox.vue',
-  'explainer/MotionPlayer.vue', 'recipes/toast.js', 'recipes/sheet.js', 'shell/AuthLayout.vue', ...ILLUSTRATIONS,
+  'explainer/MotionPlayer.vue', 'recipes/toast.js', 'recipes/sheet.js', 'recipes/experimental-dialog.js', 'shell/AuthLayout.vue', ...ILLUSTRATIONS,
 ]
-const PALETTE = 'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|black|white'
-const UTIL = 'bg|text|border|ring|from|to|via|fill|stroke|outline|divide|placeholder|decoration|shadow|accent|caret'
 const offenders = (list, pattern, allowed = []) => list.filter((f) => !allowed.includes(f.name) && pattern.test(f.text)).map((f) => f.name)
 
 describe('camadas', () => {
@@ -43,12 +43,37 @@ describe('camadas', () => {
   })
 })
 
-describe('forma', () => {
-  it('canto por papel (rounded-control, -surface, -window, em zero no Genesi), círculo (rounded-full) ou nenhum', () => {
-    expect(offenders(styled, /\brounded(?!-(?:full|none|control|surface|window)\b)(-[\w[\]]+)?\b/, ILLUSTRATIONS)).toEqual([])
+// As definições, com exemplos do que passa e do que não passa, estão em recipes/test/rules.mjs
+describe('forma, para qualquer identidade', () => {
+  it('canto por papel (rounded-control, -surface, -window), círculo (rounded-full) ou nenhum', () => {
+    expect(offenders(styled, RULES['canto só por papel'].pattern, ILLUSTRATIONS)).toEqual([])
   })
+  it('cor só por papel: sem a paleta do Tailwind e sem valor escrito na classe', () => {
+    expect(offenders(styled, RULES['cor só por papel'].pattern)).toEqual([])
+  })
+})
+
+describe('aparência publicada: preferência da identidade de hoje, que vai com ela', () => {
   it('sombra só no que flutua; no resto, a linha fina (shadow, shadow-sm)', () => {
-    expect(offenders(styled, /\bshadow-(md|lg|xl|2xl|float|\[)/, FLOATING)).toEqual([])
+    expect(offenders(styled, RULES['sombra só no que flutua'].pattern, FLOATING)).toEqual([])
+  })
+})
+
+// O caminho neutro (distribution/) é montado com o que estas entradas alcançam. A instalação fora do repositório é conferida em
+// distribution/check.mjs; aqui, o mesmo a cada alteração
+describe('entrada neutra', () => {
+  const neutral = files.filter((f) => /^neutral\/[\w-]+\.js$/.test(f.name)).map((f) => f.name)
+  const kits = ['explainer', 'inertia', 'experimental'].map((name) => `${name}/index.js`)
+  it('não alcança a marca, a rota de transição nem um arquivo que falta', () => {
+    const { files: reached, outside, missing } = reach(src, [...neutral, ...kits])
+    expect(neutral).toContain('neutral/shell.js')
+    expect(missing).toEqual([])
+    expect([...outside.keys()].filter((name) => /brand|fontsource/.test(name))).toEqual([])
+    expect([...reached].filter((name) => /^legacy\/|brain-red|syntel-credit|^index\./.test(name))).toEqual([])
+  })
+  it('a publicada alcança: a conferência enxerga', () => {
+    const { files: reached, outside } = reach(src, ['index.js'])
+    expect([outside.has('@syntelnet/brand'), reached.has('legacy/AppLayout.vue')]).toEqual([true, true])
   })
 })
 
@@ -58,15 +83,6 @@ describe('receitas', () => {
   it('componente com variação usa a receita, sem mapa de classes no .vue', () => {
     const map = /const \w+ = \{\s*\n?\s*['"]?[\w-]+['"]?: ['"](?:[\w:[\]/.-]+ )*(?:bg|text|h|w|max-w|grid-cols|border|px|py)-[\w[\]/.-]+/
     expect(offenders(vue, map)).toEqual([])
-  })
-})
-
-describe('cor só por nome', () => {
-  it('sem cor da paleta do Tailwind', () => {
-    expect(offenders(styled, new RegExp(`\\b(${UTIL})-(${PALETTE})(-\\d+)?\\b`))).toEqual([])
-  })
-  it('sem cor escrita no valor da classe', () => {
-    expect(offenders(styled, new RegExp(`\\b(${UTIL})-\\[(#|rgb|hsl)`))).toEqual([])
   })
 })
 

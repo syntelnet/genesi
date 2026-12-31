@@ -16,7 +16,7 @@ export default {
       guide,
       description: {
         component:
-          'Tabela simples, para poucos dados prontos: conferência de uma importação, documentos, um resumo. Número alinhado à direita, com algarismos de mesma largura.',
+          'Tabela simples, para poucos dados prontos: conferência de uma importação, documentos, um resumo. Número alinhado à direita, com algarismos de mesma largura. `TableCaption` dá nome à tabela e aparece embaixo dela.',
       },
     },
   },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { narrate, phrases } from './timeline'
+import { cubicBezier, ease, narrate, parseCurve, phrases, presence } from './timeline'
 
 describe('legendas da narração', () => {
   it('divide o texto nas pausas da fala e junta a frase muito curta à seguinte', () => {
@@ -43,5 +43,18 @@ describe('legendas da narração', () => {
     // Medida com outro número de frases: volta à estimativa
     const fallback = narrate(script, [3, 1], 8, { lead: 0.2, cues: [[0, 1, 2]] }).captions
     expect(fallback[1].start).toBeCloseTo(0.2 + (3 * 25) / 63, 5)
+  })
+})
+
+describe('curvas da identidade', () => {
+  it('lê a curva escrita no CSS, e o que não é curva dá a padrão', () => {
+    expect(parseCurve(' cubic-bezier(0, 0, 0.2, 1)')(0.3)).toBe(cubicBezier(0, 0, 0.2, 1)(0.3))
+    expect(['', 'ease-in', 'cubic-bezier(1, 2)'].map((text) => parseCurve(text))).toEqual([ease.standard, ease.standard, ease.standard])
+  })
+  it('presence muda o meio do caminho, e não o começo nem o fim', () => {
+    const curves = { entrance: ease.linear, exit: ease.linear }
+    const at = (time, options) => presence(time, 1, 3, options).opacity
+    expect([1, 1.15, 2, 3.5].map((time) => at(time, { curves }))).toEqual([0, expect.closeTo(0.5), 1, 0])
+    expect(at(1.15)).not.toBeCloseTo(0.5)
   })
 })

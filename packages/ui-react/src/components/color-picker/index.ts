@@ -1,1 +1,2 @@
-export { ColorPicker, type ColorPickerProps } from './ColorPicker'
+export { ColorPicker } from '../../legacy/ColorPicker'
+export type { ColorPickerProps } from './ColorPicker'

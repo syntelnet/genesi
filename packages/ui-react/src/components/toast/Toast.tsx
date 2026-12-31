@@ -89,10 +89,11 @@ export function ToastAction({ altText, className, ...rest }: ButtonHTMLAttribute
   )
 }
 
+// O lugar dos avisos não recebe o ponteiro, só os avisos: vazio, ele cobria o canto da tela e engolia o clique
 // div, não ol: cada aviso tem role="status", e um <li> com outro papel deixa a lista inválida para o leitor de tela
 export function ToastViewport({ className, label = 'Aviso', children }: { className?: string; label?: string; children?: ReactNode }) {
   return (
-    <div role="region" aria-label={label} aria-live="polite" tabIndex={-1} className={cn('fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse gap-2 p-4 sm:bottom-20 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px] print:hidden', className)}>
+    <div role="region" aria-label={label} aria-live="polite" tabIndex={-1} className={cn('pointer-events-none fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse gap-2 p-4 sm:bottom-20 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px] [&>*]:pointer-events-auto print:hidden', className)}>
       {children}
     </div>
   )
