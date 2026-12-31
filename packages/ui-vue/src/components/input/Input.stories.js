@@ -24,7 +24,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Input',
+  id: 'componentes-input',
+  title: 'Componentes/Formulários/Input',
   tags: ['stable'],
   component: Input,
   parameters: {

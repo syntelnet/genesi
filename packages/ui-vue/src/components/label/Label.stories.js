@@ -9,7 +9,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Label',
+  id: 'componentes-label',
+  title: 'Componentes/Formulários/Label',
   tags: ['stable'],
   component: Label,
   parameters: {

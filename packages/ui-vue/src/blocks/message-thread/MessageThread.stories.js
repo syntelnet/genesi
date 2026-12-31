@@ -11,7 +11,8 @@ const guide = {
 }
 
 export default {
-  title: 'Extras/MessageThread',
+  id: 'extras-messagethread',
+  title: 'Padrões e exemplos/Conversa/MessageThread',
   tags: ['stable'],
   component: MessageThread,
   parameters: { docs: { guide, description: { component: 'Linha do tempo de um atendimento, da mais antiga para a mais nova: um traço contínuo liga os avatares das mensagens (cada uma num cartão com autor, equipe e hora) e os ícones das ações (encaminhar, resolver), do primeiro ao último item. Vai dentro de um `Panel`. A cor diz quem fala: mensagens de quem atende têm o cabeçalho e o avatar no tom de destaque e o nome da equipe escrito ("Equipe de suporte" ou a equipe que recebeu o atendimento); as de quem é atendido são neutras. Fora isso, o cartão é branco: o cinza fica para o campo de resposta. Mensagem com `format: \'html\'` (já limpa no servidor) aparece com a formatação; as outras, como foram escritas. Anexo de imagem aparece em miniatura e emite `preview` para a tela abrir o `Lightbox`; outro arquivo mostra o ícone do tipo e abre em nova aba.' } } },

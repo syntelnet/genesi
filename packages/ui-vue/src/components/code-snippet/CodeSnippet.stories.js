@@ -12,7 +12,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/CodeSnippet',
+  id: 'componentes-codesnippet',
+  title: 'Componentes/Dados/CodeSnippet',
   tags: ['stable'],
   component: CodeSnippet,
   parameters: { docs: { guide, description: { component: 'Texto para copiar exatamente: chave da API, códigos de recuperação, link de convite, código de uma tag. Rola para o lado em vez de quebrar a chave. Com `language="auto"`, identifica e colore o código (HTML, JavaScript, CSS, JSON, PHP e terminal) nas cores do tema; texto comum fica sem cor.' } } },

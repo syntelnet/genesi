@@ -19,14 +19,14 @@ const slide = (page, name, value) => role(page, name).locator('input[type=range]
 const choose = (page, name) => page.getByRole('radio', { name, exact: true }).or(page.getByRole('tab', { name, exact: true })).or(page.getByRole('button', { name, exact: true })).first().click()
 const inColumn = (page, name) => page.getByRole('region', { name, exact: true })
 
-async function scene(name, story, run, viewport = { width: 1360, height: 900 }) {
+async function scene(name, story, run, viewport = { width: 1360, height: 900 }, variant = 'playground') {
   const page = await chrome.newPage({ viewport, reducedMotion: 'no-preference' })
   const problems = []
   page.setDefaultTimeout(5000)
   page.on('pageerror', (error) => problems.push(error.message))
   page.on('console', (message) => ['error', 'warning'].includes(message.type()) && problems.push(message.text()))
   try {
-    await page.goto(`${server.url}/iframe.html?id=framework-playground-${story}--playground&viewMode=story`)
+    await page.goto(`${server.url}/iframe.html?id=framework-playground-${story}--${variant}&viewMode=story`)
     await page.locator('#storybook-root h1').first().waitFor({ timeout: 20000 })
     await run(page)
     assert.deepEqual(problems, [], 'console sem erros')
@@ -140,13 +140,13 @@ await scene('CSS gerado e DTCG de ida e volta', 'laboratório', async (page) => 
   await page.getByRole('alert').first().waitFor()
 })
 
-await scene('comparar com o Genesi atual, sem identidade', 'laboratório', async (page) => {
-  await page.getByRole('button', { name: 'Comparar com o Genesi atual' }).click()
-  await assertStyle(page, 'atual', 'height', '40px')
-  const before = await look(page, 'atual')
+await scene('comparar com o padrão, sem identidade', 'laboratório', async (page) => {
+  await page.getByRole('button', { name: 'Comparar com o padrão' }).click()
+  await assertStyle(page, 'padrao', 'height', '40px')
+  const before = await look(page, 'padrao')
   await role(page, 'petroleo').locator('input[type=color]').fill('#7a1fa2')
   await assertStyle(page, 'norte', 'backgroundColor', 'rgb(122, 31, 162)')
-  assert.deepEqual(await look(page, 'atual'), before)
+  assert.deepEqual(await look(page, 'padrao'), before)
 })
 
 await scene('receitas: a forma muda, os nomes e a classe do uso não', 'receitas', async (page) => {
@@ -210,13 +210,35 @@ await scene('a casca neutra só tem o que se liga', 'casca', async (page) => {
   await page.getByRole('button', { name: 'Expandir menu' }).click()
 })
 
-await scene('a casca publicada guarda os lugares e o crédito', 'casca', async (page) => {
-  await choose(page, 'Publicada')
-  assert.equal(await page.locator('header a', { hasText: 'Ir para o início' }).count(), 1)
-  assert.equal(await page.locator('main').evaluate((node) => getComputedStyle(node).paddingBottom), '40px')
-  await page.getByText('Assinatura', { exact: true }).click()
-  assert.match(await page.locator('footer a').getAttribute('href'), /utm_source=genesi/)
-})
+// A demonstração da abertura: o que ela promete no texto, conferido
+await scene('lado a lado: composições diferentes, com o mesmo erro, foco e Esc', 'composição', async (page) => {
+  const side = (id) => page.locator(`[data-composition="${id}"]`)
+  const boxes = await page.locator('[data-composition]').evaluateAll((nodes) => nodes.map((node) => { const { left, top } = node.getBoundingClientRect(); return [Math.round(left), Math.round(top)] }))
+  assert.ok(boxes[0][0] < boxes[1][0] && boxes[0][1] === boxes[1][1], 'uma ao lado da outra')
+  const seen = {}
+  for (const id of ['norte', 'sul']) {
+    const opener = side(id).getByRole('button').last()
+    await opener.click()
+    const dialog = page.getByRole('dialog')
+    await dialog.waitFor()
+    const input = dialog.getByRole('textbox').first()
+    await input.fill('')
+    await dialog.getByRole('button', { name: /Salvar/ }).click()
+    await page.waitForFunction((node) => node.getAttribute('aria-invalid') === 'true' && node === document.activeElement, await input.elementHandle())
+    seen[id] = await dialog.evaluate((node) => { const input = node.querySelector('input'); const save = [...node.querySelectorAll('button')].find((item) => item.textContent.includes('Salvar')); return { acoesNoAlto: save.getBoundingClientRect().top < input.getBoundingClientRect().top, erro: document.getElementById(input.getAttribute('aria-describedby').split(' ')[0])?.textContent.trim() !== '' } })
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'detached' })
+    assert.equal(await opener.evaluate((node) => node === document.activeElement), true, `${id}: o foco volta ao botão`)
+  }
+  assert.deepEqual([seen.norte.acoesNoAlto, seen.sul.acoesNoAlto], [false, true], 'as ações ficam embaixo no Norte e no alto no Sul')
+  assert.deepEqual([seen.norte.erro, seen.sul.erro], [true, true])
+}, { width: 1000, height: 800 }, 'lado-a-lado')
+
+await scene('lado a lado: numa tela estreita, um embaixo do outro', 'composição', async (page) => {
+  const boxes = await page.locator('[data-composition]').evaluateAll((nodes) => nodes.map((node) => { const { left, bottom, top } = node.getBoundingClientRect(); return { left, bottom, top } }))
+  assert.ok(boxes[0].left === boxes[1].left && boxes[0].bottom <= boxes[1].top)
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+}, { width: 390, height: 844 }, 'lado-a-lado')
 
 await scene('planejamento: o mesmo desvio nas duas identidades, em cada saída', 'planejamento', async (page) => {
   const side = (id) => page.locator(`[data-identity="${id}"]`)

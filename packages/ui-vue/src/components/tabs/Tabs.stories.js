@@ -17,7 +17,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Tabs',
+  id: 'componentes-tabs',
+  title: 'Componentes/Navegação/Tabs',
   tags: ['stable'],
   component: Tabs,
   parameters: {

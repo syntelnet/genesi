@@ -5,7 +5,8 @@ import { Card } from '../../components/card'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/Carousel',
+  id: 'padrões-carousel',
+  title: 'Componentes/Mídia/Carousel',
   tags: ['preview'],
   component: Carousel,
   parameters: reactDocs('Fileira que rola para o lado: cards de um catálogo, depoimentos, uma imagem por vez. A rolagem é a do navegador, com parada em cada item; os botões andam uma página e se apagam nas pontas, e só aparecem quando há o que rolar. `counter` mostra a posição ("01 / 04") e avisa o leitor de tela. Nada roda sozinho.'),

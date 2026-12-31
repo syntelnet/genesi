@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { SearchInput, type SearchInputProps } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/SearchInput', tags: ['stable'], component: SearchInput, parameters: reactDocs('Busca dentro de uma janela, de um painel ou de uma lista curta.') }
+export default { id: 'componentes-searchinput', title: 'Componentes/Formulários/SearchInput', tags: ['stable'], component: SearchInput, parameters: reactDocs('Busca dentro de uma janela, de um painel ou de uma lista curta.') }
 
 function Demo({ initial = '', label = 'Buscar cliente', ...props }: Partial<SearchInputProps> & { initial?: string }) {
   const [value, setValue] = useState(initial)

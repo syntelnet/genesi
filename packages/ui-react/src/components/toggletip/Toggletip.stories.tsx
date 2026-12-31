@@ -1,7 +1,7 @@
 import { Toggletip } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Toggletip', tags: ['stable'], component: Toggletip, parameters: reactDocs('Explicação que abre ao tocar no "i".') }
+export default { id: 'componentes-toggletip', title: 'Componentes/Janelas e dicas/Toggletip', tags: ['stable'], component: Toggletip, parameters: reactDocs('Explicação que abre ao tocar no "i".') }
 
 export const AoLadoDeUmNumero = {
   name: 'Ao lado de um número',

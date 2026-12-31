@@ -19,7 +19,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/StatusIndicator',
+  id: 'padrões-statusindicator',
+  title: 'Componentes/Dados/StatusIndicator',
   tags: ['stable'],
   component: StatusIndicator,
   parameters: {

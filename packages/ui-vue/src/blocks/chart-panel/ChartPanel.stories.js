@@ -13,7 +13,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/ChartPanel',
+  id: 'padrões-chartpanel',
+  title: 'Outros formatos/ChartPanel',
   tags: ['preview'],
   component: ChartPanel,
   parameters: {

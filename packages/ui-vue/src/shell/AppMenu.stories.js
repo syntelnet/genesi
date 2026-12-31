@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { AppMenu } from '.'
+import { AppMenu } from '../neutral/shell'
 import { menu } from './examples.js'
 
 // Quando usar, quando não, teclado e textos: aparece antes dos exemplos
@@ -16,7 +16,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/AppMenu',
+  id: 'padrões-appmenu',
+  title: 'Padrões e exemplos/Aplicação/AppMenu',
   tags: ['preview'],
   component: AppMenu,
   parameters: {

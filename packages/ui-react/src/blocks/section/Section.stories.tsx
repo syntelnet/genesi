@@ -2,7 +2,7 @@ import { Section } from '.'
 import { Button } from '../../components/button'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Padrões/Section', tags: ['stable'], component: Section, parameters: reactDocs('Parte de uma tela: título, explicação, conteúdo e ações.') }
+export default { id: 'padrões-section', title: 'Componentes/Estrutura/Section', tags: ['stable'], component: Section, parameters: reactDocs('Parte de uma tela: título, explicação, conteúdo e ações.') }
 
 const story = (props: { bordered?: boolean; split?: boolean }) => () => (
   <Section title="Contato" description="Aparece no perfil público." {...props} actions={<Button size="sm" variant="outline">Editar</Button>}>

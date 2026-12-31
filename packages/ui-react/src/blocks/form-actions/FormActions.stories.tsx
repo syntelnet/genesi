@@ -3,7 +3,8 @@ import { FormActions } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/FormActions',
+  id: 'padrões-formactions',
+  title: 'Padrões e exemplos/Formulários/FormActions',
   tags: ['stable'],
   component: FormActions,
   parameters: reactDocs('Fim do formulário: situação, Cancelar e Salvar. Recebe o `useForm` do Inertia (`form={form}`) e lê dele se há alteração, se está salvando e se acabou de salvar. Com alteração pendente, pergunta antes de sair da tela. `sticky` prende a barra ao pé da janela, para formulários longos.'),

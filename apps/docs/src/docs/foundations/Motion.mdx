@@ -1,6 +1,6 @@
 import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
-import { PageIntro, DoDont, Credits } from '../kit.jsx'
-import * as S from './Motion.stories.js'
+import { PageIntro, DoDont, Credits, Framework } from '../kit.jsx'
+import * as S from './Motion.stories.jsx'
 
 <Meta title="Fundamentos/Movimento" />
 
@@ -42,8 +42,8 @@ parado por legenda.
 ## Menos movimento
 
 Quem pede menos movimento nas configurações do aparelho não vê animação: o preset zera as transições e animações
-de todos os componentes. O que é animado em JavaScript consulta a mesma preferência: no Vue, `reducedMotion()`, de
-`@syntelnet/ui-vue/lib/motion`; no React, o hook `useReducedMotion()`, de `@syntelnet/ui-react`.
+de todos os componentes. O que é animado em JavaScript consulta a mesma preferência, com
+<Framework name="Vue">`reducedMotion()`, de `@syntelnet/ui-vue/lib/motion`.</Framework><Framework name="React">o hook `useReducedMotion()`, de `@syntelnet/ui-react`.</Framework>
 
 ## Nada pula
 

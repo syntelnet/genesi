@@ -1,7 +1,7 @@
 # Confere cada mudança antes de chegar à main: testes, build dos pacotes e dos dois Storybooks (Vue e React),
 # servidor e hidratação, exemplos e peso num projeto de fora, acessibilidade de todas as histórias nos dois temas
-# (axe), uso só com o teclado, o Framework Playground, a paridade do React com o Vue e, num pull request, a
-# comparação visual com a main. Diferença visual reprova, a não ser que o pull request tenha o rótulo "mudança
+# (axe), uso só com o teclado, o Framework Playground, a navegação entre as tecnologias, a paridade do React com o Vue, o site sem marca, o que os pacotes
+# publicados têm e o site não mostra (compat) e, num pull request, a comparação visual com a main. Diferença visual reprova, a não ser que o pull request tenha o rótulo "mudança
 # visual": quem revisa confere as imagens e põe o rótulo. Diferença entre o React e o Vue reprova sempre: a que tem
 # explicação fica, caso a caso, em apps/docs/scripts/visual/exceptions.mjs.
 # O que cada passo protege, e o que nenhum deles vê: quality/README.md. O que é mais caro roda à mão, no workflow Qualidade.
@@ -62,6 +62,12 @@ jobs:
             run: pnpm --filter @syntelnet/docs a11y --report resultado.json && pnpm --filter @syntelnet/docs playground
           - name: acessibilidade-react
             run: pnpm --filter @syntelnet/docs a11y --dir storybook-static/react --report resultado.json && pnpm --filter @syntelnet/docs playground --dir storybook-static/react
+          # O site se apresenta como o Genesi: aba, ícone, menu, arquivos e texto, sem marca. E a moldura não passa para os exemplos
+          - name: site-publico
+            run: pnpm --filter @syntelnet/docs site && pnpm --filter @syntelnet/docs site --dir storybook-static/react
+          # Entrar, escolher a tecnologia, buscar, trocar no meio da leitura e voltar, numa subpasta como a do site
+          - name: navegacao
+            run: pnpm --filter @syntelnet/docs navigation
           # Cada história usada só com o teclado e numa tela de 320 px
           - name: uso-vue
             run: pnpm --filter @syntelnet/docs interaction --side vue --report resultado.json
@@ -70,8 +76,7 @@ jobs:
           # Cada história React ao lado da mesma do Vue. Reprova diferença sem explicação, história sem par e comparação vazia
           - name: paridade
             run: |
-              pnpm --filter @syntelnet/docs visual shoot --out shots/head
-              pnpm --filter @syntelnet/docs --silent visual parity --vue storybook-static --react storybook-static/react --photos shots/head --out shots/paridade >> "$GITHUB_STEP_SUMMARY"
+              pnpm --filter @syntelnet/docs --silent visual parity --vue storybook-static --react storybook-static/react --out shots/paridade >> "$GITHUB_STEP_SUMMARY"
           # Os tutoriais e os exemplos, num projeto de fora; com os mesmos pacotes, o peso contra quality/size.json
           - name: exemplos-e-peso
             run: |
@@ -100,16 +105,48 @@ jobs:
             apps/docs/resultado.json
             apps/docs/shots/paridade
           if-no-files-found: ignore
+
+  compat:
+    # O que os pacotes publicados têm e o site não mostra: o tema, as fontes, as peças da marca e a rota de transição. As mesmas
+    # histórias, com a aparência de quem já instalou. Nunca vai para o site
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: pnpm build-storybook:compat
+      - run: pnpm --filter @syntelnet/docs compat && pnpm --filter @syntelnet/docs compat --dir compat-static/react
+      - run: pnpm --filter @syntelnet/docs a11y --dir compat-static && pnpm --filter @syntelnet/docs a11y --dir compat-static/react
+      # O uso das demais já roda no site: aqui, só as que não estão lá
+      - run: |
+          pnpm --filter @syntelnet/docs interaction --side vue --dir compat-static --only extras-brainred,extras-syntelcredit,compatibilidade
+          pnpm --filter @syntelnet/docs interaction --side react --dir compat-static/react --only extras-brainred,extras-syntelcredit,compatibilidade
+      - run: |
+          pnpm --filter @syntelnet/docs visual shoot --dir compat-static --out shots/head
+          pnpm --filter @syntelnet/docs --silent visual parity --vue compat-static --react compat-static/react --photos shots/head --out shots/paridade-compat >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request' && matrix.name == 'paridade'
+        if: always()
+        with:
+          name: paridade-compat
+          path: apps/docs/shots/paridade-compat
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
         with:
           name: storybook-head
           path: apps/docs/shots/head
 
   visual:
-    # A mesma foto da main, e a diferença. Reprova se alguma história mudou sem o rótulo "mudança visual"
+    # A mesma foto da main, e a diferença, com o tema publicado: é a aparência de quem já usa os pacotes. Reprova se alguma história
+    # mudou sem o rótulo "mudança visual"
     if: github.event_name == 'pull_request'
-    needs: stories
+    needs: [stories, compat]
     timeout-minutes: 12
     runs-on: ubuntu-latest
     steps:
@@ -122,7 +159,9 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm build-storybook
+      # Uma main sem o Storybook de compatibilidade ainda mostra o tema publicado no de sempre
+      - run: |
+          if grep -q '"build-storybook:compat"' package.json; then pnpm build-storybook:compat && mv apps/docs/compat-static apps/docs/storybook-static; else pnpm build-storybook; fi
       # Os scripts de conferência vêm da mudança: a main pode ainda não os ter
       - uses: actions/checkout@v4
         with:

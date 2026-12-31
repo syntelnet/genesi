@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/RowActions',
+  id: 'padrões-rowactions',
+  title: 'Componentes/Ações/RowActions',
   tags: ['stable'],
   component: RowActions,
   parameters: {

@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AccountMenu, AppLayout } from '.'
+import { AccountMenu, AppLayout } from '../neutral/shell'
 import { Panel } from '../blocks/panel'
 import { reactDocs } from '../lib/story'
 import { accountLinks, context, menu, organizations, user } from './examples'
 
 const meta = {
-  title: 'Padrões/AppLayout',
+  id: 'padrões-applayout',
+  title: 'Padrões e exemplos/Aplicação/AppLayout',
   tags: ['preview'],
   component: AppLayout,
   parameters: { layout: 'fullscreen', ...reactDocs('Casca do app: cabeçalho preso ao alto, menu lateral que minimiza (no celular, no botão de menu), conteúdo sobre o fundo da página e rodapé fixo. Itens do menu, conta, logotipo e rodapé vêm do projeto; o link é o do `GenesiProvider`.') },
@@ -19,7 +20,6 @@ const shell = (content: React.ReactNode, flush = false): Story['render'] => () =
     title="Projetos"
     menu={menu()}
     breadcrumbs={[{ label: 'Início', href: '#' }, { label: 'Cadastros', href: '#' }]}
-    credit="genesi"
     flush={flush}
     logo={(collapsed) => <span className="font-heading text-2xl font-semibold text-foreground">{collapsed ? 'A' : 'Acme'}</span>}
     account={<AccountMenu user={user} context={context} links={accountLinks} switchTo={organizations} />}

@@ -13,7 +13,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/SearchInput',
+  id: 'componentes-searchinput',
+  title: 'Componentes/Formulários/SearchInput',
   tags: ['stable'],
   component: SearchInput,
   parameters: { docs: { guide, description: { component: 'Busca dentro de uma janela, de um painel ou de uma lista curta. Esc ou o X limpam. Acima de listas grandes, a busca já vem na `ListToolbar`. O texto do rótulo serve de exemplo dentro do campo.' } } },

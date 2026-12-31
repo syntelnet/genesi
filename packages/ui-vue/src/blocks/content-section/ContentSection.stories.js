@@ -11,7 +11,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/ContentSection',
+  id: 'padrões-contentsection',
+  title: 'Padrões e exemplos/Site/ContentSection',
   tags: ['preview'],
   component: ContentSection,
   parameters: {

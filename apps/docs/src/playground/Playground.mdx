@@ -1,17 +1,16 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
 import { PageIntro, RefTable } from '../docs/kit.jsx'
 
-<Meta title="Framework Playground/Visão geral" />
+<Meta title="Playground/Visão geral" />
 
 <Unstyled>
-<PageIntro eyebrow="Framework Playground" title="Experimente o framework">
-  O Genesi está passando de design system a framework. Aqui se vê, e se mexe, no que já existe: duas identidades fictícias,
-  Norte e Sul, com os mesmos componentes.
+<PageIntro eyebrow="Playground" title="Experimente o framework">
+  Duas identidades fictícias, Norte e Sul, com os mesmos componentes. Mude valores, forma e composição, e veja o que continua igual: teclado, foco e validação.
 </PageIntro>
 </Unstyled>
 
-**É uma prévia.** As entradas `experimental` podem mudar ou sair em qualquer versão. Não use em produto. O resto desta
-documentação continua igual e mostra o Genesi publicado.
+**É uma prévia.** As entradas `experimental` podem mudar ou sair em qualquer versão. Não use em produto. O que já se pode instalar está em
+[O que instalar hoje](./?path=/docs/primeiros-passos-o-que-instalar-hoje--visão-geral).
 
 ## Onde experimentar
 
@@ -19,21 +18,21 @@ documentação continua igual e mostra o Genesi publicado.
 <RefTable head={['Página', 'O que dá para fazer']} rows={[
   ['Laboratório', 'Mudar cores, fontes, cantos, medidas, sombras e tempos na hora. Trocar tema, densidade, forma e composição de cada identidade. Editar os dados, copiar o CSS e trocar arquivos no formato DTCG'],
   ['Receitas', 'Ver as mesmas peças com a receita padrão, uma que soma e uma que substitui, com os valores de qualquer identidade. E uma composição que não existe no Genesi, feita com as partes'],
-  ['Casca', 'Ligar e desligar logotipo, rodapé e assinatura na casca sem marca, e comparar com a publicada, que traz o crédito da Syntel'],
-  ['Composição', 'Comparar duas estruturas da mesma tarefa, montadas com as mesmas primitivas, e trocar as identidades entre elas'],
+  ['Casca', 'Ligar e desligar logotipo, rodapé e assinatura na estrutura de um app, com o menu aberto ou recolhido. O que não se liga não deixa espaço'],
+  ['Composição', 'Comparar duas estruturas da mesma tarefa, montadas com as mesmas primitivas, e trocar as identidades entre elas. **Lado a lado** é a versão curta, a da abertura'],
   ['Temas e isolamento', 'Ver cada identidade nos dois temas e em cada densidade, na mesma página, e uma dentro da outra'],
-  ['Planejamento', 'Ver a mesma informação em gráfico, tabela, animação, folha A4, slides e memorando. Mudar a nova previsão e ver tudo acompanhar, trocar idioma e dados, simular daltonismo e cinza, e imprimir'],
+  ['Planejamento, em Outros formatos', 'Ver a mesma informação em gráfico, tabela, animação, folha A4, slides e memorando. Mudar a nova previsão e ver tudo acompanhar, trocar idioma e dados, simular daltonismo e cinza, e imprimir'],
 ]} />
 </Unstyled>
 
-[Abrir o Laboratório](./?path=/story/framework-playground-laboratório--playground). As mesmas páginas em React ficam no grupo React
-do menu, com o mesmo nome. O que você muda vale até recarregar a página: para guardar, copie os dados.
+[Abrir o Laboratório](./?path=/story/framework-playground-laboratório--playground). As páginas são as mesmas em cada tecnologia: troque no alto do menu.
+O que você muda vale até recarregar a página: para guardar, copie os dados.
 
 ## O que cada fase trouxe
 
 <Unstyled>
 <RefTable head={['Fase', 'O que existe', 'Onde ver']} rows={[
-  ['05A', 'Referência congelada do que está publicado: testes, fotos e consumidores externos', 'Não tem tela própria. A garantia é que as outras páginas não mudaram. No Laboratório, use **Comparar com o Genesi atual**'],
+  ['05A', 'Referência congelada do que está publicado: testes, fotos e consumidores externos', 'Não tem tela própria. No Laboratório, use **Comparar com o padrão** para ver as peças sem identidade nenhuma'],
   ['05B', '`GenesiScope`, receitas por identidade e o campo em partes', 'Forma e Composição, no Laboratório; a página Composição'],
   ['05C', 'Identidade em dados, com conferência, CSS gerado, modo, densidade e troca DTCG', 'O editor do Laboratório; Temas e isolamento'],
   ['05D', 'Receitas de botão, campo e superfície para todas as partes, com ordem de precedência e conferência; botão e contador em partes', 'A página Receitas; Forma, no Laboratório'],
@@ -41,8 +40,9 @@ do menu, com o mesmo nome. O que você muda vale até recarregar a página: para
   ['05F, lote 1', 'Caixa, opção e chave passam a ler receitas. A opção pode virar um cartão, com o círculo do outro lado, sem mudar a tela', 'No Laboratório, logo abaixo dos campos: troque a **Forma** entre Norte e Sul. As mesmas peças, em todos os estados, na página Receitas'],
   ['05G', 'O gráfico distingue zero, negativo e ausente, segue o tema do trecho e sai inteiro no papel. A cena usa as curvas da identidade', 'A página Planejamento'],
   ['05H', 'Três slides 16:9 e um memorando A4, com os mesmos dados da tela. São um exemplo feito com o framework, e não uma peça dele', 'Na página Planejamento, as visualizações **Slides** e **Memorando**. Clique no slide e use as setas'],
-  ['05I', 'Três caminhos curtos de adoção, exemplos que compilam fora do repositório e um índice em texto para agentes. Nenhuma peça mudou', 'Fora daqui: na [Introdução](./?path=/docs/introdução-primeira-tela--visão-geral) e nas seções Partes, Limites e Exemplo completo das oito peças'],
-  ['05J', 'Conferências novas: só com o teclado, em 320 px, no servidor e de peso. Os defeitos que elas acharam foram corrigidos. O foco do campo com erro agora se vê', 'No Laboratório, aperte Tab até o campo **Responsável**, que está com erro: o contorno engrossa. As conferências estão em [Qualidade](./?path=/docs/introdução-qualidade--visão-geral)'],
+  ['05I', 'Três caminhos curtos de adoção, exemplos que compilam fora do repositório e um índice em texto para agentes. Nenhuma peça mudou', 'Fora daqui: em [Primeira tela](./?path=/docs/primeiros-passos-primeira-tela--visão-geral) e nas seções Partes, Limites e Exemplo completo das oito peças'],
+  ['05J', 'Conferências novas: só com o teclado, em 320 px, no servidor e de peso. Os defeitos que elas acharam foram corrigidos. O foco do campo com erro agora se vê', 'No Laboratório, aperte Tab até o campo **Responsável**, que está com erro: o contorno engrossa. As conferências estão em [Qualidade](./?path=/docs/contribuir-qualidade--visão-geral)'],
+  ['05K', 'Os três pacotes neutros viram uma pasta que se leva para outra máquina, com dois projetos de exemplo prontos. No React, os arquivos abrem direto no Node', 'Não tem tela própria. O que falta para publicar está em [Candidato e publicação](https://github.com/syntelnet/genesi/blob/main/distribution/RELEASE.md)'],
 ]} />
 </Unstyled>
 
@@ -62,4 +62,4 @@ do menu, com o mesmo nome. O que você muda vale até recarregar a página: para
 
 O painel é montado a partir do contrato do framework (`ROLES`). Um papel novo aparece sozinho em "Outros papéis", e o teste
 `apps/docs/src/playground/lab.test.mjs` pede que alguém escolha a seção dele. Cada fase que entregar algo visível acrescenta a
-peça ao exemplo e a linha dela às tabelas acima. Só entra o que já é entrada pública. A exceção é a Casca, até os pacotes sem marca terem nome.
+peça ao exemplo e a linha dela às tabelas acima. Só entra o que já é entrada pública. As exceções são a Casca e a entrada geral das peças, que leem `src/neutral` até os pacotes sem marca terem nome.

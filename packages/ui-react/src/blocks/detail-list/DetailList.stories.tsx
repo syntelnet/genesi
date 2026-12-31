@@ -17,7 +17,8 @@ const items: DetailItem[] = [
 ]
 
 const meta = {
-  title: 'Padrões/DetailList',
+  id: 'padrões-detaillist',
+  title: 'Componentes/Dados/DetailList',
   tags: ['stable'],
   component: DetailList,
   parameters: reactDocs('Pares rótulo e valor, para telas e janelas de detalhe. `copy` põe um botão de copiar; `href` vira link; `wide` ocupa a linha inteira; `icon` põe um ícone antes do rótulo. `bar` desenha uma faixa de resumo; `rows`, uma linha por item. Para desenhar um valor, `render` com a chave do item.'),

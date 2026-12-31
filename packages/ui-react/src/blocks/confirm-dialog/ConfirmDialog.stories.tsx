@@ -3,7 +3,7 @@ import { ConfirmDialog } from '.'
 import { Button } from '../../components/button'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Padrões/ConfirmDialog', tags: ['stable'], component: ConfirmDialog, parameters: reactDocs('Confirmação de uma ação que não se desfaz ou que mexe em muita coisa.') }
+export default { id: 'padrões-confirmdialog', title: 'Componentes/Janelas e dicas/ConfirmDialog', tags: ['stable'], component: ConfirmDialog, parameters: reactDocs('Confirmação de uma ação que não se desfaz ou que mexe em muita coisa.') }
 
 export const Remover = {
   render: () => {

@@ -6,7 +6,8 @@ import { StatusIndicator } from '../blocks/status-indicator'
 import { reactDocs } from '../lib/story'
 
 const meta = {
-  title: 'Extras/MotionPlayer',
+  id: 'extras-motionplayer',
+  title: 'Outros formatos/MotionPlayer',
   tags: ['preview'],
   component: MotionPlayer,
   parameters: reactDocs('Animação explicativa que toca como um vídeo: pausa, capítulos, barra de tempo, legendas, narração e tela cheia, com os controles sobre a imagem. A cena vem em children, uma função do segundo atual, com as funções de `@syntelnet/core/timeline` (presence, path, progress, countUp), por isso pausa, volta e pula de capítulo sem perder nada. As legendas dizem tudo o que a cena mostra e são o que o leitor de tela recebe; a cena é só ilustração. Com menos movimento pedido no sistema, não começa sozinha e mostra um quadro parado por legenda. Com `audio`, a narração toca, pausa e pula junto, e passa a ser o relógio da animação. Para abrir como um vídeo, use o `ExplainerPreview` (Modelos/Animação explicativa).'),

@@ -12,7 +12,7 @@ const ORDER_STATUS: Record<string, { label: string; status: Status }> = {
 }
 const statusOf = (map: typeof ORDER_STATUS, value?: string | null) => (value == null || value === '' ? { label: 'Não informado', status: 'neutral' as Status } : map[value] ?? { label: value, status: 'neutral' as Status })
 
-export default { title: 'Padrões/StatusIndicator', tags: ['stable'], component: StatusIndicator, parameters: reactDocs('Situação com ícone e texto: a cor nunca é a única pista.') }
+export default { id: 'padrões-statusindicator', title: 'Componentes/Dados/StatusIndicator', tags: ['stable'], component: StatusIndicator, parameters: reactDocs('Situação com ícone e texto: a cor nunca é a única pista.') }
 
 export const Situacoes = {
   name: 'Situações',

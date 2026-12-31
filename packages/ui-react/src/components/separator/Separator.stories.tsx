@@ -1,7 +1,7 @@
 import { Separator } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Separator', tags: ['stable'], component: Separator, parameters: reactDocs('Linha fina entre dois grupos.') }
+export default { id: 'componentes-separator', title: 'Componentes/Estrutura/Separator', tags: ['stable'], component: Separator, parameters: reactDocs('Linha fina entre dois grupos.') }
 
 export const Horizontal = { render: () => <div className="max-w-sm text-sm"><p>Dados pessoais</p><Separator className="my-4" /><p>Endereço</p></div> }
 export const Vertical = {

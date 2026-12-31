@@ -1,7 +1,7 @@
 import { Breadcrumb, type BreadcrumbItem } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Breadcrumb', tags: ['stable'], component: Breadcrumb, parameters: reactDocs('Caminho até a tela atual, no cabeçalho, acima do título.') }
+export default { id: 'componentes-breadcrumb', title: 'Componentes/Navegação/Breadcrumb', tags: ['stable'], component: Breadcrumb, parameters: reactDocs('Caminho até a tela atual, no cabeçalho, acima do título.') }
 
 const home = { label: 'Início', href: '#' }
 const render = (items: BreadcrumbItem[], title: string) => () => (

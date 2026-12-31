@@ -5,7 +5,8 @@ import { FieldGroup } from '../field-group'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Extras/BusinessHoursField',
+  id: 'extras-businesshoursfield',
+  title: 'Componentes/Formulários/BusinessHoursField',
   tags: ['stable'],
   component: BusinessHoursField,
   parameters: reactDocs('Horário de funcionamento, dia a dia, com até três intervalos por dia. O valor é o que o servidor grava em `hours`: `{ day: "monday", open: true, opens: "08:00", closes: "12:00" }`, um item por intervalo, dias fechados de fora. Erros do servidor (`hours.N.opens`) aparecem no intervalo certo.'),

@@ -96,7 +96,8 @@ describe('receitas', () => {
 
 describe('documentação', () => {
   const meta = (text: string) => text.match(/(?:const meta(?:: Meta[^=]*)? =|export default) \{[\s\S]*?\n\}/)?.[0] ?? ''
-  const listed = stories.filter((f) => /title: '(Componentes|Padrões|Extras)\//.test(meta(f.text)))
+  // Pelo endereço, que não muda quando a peça troca de grupo no menu
+  const listed = stories.filter((f) => /\bid: '(componentes|padrões|extras)-/.test(meta(f.text)))
   it('todo componente, padrão e extra está no catálogo, como no Vue', () => {
     expect(listed.length).toBeGreaterThan(80)
   })

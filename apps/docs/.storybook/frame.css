@@ -1,9 +1,7 @@
 /*
- * Base das páginas e dos exemplos: as fontes do design system e o Tailwind com o preset do Genesi
- * (@syntelnet/tokens), que traz as variáveis dos temas claro e escuro.
+ * O Tailwind das páginas e dos exemplos. Os nomes de cor vêm do preset da identidade (identity/config.js); os valores, da
+ * identidade em uso (#identity) ou, na moldura, de docs.css, com nomes próprios (doc-*).
  */
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/archivo/wdth.css';
 /* A forma das identidades do Framework Playground, na camada components daqui */
 @import '../../../experiments/identity/shared/norte.css';
 @import '../../../experiments/identity/shared/sul.css';
@@ -11,8 +9,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-body { font-family: 'Inter Variable', Inter, system-ui, sans-serif; }
 
 /* Sobras do Storybook no fim da página: no papel, viravam uma folha em branco depois dos slides. O svg guarda os filtros de cor da
    barra, que seguem valendo com ele escondido */

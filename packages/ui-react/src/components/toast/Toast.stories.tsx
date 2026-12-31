@@ -2,7 +2,7 @@ import { toast, Toaster } from '.'
 import { Button } from '../button'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Toast', tags: ['stable'], component: Toaster, parameters: reactDocs('Aviso rápido de que algo deu certo ou errado.') }
+export default { id: 'componentes-toast', title: 'Componentes/Feedback/Toast', tags: ['stable'], component: Toaster, parameters: reactDocs('Aviso rápido de que algo deu certo ou errado.') }
 
 const show = () => {
   toast({ variant: 'success', title: 'Projeto criado' })

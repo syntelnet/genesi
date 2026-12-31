@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/PinInput',
+  id: 'componentes-pininput',
+  title: 'Componentes/Formulários/PinInput',
   tags: ['stable'],
   component: PinInput,
   parameters: { docs: { guide, description: { component: 'Código de verificação com uma casa por número. Colar preenche tudo; o celular oferece o código recebido. Emite `complete` quando termina, para enviar sem botão.' } } },

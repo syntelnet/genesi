@@ -6,7 +6,8 @@ import { Button } from '../../components/button'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/Panel',
+  id: 'padrões-panel',
+  title: 'Componentes/Estrutura/Panel',
   tags: ['stable'],
   component: Panel,
   parameters: reactDocs('Área de uma tela de detalhe com começo e fim claros: moldura fina, cabeçalho com título, ícone, contagem e ações, e rodapé opcional. `flush` tira o espaço interno, para listas de borda a borda; `fill` ocupa a altura que sobra e rola só o conteúdo.'),

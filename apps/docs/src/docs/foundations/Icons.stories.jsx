@@ -1,11 +1,13 @@
+import React from 'react'
 import {
   ArrowLeft, ArrowRight, Check, ChevronDown, ChevronRight, CircleAlert, CircleCheck, Copy, Download, EllipsisVertical,
   ExternalLink, Eye, FileSpreadsheet, Filter, Info, LogOut, Menu, Pencil, Plus, RefreshCw, Search, Settings,
   SlidersHorizontal, Trash2, TriangleAlert, Upload, X,
-} from 'lucide-vue-next'
+} from 'lucide-react'
+import { figure } from '#figures'
 
 export default {
-  // Exemplos da página Fundamentos/Ícones (Icones.mdx); não aparecem sozinhos no menu
+  // Figuras da página Fundamentos/Ícones; não aparecem sozinhas no menu
   title: 'Interno/Fundamentos/Ícones',
   tags: ['!autodocs', '!dev'],
 }
@@ -42,40 +44,34 @@ const status = [
   [CircleAlert, 'CircleAlert', 'Erro', 'text-error'],
 ]
 
-export const Acoes = {
-  name: 'Ações',
-  render: () => ({
-    setup: () => ({ actions }),
-    template: `
-      <ul class="grid max-w-4xl border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
-        <li v-for="[icon, name, use] in actions" :key="name" class="flex items-center gap-3 border-b border-r border-border p-3">
-          <component :is="icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span class="min-w-0"><span class="block text-sm">{{ use }}</span><code class="text-xs text-muted-foreground">{{ name }}</code></span>
-        </li>
-      </ul>`,
-  }),
-}
+const Actions = () => (
+  <ul className="grid max-w-4xl border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+    {actions.map(([Icon, name, use]) => (
+      <li key={name} className="flex items-center gap-3 border-b border-r border-border p-3">
+        <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span className="min-w-0"><span className="block text-sm">{use}</span><code className="text-xs text-muted-foreground">{name}</code></span>
+      </li>
+    ))}
+  </ul>
+)
 
+const Status = () => (
+  <ul className="flex flex-wrap gap-6">
+    {status.map(([Icon, name, use, color]) => <li key={name} className="flex items-center gap-2 text-sm"><Icon className={`h-4 w-4 ${color}`} aria-hidden="true" />{`${use} `}<code className="text-xs text-muted-foreground">{name}</code></li>)}
+  </ul>
+)
+
+const sizes = [['h-4 w-4', '16 px · texto e botões'], ['h-5 w-5', '20 px · menu e cabeçalho'], ['h-6 w-6', '24 px · destaque, lista vazia']]
+const Sizes = () => (
+  <div className="flex items-end gap-8 text-sm">
+    {sizes.map(([size, text]) => <div key={size} className="text-center"><Search className={`mx-auto ${size}`} aria-hidden="true" /><p className="mt-2 text-xs text-muted-foreground">{text}</p></div>)}
+  </div>
+)
+
+export const Acoes = { name: 'Ações', render: figure(Actions) }
 export const Situacao = {
   name: 'Situação',
   parameters: { docs: { description: { story: 'Cor e forma juntas: quem não distingue cores reconhece pela figura. A palavra vem sempre ao lado.' } } },
-  render: () => ({
-    setup: () => ({ status }),
-    template: `
-      <ul class="flex flex-wrap gap-6">
-        <li v-for="[icon, name, use, color] in status" :key="name" class="flex items-center gap-2 text-sm"><component :is="icon" :class="['h-4 w-4', color]" aria-hidden="true" />{{ use }} <code class="text-xs text-muted-foreground">{{ name }}</code></li>
-      </ul>`,
-  }),
+  render: figure(Status),
 }
-
-export const Tamanhos = {
-  render: () => ({
-    components: { Search },
-    template: `
-      <div class="flex items-end gap-8 text-sm">
-        <div class="text-center"><Search class="mx-auto h-4 w-4" aria-hidden="true" /><p class="mt-2 text-xs text-muted-foreground">16 px · texto e botões</p></div>
-        <div class="text-center"><Search class="mx-auto h-5 w-5" aria-hidden="true" /><p class="mt-2 text-xs text-muted-foreground">20 px · menu e cabeçalho</p></div>
-        <div class="text-center"><Search class="mx-auto h-6 w-6" aria-hidden="true" /><p class="mt-2 text-xs text-muted-foreground">24 px · destaque, lista vazia</p></div>
-      </div>`,
-  }),
-}
+export const Tamanhos = { render: figure(Sizes) }

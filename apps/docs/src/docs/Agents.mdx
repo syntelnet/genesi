@@ -1,0 +1,49 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, RefTable, Credits } from './kit.jsx'
+
+<Meta title="Referência/Para agentes" />
+
+<Unstyled>
+<PageIntro eyebrow="Referência" title="Para agentes">
+  Estas páginas só aparecem depois de rodar o JavaScript. Um agente que lê o endereço sem navegador recebe uma moldura vazia. Para ele, a mesma documentação existe
+  em texto e em dados.
+</PageIntro>
+</Unstyled>
+
+## O que entregar
+
+<Unstyled>
+<RefTable
+  head={['Endereço', 'O que tem', 'Para quê']}
+  rows={[
+    ['[`llms.txt`](https://syntelnet.github.io/genesi/llms.txt)', 'O índice: as peças por função, os caminhos e o que ainda é experimental', 'O ponto de partida. Dê só este, e o agente segue os links'],
+    ['[`llms/button.md`](https://syntelnet.github.io/genesi/llms/button.md)', 'A ficha de uma peça: import, propriedades, valores, teclado, limites e exemplo', 'Escrever código com aquela peça. Há uma por peça'],
+    ['[`catalog.json`](https://syntelnet.github.io/genesi/catalog.json)', 'Tudo isso em dados', 'Ferramentas, buscas e conferências'],
+  ]}
+/>
+</Unstyled>
+
+As fichas trazem todas as tecnologias, separadas por título. Diga ao agente qual é a do seu projeto.
+
+## Um pedido que funciona
+
+```text
+Use o Genesi neste projeto, em React. Comece por https://syntelnet.github.io/genesi/llms.txt
+e leia a ficha de cada peça antes de usá-la. Só use propriedade e valor que estejam na ficha.
+Se faltar uma variante, pare e me diga: não invente nem copie de outra biblioteca.
+```
+
+Troque React por Vue, se for o caso.
+
+## O que ele não deve fazer
+
+- **Deduzir uma propriedade.** O que a ficha não diz não é garantido.
+- **Instalar `@framework/*` do npm.** Esse nome é provisório aqui e pertence a outra organização.
+- **Usar o que é experimental em produto.** O índice diz quais são os caminhos.
+
+## De onde vem
+
+O índice, as fichas e os dados saem do código, dos tipos e das histórias a cada publicação. Uma conferência reprova a página que cita o que não existe.
+Quem recebe os pacotes numa pasta, sem este site, encontra as mesmas fichas dentro dela.
+
+<Unstyled><Credits /></Unstyled>

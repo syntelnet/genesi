@@ -1,6 +1,7 @@
 import { GenesiProvider } from '../../../packages/ui-react/src/lib/genesi'
 import { applyTheme, shared } from '../../docs/.storybook/shared.js'
 import '../../docs/.storybook/frame.css'
+import '#identity'
 import '../../docs/.storybook/docs.css'
 import '../../../packages/ui-react/rich-text.css'
 
@@ -13,8 +14,7 @@ const StoryLink = ({ href, children, onClick, ...rest }) => (
 // Sem espalhar o objeto comum (...shared) aqui: o Storybook lê as tags sem rodar o arquivo (ver a do Vue)
 export default {
   tags: ['autodocs'],
-  // Para a página de cada componente apontar para a versão Vue, onde fica o guia de uso
-  parameters: { ...shared.parameters, framework: 'React' },
+  parameters: shared.parameters,
   globalTypes: shared.globalTypes,
   initialGlobals: shared.initialGlobals,
   decorators: [

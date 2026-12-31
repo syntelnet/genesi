@@ -6,7 +6,8 @@ import { Card, CardDescription, CardHeader, CardTitle } from '../../components/c
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/ContentSection',
+  id: 'padrões-contentsection',
+  title: 'Padrões e exemplos/Site/ContentSection',
   tags: ['preview'],
   component: ContentSection,
   parameters: { layout: 'fullscreen', ...reactDocs('Parte de uma página de site, de ponta a ponta.') },

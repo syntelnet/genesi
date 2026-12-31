@@ -23,7 +23,8 @@ const guide = {
 }
 
 export default {
-  title: 'Extras/MotionPlayer',
+  id: 'extras-motionplayer',
+  title: 'Outros formatos/MotionPlayer',
   tags: ['preview'],
   component: MotionPlayer,
   parameters: {

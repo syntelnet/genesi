@@ -1,7 +1,7 @@
 import { CodeSnippet } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/CodeSnippet', tags: ['stable'], component: CodeSnippet, parameters: reactDocs('Texto para copiar exatamente: chave da API, códigos de recuperação, link de convite, código de uma tag.') }
+export default { id: 'componentes-codesnippet', title: 'Componentes/Dados/CodeSnippet', tags: ['stable'], component: CodeSnippet, parameters: reactDocs('Texto para copiar exatamente: chave da API, códigos de recuperação, link de convite, código de uma tag.') }
 
 const codes = Array.from({ length: 10 }, (_, i) => `${(37421 + i * 8117) % 99999}`.padStart(5, '0') + '-' + `${(52710 + i * 3301) % 99999}`.padStart(5, '0')).join('\n')
 

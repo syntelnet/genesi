@@ -10,7 +10,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Hero',
+  id: 'padrões-hero',
+  title: 'Padrões e exemplos/Site/Hero',
   tags: ['preview'],
   component: Hero,
   parameters: {

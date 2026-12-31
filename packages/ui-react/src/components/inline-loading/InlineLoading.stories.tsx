@@ -3,7 +3,7 @@ import { InlineLoading } from '.'
 import { Button } from '../button'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/InlineLoading', tags: ['stable'], component: InlineLoading, parameters: reactDocs('Situação de uma ação no próprio lugar.') }
+export default { id: 'componentes-inlineloading', title: 'Componentes/Feedback/InlineLoading', tags: ['stable'], component: InlineLoading, parameters: reactDocs('Situação de uma ação no próprio lugar.') }
 
 export const Estados = {
   render: () => (

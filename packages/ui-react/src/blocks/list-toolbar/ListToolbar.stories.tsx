@@ -8,7 +8,8 @@ import { InlineLoading } from '../../components/inline-loading'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/ListToolbar',
+  id: 'padrões-listtoolbar',
+  title: 'Padrões e exemplos/Listas e filtros/ListToolbar',
   tags: ['stable'],
   component: ListToolbar,
   parameters: { layout: 'fullscreen', ...reactDocs('Barra no alto das telas de lista: busca, filtros, ações secundárias e uma única ação principal (`primary`). `controls`, ao lado da busca, recebe o que muda a lista inteira, como a ordem e o aviso de ordem salva. No celular, busca e `controls` ficam presos sob o cabeçalho, e a ação principal rola com a página.') },

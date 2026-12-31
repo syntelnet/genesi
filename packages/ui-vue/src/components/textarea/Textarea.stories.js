@@ -8,7 +8,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Textarea',
+  id: 'componentes-textarea',
+  title: 'Componentes/Formulários/Textarea',
   tags: ['stable'],
   component: Textarea,
   parameters: {

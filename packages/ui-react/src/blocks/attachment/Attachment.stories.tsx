@@ -3,7 +3,8 @@ import { Attachment } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/Attachment',
+  id: 'padrões-attachment',
+  title: 'Componentes/Dados/Attachment',
   tags: ['stable'],
   component: Attachment,
   parameters: reactDocs('Um anexo: imagem com miniatura, que amplia; outro arquivo com o ícone do tipo, que abre em nova aba.'),

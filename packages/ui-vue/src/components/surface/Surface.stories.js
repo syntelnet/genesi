@@ -20,7 +20,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Surface',
+  id: 'componentes-surface',
+  title: 'Componentes/Estrutura/Surface',
   tags: ['preview'],
   component: Surface,
   parameters: {

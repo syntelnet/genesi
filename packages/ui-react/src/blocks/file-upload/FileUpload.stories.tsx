@@ -5,7 +5,8 @@ import { FormField } from '../form-field'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/FileUpload',
+  id: 'padrões-fileupload',
+  title: 'Componentes/Formulários/FileUpload',
   tags: ['stable'],
   component: FileUpload,
   parameters: reactDocs('Envio de arquivo: arrastar e soltar ou escolher. Confere tipo (`accept`) e tamanho (`maxSize`, em MB) antes de enviar e explica o problema em português. Imagens ganham prévia. `current` mostra o arquivo já salvo até ser trocado.'),

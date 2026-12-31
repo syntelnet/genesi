@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { PinInput } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/PinInput', tags: ['stable'], component: PinInput, parameters: reactDocs('Código de verificação: autenticação em dois fatores, confirmação por e-mail.') }
+export default { id: 'componentes-pininput', title: 'Componentes/Formulários/PinInput', tags: ['stable'], component: PinInput, parameters: reactDocs('Código de verificação: autenticação em dois fatores, confirmação por e-mail.') }
 
 function Demo({ initial = '', invalid, disabled }: { initial?: string; invalid?: boolean; disabled?: boolean }) {
   const [value, setValue] = useState(initial)

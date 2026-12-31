@@ -7,10 +7,12 @@ import { chromium } from 'playwright'
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg' }
 
-/** Serve a pasta numa porta livre; devolve o endereço e a função que fecha. */
-export async function serve(dir) {
+/** Serve a pasta numa porta livre; devolve o endereço e a função que fecha. under: a subpasta em que o site fica, como /genesi/ */
+export async function serve(dir, under = '/') {
   const server = createServer(async (request, response) => {
-    const path = normalize(decodeURIComponent(new URL(request.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '')
+    const asked = decodeURIComponent(new URL(request.url, 'http://x').pathname)
+    if (!asked.startsWith(under)) return void response.writeHead(404).end()
+    const path = normalize(asked.slice(under.length)).replace(/^(\.\.[/\\])+/, '')
     let file = join(dir, path)
     try {
       if ((await stat(file)).isDirectory()) file = join(file, 'index.html')
@@ -24,10 +26,10 @@ export async function serve(dir) {
   return { url: `http://127.0.0.1:${server.address().port}`, close: () => server.close() }
 }
 
-/** As histórias do catálogo e dos exemplos (sem as páginas de texto). */
+/** As histórias do catálogo e dos exemplos (sem as páginas de texto). only: um trecho do id, ou vários com vírgula */
 export async function stories(dir, { only } = {}) {
   const { entries } = JSON.parse(await readFile(join(dir, 'index.json'), 'utf8'))
-  return Object.values(entries).filter((entry) => entry.type === 'story' && (!only || entry.id.includes(only)))
+  return Object.values(entries).filter((entry) => entry.type === 'story' && (!only || only.split(',').some((part) => entry.id.includes(part))))
 }
 
 /** Chromium do Playwright; fora do CI, se ele não estiver instalado, o Chrome da máquina. */

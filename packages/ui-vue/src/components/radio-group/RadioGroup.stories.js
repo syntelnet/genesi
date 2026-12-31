@@ -25,11 +25,12 @@ const guide = {
     ['Uma opção embaixo da outra', { orientation: 'vertical' }],
     ['Opções lado a lado, com nomes curtos', { orientation: 'horizontal' }],
   ],
-  limits: 'Não há variante de cartão nem de botão por propriedade: a opção vira cartão pela receita da parte `item`, numa identidade, o que ainda é experimental. O nome aceita conteúdo próprio no lugar do texto (o slot da opção no Vue, `children` no React), mas `label` continua obrigatório. Não dá para desmarcar tudo depois da primeira escolha: ofereça **Nenhuma** como opção.',
+  limits: 'Não há variante de cartão nem de botão por propriedade: a opção vira cartão pela receita da parte `item`, numa identidade, o que ainda é experimental. O nome da opção aceita conteúdo próprio no lugar do texto, mas `label` continua obrigatório. Não dá para desmarcar tudo depois da primeira escolha: ofereça **Nenhuma** como opção.',
 }
 
 export default {
-  title: 'Componentes/RadioGroup',
+  id: 'componentes-radiogroup',
+  title: 'Componentes/Formulários/RadioGroup',
   tags: ['stable'],
   component: RadioGroup,
   parameters: {

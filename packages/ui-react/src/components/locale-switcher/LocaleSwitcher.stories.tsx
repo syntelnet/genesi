@@ -17,7 +17,8 @@ function Demo(args: Args) {
 }
 
 export default {
-  title: 'Componentes/LocaleSwitcher',
+  id: 'componentes-localeswitcher',
+  title: 'Componentes/Navegação/LocaleSwitcher',
   tags: ['preview'],
   component: LocaleSwitcher,
   parameters: reactDocs('Troca o idioma da página.'),

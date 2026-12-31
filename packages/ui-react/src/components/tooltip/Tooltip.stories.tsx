@@ -3,7 +3,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '.'
 import { Button } from '../button'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Tooltip', tags: ['stable'], component: Tooltip, parameters: reactDocs('Dá nome a um botão só com ícone.') }
+export default { id: 'componentes-tooltip', title: 'Componentes/Janelas e dicas/Tooltip', tags: ['stable'], component: Tooltip, parameters: reactDocs('Dá nome a um botão só com ícone.') }
 
 export const Padrao = {
   name: 'Padrão',

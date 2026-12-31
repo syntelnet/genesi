@@ -19,7 +19,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/DropdownMenu',
+  id: 'componentes-dropdownmenu',
+  title: 'Componentes/Ações/DropdownMenu',
   tags: ['stable'],
   component: DropdownMenu,
   parameters: { docs: { guide, description: { component: 'Ações de uma linha ou de um item. A que apaga fica por último, em vermelho. Nas listas, prefira `RowActions`, que já decide entre botões e menu ⋯ pela largura. Grupos com título, escolha única e marcação servem para opções de visualização (colunas, ordem).' } } },

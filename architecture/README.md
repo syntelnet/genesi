@@ -22,7 +22,7 @@ Os códigos como `UI-02` e `TOK-11` são linhas de [contracts.csv](../inventory/
   código só para o esqueleto de um design system novo. Comportamento nunca é copiado.
 - **Cinco contratos públicos:** papéis, receitas por parte, partes com comportamento, configuração do app e escopo.
 - **Três pacotes neutros** no lugar dos cinco atuais sem marca. Os `@syntelnet/*` de hoje continuam publicados e
-  passam a reexportar os novos, com a marca e o visual atuais. A 05E separou; a reexportação ficou para a 05K.
+  passam a reexportar os novos, com a marca e o visual atuais. A 05E separou; a reexportação espera o nome do framework (E6).
 - **Fica o que funciona:** cor por papel, receitas em `cva`, reka-ui no Vue, Ark UI no React, textos trocáveis.
 - **O maior risco está no escopo.** Medido: hoje uma segunda identidade numa parte da página herda valores da
   primeira, e o que abre em portal perde a identidade.
@@ -168,6 +168,9 @@ quem mantém o projeto. A regra proposta tem duas partes:
 - **Os exemplos usam a base neutra:** quem copia um exemplo não leva identidade nenhuma. Uma segunda identidade
   fictícia fica disponível para mostrar a troca.
 
+A mantenedora decidiu ir além da primeira parte: a documentação pública não tem marca nenhuma, só uma linha de texto no rodapé. As páginas da
+marca ficam em `apps/docs/src/brand`, fora do site.
+
 As páginas de logotipo e paleta da Syntel (`DOC-02`) seguem para o design system dela. Se o Genesi terá uma identidade
 visual própria, diferente da Syntel, é [escolha da mantenedora](#escolhas-humanas-antes-de-congelar-a-api).
 
@@ -293,9 +296,9 @@ direita diz o que falta para subir.
 |---|---|---|---|---|
 | Navegador | Chromium atual, conferido a cada pull request | WebKit, com o uso pelo teclado conferido à mão, antes de publicar; Firefox, na mesma conferência, ainda sem a primeira execução | Navegador sem `:where`, `dvh` ou propriedades personalizadas | Uma execução limpa no Firefox, e o Safari de verdade |
 | Frameworks | Vue 3.5 e React 19 | Nenhum | Vue 2, React 18 ou anterior, outros frameworks, Web Components | Os mínimos vêm dos manifestos |
-| SSR no React | Nenhum | Empacotado, com `'use client'` (M4). Toda história desenha no servidor e hidrata, a cada pull request | Importar o `dist` direto no Node, enquanto importar pastas | Um projeto com Next.js |
-| SSR no Vue | Nenhum | Empacotado. Toda história desenha no servidor e hidrata, a cada pull request | Importar o `dist` direto no Node, por distribuir `.vue` | Um projeto com Nuxt |
-| Empacotador | Vite, usado na documentação dos dois lados | Next.js; os demais que leem `exports` | Uso por `<script>` sem empacotador, CommonJS | Uma instalação limpa em cada um |
+| SSR no React | Nenhum | Empacotado, com `'use client'` (M4). Toda história desenha no servidor e hidrata, a cada pull request. Next.js 16 instalado de fora e usado pelo teclado, e o `dist` importado direto no Node, à mão ([05K](../distribution/RELEASE.md)) | Nada além do que está ao lado | A mesma prova a cada pull request, e um consumidor em uso |
+| SSR no Vue | Nenhum | Empacotado. Toda história desenha no servidor e hidrata, a cada pull request. Nuxt 4 instalado de fora e usado pelo teclado, com `build.transpile` | Importar direto no Node, por distribuir `.vue` | A mesma prova a cada pull request, e um consumidor em uso |
+| Empacotador | Vite, usado na documentação dos dois lados | Next.js; os demais que leem `exports` | Uso por `<script>` sem empacotador, CommonJS | Webpack e Rspack sem prova. Vite, Next.js e Nuxt têm instalação limpa |
 | CSS | Tailwind 3.4 com o preset | Tailwind 4 com `theme.css`, compilado só nos consumidores da [referência](../reference/README.md); identidade em CSS comum | Tailwind 2; CSS pronto, sem Tailwind no projeto | Compilar o catálogo no Tailwind 4 e comparar |
 | Tipos | TypeScript no React | Tipos no Vue, hoje só em funções | Flow | Declarações geradas para os componentes Vue |
 | Ferramentas do repositório | Node 22.13 ou mais novo, e pnpm | Nenhum | Outros gerenciadores para desenvolver o Genesi | Instalar os pacotes prontos não exige pnpm |
@@ -319,7 +322,7 @@ ordem.
 | I6 | 05C | Papéis completos por modo, apelidos no escopo e validação | Papel ausente reprova a geração; as medições M1 a M3 passam a dar o resultado certo |
 | I7 | 05C | Papéis de tempo, regras globais com escopo opcional | O caminho atual não muda; o novo não altera nada fora do escopo |
 | I8 | 05D | Estados comuns aos dois adaptadores e receitas das peças restantes do ciclo | Uma só receita por peça serve a Vue e React |
-| I9 | 05E | Pacotes neutros (feitos) e fachadas `@syntelnet/*` (adiadas para o I12) | Instalação neutra sem marca e fachada com diferença visual zero, conferidas fora do monorepo |
+| I9 | 05E | Pacotes neutros (feitos) e fachadas `@syntelnet/*` (adiadas até o nome, E6) | Instalação neutra sem marca e fachada com diferença visual zero, conferidas fora do monorepo |
 | I10 | 05F | Demais famílias, em lotes | Inventário fechado por lote, sem peça em dois arranjos |
 | I11 | 05G a 05J | Dados, impressão, documentos, documentação e qualidade | Os critérios de cada fase no roteiro |
 | I12 | 05K | Candidato local | Instalações limpas em Vue e React, com versões e integridade conferidas |
@@ -353,7 +356,7 @@ Ordenadas por quando passam a impedir o trabalho. Cada uma tem recomendação pa
 | E3 | Onde guardar a referência visual congelada | Resumos conferíveis no Git e imagens num artefato durável, fora do histórico | I1 |
 | E4 | Continuar com o Tailwind 3 | Manter nos `@syntelnet/*`; no framework, decidir depois de o 4 ser compilado no I2. Situação na 05C: a entrada neutra existe para os dois, e a do 3 usa o mesmo código do preset atual | I6 |
 | E5 | Prefixo nas variáveis CSS, hoje sem nenhum (`--border`, `--input`) | Manter os nomes neste ciclo. É a última janela barata para mudar. Situação na 05C: nomes mantidos, e 12 novos sem prefixo; ainda dá para mudar, porque a entrada é experimental | I6 |
-| E6 | Nome e escopo npm do framework, e se os pacotes novos são três | Três. O nome fica com a mantenedora | I9 |
+| E6 | Nome e escopo npm do framework, e se os pacotes novos são três | Três. O nome fica com a mantenedora. `@framework` é de outra organização no npm; os livres estão em [RELEASE.md](../distribution/RELEASE.md#o-que-bloqueia-a-publicação) | I9 |
 | E7 | Kit como entrada do adaptador, e não como pacote à parte, como diz a [visão](../VISION.md#quem-decide-o-quê) | Entrada agora; pacote quando houver dependência ou responsável próprios. Exige ajustar a visão | I9 |
 | E8 | Idioma e fonte da base neutra | Português, como hoje, e fonte do sistema | I9 |
 | E9 | Quanto de reka-ui e Ark UI faz parte do contrato (`VUE-06`, `REA-03`) | Só os nomes, propriedades e estados do Genesi | I9 |

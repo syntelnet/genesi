@@ -13,7 +13,8 @@ const images: LightboxImage[] = [
 ]
 
 const meta = {
-  title: 'Padrões/Lightbox',
+  id: 'padrões-lightbox',
+  title: 'Componentes/Janelas e dicas/Lightbox',
   tags: ['stable'],
   component: Lightbox,
   parameters: reactDocs('Imagem ampliada numa janela, com os dados ao lado (embaixo, no celular): os que a tela passa em `details` e as dimensões, lidas da própria imagem. Com mais de uma, setas na tela e no teclado; Esc fecha. `actions` põe ao lado o que se faz com a imagem aberta.'),

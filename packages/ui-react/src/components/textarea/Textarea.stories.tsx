@@ -1,7 +1,7 @@
 import { Textarea } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Textarea', tags: ['stable'], component: Textarea, parameters: reactDocs('Campo de várias linhas.') }
+export default { id: 'componentes-textarea', title: 'Componentes/Formulários/Textarea', tags: ['stable'], component: Textarea, parameters: reactDocs('Campo de várias linhas.') }
 
 export const Estados = {
   render: () => (

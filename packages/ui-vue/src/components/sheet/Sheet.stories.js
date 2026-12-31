@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Sheet',
+  id: 'componentes-sheet',
+  title: 'Componentes/Janelas e dicas/Sheet',
   tags: ['stable'],
   component: Sheet,
   parameters: { docs: { guide, description: { component: 'Painel que entra pela lateral: menu da conta, menu no celular, detalhes rápidos sem sair da lista. Fecha com Esc, com o X ou tocando fora.' } } },

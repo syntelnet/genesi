@@ -39,8 +39,8 @@ test('nome entre crases, fora dos blocos de código', () => {
   assert.deepEqual(checkNames(text, new Set(['Button']), 'a'), ['a:1: `FormSection` não existe'])
 })
 test('links do Storybook, em todas as formas', () => {
-  const text = "docsHref('Componentes/Button') docsHref('Componentes/Botao')\n[x](?path=/docs/react_componentes-button--visão-geral) [y](?path=/docs/fundamentos-cor--visão-geral) [z](./iframe.html?id=framework-lab--playground&viewMode=story)"
-  assert.deepEqual(checkLinks(text, ['Componentes/Button'], 'a'), ['a:1: a página componentes-botao não existe', 'a:2: a página framework-lab não existe', 'a:2: a página fundamentos-cor não existe'])
+  const text = "docsHref('Componentes/Button') docsHref('Componentes/Botao') path=\"/story/componentes-botao--livre\"\n[x](?path=/docs/componentes-button--visão-geral) [y](?path=/docs/fundamentos-cor--visão-geral) [z](./iframe.html?id=framework-lab--playground&viewMode=story)"
+  assert.deepEqual(checkLinks(text, ['componentes-button'], 'a'), ['a:1: a página componentes-botao não existe', 'a:2: a página framework-lab não existe', 'a:1: a página componentes-botao não existe', 'a:2: a página fundamentos-cor não existe'])
 })
 test('biblioteca que a tabela esquece, e a que ela inventa', () => {
   const pieces = [{ path: 'inertia', vue: { needs: [{ library: '@inertiajs/vue3' }, { library: '@tanstack/vue-table' }] } }, { path: 'tag', vue: { needs: [] } }]

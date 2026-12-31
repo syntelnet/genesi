@@ -1,7 +1,7 @@
 import { reactive } from 'vue'
 import { router } from '@inertiajs/vue3'
 import { InfiniteTable, NewPasswordForm } from '.'
-import { AuthLayout } from '../shell'
+import { AuthLayout } from '../neutral/shell'
 import { StatusIndicator } from '../blocks/status-indicator'
 
 const guide = {
@@ -11,7 +11,8 @@ const guide = {
 }
 
 export default {
-  title: 'Extras/Inertia',
+  id: 'extras-inertia',
+  title: 'Referência/Inertia',
   tags: ['preview'],
   component: InfiniteTable,
   parameters: {
@@ -19,7 +20,7 @@ export default {
       guide,
       description: {
         component:
-          'Adaptador do Inertia, em `@syntelnet/ui-vue/inertia`: o que depende dele de verdade, num caminho separado, para o resto do pacote seguir sem ele. Instale `@inertiajs/vue3`. Nesta documentação não há servidor: a lista mostra só a primeira página.',
+          'Adaptador do Inertia: o que depende dele de verdade, num caminho separado, para o resto do pacote seguir sem ele. Importe de `@syntelnet/ui-vue/inertia` e instale `@inertiajs/vue3`. Nesta documentação não há servidor: a lista mostra só a primeira página.',
       },
     },
   },

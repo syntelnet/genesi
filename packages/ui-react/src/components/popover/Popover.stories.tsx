@@ -2,7 +2,7 @@ import { Button } from '../button'
 import { Popover, PopoverContent, PopoverTrigger } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Popover', tags: ['stable'], component: Popover, parameters: reactDocs('Base do que abre preso a um botão: calendário, lista com busca, explicação com "i".') }
+export default { id: 'componentes-popover', title: 'Componentes/Janelas e dicas/Popover', tags: ['stable'], component: Popover, parameters: reactDocs('Base do que abre preso a um botão: calendário, lista com busca, explicação com "i".') }
 
 export const Padrao = {
   name: 'Padrão',

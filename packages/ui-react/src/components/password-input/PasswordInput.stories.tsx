@@ -4,7 +4,7 @@ import { FormField } from '../../blocks/form-field'
 import { PasswordInput } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/PasswordInput', tags: ['stable'], component: PasswordInput, parameters: reactDocs('Senha com o botão de mostrar e ocultar.') }
+export default { id: 'componentes-passwordinput', title: 'Componentes/Formulários/PasswordInput', tags: ['stable'], component: PasswordInput, parameters: reactDocs('Senha com o botão de mostrar e ocultar.') }
 
 function Demo({ initial = '', description, error, autoComplete = 'current-password', disabled, icon }: { initial?: string; description?: string; error?: string; autoComplete?: string; disabled?: boolean; icon?: boolean }) {
   const [value, setValue] = useState(initial)

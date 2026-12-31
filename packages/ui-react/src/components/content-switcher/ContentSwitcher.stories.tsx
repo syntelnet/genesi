@@ -3,7 +3,7 @@ import { List, Map } from 'lucide-react'
 import { ContentSwitcher, type SwitcherOption } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/ContentSwitcher', tags: ['stable'], component: ContentSwitcher, parameters: reactDocs('Troca entre visões do mesmo conteúdo: "Dia | Semana | Mês" num gráfico, "Lista | Mapa".') }
+export default { id: 'componentes-contentswitcher', title: 'Componentes/Navegação/ContentSwitcher', tags: ['stable'], component: ContentSwitcher, parameters: reactDocs('Troca entre visões do mesmo conteúdo: "Dia | Semana | Mês" num gráfico, "Lista | Mapa".') }
 
 const periods: SwitcherOption[] = [{ value: 'day', label: 'Dia' }, { value: 'week', label: 'Semana' }, { value: 'month', label: 'Mês' }]
 const views: SwitcherOption[] = [{ value: 'list', label: 'Lista', icon: List }, { value: 'map', label: 'Mapa', icon: Map }]

@@ -22,7 +22,8 @@ const locales = [
 ]
 
 export default {
-  title: 'Componentes/LocaleSwitcher',
+  id: 'componentes-localeswitcher',
+  title: 'Componentes/Navegação/LocaleSwitcher',
   tags: ['preview'],
   component: LocaleSwitcher,
   parameters: {

@@ -1,28 +1,38 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { alias, figures, pieces, root } from '../../docs/.storybook/identity/config.js'
+import { bootScript, dataScript, navigation, ORDER } from '../../docs/.storybook/navigation.js'
+import { docsAddon, PAGES } from '../../docs/.storybook/pages.js'
 import { examplePackages } from '../../docs/src/playground/vite.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
-const pkg = (name) => join(here, '../node_modules', name)
-// A moldura (fontes, cores e logotipo do menu) é a mesma da documentação principal
+// A moldura (cores, nome e ícone) é a mesma da documentação principal
 const docs = join(here, '../../docs/.storybook')
+
+// Cada entrada pública do pacote, no código dela: @syntelnet/ui-react/button em src/components/button/index.ts
+const ui = join(here, '../../../packages/ui-react')
+const entries = Object.entries(JSON.parse(readFileSync(join(ui, 'package.json'), 'utf8')).exports).flatMap(([path, { default: file } = {}]) => {
+  const source = file?.endsWith('.js') && path !== '.' && join(ui, file.replace('./dist/', 'src/').replace(/\.js$/, ''))
+  if (!source) return []
+  return { find: new RegExp(`^@syntelnet/ui-react/${path.slice(2).replace('*', '(.+)')}$`), replacement: source.includes('*') ? source.replace('*', '$1') : `${source}.${existsSync(`${source}.tsx`) ? 'tsx' : 'ts'}` }
+})
 
 /** @type { import('@storybook/react-vite').StorybookConfig } */
 export default {
-  stories: ['../src/**/*.stories.tsx', '../../../packages/ui-react/src/**/*.stories.tsx'],
-  addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
-  framework: '@storybook/react-vite',
-  staticDirs: [
-    { from: '../../docs/public', to: '/' },
-    { from: `${pkg('@syntelnet/brand')}/svg`, to: '/brand' },
-    { from: `${pkg('@fontsource-variable/inter')}/files`, to: '/fonts/inter' },
-    { from: `${pkg('@fontsource-variable/archivo')}/files`, to: '/fonts/archivo' },
+  stories: [
+    ...PAGES,
+    '../src/**/*.stories.tsx',
+    ...pieces('ui-react', 'tsx'),
   ],
-  managerHead: (head) => `${head}\n${readFileSync(join(docs, 'manager-head.html'), 'utf8')}`,
+  addons: [docsAddon, '@storybook/addon-a11y'],
+  framework: '@storybook/react-vite',
+  // As imagens de exemplo e o índice em texto e em dados, os mesmos: os caminhos valem nas duas documentações
+  staticDirs: ['../../docs/public', '../../docs/.catalog'],
+  managerHead: (head, { configType }) => `${head}\n${readFileSync(join(docs, 'manager-head.html'), 'utf8')}\n${bootScript(navigation('react', configType))}`,
+  previewHead: (head, { configType }) => `${head ?? ''}\n${dataScript(navigation('react', configType))}`,
   docs: { defaultName: 'Visão geral' },
-  // A mesma ordem do menu da documentação principal
-  storySorts: [{ order: ['Framework Playground', ['Laboratório', 'Receitas', 'Casca', 'Composição', 'Temas e isolamento', 'Planejamento'], 'Componentes', 'Padrões', 'Extras', 'Modelos'] }],
+  storySorts: [{ method: 'alphabetical', locales: 'pt-BR', order: ORDER }],
   features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false },
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   // JSX sem import do React em todos os arquivos, também nos que ficam fora desta pasta (a moldura, o pacote e o exemplo).
@@ -33,11 +43,10 @@ export default {
     plugins: [examplePackages(join(here, '..')), ...(config.plugins ?? [])],
     resolve: { ...config.resolve, alias: [
       ...(Array.isArray(config.resolve?.alias) ? config.resolve.alias : Object.entries(config.resolve?.alias ?? {}).map(([find, replacement]) => ({ find, replacement }))),
-      { find: /^@syntelnet\/ui-react$/, replacement: join(here, '../../../packages/ui-react/src/index.ts') },
-      { find: /^@syntelnet\/ui-react\/experimental$/, replacement: join(here, '../../../packages/ui-react/src/experimental/index.ts') },
-      { find: /^@syntelnet\/ui-react\/chart-panel$/, replacement: join(here, '../../../packages/ui-react/src/blocks/chart-panel/index.ts') },
-      { find: /^@syntelnet\/ui-react\/date-picker$/, replacement: join(here, '../../../packages/ui-react/src/components/date-picker/index.ts') },
-      { find: /^@syntelnet\/ui-react\/explainer$/, replacement: join(here, '../../../packages/ui-react/src/explainer/index.ts') },
+      alias,
+      root('ui-react', 'ts'),
+      figures(join(here, '../src/figures/index.tsx')),
+      ...entries,
     ] },
   }),
 }

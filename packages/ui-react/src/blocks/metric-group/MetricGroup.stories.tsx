@@ -3,7 +3,8 @@ import { MetricGroup } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/MetricGroup',
+  id: 'padrões-metricgroup',
+  title: 'Componentes/Dados/MetricGroup',
   tags: ['stable'],
   component: MetricGroup,
   argTypes: { columns: { control: 'select', options: [1, 2, 3, 4, 5] } },

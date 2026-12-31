@@ -19,7 +19,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/SiteHeader',
+  id: 'padrões-siteheader',
+  title: 'Padrões e exemplos/Site/SiteHeader',
   tags: ['preview'],
   component: SiteHeader,
   parameters: {

@@ -4,7 +4,8 @@ import { MetricGroup } from '../metric-group'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/Metric',
+  id: 'padrões-metric',
+  title: 'Componentes/Dados/Metric',
   tags: ['stable'],
   component: Metric,
   subcomponents: { MetricGroup },

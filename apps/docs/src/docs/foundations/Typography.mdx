@@ -1,30 +1,35 @@
 import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
 import { PageIntro, DoDont, Credits } from '../kit.jsx'
-import * as S from './Typography.stories.js'
+import * as S from './Typography.stories.jsx'
 
 <Meta title="Fundamentos/Tipografia" />
 
 <Unstyled>
 <PageIntro eyebrow="Fundamentos" title="Tipografia">
-  Duas fontes, cada uma com um trabalho. Archivo estreita dá voz aos títulos e aos números; Inter cuida da leitura.
+  Dois papéis: uma fonte para títulos e números grandes, outra para a leitura. Quais são elas, a identidade decide.
 </PageIntro>
 </Unstyled>
 
-## Duas fontes, dois papéis
+## Dois papéis
 
-**Archivo estreita** (`font-heading`) aparece em títulos, menus e números grandes. É condensada, então cabe mais
-em telas pequenas e dá peso aos números sem ocupar espaço. Os títulos `h1`, `h2` e `h3` já a usam, com um pouco
-mais de espaço entre as palavras, porque a versão estreita as aproxima demais.
+- **`font-heading`**, em títulos, menus e números grandes. Os títulos `h1`, `h2` e `h3` já a usam.
+- **`font-sans`**, a padrão, em todo o resto: texto, campos, tabelas, botões. Prefira uma fonte com algarismos de mesma largura (`tabular-nums`), que mantém colunas
+  de números alinhadas.
 
-**Inter** (`font-sans`, a padrão) é a fonte de todo o resto: texto, campos, tabelas, botões. Foi desenhada para
-tela, com algarismos de mesma largura (`tabular-nums`), o que mantém colunas de números alinhadas.
+Os dois podem ser a mesma fonte. É o caso desta documentação, que usa a do sistema e não baixa nenhum arquivo.
 
-As duas são variáveis, um arquivo só para todos os pesos, e vêm instaladas no projeto, sem depender de serviço
-externo:
+### As fontes dos pacotes publicados
 
-```js
-import '@fontsource-variable/inter'
-import '@fontsource-variable/archivo/wdth.css'
+O tema deles traz **Archivo** estreita nos títulos e **Inter** no texto. A Archivo é condensada: cabe mais em telas pequenas e pede um pouco mais de espaço entre as
+palavras. As duas são variáveis, um arquivo só para todos os pesos, e vêm instaladas no projeto, sem depender de serviço externo.
+
+Para usar outras com o Tailwind 4, redefina os papéis no CSS do app, depois dos imports:
+
+```css
+@theme {
+  --font-sans: 'Minha Fonte', system-ui, sans-serif;
+  --font-heading: 'Minha Fonte', system-ui, sans-serif;
+}
 ```
 
 ## Escala

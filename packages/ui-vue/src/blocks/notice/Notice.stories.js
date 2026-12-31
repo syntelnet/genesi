@@ -5,11 +5,12 @@ import { Button } from '../../components/button'
 const guide = {
   use: 'Aviso que faz parte da tela e fica até a situação mudar: cadastro pendente, prazo, tarefa que parou.',
   avoid: 'Para confirmar o que acabou de acontecer, `toast`. Para erro de um campo, o `error` do `FormField`. Antes de apagar, `ConfirmDialog`.',
-  content: 'O que está acontecendo e o que fazer, com a ação no slot: **O cadastro está incompleto. Complete os dados para publicar.** Um aviso por vez.',
+  content: 'O que está acontecendo e o que fazer, com a ação ao lado: **O cadastro está incompleto. Complete os dados para publicar.** Um aviso por vez.',
 }
 
 export default {
-  title: 'Padrões/Notice',
+  id: 'padrões-notice',
+  title: 'Componentes/Feedback/Notice',
   tags: ['stable'],
   component: Notice,
   parameters: {

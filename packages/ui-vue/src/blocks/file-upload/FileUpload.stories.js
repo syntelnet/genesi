@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/FileUpload',
+  id: 'padrões-fileupload',
+  title: 'Componentes/Formulários/FileUpload',
   tags: ['stable'],
   component: FileUpload,
   parameters: {

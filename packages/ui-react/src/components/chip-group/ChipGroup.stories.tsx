@@ -8,7 +8,7 @@ const categories = [
   'Jurídico', 'Logística', 'Marketing', 'Operações', 'Pessoas', 'Tecnologia',
 ].map((label, index) => ({ value: index + 1, label }))
 
-export default { title: 'Componentes/ChipGroup', tags: ['stable'], component: ChipGroup, parameters: reactDocs('Escolha de várias opções curtas à vista, em chips que quebram linha (assuntos, etiquetas).') }
+export default { id: 'componentes-chipgroup', title: 'Componentes/Formulários/ChipGroup', tags: ['stable'], component: ChipGroup, parameters: reactDocs('Escolha de várias opções curtas à vista, em chips que quebram linha (assuntos, etiquetas).') }
 
 function Demo({ initial = [], description, error, grid, disabled, showChosen }: { initial?: number[]; description?: string; error?: string; grid?: boolean; disabled?: boolean; showChosen?: boolean }) {
   const [chosen, setChosen] = useState(initial)

@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Card', tags: ['stable'], component: Card, parameters: reactDocs('Painel com moldura fina.') }
+export default { id: 'componentes-card', title: 'Componentes/Estrutura/Card', tags: ['stable'], component: Card, parameters: reactDocs('Painel com moldura fina.') }
 
 export const Padrao = {
   name: 'Padrão',

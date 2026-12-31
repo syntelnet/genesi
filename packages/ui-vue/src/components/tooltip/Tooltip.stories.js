@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Tooltip',
+  id: 'componentes-tooltip',
+  title: 'Componentes/Janelas e dicas/Tooltip',
   tags: ['stable'],
   component: Tooltip,
   parameters: {

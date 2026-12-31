@@ -1,7 +1,7 @@
 import { PrintButton } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/PrintButton', tags: ['preview'], component: PrintButton, parameters: reactDocs('Abre a impressão do navegador e some no próprio papel.') }
+export default { id: 'componentes-printbutton', title: 'Outros formatos/PrintButton', tags: ['preview'], component: PrintButton, parameters: reactDocs('Abre a impressão do navegador e some no próprio papel.') }
 
 export const Padrao = { name: 'Padrão', render: () => <PrintButton /> }
 

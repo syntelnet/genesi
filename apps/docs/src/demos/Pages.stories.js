@@ -4,7 +4,8 @@ import CorporateSite from './corporate-site/CorporateSite.vue'
 import Catalog from './catalog/Catalog.vue'
 
 export default {
-  title: 'Modelos/Páginas de site',
+  id: 'modelos-páginas-de-site',
+  title: 'Padrões e exemplos/Site/Páginas de site',
   tags: ['!autodocs'],
   parameters: { layout: 'fullscreen' },
 }

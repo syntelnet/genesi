@@ -16,7 +16,8 @@ const guide = {
 }
 
 export default {
-  title: 'Extras/MessageComposer',
+  id: 'extras-messagecomposer',
+  title: 'Padrões e exemplos/Conversa/MessageComposer',
   tags: ['stable'],
   component: MessageComposer,
   parameters: {

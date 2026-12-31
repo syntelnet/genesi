@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Extras/IconPicker',
+  id: 'extras-iconpicker',
+  title: 'Componentes/Formulários/IconPicker',
   tags: ['stable'],
   component: IconPicker,
   parameters: { docs: { guide, description: { component: 'Escolha de ícone para categoria ou botão. Busca em português ou inglês; a lista vem de `public/lucide-icons-valid.json` e só carrega ao abrir.' } } },

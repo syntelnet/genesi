@@ -1,5 +1,8 @@
+import React from 'react'
+import { figure } from '#figures'
+
 export default {
-  // Exemplos da página Fundamentos/Tipografia (Tipografia.mdx); não aparecem sozinhos no menu
+  // Figuras da página Fundamentos/Tipografia; não aparecem sozinhas no menu
   title: 'Interno/Fundamentos/Tipografia',
   tags: ['!autodocs', '!dev'],
 }
@@ -16,15 +19,15 @@ const styles = [
   ['Apoio e rótulo', 'text-xs text-muted-foreground', 'Atualizado às 14:30 · Equipe de produto'],
 ]
 
-export const Escala = {
-  render: () => ({
-    setup: () => ({ styles }),
-    template: `
-      <dl class="divide-y divide-border">
-        <div v-for="[name, classes, sample] in styles" :key="name" class="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:items-baseline">
-          <dt><span class="text-sm">{{ name }}</span><code class="mt-1 block text-xs text-muted-foreground">{{ classes }}</code></dt>
-          <dd :class="classes">{{ sample }}</dd>
-        </div>
-      </dl>`,
-  }),
-}
+const Scale = () => (
+  <dl className="divide-y divide-border">
+    {styles.map(([name, classes, sample]) => (
+      <div key={name} className="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:items-baseline">
+        <dt><span className="text-sm">{name}</span><code className="mt-1 block text-xs text-muted-foreground">{classes}</code></dt>
+        <dd className={classes}>{sample}</dd>
+      </div>
+    ))}
+  </dl>
+)
+
+export const Escala = { render: figure(Scale) }

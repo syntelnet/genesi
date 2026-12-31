@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Eye, Pencil, Plus, Trash2 } from 'lucide-react'
-import { AccountMenu, AppLayout } from '.'
+import { AccountMenu, AppLayout } from '../neutral/shell'
 import { Button } from '../components/button'
 import { IconTile } from '../components/icon-tile'
 import { Input } from '../components/input'
@@ -28,7 +28,8 @@ import { Tag } from '../blocks/tag'
 import { accountLinks, context, menu, organizations, user } from './examples'
 
 const meta = {
-  title: 'Modelos/Telas do app',
+  id: 'modelos-telas-do-app',
+  title: 'Padrões e exemplos/Telas do app',
   tags: ['!autodocs'],
   parameters: { layout: 'fullscreen' },
 } satisfies Meta
@@ -47,7 +48,6 @@ const screen = ({ name, story, title, active, crumbs = HOME, flush = false, Cont
       title={title}
       menu={menu(active)}
       breadcrumbs={crumbs}
-      credit="genesi"
       flush={flush}
       logo={(collapsed) => <span className="font-heading text-2xl font-semibold text-foreground">{collapsed ? 'A' : 'Acme'}</span>}
       account={<AccountMenu user={user} context={context} links={accountLinks} switchTo={organizations} />}

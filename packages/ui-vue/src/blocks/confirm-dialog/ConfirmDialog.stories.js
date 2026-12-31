@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/ConfirmDialog',
+  id: 'padrões-confirmdialog',
+  title: 'Componentes/Janelas e dicas/ConfirmDialog',
   tags: ['stable'],
   component: ConfirmDialog,
   parameters: {

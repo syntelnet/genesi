@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AppMenu, type MenuGroup } from '.'
+import { AppMenu, type MenuGroup } from '../neutral/shell'
 import { reactDocs } from '../lib/story'
 import { menu } from './examples'
 
 const meta = {
-  title: 'Padrões/AppMenu',
+  id: 'padrões-appmenu',
+  title: 'Padrões e exemplos/Aplicação/AppMenu',
   tags: ['preview'],
   component: AppMenu,
   parameters: reactDocs('Menu principal, o mesmo no computador e no celular. Só desenha: os itens chegam do projeto já filtrados e com o ativo marcado (`active`). Grupos abrem no lugar e a escolha fica no navegador; minimizado, só os ícones, com o nome na dica.'),

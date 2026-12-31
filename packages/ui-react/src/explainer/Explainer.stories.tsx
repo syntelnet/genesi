@@ -55,7 +55,8 @@ function Screen({ time, narrow = false }: { time: number; narrow?: boolean }) {
 }
 
 const meta = {
-  title: 'Modelos/Animação explicativa',
+  id: 'modelos-animação-explicativa',
+  title: 'Outros formatos/Animação explicativa',
   component: ExplainerBrowser,
   parameters: reactDocs('Peças das animações que explicam uma tarefa (o "Como funciona"): o palco (`ExplainerStage`), com o fundo da marca do projeto, o navegador (`ExplainerBrowser`) e o celular (`ExplainerPhone`) com a tela do app, o cursor ou o toque (`ExplainerCursor`) e a miniatura que abre a animação numa janela (`ExplainerPreview`). Cada quadro é uma função do tempo (`@syntelnet/core/timeline`), por isso a animação pausa, volta e pula sem perder nada; `pointer()` dá a posição do cursor, o clique e a onda. A cena tem 960 × 540, ou 540 × 960 em pé, e a tela do app é desenhada nas medidas reais e encolhida.'),
 } satisfies Meta

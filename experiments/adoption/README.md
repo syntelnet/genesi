@@ -77,5 +77,5 @@ roteiro foi corrigido, e a entrega não.
   é completo.
 - Leitor de tela, celular e tema escuro não entraram.
 
-Para as sessões com pessoas: de três a cinco por perfil, com o caminho do perfil na Introdução como tarefa, 45 minutos, e quem conduz só observa. Quem recruta e conduz é
+Para as sessões com pessoas: de três a cinco por perfil, com o caminho do perfil na documentação como tarefa, 45 minutos, e quem conduz só observa. Quem recruta e conduz é
 escolha da mantenedora.

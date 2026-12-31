@@ -2,14 +2,12 @@
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { parse } from 'vue/compiler-sfc'
+import { pageId } from '../../.storybook/navigation.js'
 import { ROOT } from './packages.mjs'
 
 const ts = createRequire(join(ROOT, 'packages/ui-react/package.json'))('typescript')
 const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase())
 const lineOf = (text, at) => text.slice(0, at).split('\n').length
-
-/** Mesmo identificador que o Storybook dá a cada página */
-export const pageId = (title) => title.toLowerCase().replace(/[ ’–—―′¿'`~!@#$%^&*()_|+\-=?;:'",.<>{}[\]\\/]/gi, '-').replace(/-+/g, '-').replace(/^-+|-+$/g, '')
 
 /** Os blocos de código de um .md ou .mdx, com a linguagem e a linha onde começam */
 export const codeBlocks = (text) => [...text.matchAll(/^```(\w+)[^\n]*\n([\s\S]*?)^```/gm)].map((match) => ({ language: match[1], code: match[2], line: lineOf(text, match.index) + 1 }))
@@ -80,13 +78,13 @@ export const checkImports = (imports, symbols, where) => imports.flatMap(({ spec
 export const checkNames = (text, names, where) => [...text.replace(/^```[\s\S]*?^```/gm, (block) => block.replace(/[^\n]/g, ' ')).matchAll(/`([A-Z][a-z]+(?:[A-Z][a-z]+)*)(?:\s[^`]*)?`/g)]
   .filter(([, name]) => !names.has(name)).map((match) => `${where}:${lineOf(text, match.index)}: \`${match[1]}\` não existe`)
 
-/** Links para páginas do Storybook, em qualquer das formas usadas */
-export const checkLinks = (text, titles, where) => {
-  const ids = new Set(titles.map(pageId))
+/** Links para páginas do Storybook, em qualquer das formas usadas. pages: o endereço de cada uma, sem o nome da história */
+export const checkLinks = (text, pages, where) => {
+  const ids = new Set(pages)
   const links = [
-    ...[...text.matchAll(/(?:docsHref|componentHref)\('([^']+)'/g)].map((match) => [pageId(match[1]), match]),
+    ...[...text.matchAll(/docsHref\('([^']+)'/g)].map((match) => [pageId(match[1]), match]),
     ...[...text.matchAll(/iframe\.html\?(?:[^\s)"'`]*&)?id=([^\s)"'`&]+?)--/g)].filter((match) => !match[1].includes('$')).map((match) => [decodeURIComponent(match[1]).toLowerCase(), match]),
-    ...[...text.matchAll(/\?path=\/(?:docs|story)\/(?:react_)?([^\s)"'`&]+?)--[^\s)"'`]*/g)].filter((match) => !match[1].includes('$')).map((match) => [decodeURIComponent(match[1]).toLowerCase(), match]),
+    ...[...text.matchAll(/(?:\?path=|path=")\/(?:docs|story)\/([^\s)"'`&]+?)--[^\s)"'`]*/g)].filter((match) => !match[1].includes('$')).map((match) => [decodeURIComponent(match[1]).toLowerCase(), match]),
   ]
   return links.filter(([id]) => !ids.has(id)).map(([id, match]) => `${where}:${lineOf(text, match.index)}: a página ${id} não existe`)
 }
@@ -137,6 +135,25 @@ export const checkPieces = (pieces, anatomy) => pieces.flatMap((piece) => {
   }
   return errors
 })
+
+/** O catálogo contra o inventário da migração: a mesma lista, e "concluída" só para quem lê receita e tem exemplo de fora */
+export const checkLevels = (pieces, { rows, recipes }, examples) => {
+  const ids = new Set(rows.map(({ id }) => id))
+  const seen = new Set(pieces.map((piece) => piece.inventory))
+  return [
+    ...pieces.filter((piece) => !ids.has(piece.inventory)).map((piece) => `inventory/catalog.csv: falta ${piece.inventory}`),
+    ...[...ids].filter((id) => !seen.has(id)).map((id) => `inventory/catalog.csv: ${id} não está no catálogo`),
+    ...pieces.filter((piece) => recipes.has(piece.inventory) !== Boolean(piece.docs.guide?.recipe)).map((piece) => `${piece.name}: o inventário ${recipes.has(piece.inventory) ? 'a dá por concluída, e ela não descreve receita' : 'não a dá por concluída, e ela descreve uma receita'}`),
+    ...pieces.filter((piece) => recipes.has(piece.inventory) && !(examples[piece.name]?.vue && examples[piece.name]?.react)).map((piece) => `${piece.name}: concluída sem exemplo de fora nos dois lados`),
+  ]
+}
+
+/** "**97 peças**" num texto: tem de ser o total do catálogo ou o das que leem receita */
+export const checkCounts = (text, pieces, where) => {
+  const ours = pieces.filter((piece) => !piece.legacy)
+  const counts = [ours.length, ours.filter((piece) => piece.recipes).length]
+  return [...text.matchAll(/\*\*(\d+) peças\*\*/g)].filter(([, told]) => !counts.includes(Number(told))).map((match) => `${where}:${lineOf(text, match.index)}: diz ${match[1]} peças; são ${counts[0]} no catálogo e ${counts[1]} com receita`)
+}
 
 /** O texto do guia que manda usar uma propriedade que saiu, em qualquer peça que a tinha */
 export const checkRetired = (pieces, textOf) => {

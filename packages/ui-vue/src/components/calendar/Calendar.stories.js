@@ -18,7 +18,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Calendar',
+  id: 'componentes-calendar',
+  title: 'Componentes/Formulários/Calendar',
   tags: ['stable'],
   component: Calendar,
   parameters: {

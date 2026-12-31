@@ -1,6 +1,6 @@
 import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
-import { PageIntro, DoDont, Credits } from '../kit.jsx'
-import * as S from './Spacing.stories.js'
+import { PageIntro, DoDont, Credits, OnlyIn } from '../kit.jsx'
+import * as S from './Spacing.stories.jsx'
 
 <Meta title="Fundamentos/Espaçamento e grade" />
 
@@ -26,7 +26,7 @@ etiquetas de 20 px, para caber mais numa folha sem perder a ordem.
 
 Os componentes que aparecem em documentos têm `size="sm"` para a densidade de documento, como `Timeline` e `Tag`. A
 densidade vale para a página inteira: misturar as duas na mesma tela desalinha o ritmo. O
-[currículo de exemplo](?path=/story/modelos-documentos--curriculo) usa a de documento.
+<OnlyIn adapter="vue" path="/story/modelos-documentos--curriculo">currículo de exemplo</OnlyIn> usa a de documento.
 
 ## Larguras de tela
 

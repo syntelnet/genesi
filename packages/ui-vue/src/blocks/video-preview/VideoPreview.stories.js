@@ -13,7 +13,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/VideoPreview',
+  id: 'padrões-videopreview',
+  title: 'Componentes/Mídia/VideoPreview',
   tags: ['stable'],
   component: VideoPreview,
   parameters: {

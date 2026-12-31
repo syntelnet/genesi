@@ -9,7 +9,7 @@ import { FormField } from '../form-field'
 import { FormDialog } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Padrões/FormDialog', tags: ['stable'], component: FormDialog, parameters: reactDocs('Janela com um formulário curto: convidar pessoa, mudar perfil, editar um item da lista.') }
+export default { id: 'padrões-formdialog', title: 'Padrões e exemplos/Formulários/FormDialog', tags: ['stable'], component: FormDialog, parameters: reactDocs('Janela com um formulário curto: convidar pessoa, mudar perfil, editar um item da lista.') }
 
 // Formulário de exemplo, no formato do useForm do Inertia: valores, erros, enviando e alterado
 function useFakeForm<T extends Record<string, unknown>>(fields: T) {

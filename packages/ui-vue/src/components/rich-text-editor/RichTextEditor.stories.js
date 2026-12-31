@@ -18,7 +18,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/RichTextEditor',
+  id: 'componentes-richtexteditor',
+  title: 'Componentes/Formulários/RichTextEditor',
   tags: ['stable'],
   component: RichTextEditor,
   parameters: {

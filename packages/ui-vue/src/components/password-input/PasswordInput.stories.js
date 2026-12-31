@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/PasswordInput',
+  id: 'componentes-passwordinput',
+  title: 'Componentes/Formulários/PasswordInput',
   tags: ['stable'],
   component: PasswordInput,
   parameters: { docs: { guide, description: { component: 'Senha com o botão de mostrar e ocultar. Use `autocomplete="current-password"` para entrar e `"new-password"` para criar, assim o navegador e o gerenciador de senhas ajudam. Com o Caps Lock ligado, um ícone aparece no campo e o leitor de tela avisa. Aceita `icon`, como o `Input`.' } } },

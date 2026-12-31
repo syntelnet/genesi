@@ -22,7 +22,8 @@ const teams = [
 ].map((row, index, list) => ({ ...row, position: index && list[index - 1].value === row.value ? index : index + 1 }))
 
 const meta = {
-  title: 'Extras/RankingList',
+  id: 'extras-rankinglist',
+  title: 'Componentes/Dados/RankingList',
   tags: ['stable'],
   component: RankingList,
   parameters: reactDocs('Ranking pronto para mostrar. **Só desenha:** a posição vem do servidor em cada linha (`position`). Empates repetem a posição. `current` marca a organização de quem está vendo; se ela estiver além de `limit`, aparece no fim, depois de um ⋯.'),

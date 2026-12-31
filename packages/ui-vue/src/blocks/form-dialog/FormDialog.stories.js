@@ -22,7 +22,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/FormDialog',
+  id: 'padrões-formdialog',
+  title: 'Padrões e exemplos/Formulários/FormDialog',
   tags: ['stable'],
   component: FormDialog,
   parameters: { docs: { guide, description: { component: 'Formulário curto numa janela. Enter envia; fechar com alterações pede confirmação; durante o envio nada fecha. Recebe o `useForm` do Inertia em `form`. Com `panel`, abre como painel lateral da altura da janela, para um formulário um pouco maior sem sair da lista (uma pergunta frequente). Formulário longo pede uma tela própria.' } } },

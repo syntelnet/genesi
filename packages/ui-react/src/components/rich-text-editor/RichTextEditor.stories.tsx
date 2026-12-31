@@ -3,7 +3,7 @@ import { RichTextEditor } from '.'
 import { FormField } from '../../blocks/form-field'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/RichTextEditor', tags: ['stable'], component: RichTextEditor, parameters: reactDocs('Texto com formatação simples: negrito, títulos, listas, links.') }
+export default { id: 'componentes-richtexteditor', title: 'Componentes/Formulários/RichTextEditor', tags: ['stable'], component: RichTextEditor, parameters: reactDocs('Texto com formatação simples: negrito, títulos, listas, links.') }
 
 const answer = '<p>Sim. O relatório pode ser exportado em <strong>PDF ou planilha</strong>, com os filtros da tela.</p><ul><li>Escolha o período no alto da página.</li><li>Use o botão Exportar, ao lado da busca.</li></ul>'
 

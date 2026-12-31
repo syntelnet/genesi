@@ -18,7 +18,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/NumberInput',
+  id: 'componentes-numberinput',
+  title: 'Componentes/Formulários/NumberInput',
   tags: ['stable'],
   component: NumberInput,
   parameters: { docs: { guide, description: { component: 'Número com menos e mais. Digitar, setas e PageUp/PageDown também mudam o valor, sempre dentro de `min` e `max`. Formato brasileiro. Para documento, telefone ou CEP, que não são quantidades, use `MaskedInput`.' } } },

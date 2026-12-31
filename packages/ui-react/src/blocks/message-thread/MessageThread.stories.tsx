@@ -32,7 +32,8 @@ const withImage: ThreadMessage[] = [
 ]
 
 const meta = {
-  title: 'Extras/MessageThread',
+  id: 'extras-messagethread',
+  title: 'Padrões e exemplos/Conversa/MessageThread',
   tags: ['stable'],
   component: MessageThread,
   parameters: reactDocs('Linha do tempo de um atendimento, da mais antiga para a mais nova: um traço contínuo liga os avatares das mensagens e os ícones das ações (encaminhar, resolver), do primeiro ao último item.'),

@@ -1,10 +1,10 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
 import { PageIntro, Checks, Stats, Credits, inventory } from './kit.jsx'
 
-<Meta title="Introdução/Qualidade" />
+<Meta title="Contribuir/Qualidade" />
 
 <Unstyled>
-<PageIntro eyebrow="Introdução" title="Qualidade">
+<PageIntro eyebrow="Contribuir" title="Qualidade">
   Qualidade que se confere, não que se promete. Cada garantia abaixo diz como é verificada.
 </PageIntro>
 </Unstyled>
@@ -14,7 +14,7 @@ import { PageIntro, Checks, Stats, Credits, inventory } from './kit.jsx'
 <Unstyled>
 <Checks rows={[
   ['Componentes que fazem o que prometem', 'Testes de componente conferem o que cada componente entrega a quem a usa: tipos e tamanhos de arquivo aceitos, ordem pelo teclado, foco, avisos ao leitor de tela e erros vindos do servidor.', 'test'],
-  ['Regras escritas uma vez', 'Formatos de entrada, navegação, tempo das animações explicativas e o desenho e o ritmo do Brain-Red têm testes próprios, fora de qualquer tela.', 'test'],
+  ['Regras escritas uma vez', 'Formatos de entrada, navegação e tempo das animações explicativas têm testes próprios, fora de qualquer tela.', 'test'],
   ['Tema claro e escuro', 'Cada exemplo desta documentação pode ser visto nos dois temas, pela barra do alto, e é conferido nos dois antes de cada versão.', 'review'],
   ['Celular, tablet, notebook e computador', 'As quatro larguras ficam prontas na barra do alto, e cada componente é conferido nelas antes de cada versão.', 'review'],
   ['Uso só com o teclado', 'Cada exemplo é percorrido com Tab, ida e volta, a cada pull request. Reprova o foco que não se vê, some atrás do cabeçalho ou fica preso, e a janela que não fecha com Esc ou não devolve o foco.', 'test'],
@@ -22,13 +22,15 @@ import { PageIntro, Checks, Stats, Credits, inventory } from './kit.jsx'
   ['Leitor de tela', 'Foco, teclado e ARIA dos componentes complexos vêm de bibliotecas feitas para isso: o reka-ui no Vue e o Ark UI no React. A escuta com leitor de tela, por uma pessoa, ainda não faz parte da conferência: está nas pendências do relatório.', 'review'],
   ['Contraste e estrutura', 'O verificador axe percorre todos os exemplos, nos dois temas, a cada pull request, com as regras A e AA da WCAG 2.2, e reprova o que for grave: contraste, nome acessível, estrutura, tamanho do alvo. Ele não prova conformidade. Cada exemplo também tem o painel de acessibilidade, para a revisão.', 'test'],
   ['Camadas, forma e cores respeitadas', 'Uma regra automática reprova o componente que importa um padrão, o canto arredondado, a sombra fora do que flutua, a cor fora dos tokens e o mapa de classes escrito no componente (.vue ou .tsx) em vez da receita.', 'test'],
+  ['A mesma navegação em cada tecnologia', 'Um percurso no navegador entra, escolhe React ou Vue, busca, troca de tecnologia no meio da leitura, volta e abre endereços antigos. Reprova o código do outro lado, o endereço que não abre e a peça com duas páginas.', 'test'],
   ['Vue e React iguais', 'A cada pull request, cada exemplo em React é fotografado e comparado com o mesmo exemplo em Vue, e a verificação de acessibilidade percorre os dois. Qualquer diferença reprova, a não ser as explicadas uma a uma.', 'test'],
-  ['Desenho no servidor', 'Cada exemplo é desenhado no Node, sem navegador, em dois idiomas ao mesmo tempo, e depois assumido pelo navegador sem diferença. O uso com Nuxt e Next.js ainda é experimental.', 'test'],
+  ['Desenho no servidor', 'Cada exemplo é desenhado no Node, sem navegador, em dois idiomas ao mesmo tempo, e depois assumido pelo navegador sem diferença. O uso com Nuxt e Next.js foi provado num projeto de cada, e ainda é experimental.', 'test'],
   ['Peso conhecido', 'O botão, a tabela e o gráfico são instalados num projeto de fora e pesados. Reprova o que cresce além do limite e a biblioteca, a fonte ou a marca que vem sem ninguém pedir.', 'test'],
-  ['Nomes trocados sem quebrar', 'O nome antigo de uma propriedade continua valendo por uma versão, com aviso no console; um teste confere que o nome antigo e o novo desenham a mesma coisa.', 'test'],
+  ['Nomes trocados sem quebrar', 'O nome antigo de uma propriedade continua valendo, com aviso no console, até a saída ser anunciada; um teste confere que o nome antigo e o novo desenham a mesma coisa.', 'test'],
   ['Catálogo completo', 'Todo componente, padrão e extra tem página, diz a situação (estável, prévia ou descontinuado), traz o guia de uso (quando usar, quando não, teclado e textos) e fica fora do vocabulário de qualquer cliente; um teste confere.', 'test'],
   ['Documentação igual à API', 'Uma conferência lê os exports, os tipos e as histórias, e reprova a página que cita componente que não existe, propriedade inventada ou descontinuada, caminho que o pacote não exporta e link quebrado.', 'test'],
   ['Exemplos que compilam', 'O tutorial e os exemplos das oito peças que leem receitas são instalados num projeto de fora, em Vue e em React, compilados e usados só com o teclado a cada pull request. As demais peças têm só as histórias.', 'test'],
+  ['Quem já usa continua atendido', 'O tema, as fontes e as peças de marca dos pacotes publicados não aparecem nesta documentação. Uma segunda montagem, que não vai para o site, abre todos eles e confere o contraste, o uso e a aparência a cada pull request.', 'test'],
   ['Sem mudança visual por acaso', 'A cada pull request, as capturas de todos os exemplos são comparadas com as da versão principal. Qualquer diferença reprova, até alguém conferir as imagens e aprovar com o rótulo “mudança visual”.', 'test'],
 ]} />
 </Unstyled>
@@ -40,11 +42,10 @@ import { PageIntro, Checks, Stats, Credits, inventory } from './kit.jsx'
 
 <Unstyled>
 <Stats items={[
-  ['Componentes', inventory.components, 'controles básicos'],
-  ['Padrões', inventory.patterns, 'componentes combinados'],
-  ['Extras', inventory.extras, 'casos específicos e marca'],
-  ['Modelos', inventory.templates, 'exemplos de tela'],
-  ['Exemplos ao vivo', inventory.stories, 'no tema claro e no escuro'],
+  ['Peças', inventory.pieces, 'com página, guia e API'],
+  ['Grupos', inventory.groups, 'no menu, por função'],
+  ['Com receita', inventory.recipes, 'aceitam trocar a forma'],
+  ['Exemplos ao vivo', inventory.states, 'no tema claro e no escuro'],
 ]} />
 <Credits />
 </Unstyled>

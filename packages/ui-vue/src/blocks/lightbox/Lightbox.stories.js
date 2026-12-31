@@ -18,7 +18,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Lightbox',
+  id: 'padrões-lightbox',
+  title: 'Componentes/Janelas e dicas/Lightbox',
   tags: ['stable'],
   component: Lightbox,
   parameters: {

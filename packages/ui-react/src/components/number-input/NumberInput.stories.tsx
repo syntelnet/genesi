@@ -3,7 +3,7 @@ import { FormField } from '../../blocks/form-field'
 import { NumberInput } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/NumberInput', tags: ['stable'], component: NumberInput, parameters: reactDocs('Número com botões de menos e mais.') }
+export default { id: 'componentes-numberinput', title: 'Componentes/Formulários/NumberInput', tags: ['stable'], component: NumberInput, parameters: reactDocs('Número com botões de menos e mais.') }
 
 function Demo({ initial = 1, label = 'Ordem no site', description, error, min = 0, max = 99, step = 1, format, disabled }: {
   initial?: number | null; label?: string; description?: string; error?: string; min?: number; max?: number; step?: number; format?: Intl.NumberFormatOptions; disabled?: boolean

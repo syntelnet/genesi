@@ -11,7 +11,8 @@ const actions: RowAction[] = [
 ]
 
 const meta = {
-  title: 'Padrões/RowActions',
+  id: 'padrões-rowactions',
+  title: 'Componentes/Ações/RowActions',
   tags: ['stable'],
   component: RowActions,
   parameters: reactDocs('Ações de uma linha da lista, na coluna "Ações" do `DataTable`. Na tabela, um botão por ação, com o nome ao passar o mouse; nos cartões do celular, o menu ⋯ com os nomes escritos. Ordem fixa: ver, editar, as outras, remover por último. `hidden` esconde o que o perfil não pode fazer. `external` abre o link fora do app, numa aba nova.'),

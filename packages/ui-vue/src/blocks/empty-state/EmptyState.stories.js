@@ -10,7 +10,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/EmptyState',
+  id: 'padrões-emptystate',
+  title: 'Componentes/Feedback/EmptyState',
   tags: ['stable'],
   component: EmptyState,
   parameters: {

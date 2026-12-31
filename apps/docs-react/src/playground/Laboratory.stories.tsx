@@ -1,7 +1,8 @@
 import { Laboratory } from './Laboratory'
 
 export default {
-  title: 'Framework Playground/Laboratório',
+  id: 'framework-playground-laboratório',
+  title: 'Playground/Laboratório',
   component: Laboratory,
   tags: ['!autodocs', 'preview'],
   parameters: { layout: 'fullscreen', controls: { disable: true }, docs: { description: { component: 'Duas identidades com os mesmos componentes, e um editor que muda cada valor na hora.' } } },

@@ -2,7 +2,7 @@ import { Mail } from 'lucide-react'
 import { Input } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Input', tags: ['stable'], component: Input, parameters: reactDocs('Campo de uma linha.') }
+export default { id: 'componentes-input', title: 'Componentes/Formulários/Input', tags: ['stable'], component: Input, parameters: reactDocs('Campo de uma linha.') }
 
 export const Estados = {
   render: () => (

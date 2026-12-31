@@ -36,7 +36,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Button',
+  id: 'componentes-button',
+  title: 'Componentes/Ações/Button',
   tags: ['stable'],
   component: Button,
   argTypes: {

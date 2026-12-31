@@ -1,7 +1,7 @@
 import { Prose } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Prose', tags: ['stable'], component: Prose, parameters: reactDocs('Texto longo vindo do editor ou do servidor.') }
+export default { id: 'componentes-prose', title: 'Componentes/Estrutura/Prose', tags: ['stable'], component: Prose, parameters: reactDocs('Texto longo vindo do editor ou do servidor.') }
 
 const html = `
 <h2>Exemplo de termo</h2>

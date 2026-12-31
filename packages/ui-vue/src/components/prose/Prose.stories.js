@@ -8,7 +8,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Prose',
+  id: 'componentes-prose',
+  title: 'Componentes/Estrutura/Prose',
   tags: ['stable'],
   component: Prose,
   parameters: { docs: { guide, description: { component: 'Texto longo em HTML (termos, política de privacidade, respostas de perguntas frequentes) com a tipografia do design system nos dois temas. O HTML precisa vir limpo do servidor.' } } },

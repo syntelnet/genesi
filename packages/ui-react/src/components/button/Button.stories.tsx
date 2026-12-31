@@ -4,7 +4,8 @@ import { Button } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Componentes/Button',
+  id: 'componentes-button',
+  title: 'Componentes/Ações/Button',
   tags: ['stable'],
   component: Button,
   argTypes: {

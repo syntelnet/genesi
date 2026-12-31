@@ -1,63 +1,17 @@
-<link rel="icon" type="image/svg+xml" href="./brand/syntel-symbol.svg" />
-<meta name="description" content="Genesi, o design system da Syntel: tokens, receitas e componentes para Vue e React." />
+<meta name="description" content="Genesi: base em React e Vue para construir o seu próprio design system, com comportamento acessível em comum e aparência e composição de cada identidade." />
 <style>
-  /* As fontes do design system, servidas pelo Storybook (main.js, staticDirs) */
-  @font-face {
-    font-family: 'Inter Variable';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 900;
-    src: url(./fonts/inter/inter-latin-wght-normal.woff2) format('woff2-variations');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  @font-face {
-    font-family: 'Inter Variable';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 900;
-    src: url(./fonts/inter/inter-latin-ext-wght-normal.woff2) format('woff2-variations');
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  }
-  @font-face {
-    font-family: 'Archivo Variable';
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 900;
-    font-stretch: 62% 125%;
-    src: url(./fonts/archivo/archivo-latin-wdth-normal.woff2) format('woff2-variations');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-  /* Grupos do menu lateral em Archivo estreita, como os menus do design system */
-  .sidebar-subheading, .sidebar-subheading button {
-    font-family: 'Archivo Variable', 'Arial Narrow', sans-serif !important;
-    font-variation-settings: 'wdth' 75;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.04em !important;
-  }
-  /* Ícones do menu no carmim da Syntel (o padrão do Storybook é laranja para documentos) */
-  .sidebar-item[data-nodetype='document'] svg { color: #960018 !important; }
+  /* A moldura usa a fonte do sistema (theme.js): nada para baixar */
+  .genesi-name { display: inline-block; color: #1f2429; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap; text-decoration: none; }
+  /* O seletor de tecnologia (selector.js). A escolhida se diz em texto, no rótulo; o contorno e o peso só acompanham */
+  .genesi-adapters { display: block; margin-top: 14px; font-size: 13px; line-height: 20px; }
+  .genesi-adapters-label { display: block; margin-bottom: 6px; color: #525a63; }
+  .genesi-adapters-list { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; min-width: 200px; }
+  .genesi-adapter { display: block; min-height: 24px; padding: 5px 12px; border: 1px solid #737b85; border-radius: 6px; background: #ffffff; color: #1f2429; text-align: center; text-decoration: none; }
+  .genesi-adapter:hover { background: #e9ebed; }
+  .genesi-adapter[aria-current] { border-color: #1f4fb8; box-shadow: inset 0 0 0 1px #1f4fb8; color: #1f4fb8; font-weight: 700; }
+  .genesi-name:focus-visible, .genesi-adapter:focus-visible { outline: 2px solid #1f4fb8; outline-offset: 2px; }
+  .sidebar-subheading, .sidebar-subheading button { font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0.02em !important; }
+  /* Ícone das páginas de texto no acento da moldura (o padrão do Storybook é laranja) */
+  .sidebar-item[data-nodetype='document'] svg { color: #1f4fb8 !important; }
   .sidebar-item:is([data-selected='true'], [aria-selected='true']) svg { color: #ffffff !important; }
-  /* Topo do menu (theme.js, brandTitle): o nome do design system em preto, com um ponto em Brain Red no fim,
-     e abaixo "Syntel Design System" */
-  .genesi-brand { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .genesi-mark {
-    color: #161616;
-    font-family: 'Archivo Variable', Arial, sans-serif;
-    font-variation-settings: 'wdth' 100;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  .genesi-dot {
-    display: inline-block;
-    width: 0.22em;
-    height: 0.22em;
-    margin-left: 0.06em;
-    border-radius: 50%;
-    background: #fb2c36;
-  }
-  .genesi-by { white-space: nowrap; color: #525252; font-size: 12px; font-weight: 500; letter-spacing: 0.01em; line-height: 1; }
 </style>

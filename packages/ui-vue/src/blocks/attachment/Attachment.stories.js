@@ -12,7 +12,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Attachment',
+  id: 'padrões-attachment',
+  title: 'Componentes/Dados/Attachment',
   tags: ['stable'],
   component: Attachment,
   parameters: {

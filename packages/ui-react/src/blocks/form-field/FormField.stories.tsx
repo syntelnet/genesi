@@ -7,7 +7,8 @@ import { Textarea } from '../../components/textarea'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/FormField',
+  id: 'padrões-formfield',
+  title: 'Componentes/Formulários/FormField',
   tags: ['stable'],
   component: FormField,
   args: { label: 'Nome de exibição', description: 'Como as outras pessoas veem você.', error: '', optional: false },

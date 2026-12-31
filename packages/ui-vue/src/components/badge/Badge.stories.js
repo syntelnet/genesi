@@ -8,7 +8,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Badge',
+  id: 'componentes-badge',
+  title: 'Componentes/Dados/Badge',
   tags: ['stable'],
   component: Badge,
   parameters: { docs: { guide, description: { component: 'Contagem ao lado de um nome: filtros em uso, mensagens novas. Para rótulo de situação ou categoria ("Principal", "Pendente"), use o bloco `Tag` ou `StatusIndicator`.' } } },

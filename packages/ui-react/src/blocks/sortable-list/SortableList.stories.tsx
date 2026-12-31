@@ -5,7 +5,8 @@ import { SortableList } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/SortableList',
+  id: 'padrões-sortablelist',
+  title: 'Padrões e exemplos/Listas e filtros/SortableList',
   tags: ['stable'],
   component: SortableList,
   parameters: reactDocs('Lista em que a ordem importa. Arrastar pela alça ou clicar em Subir e Descer; pelo teclado, Tab até a alça e setas para cima e para baixo. Cada troca é anunciada e chama `onValueChange` com a lista nova, para salvar no servidor. Item excluído sai deslizando; `highlight` acende a linha recém-salva.'),

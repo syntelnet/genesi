@@ -11,7 +11,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Panel',
+  id: 'padrões-panel',
+  title: 'Componentes/Estrutura/Panel',
   tags: ['stable'],
   component: Panel,
   parameters: {

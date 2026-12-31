@@ -9,7 +9,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Tag',
+  id: 'padrões-tag',
+  title: 'Componentes/Dados/Tag',
   tags: ['stable'],
   component: Tag,
   parameters: {

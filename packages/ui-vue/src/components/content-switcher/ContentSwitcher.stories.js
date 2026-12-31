@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/ContentSwitcher',
+  id: 'componentes-contentswitcher',
+  title: 'Componentes/Navegação/ContentSwitcher',
   tags: ['stable'],
   component: ContentSwitcher,
   parameters: { docs: { guide, description: { component: 'Troca a forma de ver o mesmo conteúdo. Sempre há uma opção escolhida. Conteúdos diferentes pedem `Tabs`.' } } },

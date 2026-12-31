@@ -13,7 +13,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/CopyButton',
+  id: 'componentes-copybutton',
+  title: 'Componentes/Ações/CopyButton',
   tags: ['stable'],
   component: CopyButton,
   parameters: { docs: { guide, description: { component: 'Copiar um valor ao lado dele: código, link de convite, chave. Dica com o nome ao passar o mouse; "Copiado" para quem vê e para o leitor de tela.' } } },

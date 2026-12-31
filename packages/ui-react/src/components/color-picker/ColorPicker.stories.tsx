@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { FormField } from '../../blocks/form-field'
-import { ColorPicker } from '.'
+import { ColorPicker } from '../../neutral/color-picker'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/ColorPicker', tags: ['stable'], component: ColorPicker, parameters: reactDocs('Cor de categoria ou destaque.') }
+export default { id: 'componentes-colorpicker', title: 'Componentes/Formulários/ColorPicker', tags: ['stable'], component: ColorPicker, parameters: reactDocs('Cor de categoria ou destaque.') }
 
 function Demo({ initial = '', error, disabled }: { initial?: string; error?: string; disabled?: boolean }) {
   const [value, setValue] = useState(initial)
@@ -16,7 +16,7 @@ function Demo({ initial = '', error, disabled }: { initial?: string; error?: str
 }
 
 export const Vazio = { render: () => <Demo /> }
-export const Escolhida = { render: () => <Demo initial="#960018" /> }
+export const Escolhida = { render: () => <Demo initial="#1F4FB8" /> }
 export const PoucoContraste = { name: 'Pouco contraste', render: () => <Demo initial="#F1C21B" /> }
 export const ComErro = { name: 'Com erro', render: () => <Demo error="Escolha uma cor." /> }
 export const Desabilitado = { render: () => <Demo initial="#198038" disabled /> }

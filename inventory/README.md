@@ -185,8 +185,8 @@ identificar a Syntel e exibir o crédito nos componentes do Genesi. Continua val
 | Pacote `@syntelnet/brand` | SVGs, traçados do Brain-Red e a [licença própria](../packages/brand/LICENSE) |
 | Quem instala `ui-vue` ou `ui-react` | Dependência direta: o pacote de marca vem junto, com a licença dele |
 | `core`, `recipes`, `tokens`, `ui-vue` e `ui-react` | Licença MIT com a ressalva de que nome, logotipos e Brain-Red são marcas |
-| Site da documentação | Os dois Storybooks copiam os SVGs para `/brand` |
-| README da raiz | Exibe o símbolo e repete a ressalva |
+| Site da documentação | Não chega: só a construção de compatibilidade (`build-storybook:compat`) copia os SVGs para `/brand` |
+| README da raiz | Repete a ressalva, sem exibir o símbolo |
 
 Os LICENSE constam dos seis pacotes publicados. Nenhum teste confere isso numa versão nova (`DOC-05`).
 

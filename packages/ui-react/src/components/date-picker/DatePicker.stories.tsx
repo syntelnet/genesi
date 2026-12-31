@@ -5,7 +5,7 @@ import { DatePicker } from '.'
 import { MessagesContext, defaultMessages, mergeMessages, type Messages } from '../../lib/messages'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/DatePicker', tags: ['stable'], component: DatePicker, parameters: reactDocs('Campo de data: digitar no formato do idioma ou escolher no calendário.') }
+export default { id: 'componentes-datepicker', title: 'Componentes/Formulários/DatePicker', tags: ['stable'], component: DatePicker, parameters: reactDocs('Campo de data: digitar no formato do idioma ou escolher no calendário.') }
 
 export const Estados = {
   render: () => {

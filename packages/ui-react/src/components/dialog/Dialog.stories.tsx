@@ -3,7 +3,7 @@ import { Button } from '../button'
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Dialog', tags: ['stable'], component: Dialog, parameters: reactDocs('Base das janelas.') }
+export default { id: 'componentes-dialog', title: 'Componentes/Janelas e dicas/Dialog', tags: ['stable'], component: Dialog, parameters: reactDocs('Base das janelas.') }
 
 function Demo({ size, text }: { size: 'sm' | 'md' | 'lg'; text: string }) {
   const [open, setOpen] = useState(false)

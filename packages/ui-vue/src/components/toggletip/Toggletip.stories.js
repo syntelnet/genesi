@@ -13,7 +13,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Toggletip',
+  id: 'componentes-toggletip',
+  title: 'Componentes/Janelas e dicas/Toggletip',
   tags: ['stable'],
   component: Toggletip,
   parameters: { docs: { guide, description: { component: 'Explicação que abre ao tocar no "i". Funciona no celular, aceita link e fica aberta até fechar (Esc ou tocar fora). Para só dar nome a um ícone, use `Tooltip`.' } } },

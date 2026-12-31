@@ -1,12 +1,12 @@
 import { Canvas, Meta, Unstyled } from '@storybook/addon-docs/blocks'
-import { PageIntro, RefTable, CardGrid, Card, Example, Credits, docsHref } from './kit.jsx'
-import * as S from './Paths.stories.js'
+import { PageIntro, RefTable, CardGrid, Card, Example, Framework, Frameworks, In, Credits, docsHref } from './kit.jsx'
+import * as S from './Paths.stories.jsx'
 
-<Meta title="Introdução/Primeira tela" />
+<Meta title="Primeiros passos/Primeira tela" />
 
 <Unstyled>
-<PageIntro eyebrow="Para quem desenvolve" title="Primeira tela">
-  Uma pasta vazia, quatro arquivos e uma tela com formulário e janela, em Vue ou em React. Cada arquivo daqui é instalado,
+<PageIntro eyebrow="Primeiros passos" title="Primeira tela">
+  Uma pasta vazia, poucos arquivos e uma tela com formulário e janela. Cada arquivo daqui é instalado,
   compilado e usado pelo teclado num projeto de fora, a cada mudança do Genesi.
 </PageIntro>
 </Unstyled>
@@ -17,7 +17,7 @@ Você precisa do Node 22 ou mais novo.
 
 <Example name="project/install" />
 
-**Saída esperada:** `npm ls` mostra um `@syntelnet/ui-*` e nenhum `UNMET DEPENDENCY` obrigatório. As bibliotecas opcionais ficam de fora:
+**Saída esperada:** `npm ls` mostra o <In vue="@syntelnet/ui-vue" react="@syntelnet/ui-react" /> e nenhum `UNMET DEPENDENCY` obrigatório. As bibliotecas opcionais ficam de fora:
 cada uma só entra com a peça que a usa.
 
 O `.gitignore` não é só para o Git: o Tailwind pula o que está nele. Sem isso, ele lê também o `dist` do build anterior e gera CSS a mais.
@@ -36,17 +36,23 @@ Em `src/app.css`:
 
 <Example name="project/app" />
 
-E a entrada, `src/main.js` no Vue ou `src/main.tsx` no React:
+E a entrada, <In vue="src/main.js" react="src/main.tsx" />:
 
 <Example name="project/main" />
 
-Só no React, para os tipos, `tsconfig.json` na raiz:
+<Frameworks>
+<Framework name="React">
+
+Para os tipos, `tsconfig.json` na raiz:
 
 <Example name="project/tsconfig" />
 
+</Framework>
+</Frameworks>
+
 ## 3. Componha a tela
 
-Em `src/FirstScreen.vue` ou `src/FirstScreen.tsx`:
+Em <In vue="src/FirstScreen.vue" react="src/FirstScreen.tsx" />:
 
 <Example name="FirstScreen" />
 
@@ -75,6 +81,9 @@ Só com o teclado:
 
 O build para com uma mensagem que não diz o que fazer:
 
+<Frameworks>
+<Framework name="Vue">
+
 ```text
 "useTable" is not exported by "__vite-optional-peer-dep:@tanstack/vue-table:@syntelnet/ui-vue:false"
 ```
@@ -86,20 +95,41 @@ pede. Instale e rode de novo:
 npm install @tanstack/vue-table
 ```
 
-Isso acontece também com `@syntelnet/ui-vue/inertia`, que traz a lista. A ficha de cada peça diz o que ela pede, em **Pede também**.
+Isso acontece também com `@syntelnet/ui-vue/inertia`, que traz a lista.
+
+</Framework>
+<Framework name="React">
+
+```text
+"useReactTable" is not exported by "__vite-optional-peer-dep:@tanstack/react-table:@syntelnet/ui-react:false"
+```
+
+A peça usa uma biblioteca que o projeto não instalou. O nome dela está no meio da mensagem: aqui, `@tanstack/react-table`, que a tabela
+pede. Instale e rode de novo:
+
+```sh
+npm install @tanstack/react-table@8
+```
+
+Isso acontece também com `@syntelnet/ui-react/inertia`, que traz a lista.
+
+</Framework>
+</Frameworks>
+
+A página de cada peça diz o que ela pede, em **Importação**.
 
 ## E agora
 
-- **Outra peça.** Procure a tarefa em [Qual controle usar](?path=/docs/introdução-qual-controle-usar--visão-geral) e copie o exemplo da página dela.
-  Os que têm ícone pedem `npm install lucide-vue-next` no Vue ou `lucide-react` no React.
-- **Uma variante que não existe.** Veja **Limites** na página da peça. Uma propriedade inventada não dá erro no Vue: ela vai parar no HTML,
-  sem efeito. No React, os tipos acusam.
-- **Um agente escrevendo o código.** Dê a ele o endereço de [`llms.txt`](https://syntelnet.github.io/genesi/llms.txt): as mesmas informações, em texto.
+- **Outra peça.** Procure a tarefa em [Qual controle usar](?path=/docs/componentes-qual-controle-usar--visão-geral) e copie o exemplo da página dela.
+  Os que têm ícone pedem também o <In vue="lucide-vue-next" react="lucide-react" />.
+- **Uma variante que não existe.** Veja **Limites** na página da peça. Uma propriedade inventada não funciona:
+  <Framework name="Vue">ela vai parar no HTML, sem efeito e sem aviso.</Framework><Framework name="React">os tipos a acusam.</Framework>
+- **Um agente escrevendo o código.** Veja [Para agentes](?path=/docs/referência-para-agentes--visão-geral): as mesmas informações, em texto.
 
 <Unstyled>
 <CardGrid>
-  <Card title="Comece aqui" href={docsHref('Introdução/Comece aqui')}>Roteador, textos em outro idioma, Tailwind 3 e a casca do app.</Card>
-  <Card title="Do desenho à peça" href={docsHref('Introdução/Do desenho à peça')}>Mudar a forma de uma parte sem copiar o componente.</Card>
+  <Card title="Comece aqui" href={docsHref('Primeiros passos/Comece aqui')}>Roteador, textos em outro idioma, Tailwind 3 e a casca do app.</Card>
+  <Card title="Do desenho à peça" href={docsHref('Criar seu design system/Do desenho à peça')}>Mudar a forma de uma parte sem copiar o componente.</Card>
   <Card title="Escrita" href={docsHref('Fundamentos/Escrita')}>Como escrever botões, erros e avisos.</Card>
 </CardGrid>
 <Credits />

@@ -1,7 +1,7 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Accordion', tags: ['stable'], component: Accordion, parameters: reactDocs('Perguntas e seções que abrem uma de cada vez.') }
+export default { id: 'componentes-accordion', title: 'Componentes/Estrutura/Accordion', tags: ['stable'], component: Accordion, parameters: reactDocs('Perguntas e seções que abrem uma de cada vez.') }
 
 const faq = [
   ['quem', 'Quem pode criar uma conta?', 'Qualquer pessoa com um e-mail válido. A conta fica ativa assim que o e-mail é confirmado.'],

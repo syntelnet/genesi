@@ -18,7 +18,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Lista',
+  id: 'padrões-lista',
+  title: 'Padrões e exemplos/Listas e filtros/Lista',
   tags: ['stable'],
   component: DataTable,
   parameters: {

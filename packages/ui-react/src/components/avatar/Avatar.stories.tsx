@@ -1,7 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage, initials } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Avatar', tags: ['stable'], component: Avatar, parameters: reactDocs('Foto da pessoa, com as iniciais enquanto a foto carrega ou quando ela falta.') }
+export default { id: 'componentes-avatar', title: 'Componentes/Dados/Avatar', tags: ['stable'], component: Avatar, parameters: reactDocs('Foto da pessoa, com as iniciais enquanto a foto carrega ou quando ela falta.') }
 
 export const Tamanhos = {
   render: () => (

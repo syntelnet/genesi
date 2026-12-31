@@ -2,7 +2,7 @@
 import { useEffect } from 'react'
 import { GenesiProvider } from '../../../packages/ui-react/src/lib/genesi'
 
-export const files = import.meta.glob(['../src/**/*.stories.tsx', '../../../packages/ui-react/src/**/*.stories.tsx'])
+export const files = import.meta.glob(['../src/**/*.stories.tsx', '../../docs/src/docs/**/*.stories.jsx', '../../../packages/ui-react/src/**/*.stories.tsx'])
 
 function create({ default: meta }, story, messages, onReady = () => {}) {
   const args = { ...meta.args, ...story.args }

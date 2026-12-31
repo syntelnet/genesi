@@ -1,15 +1,19 @@
 import { Meta } from '@storybook/addon-docs/blocks'
-import { Catalog, FrameworkSwitch } from './kit.jsx'
+import { Catalog, PageIntro } from './kit.jsx'
 
-<Meta title="Introdução/Catálogo" />
+<Meta title="Componentes/Catálogo" />
 
-# Catálogo
+<div className="sb-unstyled">
+<PageIntro eyebrow="Componentes" title="Catálogo">
+  Todas as peças, na ordem do menu. O nome leva à página dela, com o guia, os exemplos e a API.
+</PageIntro>
+</div>
 
-Tudo o que o Genesi tem, lido das próprias histórias. Os componentes são os mesmos em Vue e em React: o nome leva à
-página do framework escolhido abaixo, com os exemplos e as propriedades. A
-situação diz quanto a interface ainda pode mudar: **Estável** muda só com aviso, **Prévia** ainda pode mudar entre
+A situação diz quanto a interface ainda pode mudar: **Estável** muda só com aviso, **Prévia** ainda pode mudar entre
 versões menores, **Descontinuado** vai sair, e a página diz o que usar no lugar.
 
-<FrameworkSwitch />
+Toda peça está nos pacotes publicados e segue as **cores, os cantos e as fontes** do tema. Algumas já aceitam **também a forma**: a disposição e o desenho de cada parte vêm de
+uma receita, que se soma ou se substitui. Esse recurso é experimental e ainda não está no npm: veja no
+[Playground](./?path=/story/framework-playground-receitas--playground).
 
 <Catalog />

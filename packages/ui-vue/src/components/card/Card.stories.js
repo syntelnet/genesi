@@ -13,7 +13,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Card',
+  id: 'componentes-card',
+  title: 'Componentes/Estrutura/Card',
   tags: ['stable'],
   component: Card,
   parameters: { docs: { guide, description: { component: 'Painel com moldura fina (tile do Carbon), para itens lado a lado: organizações, materiais. Com `href`, o painel inteiro é o link. Para partes de uma tela, prefira `Section`.' } } },

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Select', tags: ['stable'], component: Select, parameters: reactDocs('Para escolher uma entre poucas opções conhecidas (de 6 a umas 15): estado, situação, ordem.') }
+export default { id: 'componentes-select', title: 'Componentes/Formulários/Select', tags: ['stable'], component: Select, parameters: reactDocs('Para escolher uma entre poucas opções conhecidas (de 6 a umas 15): estado, situação, ordem.') }
 
 export const Estados = {
   render: () => {

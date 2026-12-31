@@ -6,7 +6,8 @@ import { Checkbox } from '../../components/checkbox'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/FieldGroup',
+  id: 'padrões-fieldgroup',
+  title: 'Padrões e exemplos/Formulários/FieldGroup',
   tags: ['stable'],
   component: FieldGroup,
   parameters: reactDocs('Título único (legenda) para um grupo de controles: caixas de seleção, escolha única (`RadioGroup`), horário de funcionamento. O leitor de tela anuncia a legenda ao entrar no grupo.'),

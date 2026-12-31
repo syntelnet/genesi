@@ -5,7 +5,8 @@ import { FormField } from '../form-field'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Extras/IconPicker',
+  id: 'extras-iconpicker',
+  title: 'Componentes/Formulários/IconPicker',
   tags: ['stable'],
   component: IconPicker,
   parameters: reactDocs('Escolha de ícone para categoria ou botão. Busca pelo nome; a lista vem de `configureIcons` e só carrega ao abrir.'),

@@ -8,7 +8,8 @@ import { RadioGroup, RadioGroupItem } from '../../components/radio-group'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/RepeatableList',
+  id: 'padrões-repeatablelist',
+  title: 'Padrões e exemplos/Formulários/RepeatableList',
   tags: ['stable'],
   component: RepeatableList,
   parameters: reactDocs('Grupo de campos que se repete: botões de um destaque, telefones, links. Os campos de cada item vão em `children`, uma função que recebe o item, a posição e `update`. `newItem` cria o item vazio; `itemLabel` dá o nome de cada um. `min` e `max` limitam; `sortable` mostra setas para mudar a ordem.'),
