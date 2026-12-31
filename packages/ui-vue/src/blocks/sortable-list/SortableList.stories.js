@@ -10,6 +10,7 @@ const guide = {
     ['Tab', 'Chega à alça do item'],
     ['Seta para cima', 'Sobe o item'],
     ['Seta para baixo', 'Desce o item'],
+    ['Clique ou toque', 'Subir e Descer, ao lado da alça, movem sem arrastar. Ficam fora do Tab, porque a alça já faz o mesmo'],
   ],
   content: 'Cada troca é anunciada ao leitor de tela, com a nova posição. Depois de salvar, um aviso curto: **Ordem salva**.',
 }
@@ -18,7 +19,7 @@ export default {
   title: 'Padrões/SortableList',
   tags: ['stable'],
   component: SortableList,
-  parameters: { docs: { guide, description: { component: 'Lista em que a ordem importa. Arrastar pela alça; pelo teclado, Tab até a alça e setas para cima e para baixo. Cada troca é anunciada. Emite `change` com a lista nova para salvar no servidor. Pelo teclado, o item desliza até o lugar novo; item excluído sai deslizando; `highlight` acende a linha recém-salva (veja Fundamentos/Movimento).' } } },
+  parameters: { docs: { guide, description: { component: 'Lista em que a ordem importa. Arrastar pela alça ou clicar em Subir e Descer; pelo teclado, Tab até a alça e setas para cima e para baixo. Cada troca é anunciada. Emite `change` com a lista nova para salvar no servidor. Pelo teclado, o item desliza até o lugar novo; item excluído sai deslizando; `highlight` acende a linha recém-salva (veja Fundamentos/Movimento).' } } },
 }
 
 export const Categorias = {
