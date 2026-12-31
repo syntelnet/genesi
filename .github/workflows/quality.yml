@@ -1,13 +1,11 @@
 # O que é caro demais para cada pull request: o uso com o teclado no tema escuro, no Firefox e no WebKit, as duas
-# distribuições instaladas de fora e as identidades fictícias nos quatro consumidores. Roda toda segunda-feira, na
-# main, e à mão, em qualquer branch (Actions → Qualidade → Run workflow): antes de publicar e ao mexer em foco,
-# janelas, identidade, entradas ou impressão. O que cada parte protege está em quality/README.md.
+# distribuições instaladas de fora e as identidades fictícias nos quatro consumidores. Só roda à
+# mão, em qualquer branch (Actions → Qualidade → Run workflow): antes de publicar e ao mexer em foco, janelas,
+# identidade, entradas ou impressão. O que cada parte protege está em quality/README.md.
 name: Qualidade
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 8 * * 1'
 
 permissions:
   contents: read
@@ -19,6 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,6 +36,7 @@ jobs:
   usage:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -67,6 +67,7 @@ jobs:
 
   consumers:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

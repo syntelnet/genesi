@@ -8,6 +8,7 @@
     "storybook": "node scripts/catalog.mjs && storybook dev --port 6006 --no-open",
     "build-storybook": "node scripts/catalog.mjs && storybook build --output-dir storybook-static",
     "test": "node --test src/playground/*.test.mjs scripts/*/*.test.mjs",
+    "test:browser": "node --test scripts/*/*.browser-test.mjs",
     "a11y": "node scripts/a11y.mjs",
     "interaction": "node scripts/interaction.mjs",
     "server": "node scripts/server.mjs",

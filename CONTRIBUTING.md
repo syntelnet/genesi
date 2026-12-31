@@ -151,6 +151,7 @@ existe não é simulado. A exceção é a página Casca, que lê `src/neutral` a
 
 ```bash
 corepack pnpm test                                   # testes de todos os pacotes
+corepack pnpm --filter @syntelnet/docs test:browser  # se mexeu nas conferências: cada uma contra um defeito de propósito
 corepack pnpm build && corepack pnpm build-storybook
 corepack pnpm --filter @syntelnet/docs a11y          # acessibilidade de todas as histórias, nos dois temas
 corepack pnpm --filter @syntelnet/docs interaction   # cada história só com o teclado e em 320 px (React: --side react --dir storybook-static/react)
@@ -167,5 +168,5 @@ corepack pnpm changeset                              # se alguém de fora vai no
 O workflow Conferência roda o mesmo em cada pull request, mais a comparação visual com a main. Se alguma história
 mudou, a conferência reprova: confira as imagens no artefato `diferencas-visuais` e, se a mudança é a pedida, ponha
 o rótulo `mudança visual` no pull request, que a conferência roda de novo e passa. O
-rótulo não vale para a diferença entre o React e o Vue. O que cada conferência protege, como registrar uma exceção e o que roda só uma vez por
-semana está em [quality/README.md](quality/README.md). Commits em português, um assunto por commit: `feat:`, `fix:`, `test:`, `chore:`.
+rótulo não vale para a diferença entre o React e o Vue. O que cada conferência protege, como registrar uma exceção e o que só roda à
+mão, antes de publicar, está em [quality/README.md](quality/README.md). Commits em português, um assunto por commit: `feat:`, `fix:`, `test:`, `chore:`.

@@ -27,8 +27,6 @@ jobs:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      # Os testes das conferências abrem o navegador
-      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
       - run: pnpm test
       - run: pnpm build
       - run: pnpm build-storybook
