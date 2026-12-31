@@ -110,7 +110,24 @@ jobs:
     # O que os pacotes publicados têm e o site não mostra: o tema, as fontes, as peças da marca e a rota de transição. As mesmas
     # histórias, com a aparência de quem já instalou. Nunca vai para o site
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: compat-acessibilidade-vue
+            run: pnpm --filter @syntelnet/docs a11y --dir compat-static
+          - name: compat-acessibilidade-react
+            run: pnpm --filter @syntelnet/docs a11y --dir compat-static/react
+          # O uso das demais já roda no site: aqui, só as que não estão lá. As fotos servem à comparação com a main
+          - name: compat-uso-e-fotos
+            run: |
+              pnpm --filter @syntelnet/docs compat && pnpm --filter @syntelnet/docs compat --dir compat-static/react
+              pnpm --filter @syntelnet/docs interaction --side vue --dir compat-static --only extras-brainred,extras-syntelcredit,compatibilidade
+              pnpm --filter @syntelnet/docs interaction --side react --dir compat-static/react --only extras-brainred,extras-syntelcredit,compatibilidade
+              pnpm --filter @syntelnet/docs visual shoot --dir compat-static --out shots/head
+              pnpm --filter @syntelnet/docs --silent visual parity --vue compat-static --react compat-static/react --photos shots/head --out shots/paridade-compat >> "$GITHUB_STEP_SUMMARY"
+    name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -121,23 +138,15 @@ jobs:
       - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
       - run: pnpm build
       - run: pnpm build-storybook:compat
-      - run: pnpm --filter @syntelnet/docs compat && pnpm --filter @syntelnet/docs compat --dir compat-static/react
-      - run: pnpm --filter @syntelnet/docs a11y --dir compat-static && pnpm --filter @syntelnet/docs a11y --dir compat-static/react
-      # O uso das demais já roda no site: aqui, só as que não estão lá
-      - run: |
-          pnpm --filter @syntelnet/docs interaction --side vue --dir compat-static --only extras-brainred,extras-syntelcredit,compatibilidade
-          pnpm --filter @syntelnet/docs interaction --side react --dir compat-static/react --only extras-brainred,extras-syntelcredit,compatibilidade
-      - run: |
-          pnpm --filter @syntelnet/docs visual shoot --dir compat-static --out shots/head
-          pnpm --filter @syntelnet/docs --silent visual parity --vue compat-static --react compat-static/react --photos shots/head --out shots/paridade-compat >> "$GITHUB_STEP_SUMMARY"
+      - run: ${{ matrix.run }}
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.name == 'compat-uso-e-fotos'
         with:
           name: paridade-compat
           path: apps/docs/shots/paridade-compat
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && matrix.name == 'compat-uso-e-fotos'
         with:
           name: storybook-head
           path: apps/docs/shots/head
