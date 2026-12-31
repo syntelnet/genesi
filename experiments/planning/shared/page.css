@@ -1,0 +1,6 @@
+/* A folha é do projeto, e não do framework: @page vale para o documento inteiro e não respeita escopo (D11) */
+@page {
+  size: A4;
+  margin: 16mm 14mm;
+  @bottom-right { content: counter(page) ' / ' counter(pages); font: 9pt sans-serif; }
+}

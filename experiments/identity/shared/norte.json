@@ -1,0 +1,73 @@
+{
+  "name": "norte",
+  "palette": {
+    "petroleo": "#005478",
+    "petroleo-claro": "#78c8e6"
+  },
+  "base": {
+    "field-outline": "1px",
+    "control-height": "2rem",
+    "font-text": ["Arial", "Helvetica", "sans-serif"],
+    "duration-fast": "60ms",
+    "duration-normal": "120ms",
+    "curve-entrance": [0, 0, 0.2, 1]
+  },
+  "modes": {
+    "light": {
+      "background": "#ffffff",
+      "layer": "#ecf1f4",
+      "layer-hover": "#dce4e9",
+      "overlay": "#081e2c",
+      "foreground": "#0e202b",
+      "muted-foreground": "#495c68",
+      "placeholder": "#5c6e79",
+      "primary": "{palette.petroleo}",
+      "primary-hover": "#003e5a",
+      "primary-foreground": "#ffffff",
+      "border": "#cdd7dd",
+      "border-strong": "#748792",
+      "ring": "{primary}",
+      "error": "#b02020",
+      "shadow-float": { "x": "0px", "y": "2px", "blur": "8px", "color": "#081e2c", "alpha": 0.3 },
+      "success": "#0a6b3d",
+      "warning": "#8a5a00",
+      "info": "#1a5fb4",
+      "chart-1": "#5b3fa0",
+      "chart-2": "#b8500c",
+      "chart-3": "#7e22ce",
+      "chart-4": "#00806a",
+      "chart-5": "#6b4a2b"
+    },
+    "dark": {
+      "background": "#0b1922",
+      "layer": "#162a36",
+      "layer-hover": "#223a48",
+      "overlay": "#000000",
+      "foreground": "#e4eef3",
+      "muted-foreground": "#a3b8c4",
+      "placeholder": "#91a7b4",
+      "primary": "{palette.petroleo-claro}",
+      "primary-hover": "#a0daf0",
+      "primary-foreground": "#061c28",
+      "border": "#2c4452",
+      "border-strong": "#6c8593",
+      "ring": "{primary}",
+      "error": "#ff9691",
+      "shadow-float": { "x": "0px", "y": "2px", "blur": "8px", "color": "#000000", "alpha": 0.6 },
+      "success": "#6fdc9b",
+      "warning": "#f0c050",
+      "info": "#8ab8f5",
+      "chart-1": "#b9a2f5",
+      "chart-2": "#f0a060",
+      "chart-3": "#5fe9d0",
+      "chart-4": "#e879a6",
+      "chart-5": "#d6bbfb"
+    }
+  },
+  "density": {
+    "touch": {
+      "control-height": "2.75rem",
+      "gutter": "1.25rem"
+    }
+  }
+}

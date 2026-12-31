@@ -1,0 +1,123 @@
+/*
+ * A hierarquia de cada formato, em CSS comum e com os papéis da identidade. Nada aqui é do framework.
+ * Slide: tudo em em, e 1em é 1/60 da largura (16 px em 960). Ele cresce inteiro, sem JavaScript, da miniatura ao projetor.
+ * Memorando: em pontos, como se imprime.
+ */
+.fmt-deck { display: grid; gap: 0.75rem; min-width: 0; }
+.fmt-deck:focus-visible { outline: 2px solid rgb(var(--ring)); outline-offset: 4px; }
+.fmt-stage { display: grid; gap: 1rem; min-width: 0; }
+.fmt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.fmt-count { min-width: 4.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.fmt-deck:fullscreen { align-content: center; justify-items: center; gap: 0; background: rgb(var(--background)); }
+.fmt-deck:fullscreen .fmt-stage { width: min(100vw, 177.778vh); }
+.fmt-deck:fullscreen .fmt-bar { display: none; }
+
+.fmt-slide { position: relative; container-type: inline-size; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgb(var(--border)); background: rgb(var(--background)); color: rgb(var(--foreground)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fmt-canvas { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.5em; padding: 2.75em 3.5em 1.75em; font-size: calc(100cqw / 60); line-height: 1.3; }
+.fmt-canvas h2 { margin: 0; font-size: 2.6em; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+.fmt-canvas h2[data-size='m'] { font-size: 2.1em; }
+.fmt-canvas h2[data-size='s'] { font-size: 1.7em; }
+.fmt-kicker { font-size: 1.25em; }
+.fmt-kicker + h2, h2 + .fmt-kicker { margin-top: 0.25em; }
+.fmt-head { display: grid; }
+.fmt-foot { display: flex; justify-content: space-between; gap: 2em; font-size: 0.9em; color: rgb(var(--muted-foreground)); }
+.fmt-notes { display: grid; gap: 0.25em; font-size: 1.15em; color: rgb(var(--muted-foreground)); }
+/* O número e a unidade são uma coisa só: nunca em duas linhas */
+.fmt-value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.fmt-bars { display: grid; gap: 0.7em 1em; margin: 0; padding: 0; list-style: none; align-content: center; }
+.fmt-bars li { display: grid; grid-template-columns: 15em minmax(0, 1fr) 5.5em; align-items: center; gap: 1em; }
+.fmt-track { position: relative; height: 1.5em; }
+.fmt-track::before { content: ''; position: absolute; inset: -0.35em auto -0.35em var(--zero); border-left: 1px solid rgb(var(--border-strong)); }
+.fmt-fill { position: absolute; top: 0; bottom: 0; left: var(--start); width: max(var(--size), 2px); background: rgb(var(--chart-1)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fmt-bars .fmt-value { font-weight: 700; }
+.fmt-canvas .fmt-bars { font-size: 1.25em; }
+.fmt-empty { align-self: center; font-size: 1.6em; }
+.fmt-actions { display: grid; margin: 0; padding: 0; list-style: none; }
+.fmt-due { font-weight: 700; }
+
+/* Entrada: só quando o slide troca, com o tempo e a curva da identidade */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .fmt-deck:not([data-all]) .fmt-slide[data-moved] .fmt-canvas { animation: fmt-enter calc(var(--duration-normal) * 2) var(--curve-entrance) both; }
+}
+@keyframes fmt-enter { from { opacity: 0; transform: translateX(2%); } }
+
+/* Norte: faixa cheia à esquerda, número grande no branco, decisões em linhas */
+[data-genesi-scope='norte'] .fmt-opening .fmt-canvas { grid-template: 1fr auto / 62% 1fr; gap: 0; padding: 0; }
+[data-genesi-scope='norte'] .fmt-opening .fmt-lead { grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: space-between; padding: 2.75em 3em 2.75em 3.5em; background: rgb(var(--primary)); color: rgb(var(--primary-foreground)); }
+[data-genesi-scope='norte'] .fmt-opening .fmt-big { align-self: center; padding: 0 2em; }
+[data-genesi-scope='norte'] .fmt-opening .fmt-foot { padding: 0 2.2em 1.75em; }
+[data-genesi-scope='norte'] .fmt-big .fmt-value { font-size: 4em; font-weight: 700; line-height: 1; }
+[data-genesi-scope='norte'] .fmt-big .fmt-value[data-size='m'] { font-size: 2.75em; }
+[data-genesi-scope='norte'] .fmt-big .fmt-value[data-size='s'] { font-size: 2em; }
+[data-genesi-scope='norte'] .fmt-canvas .fmt-actions { align-content: center; font-size: 1.35em; }
+[data-genesi-scope='norte'] .fmt-canvas .fmt-actions li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 0.25em 1.5em; padding: 1em 0; border-top: 2px solid rgb(var(--border-strong)); }
+[data-genesi-scope='norte'] .fmt-canvas .fmt-actions .fmt-of { grid-column: 2; color: rgb(var(--muted-foreground)); font-size: 0.85em; }
+.fmt-mark { width: 3.5em; height: 3.5em; }
+[data-genesi-scope='norte'] .fmt-mark { margin-left: -0.65em; }
+[data-genesi-scope='norte'] .fmt-big .fmt-kicker { margin-top: 0.5em; }
+[data-genesi-scope='norte'] .fmt-mark { fill: rgb(var(--primary-foreground)); }
+
+/* Sul: tudo no centro, número numa pílula, decisões em cartões */
+[data-genesi-scope='sul'] .fmt-opening { background: rgb(var(--layer)); }
+[data-genesi-scope='sul'] .fmt-opening .fmt-canvas { grid-template-rows: minmax(0, 1fr) auto auto; gap: 1.75em; justify-items: center; text-align: center; }
+[data-genesi-scope='sul'] .fmt-opening .fmt-lead { display: flex; max-width: 44em; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1em; }
+[data-genesi-scope='sul'] .fmt-big { display: grid; justify-items: center; gap: 0.75em; }
+[data-genesi-scope='sul'] .fmt-big .fmt-value { padding: 0.3em 0.9em; border-radius: 999px; background: rgb(var(--primary)); color: rgb(var(--primary-foreground)); font-size: 3em; font-weight: 700; line-height: 1.1; }
+[data-genesi-scope='sul'] .fmt-canvas .fmt-foot { justify-self: stretch; }
+[data-genesi-scope='sul'] .fmt-mark { fill: rgb(var(--primary)); }
+[data-genesi-scope='sul'] .fmt-slide:not(.fmt-opening) .fmt-head { text-align: center; }
+[data-genesi-scope='sul'] .fmt-slide:not(.fmt-opening) .fmt-head h2 { justify-self: center; }
+[data-genesi-scope='sul'] .fmt-fill { border-radius: 999px; }
+[data-genesi-scope='sul'] .fmt-canvas .fmt-actions { grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 1.5em; align-items: center; font-size: 1.3em; }
+[data-genesi-scope='sul'] .fmt-canvas .fmt-actions li { display: grid; gap: 0.5em; align-content: start; min-height: 9em; padding: 1.25em 1.5em; border-radius: 1.25em; background: rgb(var(--layer)); }
+[data-genesi-scope='sul'] .fmt-canvas .fmt-actions .fmt-due { color: rgb(var(--primary)); }
+[data-genesi-scope='sul'] .fmt-canvas .fmt-actions .fmt-of { color: rgb(var(--muted-foreground)); font-size: 0.85em; }
+
+.fmt-memo { width: 100%; min-width: 0; max-width: 210mm; margin: 0 auto; padding: 16mm 18mm; border: 1px solid rgb(var(--border)); background: rgb(var(--background)); color: rgb(var(--foreground)); font-size: 10.5pt; line-height: 1.45; overflow-wrap: break-word; }
+.fmt-memo > * + * { margin-top: 5mm; }
+.fmt-memo h2 { margin-top: 1mm; font-size: 16pt; font-weight: 700; line-height: 1.2; }
+.fmt-memo h3 { margin: 0 0 1.5mm; font-size: 11pt; font-weight: 700; break-after: avoid; }
+.fmt-memo p { max-width: 78ch; }
+.fmt-memo-label { font-size: 9.5pt; color: rgb(var(--muted-foreground)); }
+.fmt-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.5mm 5mm; padding: 2.5mm 0; border-block: 1px solid rgb(var(--border)); font-size: 10pt; }
+.fmt-meta dt { color: rgb(var(--muted-foreground)); }
+.fmt-meta dd { margin: 0; }
+.fmt-memo-lead { font-size: 12pt; }
+.fmt-memo .fmt-actions { gap: 1.5mm; padding-left: 7mm; list-style: decimal; }
+.fmt-memo figure { margin-inline: 0; break-inside: avoid; }
+.fmt-memo figcaption { margin-top: 2mm; font-size: 9.5pt; color: rgb(var(--muted-foreground)); }
+.fmt-memo .fmt-bars { gap: 1.2mm; font-size: 9.5pt; }
+.fmt-memo .fmt-bars li { grid-template-columns: 58mm minmax(0, 1fr) 17mm; gap: 3mm; }
+.fmt-memo .fmt-track { height: 3.2mm; }
+.fmt-memo table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.fmt-memo th, .fmt-memo td { padding: 1.2mm 3mm 1.2mm 0; border-bottom: 1px solid rgb(var(--border)); text-align: left; vertical-align: top; }
+.fmt-memo thead th { border-bottom: 1.5px solid rgb(var(--border-strong)); }
+.fmt-memo tbody th { font-weight: 400; }
+.fmt-memo td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fmt-memo tr { break-inside: avoid; }
+[data-genesi-scope='norte'] .fmt-memo { border-top: 3mm solid rgb(var(--primary)); }
+[data-genesi-scope='sul'] .fmt-memo header { text-align: center; }
+[data-genesi-scope='sul'] .fmt-memo header p { margin-inline: auto; }
+@media screen and (max-width: 640px) {
+  .fmt-memo { padding: 6mm; }
+  .fmt-memo .fmt-bars li { grid-template-columns: minmax(0, 1fr) 17mm; }
+  .fmt-memo .fmt-track { grid-row: 2; grid-column: 1 / -1; }
+  .fmt-memo-table { overflow-x: auto; }
+}
+
+@media screen { .fmt-deck:not([data-all]) .fmt-slide:not([data-current]) { display: none; } }
+/*
+ * Páginas com nome: cada formato tem o seu papel no mesmo documento, e quem não os usa não muda.
+ * !important: no Chromium 161, um @page sem nome numa folha de estilo posterior vence o nomeado, e os slides sairiam em A4
+ */
+@page fmt-slide { size: 13.333in 7.5in !important; margin: 0 !important; @bottom-right { content: none !important; } }
+@page fmt-memo { size: A4 !important; margin: 16mm 18mm !important; @bottom-right { content: counter(page); font: 9pt sans-serif; } }
+@media print {
+  .fmt-deck, .fmt-stage { display: block; }
+  .fmt-bar { display: none; }
+  .fmt-slide { page: fmt-slide; width: 13.333in; height: 7.5in; aspect-ratio: auto; border: 0; break-after: page; break-inside: avoid; }
+  .fmt-memo { page: fmt-memo; max-width: none; padding: 0; border: 0; }
+  .fmt-memo-table { overflow: visible; }
+  [data-genesi-scope='norte'] .fmt-memo { border-top: 0; }
+}

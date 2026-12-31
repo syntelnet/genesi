@@ -1,0 +1,68 @@
+/*
+ * A forma do Sul, em CSS comum. Cores, medidas e fontes estão em sul.json.
+ * Importe dentro do arquivo do Tailwind. A camada é o que deixa a classe do uso vencer: fora dela, este CSS ganharia de px-10
+ */
+[data-genesi-scope='sul'] { font-size: 1.125rem; }
+@layer components {
+  .sul-button { transition: background-color var(--duration-fast) var(--curve-standard); display: inline-flex; min-height: var(--control-height); align-items: center; justify-content: center; gap: 0.5rem; padding: 0 1.5rem; border: 2px solid transparent; border-radius: 999px; }
+  .sul-button svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+  .sul-button:focus-visible { outline: 3px solid rgb(var(--ring)); outline-offset: 3px; }
+  .sul-button:disabled { opacity: 0.5; }
+  .sul-button--sm { min-height: calc(var(--control-height) - 0.5rem); padding: 0 1rem; font-size: 0.875em; }
+  .sul-button--lg { min-height: calc(var(--control-height) + 0.75rem); padding: 0 2rem; }
+  .sul-button--icon { min-width: var(--control-height); padding: 0; }
+  .sul-button--solid { background: rgb(var(--primary)); color: rgb(var(--primary-foreground)); }
+  .sul-button--solid:hover { background: rgb(var(--primary-hover)); }
+  .sul-button--outline { border-color: rgb(var(--border-strong)); color: rgb(var(--foreground)); }
+  .sul-button--quiet { background: rgb(var(--layer)); color: rgb(var(--foreground)); }
+  .sul-button--plain { color: rgb(var(--foreground)); }
+  .sul-button--outline:hover, .sul-button--quiet:hover, .sul-button--plain:hover { background: rgb(var(--layer-hover)); }
+  .sul-button--danger { background: rgb(var(--error)); color: rgb(var(--background)); }
+  .sul-button--link { padding: 0 0.5rem; color: rgb(var(--primary)); text-decoration: underline; }
+  .sul-button--link:hover { color: rgb(var(--primary-hover)); }
+  .sul-spinner { animation: sul-spin 1s linear infinite; }
+  .sul-field { display: grid; gap: 0.5rem; }
+  .sul-field--inline { display: flex; align-items: center; gap: 0.75rem; }
+  .sul-label { font-size: 1.125rem; font-weight: 700; }
+  .sul-help { color: rgb(var(--muted-foreground)); font-size: 1rem; line-height: 1.5; }
+  .sul-error { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 1rem; background: rgb(var(--layer)); color: rgb(var(--error)); font-size: 1rem; }
+  .sul-input { width: 100%; min-height: calc(var(--control-height) + 0.25rem); padding: 0 1.25rem; border: 2px solid rgb(var(--border-strong)); border-radius: var(--corner-control); background: rgb(var(--field)); color: inherit; font-size: 1.125rem; }
+  .sul-input--lg { min-height: calc(var(--control-height) + 1rem); }
+  .sul-input::placeholder { color: rgb(var(--placeholder)); opacity: 1; }
+  .sul-input:focus { border-color: rgb(var(--ring)); outline: 3px solid rgb(var(--ring)); outline-offset: 2px; box-shadow: none; }
+  .sul-input[aria-invalid='true'] { border-color: rgb(var(--error)); }
+  .sul-input:disabled { opacity: 0.6; }
+  .sul-input-icon { top: 50%; right: 1.25rem; width: 1.25rem; height: 1.25rem; transform: translateY(-50%); color: rgb(var(--muted-foreground)); }
+  .sul-input--icon { padding-right: 3.25rem; }
+  .sul-box { width: 1.75rem; height: 1.75rem; border: 2px solid rgb(var(--border-strong)); border-radius: 0.5rem; background: rgb(var(--field)); }
+  .sul-box[data-invalid] { border-color: rgb(var(--error)); }
+  .sul-box[data-state='checked'], .sul-box[data-state='indeterminate'] { border-color: rgb(var(--primary)); background: rgb(var(--primary)); color: rgb(var(--primary-foreground)); }
+  .sul-box-icon { width: 1.25rem; height: 1.25rem; }
+  .sul-options { display: grid; gap: 0.75rem; }
+  .sul-options--row { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+  .sul-option { display: flex; min-height: var(--control-height); flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem; border: 2px solid rgb(var(--border-strong)); border-radius: 1rem; background: rgb(var(--field)); cursor: pointer; }
+  .sul-option:hover { background: rgb(var(--layer-hover)); }
+  .sul-option[data-invalid] { border-color: rgb(var(--error)); }
+  .sul-option[data-state='checked'] { border-color: rgb(var(--primary)); background: rgb(var(--layer)); }
+  .sul-option-dot { display: grid; width: 1.5rem; height: 1.5rem; place-items: center; border: 2px solid rgb(var(--border-strong)); border-radius: 999px; }
+  .sul-option-dot[data-state='checked'] { border-color: rgb(var(--primary)); }
+  .sul-option-fill { width: 0.75rem; height: 0.75rem; border-radius: 999px; background: rgb(var(--primary)); }
+  .sul-option-name { font-weight: 700; }
+  .sul-option-note { display: block; color: rgb(var(--muted-foreground)); font-size: 1rem; }
+  .sul-switch { width: 4rem; height: 2.25rem; align-items: center; border: 2px solid rgb(var(--border-strong)); border-radius: 999px; background: rgb(var(--field)); cursor: pointer; transition: background-color var(--duration-fast) var(--curve-standard); }
+  .sul-switch[data-state='checked'] { border-color: rgb(var(--primary)); background: rgb(var(--primary)); }
+  .sul-switch-thumb { width: 1.5rem; height: 1.5rem; margin-left: 0.25rem; border-radius: 999px; background: rgb(var(--foreground)); transition: transform var(--duration-fast) var(--curve-standard); }
+  .sul-switch-thumb[data-state='checked'] { background: rgb(var(--primary-foreground)); transform: translateX(1.75rem); }
+  .sul-box[data-focus-visible], .sul-option[data-focus-visible], .sul-switch[data-focus-visible] { outline: 3px solid rgb(var(--ring)); outline-offset: 3px; }
+  .sul-box[data-disabled], .sul-option[data-disabled], .sul-switch[data-disabled] { opacity: 0.5; cursor: not-allowed; }
+  .sul-surface { border-radius: 1.5rem; }
+  .sul-surface--raised { box-shadow: 0 0.5rem 1.5rem rgb(var(--overlay) / 0.2); }
+  .sul-overlay { background: rgb(var(--overlay) / 0.5); }
+  .sul-dialog { max-width: 40rem; gap: 1.5rem; padding: 0 2rem 2rem; border-radius: var(--corner-window); background: rgb(var(--background)); }
+  .sul-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem; margin: 0 -2rem; padding: 1rem 1.5rem; border-bottom: 1px solid rgb(var(--border)); }
+  .sul-bar > :first-child { justify-self: start; }
+  .sul-bar > :last-child { justify-self: end; }
+  .sul-title { font-size: 1.375rem; text-align: center; }
+  .sul-body { display: grid; gap: 1.5rem; margin: 0 -2rem; padding: 0.25rem 2rem; }
+}
+@keyframes sul-spin { to { transform: rotate(1turn); } }
