@@ -1,5 +1,8 @@
+import React from 'react'
+import { figure } from '#figures'
+
 export default {
-  // Exemplos da página Fundamentos/Escrita (Escrita.mdx); não aparecem sozinhos no menu
+  // Figuras da página Fundamentos/Escrita; não aparecem sozinhas no menu
   title: 'Interno/Fundamentos/Escrita',
   tags: ['!autodocs', '!dev'],
 }
@@ -44,21 +47,16 @@ const punctuation = [
 ]
 
 // **assim** vira <strong>; o resto é texto
-const rich = (text) => text.split(/(\*\*[^*]+\*\*)/).map((part) => part.startsWith('**') ? { strong: part.slice(2, -2) } : { text: part })
+const rich = (text) => text.split(/(\*\*[^*]+\*\*)/).map((part, at) => (part.startsWith('**') ? <strong key={at} className="font-semibold text-foreground">{part.slice(2, -2)}</strong> : part))
 
 // parameters.text: a mesma lista, para a versão em texto da página
 const ruleList = (items) => ({
   parameters: { text: items },
-  render: () => ({
-    setup: () => ({ items: items.map(([name, rule]) => ({ name, parts: rich(rule) })) }),
-    template: `
-      <dl class="max-w-3xl divide-y divide-border border-y border-border text-sm">
-        <div v-for="item in items" :key="item.name" class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr]">
-          <dt class="font-medium">{{ item.name }}</dt>
-          <dd class="text-muted-foreground"><template v-for="(part, index) in item.parts" :key="index"><strong v-if="part.strong" class="font-semibold text-foreground">{{ part.strong }}</strong><template v-else>{{ part.text }}</template></template></dd>
-        </div>
-      </dl>`,
-  }),
+  render: figure(() => (
+    <dl className="max-w-3xl divide-y divide-border border-y border-border text-sm">
+      {items.map(([name, rule]) => <div key={name} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr]"><dt className="font-medium">{name}</dt><dd className="text-muted-foreground">{rich(rule)}</dd></div>)}
+    </dl>
+  )),
 })
 
 export const Regras = ruleList(rules)
@@ -66,18 +64,16 @@ export const Destaque = ruleList(emphasis)
 export const Pontuacao = ruleList(punctuation)
 
 // O mesmo aviso escrito duas vezes: o negrito no que importa e o negrito espalhado
-export const DestaqueNoTexto = {
-  render: () => ({
-    template: `
-      <div class="grid max-w-3xl gap-px border border-border bg-border sm:grid-cols-2">
-        <div class="border-t-4 border-t-success bg-background p-4 text-sm leading-relaxed">
-          <p class="mb-2 font-semibold text-success">Faça</p>
-          <p>A planilha tem <strong>12 linhas com erro</strong> e não foi importada. Corrija as linhas indicadas e envie de novo. As outras <strong>340 linhas</strong> estão certas.</p>
-        </div>
-        <div class="border-t-4 border-t-error bg-background p-4 text-sm leading-relaxed">
-          <p class="mb-2 font-semibold text-error">Evite</p>
-          <p><strong>ATENÇÃO!</strong> A planilha <strong>tem linhas com erro e não foi importada</strong>. <em>Corrija</em> as <u>linhas indicadas</u> e <strong>envie de novo</strong>!</p>
-        </div>
-      </div>`,
-  }),
-}
+const BoldInText = () => (
+  <div className="grid max-w-3xl gap-px border border-border bg-border sm:grid-cols-2">
+    <div className="border-t-4 border-t-success bg-background p-4 text-sm leading-relaxed">
+      <p className="mb-2 font-semibold text-success">Faça</p>
+      <p>A planilha tem <strong>12 linhas com erro</strong> e não foi importada. Corrija as linhas indicadas e envie de novo. As outras <strong>340 linhas</strong> estão certas.</p>
+    </div>
+    <div className="border-t-4 border-t-error bg-background p-4 text-sm leading-relaxed">
+      <p className="mb-2 font-semibold text-error">Evite</p>
+      <p><strong>ATENÇÃO!</strong> A planilha <strong>tem linhas com erro e não foi importada</strong>. <em>Corrija</em> as <u>linhas indicadas</u> e <strong>envie de novo</strong>!</p>
+    </div>
+  </div>
+)
+export const DestaqueNoTexto = { render: figure(BoldInText) }

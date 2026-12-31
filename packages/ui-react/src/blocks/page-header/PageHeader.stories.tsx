@@ -5,7 +5,7 @@ import { Tag } from '../tag'
 import { Button } from '../../components/button'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Padrões/PageHeader', tags: ['stable'], component: PageHeader, parameters: reactDocs('Abertura da tela, logo abaixo do cabeçalho: explicação, etiquetas e ações.') }
+export default { id: 'padrões-pageheader', title: 'Componentes/Estrutura/PageHeader', tags: ['stable'], component: PageHeader, parameters: reactDocs('Abertura da tela, logo abaixo do cabeçalho: explicação, etiquetas e ações.') }
 
 export const Detalhe = {
   render: () => (

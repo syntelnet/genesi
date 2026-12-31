@@ -7,7 +7,8 @@ import { reactDocs } from '../../lib/story'
 const maskSerial = (text: string) => (text.toUpperCase().replace(/[^0-9A-Z]/g, '').match(/.{1,4}/g) ?? []).join('-')
 
 export default {
-  title: 'Componentes/MaskedInput',
+  id: 'componentes-maskedinput',
+  title: 'Componentes/Formulários/MaskedInput',
   tags: ['stable'],
   component: MaskedInput,
   args: { mask: '0000 0000 0000 0000' },

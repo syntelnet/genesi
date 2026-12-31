@@ -8,7 +8,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Container',
+  id: 'componentes-container',
+  title: 'Componentes/Estrutura/Container',
   tags: ['preview'],
   component: Container,
   parameters: {

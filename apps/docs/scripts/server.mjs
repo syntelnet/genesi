@@ -45,7 +45,7 @@ async function config(client) {
     ssr: { noExternal: [/^@syntelnet\//] },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null, fs: { strict: false } },
     // Uma dependência descoberta no meio do caminho recarregaria a página
-    optimizeDeps: client ? { include: side === 'react' ? ['react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'] : [], entries: [entry, join(here, 'server/client.js'), ...(side === 'vue' ? ['src/**/*.stories.js', '../../packages/ui-vue/src/**/*.stories.js'] : ['src/**/*.stories.tsx', '../../packages/ui-react/src/**/*.stories.tsx'])] } : { noDiscovery: true, include: [] },
+    optimizeDeps: client ? { include: side === 'react' ? ['react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'] : [], entries: [entry, join(here, 'server/client.js'), ...(side === 'vue' ? ['src/**/*.stories.{js,jsx}', '../../packages/ui-vue/src/**/*.stories.js'] : ['src/**/*.stories.tsx', '../docs/src/docs/**/*.stories.jsx', '../../packages/ui-react/src/**/*.stories.tsx'])] } : { noDiscovery: true, include: [] },
   }
 }
 
@@ -59,7 +59,7 @@ const list = []
 await pool(Object.keys(files), 8, async (file) => {
   try {
     const module = await files[file]()
-    for (const [name, story] of Object.entries(module)) if (name !== 'default' && !name.startsWith('__')) list.push({ id: toId(module.default.title, storyNameFromExport(name)), file, name, module, story })
+    for (const [name, story] of Object.entries(module)) if (name !== 'default' && !name.startsWith('__')) list.push({ id: toId(module.default.id ?? module.default.title, storyNameFromExport(name)), file, name, module, story })
   } catch (error) {
     say(file, 'não importa', error.message)
   }

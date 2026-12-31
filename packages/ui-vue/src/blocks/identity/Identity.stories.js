@@ -13,7 +13,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Identity',
+  id: 'padrões-identity',
+  title: 'Componentes/Dados/Identity',
   tags: ['stable'],
   component: Identity,
   args: { name: 'Ana Maria Souza', detail: 'ana.souza@example.com', variant: 'person', size: 'sm' },

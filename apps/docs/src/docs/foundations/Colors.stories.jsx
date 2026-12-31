@@ -1,5 +1,8 @@
+import React from 'react'
+import { figure } from '#figures'
+
 export default {
-  // Exemplos da página Fundamentos/Cores (Cores.mdx); não aparecem sozinhos no menu
+  // Figuras da página Fundamentos/Cores; não aparecem sozinhas no menu
   title: 'Interno/Fundamentos/Cores',
   tags: ['!autodocs', '!dev'],
 }
@@ -39,8 +42,7 @@ const groups = [
     ['info', 'bg-info', 'Informação'],
   ]],
   ['Marca e gráficos', [
-    ['brand', 'bg-brand', 'Carmim da identidade'],
-    ['brand-symbol', 'bg-brand-symbol', 'Vermelho do símbolo, só no logotipo'],
+    ['brand', 'bg-brand', 'A cor que identifica a organização'],
     ['chart-1', 'bg-chart-1', 'Primeira série'],
     ['chart-2', 'bg-chart-2', 'Segunda série'],
     ['chart-3', 'bg-chart-3', 'Terceira série'],
@@ -49,21 +51,23 @@ const groups = [
   ]],
 ]
 
-export const Paleta = {
-  render: () => ({
-    setup: () => ({ groups }),
-    template: `
-      <div class="space-y-10">
-        <section v-for="[title, colors] in groups" :key="title">
-          <h2 class="toc-ignore mb-4 text-xl font-semibold">{{ title }}</h2>
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div v-for="[name, swatch, use] in colors" :key="name">
-              <div class="h-16 border border-border" :class="swatch" />
-              <p class="mt-2 text-sm font-medium">{{ name }}</p>
-              <p class="text-xs text-muted-foreground">{{ use }}</p>
+const Palette = () => (
+  <div className="space-y-10">
+    {groups.map(([title, colors]) => (
+      <section key={title}>
+        <h2 className="toc-ignore mb-4 text-xl font-semibold">{title}</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {colors.map(([name, swatch, use]) => (
+            <div key={name}>
+              <div className={`h-16 border border-border ${swatch}`} />
+              <p className="mt-2 text-sm font-medium">{name}</p>
+              <p className="text-xs text-muted-foreground">{use}</p>
             </div>
-          </div>
-        </section>
-      </div>`,
-  }),
-}
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+)
+
+export const Paleta = { render: figure(Palette) }

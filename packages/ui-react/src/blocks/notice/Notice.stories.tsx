@@ -2,7 +2,7 @@ import { Notice } from '.'
 import { Button } from '../../components/button'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Padrões/Notice', tags: ['stable'], component: Notice, parameters: reactDocs('Aviso que faz parte da tela e fica até a situação mudar.') }
+export default { id: 'padrões-notice', title: 'Componentes/Feedback/Notice', tags: ['stable'], component: Notice, parameters: reactDocs('Aviso que faz parte da tela e fica até a situação mudar.') }
 
 export const Tipos = {
   render: () => (

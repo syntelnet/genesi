@@ -17,7 +17,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Accordion',
+  id: 'componentes-accordion',
+  title: 'Componentes/Estrutura/Accordion',
   tags: ['stable'],
   component: Accordion,
   parameters: { docs: { guide, description: { component: 'Seções que abrem e fecham: perguntas frequentes, detalhes que poucos precisam ver. Não esconda o que todo mundo precisa ler. `type="multiple"` deixa abrir várias.' } } },

@@ -17,7 +17,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/ListToolbar',
+  id: 'padrões-listtoolbar',
+  title: 'Padrões e exemplos/Listas e filtros/ListToolbar',
   tags: ['stable'],
   component: ListToolbar,
   parameters: {

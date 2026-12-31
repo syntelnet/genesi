@@ -2,7 +2,8 @@
 import Resume from './resume/Resume.vue'
 
 export default {
-  title: 'Modelos/Documentos',
+  id: 'modelos-documentos',
+  title: 'Outros formatos/Documentos',
   tags: ['!autodocs'],
   parameters: { layout: 'fullscreen' },
 }

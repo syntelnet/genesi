@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import FormField from '../../blocks/form-field/FormField.vue'
-import { ColorPicker } from '.'
+import { ColorPicker } from '../../neutral/color-picker'
 
 // Quando usar, quando não, teclado e textos: aparece antes dos exemplos
 const guide = {
@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/ColorPicker',
+  id: 'componentes-colorpicker',
+  title: 'Componentes/Formulários/ColorPicker',
   tags: ['stable'],
   component: ColorPicker,
   parameters: { docs: { guide, description: { component: 'Cor de categoria ou destaque. Digitar o código (#RGB ou #RRGGBB), escolher uma sugestão ou "Outra cor". Avisa quando texto branco fica ilegível sobre a cor escolhida.' } } },
@@ -32,7 +33,7 @@ const render = (props = {}) => () => ({
 })
 
 export const Vazio = { render: render() }
-export const Escolhida = { render: render({ value: '#960018' }) }
+export const Escolhida = { render: render({ value: '#1F4FB8' }) }
 export const PoucoContraste = { name: 'Pouco contraste', render: render({ value: '#F1C21B' }) }
 export const ComErro = { name: 'Com erro', render: render({ error: 'Escolha uma cor.' }) }
 export const Desabilitado = { render: render({ value: '#198038', disabled: true }) }

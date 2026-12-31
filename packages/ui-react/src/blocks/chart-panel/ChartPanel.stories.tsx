@@ -4,7 +4,8 @@ import { ChartPanel, type ChartSeries } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/ChartPanel',
+  id: 'padrões-chartpanel',
+  title: 'Outros formatos/ChartPanel',
   tags: ['preview'],
   component: ChartPanel,
   parameters: reactDocs('Gráfico com título, período e os estados de carregando, erro e vazio, sempre na mesma altura. Cores, letras e linhas vêm do tema e mudam com claro e escuro. "Ver como tabela" mostra os mesmos números, para o leitor de tela e para conferir. Zero é um valor; o que falta é `null`, e aparece como "Sem dado". No papel, sai claro, numa folha só, com traço ou trama em cada série. Instale o `chart.js` no projeto.'),

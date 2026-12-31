@@ -3,7 +3,7 @@ import { reducedMotion } from '@syntelnet/core/motion'
 import { ProgressBar } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/ProgressBar', tags: ['stable'], component: ProgressBar, parameters: reactDocs('Andamento de uma tarefa demorada: importação de dados, envio de arquivos.') }
+export default { id: 'componentes-progressbar', title: 'Componentes/Feedback/ProgressBar', tags: ['stable'], component: ProgressBar, parameters: reactDocs('Andamento de uma tarefa demorada: importação de dados, envio de arquivos.') }
 
 const story = (props: ComponentProps<typeof ProgressBar>) => () => <div className="max-w-md"><ProgressBar {...props} /></div>
 

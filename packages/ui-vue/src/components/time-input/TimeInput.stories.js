@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/TimeInput',
+  id: 'componentes-timeinput',
+  title: 'Componentes/Formulários/TimeInput',
   tags: ['stable'],
   component: TimeInput,
   parameters: { docs: { guide, description: { component: 'Hora digitada, de 00:00 a 23:59, no fuso de Brasília. Completa ao sair: "8" vira 08:00 e "1830" vira 18:30. `min` e `max` limitam (fechamento depois da abertura). Para o horário de funcionamento completo, use o bloco `BusinessHoursField`.' } } },

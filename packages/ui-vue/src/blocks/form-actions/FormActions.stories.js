@@ -12,7 +12,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/FormActions',
+  id: 'padrões-formactions',
+  title: 'Padrões e exemplos/Formulários/FormActions',
   tags: ['stable'],
   component: FormActions,
   parameters: {

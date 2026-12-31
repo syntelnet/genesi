@@ -11,7 +11,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/DetailList',
+  id: 'padrões-detaillist',
+  title: 'Componentes/Dados/DetailList',
   tags: ['stable'],
   component: DetailList,
   parameters: {

@@ -1,0 +1,2 @@
+/* A história solta ocupa a página inteira: o corpo tem as cores da identidade, e não o branco do Storybook */
+body { background: rgb(var(--background)); color: rgb(var(--foreground)); font-family: var(--font-text); }

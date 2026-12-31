@@ -10,7 +10,8 @@ const guide = {
 }
 
 export default {
-  title: 'Extras/RankingList',
+  id: 'extras-rankinglist',
+  title: 'Componentes/Dados/RankingList',
   tags: ['stable'],
   component: RankingList,
   parameters: {

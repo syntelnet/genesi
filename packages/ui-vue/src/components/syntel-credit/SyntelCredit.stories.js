@@ -12,7 +12,8 @@ const guide = {
 }
 
 export default {
-  title: 'Extras/SyntelCredit',
+  id: 'extras-syntelcredit',
+  title: 'Compatibilidade/SyntelCredit',
   tags: ['stable'],
   component: SyntelCredit,
   args: { source: 'painel-exemplo', campaign: 'rodape' },

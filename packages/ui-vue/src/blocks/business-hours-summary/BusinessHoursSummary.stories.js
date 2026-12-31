@@ -4,11 +4,12 @@ import BusinessHoursSummary from './BusinessHoursSummary.vue'
 const guide = {
   use: 'Horário de funcionamento para ler, com os dias seguidos de mesmo horário juntos (**Segunda a sexta**).',
   avoid: 'Para editar, `BusinessHoursField`.',
-  content: 'Sem horário cadastrado, mostra o texto de `emptyText` ou o slot `#empty`.',
+  content: 'Sem horário cadastrado, mostra o texto de `emptyText` ou o conteúdo que você passar em `empty`.',
 }
 
 export default {
-  title: 'Extras/BusinessHoursSummary',
+  id: 'extras-businesshourssummary',
+  title: 'Componentes/Dados/BusinessHoursSummary',
   tags: ['stable'],
   component: BusinessHoursSummary,
   parameters: {

@@ -4,7 +4,7 @@ import { SwatchPicker } from '.'
 import { FieldGroup } from '../../blocks/field-group'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/SwatchPicker', tags: ['stable'], component: SwatchPicker, parameters: reactDocs('Escolha de uma cor numa paleta fixa, por nome, como a cor da categoria.') }
+export default { id: 'componentes-swatchpicker', title: 'Componentes/Formulários/SwatchPicker', tags: ['stable'], component: SwatchPicker, parameters: reactDocs('Escolha de uma cor numa paleta fixa, por nome, como a cor da categoria.') }
 
 function Demo({ initial, error }: { initial: string; error?: string }) {
   const [color, setColor] = useState(initial)

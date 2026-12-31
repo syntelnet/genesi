@@ -2,7 +2,7 @@ import { Table, TableBody, TableCaption, TableCell, TableEmpty, TableFooter, Tab
 import { cn } from '../../lib/utils'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Table', tags: ['stable'], component: Table, parameters: reactDocs('Tabela simples, para poucos dados prontos: conferência de uma importação, documentos, um resumo.') }
+export default { id: 'componentes-table', title: 'Componentes/Dados/Table', tags: ['stable'], component: Table, parameters: reactDocs('Tabela simples, para poucos dados prontos: conferência de uma importação, documentos, um resumo.') }
 
 const rows = [
   { line: 2, name: 'Ana Souza', email: 'ana@example.com', city: 'Belo Horizonte', ok: true },

@@ -10,7 +10,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/ProgressBar',
+  id: 'componentes-progressbar',
+  title: 'Componentes/Feedback/ProgressBar',
   tags: ['stable'],
   component: ProgressBar,
   parameters: { docs: { guide, description: { component: 'Andamento de uma tarefa demorada. Com `value` null, a barra corre enquanto não se sabe quanto falta. Termina com `status` success ou error e a mensagem em `description`.' } } },

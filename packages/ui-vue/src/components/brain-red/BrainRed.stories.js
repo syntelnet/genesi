@@ -8,7 +8,8 @@ const guide = {
 }
 
 export default {
-  title: 'Extras/BrainRed',
+  id: 'extras-brainred',
+  title: 'Compatibilidade/BrainRed',
   tags: ['stable'],
   component: BrainRed,
   args: { size: 64, animated: true },

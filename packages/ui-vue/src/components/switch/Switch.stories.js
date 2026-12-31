@@ -19,7 +19,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Switch',
+  id: 'componentes-switch',
+  title: 'Componentes/Formulários/Switch',
   tags: ['stable'],
   component: Switch,
   parameters: { docs: { guide, description: { component: 'Liga e desliga algo que vale na hora, como abrir as inscrições. Em telas de configuração, use o bloco `SwitchField`, que traz nome, explicação, "Ligado/Desligado" escrito e o estado de salvando.' } } },

@@ -8,7 +8,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Skeleton',
+  id: 'componentes-skeleton',
+  title: 'Componentes/Feedback/Skeleton',
   tags: ['stable'],
   component: Skeleton,
   parameters: { docs: { guide, description: { component: 'Lugar reservado com a altura do conteúdo que ainda vem: a tela não pula quando ele chega (CLS abaixo de 0,1). Quem envolve marca `aria-busy="true"`.' } } },

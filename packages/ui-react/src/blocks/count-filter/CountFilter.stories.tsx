@@ -13,7 +13,8 @@ const options = [
 ]
 
 const meta = {
-  title: 'Padrões/CountFilter',
+  id: 'padrões-countfilter',
+  title: 'Padrões e exemplos/Listas e filtros/CountFilter',
   tags: ['stable'],
   component: CountFilter,
   parameters: { layout: 'fullscreen', ...reactDocs('Faixa de números que filtram, no alto de uma tela de lista: cada número diz quantos itens a lista mostraria com aquela opção, e clicar escolhe. Os números vêm do servidor, com a mesma regra do filtro.') },

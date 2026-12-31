@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Stepper',
+  id: 'padrões-stepper',
+  title: 'Componentes/Navegação/Stepper',
   tags: ['stable'],
   component: Stepper,
   parameters: {

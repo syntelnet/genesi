@@ -12,7 +12,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/PageHeader',
+  id: 'padrões-pageheader',
+  title: 'Componentes/Estrutura/PageHeader',
   tags: ['stable'],
   component: PageHeader,
   parameters: {

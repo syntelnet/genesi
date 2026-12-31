@@ -3,7 +3,8 @@ import { VideoPreview } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/VideoPreview',
+  id: 'padrões-videopreview',
+  title: 'Componentes/Mídia/VideoPreview',
   tags: ['stable'],
   component: VideoPreview,
   parameters: reactDocs('Vídeo do YouTube como miniatura com título: o clique abre o vídeo numa janela (`videoId` é o código do vídeo, o que vem depois de `v=` no endereço). Sem `videoId`, a miniatura vem em `thumbnail` e a janela mostra `children`, que recebe `close`: assim uma animação explicativa (`MotionPlayer` com `closable`) abre como um vídeo. `compact` mostra só a miniatura, para ficar ao lado de um título.'),

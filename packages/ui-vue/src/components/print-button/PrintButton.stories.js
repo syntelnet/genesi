@@ -12,7 +12,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/PrintButton',
+  id: 'componentes-printbutton',
+  title: 'Outros formatos/PrintButton',
   tags: ['preview'],
   component: PrintButton,
   parameters: {

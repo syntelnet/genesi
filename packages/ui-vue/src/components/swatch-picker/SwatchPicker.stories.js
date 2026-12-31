@@ -16,7 +16,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/SwatchPicker',
+  id: 'componentes-swatchpicker',
+  title: 'Componentes/Formulários/SwatchPicker',
   tags: ['stable'],
   component: SwatchPicker,
   parameters: {

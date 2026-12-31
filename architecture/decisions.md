@@ -8,14 +8,14 @@ dependem também de uma [hipótese aberta](README.md#hipóteses-abertas). "M1" a
 | # | Decisão | Situação | Confirmada em |
 |---|---|---|---|
 | [D01](#d01--abordagem) | Receitas substituíveis, partes para a anatomia, geração só do esqueleto | Sustentada pela 05B; falta o aceite da mantenedora | 05B |
-| [D02](#d02--pacotes-e-direção-das-dependências) | Três pacotes neutros; os atuais viram fachada | Sustentada na separação, com a fachada adiada; nomes em aberto | 05E; fachada na 05K |
+| [D02](#d02--pacotes-e-direção-das-dependências) | Três pacotes neutros; os atuais viram fachada | Sustentada na separação, com a fachada adiada; nomes em aberto | 05E e 05K; fachada depois do nome (E6) |
 | [D03](#d03--tokens-e-modos) | Papéis em variáveis CSS, completos em cada modo | Sustentada pela 05C, com dois ajustes | 05C |
 | [D04](#d04--escopo-e-herança) | Escopo por atributo, com os atributos repetidos em cada portal | Sustentada na janela, com um ajuste | 05B; demais portais na 05F |
 | [D05](#d05--anatomia-e-slots) | Partes com nome, só onde um caso pede | Sustentada no campo e no botão; papéis de ícone não testados | 05B, 05D |
 | [D06](#d06--estilos-e-precedência) | A receita da identidade substitui a padrão; a classe do uso vence | Sustentada, com um ajuste para CSS comum | 05B, 05D |
 | [D07](#d07--comportamento) | Contrato do Genesi sobre reka-ui e Ark UI | Sustentada, com exceções [listadas](../inventory/CATALOG.md#exceções); estados em comum em sete peças | 05B, 05D, 05F |
 | [D08](#d08--tipos) | Tipos próprios, gerados também para o Vue | Em parte: tipos da receita e do React. Variantes próprias e Vue não começaram | 05D; o resto na 05F |
-| [D09](#d09--react-e-vue) | O mesmo contrato, cada framework no seu jeito, com SSR testado | Paridade sustentada; servidor provado nas partes, em teste | 05D; projeto com servidor na 05K |
+| [D09](#d09--react-e-vue) | O mesmo contrato, cada framework no seu jeito, com SSR testado | Paridade sustentada; servidor provado no catálogo e em projetos com Next.js e Nuxt | 05D, 05J e 05K |
 | [D10](#d10--configuração-do-app-e-estado-global) | Configuração por contexto, sem estado de módulo | Em parte: identidade, modo e densidade. Idioma e fuso não começaram | 05D |
 | [D11](#d11--impressão) | Papel claro garantido; página e margem opcionais | Sustentada no Chromium, com PDF conferido em duas identidades | 05G |
 | [D12](#d12--motion) | Tempos e curvas viram papéis; espera funcional não | Sustentada em botão, campo, janela e cena explicativa | 05C e 05G; demais peças na 05F |
@@ -64,7 +64,7 @@ instalação parcial.
   use em separado.
 
 **Consequências.** Uma fachada a manter durante a coexistência. Se o projeto instalar duas versões do framework, o
-contexto de uma não alcança a outra: a fachada precisa aceitar a mesma versão, e a 05K confere que só uma é instalada.
+contexto de uma não alcança a outra: a fachada precisa aceitar a mesma versão. A prova do candidato reprova duas cópias.
 
 **Hipótese falsificável.** Uma instalação do pacote neutro não traz `@syntelnet/*`, fonte nem logotipo.
 **Teste.** Na 05E, instalar os `.tgz` fora do monorepo e listar a árvore; procurar imports proibidos no código; montar o
@@ -312,7 +312,7 @@ As declarações do Vue também não.
 comparação entre eles, que hoje só relata, reprova nas peças já migradas.
 
 Nada lê `window`, `document` ou `localStorage` ao carregar ou montar. O React distribui arquivos que o Node consegue
-importar. O Vue continua distribuindo `.vue` até a 05K medir a alternativa.
+importar. O Vue distribui `.vue`: a 05K mediu a alternativa e não achou ganho para quem usa empacotador.
 
 **Por quê.** M4 a M6.
 
@@ -332,6 +332,9 @@ dois. Falta o projeto com servidor de verdade.
 **Resultado (05J).** Sustentada no catálogo inteiro, com o código deste checkout: cada história é desenhada no Node, sem DOM, junto com as outras, e hidratada.
 Antes, 52 falhas no Vue e 24 no React. A comparação entre os dois passou a reprovar em toda história, e não só nas peças migradas. Os
 arquivos do React ainda não são importáveis direto no Node.
+**Resultado (05K).** Sustentada em projetos instalados de fora, só com os tarballs: Next.js 16 e Nuxt 4 respondem dez pedidos iguais, montam sem aviso, e a
+janela abre e devolve o foco. Dois achados: o React só abria com empacotador, corrigido no build; e o Nuxt compila e responde 500 sem
+`build.transpile`, porque o Node não abre `.vue`, o que ficou escrito no guia ([distribution/RELEASE.md](../distribution/RELEASE.md)).
 **Reversão.** SSR segue marcado como experimental, por framework, se um deles falhar.
 
 ## D10 · Configuração do app e estado global

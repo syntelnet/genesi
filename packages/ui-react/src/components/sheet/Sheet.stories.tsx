@@ -3,7 +3,7 @@ import { Button } from '../button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Sheet', tags: ['stable'], component: Sheet, parameters: reactDocs('Painel que entra pela lateral: menu da conta, menu no celular, detalhes rápidos sem sair da lista.') }
+export default { id: 'componentes-sheet', title: 'Componentes/Janelas e dicas/Sheet', tags: ['stable'], component: Sheet, parameters: reactDocs('Painel que entra pela lateral: menu da conta, menu no celular, detalhes rápidos sem sair da lista.') }
 
 function Demo({ side }: { side: 'left' | 'right' }) {
   const [open, setOpen] = useState(false)

@@ -2,7 +2,7 @@
 import { createSSRApp, h } from 'vue'
 import { genesi } from '@syntelnet/ui-vue/lib/genesi'
 
-export const files = import.meta.glob(['../../src/**/*.stories.js', '../../../../packages/ui-vue/src/**/*.stories.js'])
+export const files = import.meta.glob(['../../src/**/*.stories.{js,jsx}', '../../../../packages/ui-vue/src/**/*.stories.js'])
 
 const wrap = (decorator, story, context) => {
   const made = decorator(() => story, context)

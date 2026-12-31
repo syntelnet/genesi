@@ -13,7 +13,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/MaskedInput',
+  id: 'componentes-maskedinput',
+  title: 'Componentes/Formulários/MaskedInput',
   tags: ['stable'],
   component: MaskedInput,
   args: { mask: '0000 0000 0000 0000', modelValue: '' },

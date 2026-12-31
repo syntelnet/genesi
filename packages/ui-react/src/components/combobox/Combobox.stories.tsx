@@ -3,7 +3,7 @@ import { Combobox, type ComboboxOption } from '.'
 import { FormField } from '../../blocks/form-field'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Combobox', tags: ['stable'], component: Combobox, parameters: reactDocs('Lista com busca, para muitas opções (organizações, cidades, pessoas).') }
+export default { id: 'componentes-combobox', title: 'Componentes/Formulários/Combobox', tags: ['stable'], component: Combobox, parameters: reactDocs('Lista com busca, para muitas opções (organizações, cidades, pessoas).') }
 
 const cities = [
   'São Paulo', 'São José dos Campos', 'São José do Rio Preto', 'Santos', 'Campinas', 'Ribeirão Preto', 'Sorocaba',

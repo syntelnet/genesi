@@ -8,7 +8,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Table',
+  id: 'componentes-table',
+  title: 'Componentes/Dados/Table',
   tags: ['stable'],
   component: Table,
   parameters: {

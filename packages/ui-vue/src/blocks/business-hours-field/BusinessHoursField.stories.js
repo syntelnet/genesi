@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Extras/BusinessHoursField',
+  id: 'extras-businesshoursfield',
+  title: 'Componentes/Formulários/BusinessHoursField',
   tags: ['stable'],
   component: BusinessHoursField,
   parameters: { docs: { guide, description: { component: 'Horário de funcionamento, dia a dia, com até três intervalos por dia. O valor é o que o servidor grava em `hours`: `{ day: "monday", open: true, opens: "08:00", closes: "12:00" }`, um item por intervalo, dias fechados de fora. Erros do servidor (`hours.N.opens`) aparecem no intervalo certo; `errorKey` troca `hours` pelo nome do campo. O formato antigo, em português (`dia`, `abertura`, `fechamento`), ainda é aceito nesta versão e volta como chegou.' } } },

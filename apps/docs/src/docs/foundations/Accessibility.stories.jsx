@@ -1,9 +1,8 @@
-import { Button } from '@syntelnet/ui-vue/button'
-import { Input } from '@syntelnet/ui-vue/input'
-import { TextLink } from '@syntelnet/ui-vue/text-link'
+import React from 'react'
+import { figure, focus } from '#figures'
 
 export default {
-  // Exemplos da página Fundamentos/Acessibilidade (Acessibilidade.mdx); não aparecem sozinhos no menu
+  // Figuras da página Fundamentos/Acessibilidade; não aparecem sozinhas no menu
   title: 'Interno/Fundamentos/Acessibilidade',
   tags: ['!autodocs', '!dev'],
 }
@@ -23,26 +22,11 @@ const rules = [
   ['Idioma', 'Página em pt-BR; datas, números e horas no formato brasileiro, no fuso configurado pelo projeto (configureDates).'],
 ]
 
-export const Regras = {
-  render: () => ({
-    setup: () => ({ rules }),
-    template: `
-      <dl class="max-w-3xl divide-y divide-border border-y border-border text-sm">
-        <div v-for="[name, rule] in rules" :key="name" class="grid gap-1 py-3 sm:grid-cols-[11rem_1fr]"><dt class="font-medium">{{ name }}</dt><dd class="text-muted-foreground">{{ rule }}</dd></div>
-      </dl>`,
-  }),
-}
+const Rules = () => (
+  <dl className="max-w-3xl divide-y divide-border border-y border-border text-sm">
+    {rules.map(([name, rule]) => <div key={name} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr]"><dt className="font-medium">{name}</dt><dd className="text-muted-foreground">{rule}</dd></div>)}
+  </dl>
+)
 
-export const Foco = {
-  name: 'Foco visível',
-  render: () => ({
-    components: { Button, Input, TextLink },
-    template: `
-      <div class="flex flex-wrap items-center gap-4">
-        <Button>Botão</Button>
-        <Button variant="outline">Botão de contorno</Button>
-        <Input aria-label="Campo de exemplo" placeholder="Campo" class="w-56" />
-        <TextLink href="#">Link</TextLink>
-      </div>`,
-  }),
-}
+export const Regras = { render: figure(Rules) }
+export const Foco = { name: 'Foco visível', render: focus }

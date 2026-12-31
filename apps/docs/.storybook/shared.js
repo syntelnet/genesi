@@ -1,6 +1,7 @@
 // O que a documentação do Vue e a do React têm em comum: tema, páginas, larguras e os botões da barra
 import { addons } from 'storybook/preview-api'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
+import { applyIdentity } from '#identity'
 import { DocsPage, ThemedDocsContainer } from './DocsPage.jsx'
 
 // Tema claro ou escuro também nas páginas só de texto, que não passam pelo decorator das histórias
@@ -8,6 +9,7 @@ import { DocsPage, ThemedDocsContainer } from './DocsPage.jsx'
 // que fica preso na janela
 export const applyTheme = (globals) => {
   document.documentElement.classList.toggle('dark', globals?.theme === 'dark')
+  applyIdentity(globals?.theme === 'dark')
   document.documentElement.style.filter = globals?.color === 'gray' ? 'grayscale(1)' : ''
 }
 const channel = addons.getChannel()

@@ -20,7 +20,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Checkbox',
+  id: 'componentes-checkbox',
+  title: 'Componentes/Formulários/Checkbox',
   tags: ['stable'],
   component: Checkbox,
   parameters: {

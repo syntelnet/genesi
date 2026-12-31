@@ -19,7 +19,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/ChipGroup',
+  id: 'componentes-chipgroup',
+  title: 'Componentes/Formulários/ChipGroup',
   tags: ['stable'],
   component: ChipGroup,
   parameters: {

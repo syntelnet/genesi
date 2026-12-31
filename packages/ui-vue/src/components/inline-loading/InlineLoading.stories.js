@@ -10,7 +10,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/InlineLoading',
+  id: 'componentes-inlineloading',
+  title: 'Componentes/Feedback/InlineLoading',
   tags: ['stable'],
   component: InlineLoading,
   parameters: { docs: { guide, description: { component: 'Situação de uma ação no lugar onde ela acontece. O leitor de tela ouve cada troca. Texto sempre junto do ícone.' } } },

@@ -1,5 +1,8 @@
+import React from 'react'
+import { figure } from '#figures'
+
 export default {
-  // Exemplos da página Fundamentos/Espaçamento e grade (Espacamento.mdx); não aparecem sozinhos no menu
+  // Figuras da página Fundamentos/Espaçamento e grade; não aparecem sozinhas no menu
   title: 'Interno/Fundamentos/Espaçamento e grade',
   tags: ['!autodocs', '!dev'],
 }
@@ -18,24 +21,22 @@ const steps = [
   ['24', 96, 'Entre seções de uma página de site, no computador'],
 ]
 
-export const Escala = {
-  render: () => ({
-    setup: () => ({ steps }),
-    template: `
-      <table class="w-full max-w-3xl text-sm">
-        <caption class="sr-only">Escala de espaçamento</caption>
-        <thead><tr class="border-b border-border text-left text-xs text-muted-foreground"><th class="py-2 font-normal">Classe</th><th class="py-2 font-normal">Medida</th><th class="py-2 font-normal">Uso</th><th class="py-2"><span class="sr-only">Amostra</span></th></tr></thead>
-        <tbody>
-          <tr v-for="[name, px, use] in steps" :key="name" class="border-b border-border">
-            <td class="py-2 pr-4"><code>p-{{ name }}</code>, <code>gap-{{ name }}</code></td>
-            <td class="py-2 pr-4 tabular-nums">{{ px }} px</td>
-            <td class="py-2 pr-4 text-muted-foreground">{{ use }}</td>
-            <td class="py-2"><div class="h-4 bg-primary" :style="{ width: px + 'px' }" /></td>
-          </tr>
-        </tbody>
-      </table>`,
-  }),
-}
+const Scale = () => (
+  <table className="w-full max-w-3xl text-sm">
+    <caption className="sr-only">Escala de espaçamento</caption>
+    <thead><tr className="border-b border-border text-left text-xs text-muted-foreground"><th className="py-2 font-normal">Classe</th><th className="py-2 font-normal">Medida</th><th className="py-2 font-normal">Uso</th><th className="py-2"><span className="sr-only">Amostra</span></th></tr></thead>
+    <tbody>
+      {steps.map(([name, px, use]) => (
+        <tr key={name} className="border-b border-border">
+          <td className="py-2 pr-4"><code>{`p-${name}`}</code>, <code>{`gap-${name}`}</code></td>
+          <td className="py-2 pr-4 tabular-nums">{`${px} px`}</td>
+          <td className="py-2 pr-4 text-muted-foreground">{use}</td>
+          <td className="py-2"><div className="h-4 bg-primary" style={{ width: px }} /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)
 
 const breakpoints = [
   ['(nenhum)', 'até 639 px', 'Celular. Uma coluna; tabelas viram cartões; ação principal ocupa a largura.'],
@@ -46,20 +47,17 @@ const breakpoints = [
   ['2xl', '1536 px', 'Tela larga. Colunas extras na tabela; Container wide chega ao limite.'],
 ]
 
-export const Larguras = {
-  name: 'Larguras de tela',
-  render: () => ({
-    setup: () => ({ breakpoints }),
-    template: `
-      <dl class="max-w-3xl divide-y divide-border border-y border-border text-sm">
-        <div v-for="[prefix, from, use] in breakpoints" :key="prefix" class="grid gap-1 py-3 sm:grid-cols-[7rem_7rem_1fr]">
-          <dt class="font-medium"><code>{{ prefix }}</code></dt>
-          <dd class="tabular-nums text-muted-foreground">{{ from }}</dd>
-          <dd>{{ use }}</dd>
-        </div>
-      </dl>`,
-  }),
-}
+const Widths = () => (
+  <dl className="max-w-3xl divide-y divide-border border-y border-border text-sm">
+    {breakpoints.map(([prefix, from, use]) => (
+      <div key={prefix} className="grid gap-1 py-3 sm:grid-cols-[7rem_7rem_1fr]">
+        <dt className="font-medium"><code>{prefix}</code></dt>
+        <dd className="tabular-nums text-muted-foreground">{from}</dd>
+        <dd>{use}</dd>
+      </div>
+    ))}
+  </dl>
+)
 
 const measures = [
   ['Container', 'margem de 16, 24 e 32 px', 'Largura e margem lateral do conteúdo. narrow até 768 px (texto), default até 1280 px, wide até 1536 px, full só com a margem.'],
@@ -70,17 +68,18 @@ const measures = [
   ['Alvo de toque', '40 px; 48 px nas barras do celular', 'Botões, campos e linhas de menu. Botão pequeno junto do texto: no mínimo 24 px.'],
 ]
 
-export const Medidas = {
-  name: 'Medidas de página',
-  render: () => ({
-    setup: () => ({ measures }),
-    template: `
-      <dl class="max-w-4xl divide-y divide-border border-y border-border text-sm">
-        <div v-for="[name, size, note] in measures" :key="name" class="grid gap-1 py-3 sm:grid-cols-[13rem_13rem_1fr]">
-          <dt class="font-medium">{{ name }}</dt>
-          <dd class="text-muted-foreground">{{ size }}</dd>
-          <dd>{{ note }}</dd>
-        </div>
-      </dl>`,
-  }),
-}
+const Measures = () => (
+  <dl className="max-w-4xl divide-y divide-border border-y border-border text-sm">
+    {measures.map(([name, size, note]) => (
+      <div key={name} className="grid gap-1 py-3 sm:grid-cols-[13rem_13rem_1fr]">
+        <dt className="font-medium">{name}</dt>
+        <dd className="text-muted-foreground">{size}</dd>
+        <dd>{note}</dd>
+      </div>
+    ))}
+  </dl>
+)
+
+export const Escala = { render: figure(Scale) }
+export const Larguras = { name: 'Larguras de tela', render: figure(Widths) }
+export const Medidas = { name: 'Medidas de página', render: figure(Measures) }

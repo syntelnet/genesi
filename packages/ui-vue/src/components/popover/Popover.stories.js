@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Popover',
+  id: 'componentes-popover',
+  title: 'Componentes/Janelas e dicas/Popover',
   tags: ['stable'],
   component: Popover,
   parameters: { docs: { guide, description: { component: 'Base do que abre preso a um botão: calendário, lista com busca, explicação com "i". Use as peças prontas (`DatePicker`, `Combobox`, `Toggletip`) antes de montar um novo.' } } },

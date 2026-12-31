@@ -1,0 +1,157 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, RefTable, Framework, Frameworks, In, Credits } from './kit.jsx'
+
+<Meta title="Referência/API em comum" />
+
+<Unstyled>
+<PageIntro eyebrow="Referência" title="API em comum">
+  O que vale para todas as peças: como se importa, como se escreve cada ideia e o que o projeto configura uma vez. As propriedades de cada uma estão na página dela.
+</PageIntro>
+</Unstyled>
+
+## Importar
+
+Cada peça tem o próprio caminho, e a página dela mostra o import pronto.
+
+<Unstyled>
+<Frameworks>
+<Framework name="Vue">
+<RefTable
+  head={['Caminho', 'O que traz']}
+  rows={[
+    ['`@syntelnet/ui-vue/button`', 'Uma peça. O nome é o da página, em minúsculas e com hífen'],
+    ['`@syntelnet/ui-vue`', 'O plugin `genesi`, os avisos rápidos, o tema e as peças que não pedem biblioteca a mais'],
+    ['`@syntelnet/ui-vue/inertia`', 'O adaptador do Inertia: navegação, lista com rolagem infinita, aviso do servidor'],
+    ['`@syntelnet/ui-vue/styles.css`', 'O tema, as fontes e o que o Tailwind 4 precisa ler'],
+    ['`@syntelnet/ui-vue/experimental`', 'Escopo e partes. **Experimental:** ainda não está no npm'],
+  ]}
+/>
+</Framework>
+<Framework name="React">
+<RefTable
+  head={['Caminho', 'O que traz']}
+  rows={[
+    ['`@syntelnet/ui-react/button`', 'Uma peça. O nome é o da página, em minúsculas e com hífen'],
+    ['`@syntelnet/ui-react`', 'O `GenesiProvider`, os avisos rápidos, o tema e as peças que não pedem biblioteca a mais'],
+    ['`@syntelnet/ui-react/inertia`', 'O adaptador do Inertia: navegação, lista com rolagem infinita, aviso do servidor'],
+    ['`@syntelnet/ui-react/styles.css`', 'O tema, as fontes e o que o Tailwind 4 precisa ler'],
+    ['`@syntelnet/ui-react/experimental`', 'Escopo e partes. **Experimental:** ainda não está no npm'],
+  ]}
+/>
+</Framework>
+</Frameworks>
+</Unstyled>
+
+## Como se escreve
+
+<Unstyled>
+<Frameworks>
+<Framework name="Vue">
+<RefTable
+  head={['A ideia', 'No código', 'Exemplo']}
+  rows={[
+    ['Valor que muda', '`v-model`', '`<Input v-model="name" />`'],
+    ['Outro valor que muda', '`v-model:<nome>`, com o evento `update:<nome>`', '`<Dialog v-model:open="open">`'],
+    ['Evento', '`@` e o nome com hífen', '`@remove-current="remove"`'],
+    ['Conteúdo num lugar da peça', 'Slot', '`<template #actions>`'],
+    ['Conteúdo que recebe dados', 'Slot com dados', '`#cell-name="{ row }"`'],
+    ['Lista vazia', '`empty-text` ou o slot `#empty`', '`<template #empty><EmptyState … /></template>`'],
+    ['Propriedade', 'Com hífen no template', '`icon-only`, para `iconOnly`'],
+    ['Classe de fora', '`class`', '`<Button class="w-full">`'],
+  ]}
+/>
+</Framework>
+<Framework name="React">
+<RefTable
+  head={['A ideia', 'No código', 'Exemplo']}
+  rows={[
+    ['Valor que muda', '`value` e `onValueChange`; nos campos de texto, `onChange`, como no HTML', '`<Select value={plan} onValueChange={setPlan}>`'],
+    ['Outro valor que muda', '`<nome>` e `on<Nome>Change`', '`<Dialog open={open} onOpenChange={setOpen}>`'],
+    ['Evento', 'Função com `on` na frente', '`onRemoveCurrent={remove}`'],
+    ['Conteúdo num lugar da peça', 'Propriedade com o nome dele', '`actions={<Button>Salvar</Button>}`'],
+    ['Conteúdo que recebe dados', 'Função', '`cells={{ name: (row) => … }}`'],
+    ['Lista vazia', '`emptyText` ou `empty`', '`empty={<EmptyState … />}`'],
+    ['Acesso ao elemento', '`ref`', '`<Input ref={field} />`'],
+    ['Classe de fora', '`className`', '`<Button className="w-full">`'],
+  ]}
+/>
+</Framework>
+</Frameworks>
+</Unstyled>
+
+## Glossário de propriedades
+
+A mesma ideia tem o mesmo nome em toda peça:
+
+<Unstyled>
+<RefTable
+  head={['Ideia', 'Nome', 'Observação']}
+  rows={[
+    ['Esperando o servidor', '`loading`', 'Gira e impede o segundo clique'],
+    ['Texto de ajuda', '`description`', 'Abaixo do rótulo ou do título'],
+    ['Erro', '`error` (texto) e `invalid` (só a marca)', '`BusinessHoursField` recebe `errors`, um por dia, do servidor'],
+    ['Nível do título', '`headingLevel`', 'Número de 1 a 6'],
+    ['Forma', '`variant`', '`default`, `outline`, `ghost`…'],
+    ['Tom da superfície', '`tone`', '`background`, `layer`, `card`'],
+    ['Situação', '`status`', '`success`, `warning`, `error`, `info`, `neutral`'],
+    ['Tamanho', '`size`: `sm`, `md` (o padrão), `lg`', '`Container` mede a largura (`narrow`, `default`, `wide`, `full`); `Attachment` usa `thumbnailSize`, porque `size` é o tamanho do arquivo'],
+    ['Só o ícone', '`iconOnly`', 'Pede `aria-label`'],
+    ['Moldura', '`bordered`', 'Linha em volta'],
+    ['Linha que separa', '`divider`', 'Uma linha só, em cima ou embaixo'],
+    ['Sem recuo', '`flush`', '`inset` no menu é a exceção: recua o item para alinhar com os que têm ícone'],
+    ['Mais junto', '`compact`', ''],
+    ['Texto da lista vazia', '`emptyText`', 'Para o aviso completo, `EmptyState`'],
+  ]}
+/>
+</Unstyled>
+
+## O que o projeto configura uma vez
+
+No <In vue="genesi" react="GenesiProvider" />, ao criar o app. O código está em [Comece aqui](?path=/docs/primeiros-passos-comece-aqui--visão-geral).
+
+<Unstyled>
+<RefTable
+  head={['Nome', 'Para quê']}
+  rows={[
+    ['`link`', 'O link do roteador, usado pelo menu, pela paginação e pelo caminho no alto da tela'],
+    ['`visit`', 'Ir a um endereço pelo código'],
+    ['`timeZone`', 'O fuso dos dias e das horas'],
+    ['`messages`', 'Os textos fixos das peças e o idioma. Passe só o que muda'],
+  ]}
+/>
+</Unstyled>
+
+## Compatibilidade
+
+<Unstyled>
+<Frameworks>
+<Framework name="Vue">
+<RefTable
+  head={['Com', 'Versão', 'Situação']}
+  rows={[
+    ['Vue', '3.5 ou mais nova', 'Conferida a cada mudança'],
+    ['Tailwind', '3.4 ou 4', 'Conferidas a cada mudança'],
+    ['Inertia', '2', 'Adaptador no pacote'],
+    ['Nuxt', '—', '**Experimental:** provado num projeto, com o desenho no servidor'],
+    ['Navegador', 'Chromium a cada mudança; WebKit antes de publicar', 'O Firefox ainda não faz parte da conferência'],
+  ]}
+/>
+</Framework>
+<Framework name="React">
+<RefTable
+  head={['Com', 'Versão', 'Situação']}
+  rows={[
+    ['React', '19', 'Conferida a cada mudança'],
+    ['Tailwind', '3.4 ou 4', 'Conferidas a cada mudança'],
+    ['Inertia', '2', 'Adaptador no pacote'],
+    ['Next.js', '—', '**Experimental:** provado num projeto, com o desenho no servidor'],
+    ['Navegador', 'Chromium a cada mudança; WebKit antes de publicar', 'O Firefox ainda não faz parte da conferência'],
+  ]}
+/>
+</Framework>
+</Frameworks>
+</Unstyled>
+
+As bibliotecas que uma peça pede a mais estão na página dela, em **Importação**. O que mudou em cada versão está em [Novidades](?path=/docs/referência-novidades--visão-geral).
+
+<Unstyled><Credits /></Unstyled>

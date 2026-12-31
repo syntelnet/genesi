@@ -3,7 +3,8 @@ import { BrainRed } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Extras/BrainRed',
+  id: 'extras-brainred',
+  title: 'Compatibilidade/BrainRed',
   tags: ['stable'],
   component: BrainRed,
   args: { size: 64, animated: true },

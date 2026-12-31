@@ -25,7 +25,8 @@ const labels: Record<string, string> = { success: 'Ativo', warning: 'Pendente', 
 const day = (value: string) => value.split('-').reverse().join('/')
 
 const meta = {
-  title: 'Padrões/Lista',
+  id: 'padrões-lista',
+  title: 'Padrões e exemplos/Listas e filtros/Lista',
   tags: ['stable'],
   component: DataTable,
   parameters: { layout: 'fullscreen', ...reactDocs('Lista completa: `ListToolbar`, `DataTable` e `Pagination`. No celular, cada linha vira um cartão. Coluna com `card: false` fica só na tabela (no cartão, o dado vai no título). Com muitas linhas, busca, filtro e ordem ficam no servidor, que devolve a página pedida.') },

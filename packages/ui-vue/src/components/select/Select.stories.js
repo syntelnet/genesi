@@ -17,7 +17,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Select',
+  id: 'componentes-select',
+  title: 'Componentes/Formulários/Select',
   tags: ['stable'],
   component: Select,
   parameters: {

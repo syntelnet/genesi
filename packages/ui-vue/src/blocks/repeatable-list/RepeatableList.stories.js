@@ -17,7 +17,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/RepeatableList',
+  id: 'padrões-repeatablelist',
+  title: 'Padrões e exemplos/Formulários/RepeatableList',
   tags: ['stable'],
   component: RepeatableList,
   parameters: {

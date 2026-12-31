@@ -22,7 +22,8 @@ const content = (
 )
 
 const meta = {
-  title: 'Padrões/SiteHeader',
+  id: 'padrões-siteheader',
+  title: 'Padrões e exemplos/Site/SiteHeader',
   tags: ['preview'],
   component: SiteHeader,
   parameters: { layout: 'fullscreen', ...reactDocs('Cabeçalho de site (institucional, vitrine, catálogo): marca, navegação principal e ações. No computador, os links ficam na barra, e o atual leva a linha de baixo, como as abas; abaixo de 1024 px, ficam num painel aberto pelo botão de menu (Esc fecha e devolve o foco).') },

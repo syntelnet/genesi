@@ -9,7 +9,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/IconTile',
+  id: 'componentes-icontile',
+  title: 'Componentes/Estrutura/IconTile',
   tags: ['preview'],
   component: IconTile,
   argTypes: {

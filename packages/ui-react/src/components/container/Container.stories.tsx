@@ -3,7 +3,8 @@ import { Container } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Componentes/Container',
+  id: 'componentes-container',
+  title: 'Componentes/Estrutura/Container',
   tags: ['preview'],
   component: Container,
   parameters: { layout: 'fullscreen', ...reactDocs('Largura máxima e margem lateral das páginas de site.') },

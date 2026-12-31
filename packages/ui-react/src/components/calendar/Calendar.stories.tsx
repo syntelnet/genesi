@@ -2,7 +2,7 @@ import { useState, type ComponentProps } from 'react'
 import { Calendar } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Calendar', tags: ['stable'], component: Calendar, parameters: reactDocs('Mês com escolha de um dia.') }
+export default { id: 'componentes-calendar', title: 'Componentes/Formulários/Calendar', tags: ['stable'], component: Calendar, parameters: reactDocs('Mês com escolha de um dia.') }
 
 function Demo({ initial, ...props }: { initial: string } & ComponentProps<typeof Calendar>) {
   const [value, setValue] = useState(initial)

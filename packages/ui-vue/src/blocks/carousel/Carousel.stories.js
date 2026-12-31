@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Carousel',
+  id: 'padrões-carousel',
+  title: 'Componentes/Mídia/Carousel',
   tags: ['preview'],
   component: Carousel,
   parameters: {

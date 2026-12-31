@@ -44,13 +44,13 @@ export const text = {
   data: 'Cole ou edite. O que estiver válido vale na hora; o nome é sempre o da coluna.',
   dtcg: 'Subconjunto do formato do Design Tokens Community Group. Para trazer de outra ferramenta, cole e importe.',
   invalid: 'As colunas mostram a última versão válida.',
+  sideBySide: 'Abra as duas janelas: mudam a ordem, as ações e o lugar da ajuda. Foco, Esc e a conferência do nome são os mesmos.',
   composition: 'As duas telas fazem a mesma tarefa com as mesmas peças. Muda a ordem e o lugar de cada parte. Troque as identidades para ver que a estrutura não depende delas.',
   recipes: 'Os mesmos componentes e os mesmos valores, com três receitas. A padrão vem do pacote; a que soma chama a padrão e acrescenta classes; a que substitui usa classes próprias. Nome, rótulo, foco e teclado são da peça, e não mudam.',
   approval: 'O último quadro de cada coluna não existe no Genesi: é uma composição de fora, feita com as partes do campo e do botão. A ajuda vem antes, o rótulo depois, o erro tem o ícone à direita, e a espera toma o lugar do ícone.',
   usage: 'Na linha Largo, px-10 e shadow-none vieram de quem usa a peça. Vencem nas três colunas.',
   themes: 'Cada quadro é um trecho independente da mesma página. Os valores são os do Laboratório: o que você mudar lá aparece aqui.',
   shell: 'A casca não traz marca nenhuma: logotipo, rodapé e assinatura são lugares que o projeto preenche. Vazio, o lugar não existe: sem faixa, sem link e sem margem guardada.',
-  published: 'A entrada publicada continua com o crédito da Syntel e guarda os lugares, mesmo vazios. É a rota de transição de quem já usa.',
   planning: 'O mesmo conteúdo em gráfico, tabela, animação, slides e papel, com as duas identidades. A conta e a escrita ficam num lugar só: mude a nova previsão, e todas as saídas mudam.',
   weeks: 'As cinco cores de gráfico de cada identidade. Traço, ponto e trama distinguem as séries sem a cor: troque a visão para conferir.',
   nested: 'Abra a janela e, dentro dela, a segunda. A de dentro tem a identidade Sul e segue o tema escuro da de fora.',
@@ -61,7 +61,6 @@ export const places = [
   { key: 'footer', label: 'Rodapé', description: 'À esquerda da faixa de baixo.' },
   { key: 'brand', label: 'Assinatura', description: 'À direita da faixa de baixo.' },
 ]
-export const routes = [{ value: 'neutral', label: 'Neutra' }, { value: 'published', label: 'Publicada' }]
 /** Os controles da página Planejamento */
 export const planning = {
   locales: [{ value: 'pt-BR', label: 'Português' }, { value: 'en-US', label: 'Inglês' }],

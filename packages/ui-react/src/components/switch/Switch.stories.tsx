@@ -2,7 +2,7 @@ import { Switch } from '.'
 import { FormField } from '../../blocks/form-field'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Switch', tags: ['stable'], component: Switch, parameters: reactDocs('Liga e desliga algo que vale na hora, sem botão de salvar.') }
+export default { id: 'componentes-switch', title: 'Componentes/Formulários/Switch', tags: ['stable'], component: Switch, parameters: reactDocs('Liga e desliga algo que vale na hora, sem botão de salvar.') }
 
 export const Estados = {
   render: () => (

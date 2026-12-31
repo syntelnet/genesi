@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Toast',
+  id: 'componentes-toast',
+  title: 'Componentes/Feedback/Toast',
   tags: ['stable'],
   component: Toaster,
   parameters: {

@@ -11,7 +11,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/FieldGroup',
+  id: 'padrões-fieldgroup',
+  title: 'Padrões e exemplos/Formulários/FieldGroup',
   tags: ['stable'],
   component: FieldGroup,
   parameters: { docs: { guide, description: { component: 'Título único (legenda) para um grupo de controles: caixas de seleção, escolha única (`RadioGroup`), horário de funcionamento. O leitor de tela anuncia a legenda ao entrar no grupo.' } } },

@@ -1,7 +1,7 @@
 import { BusinessHoursSummary } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Extras/BusinessHoursSummary', tags: ['stable'], component: BusinessHoursSummary, parameters: reactDocs('Horário de funcionamento para ler: junta os dias seguidos com o mesmo horário.') }
+export default { id: 'extras-businesshourssummary', title: 'Componentes/Dados/BusinessHoursSummary', tags: ['stable'], component: BusinessHoursSummary, parameters: reactDocs('Horário de funcionamento para ler: junta os dias seguidos com o mesmo horário.') }
 
 const week = (days: string[], periods: [string, string][]) => days.flatMap((day) => periods.map(([opens, closes]) => ({ day, open: true, opens, closes })))
 const business = [

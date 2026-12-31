@@ -5,7 +5,8 @@ import { Button } from '../../components/button'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/Hero',
+  id: 'padrões-hero',
+  title: 'Padrões e exemplos/Site/Hero',
   tags: ['preview'],
   component: Hero,
   parameters: { layout: 'fullscreen', ...reactDocs('Abertura de uma página de site: chamada, título, explicação e ações.') },

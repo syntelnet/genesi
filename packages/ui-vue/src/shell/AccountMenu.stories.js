@@ -1,4 +1,4 @@
-import { AccountMenu } from '.'
+import { AccountMenu } from '../neutral/shell'
 import { accountLinks, context, organizations, user } from './examples.js'
 
 // Quando usar, quando não, teclado e textos: aparece antes dos exemplos
@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/AccountMenu',
+  id: 'padrões-accountmenu',
+  title: 'Padrões e exemplos/Aplicação/AccountMenu',
   tags: ['preview'],
   component: AccountMenu,
   parameters: {

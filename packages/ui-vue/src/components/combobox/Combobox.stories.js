@@ -17,7 +17,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Combobox',
+  id: 'componentes-combobox',
+  title: 'Componentes/Formulários/Combobox',
   tags: ['stable'],
   component: Combobox,
   parameters: {

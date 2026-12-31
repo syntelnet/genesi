@@ -1,0 +1,214 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { PageIntro, RefTable, CardGrid, Card, Framework, Frameworks, In, Credits, docsHref } from './kit.jsx'
+
+<Meta title="Criar seu design system/Identidade e receitas" />
+
+<Unstyled>
+<PageIntro eyebrow="Criar seu design system" title="Identidade e receitas">
+  O Genesi cuida do comportamento: teclado, foco, estados e nomes para o leitor de tela. A sua organização decide a aparência. Aqui, o que cada nível
+  troca e o que já se pode usar.
+</PageIntro>
+</Unstyled>
+
+## Do mais simples ao mais livre
+
+Pare no primeiro nível que resolve.
+
+<Unstyled>
+<RefTable
+  head={['Nível', 'O que muda', 'Vale para', 'Situação']}
+  rows={[
+    ['**Tema**', 'Cores, cantos e fontes, em variáveis de CSS', 'Todas as peças', 'Publicado'],
+    ['**Identidade em dados**', 'O mesmo, mais medidas, sombras, tempos, modos e densidades, num arquivo conferido', 'Todas nas cores; as que leem receitas no resto', '**Experimental:** ainda não está no npm'],
+    ['**Receita**', 'A forma de cada parte: disposição, espaço, contorno', 'Oito peças', '**Experimental:** ainda não está no npm'],
+    ['**Composição**', 'A ordem e a presença das partes, montadas por você', 'Botão e campo', '**Experimental:** ainda não está no npm'],
+  ]}
+/>
+</Unstyled>
+
+O que é experimental pode mudar ou sair em qualquer versão. Avalie com ele, e não o use em produto. Para tê-lo num projeto seu, gere a candidata local:
+[O que instalar hoje](?path=/docs/primeiros-passos-o-que-instalar-hoje--visão-geral).
+
+## Tema: o que já se usa
+
+Escreva os valores da sua organização depois dos estilos do Genesi:
+
+```css
+:root {
+  --primary: 11 85 99; --primary-hover: 8 63 74; --primary-foreground: 255 255 255;
+  --link: 11 85 99; --ring: 11 85 99;
+}
+.dark {
+  --primary: 142 209 222; --primary-hover: 178 226 235; --primary-foreground: 8 34 40;
+  --link: 142 209 222; --ring: 142 209 222;
+}
+```
+
+Cada nome é um **papel**: diz para que a cor serve, e não que cor é. A lista está em [Cores](?path=/docs/fundamentos-cores--visão-geral), e um conjunto completo para copiar, em
+[O que instalar hoje](?path=/docs/primeiros-passos-o-que-instalar-hoje--visão-geral).
+
+## Identidade em dados
+
+Um arquivo reúne as decisões. O pacote confere os nomes, os apelidos e o contraste, e gera o CSS.
+
+```json
+{
+  "name": "mar",
+  "palette": { "azul": "#0b5563" },
+  "base": { "font-text": ["Georgia", "serif"], "corner-control": "0.5rem" },
+  "modes": { "light": { "primary": "{palette.azul}", "primary-foreground": "#ffffff" } }
+}
+```
+
+Este é um pedaço: são 14 papéis obrigatórios em cada modo, e a conferência diz os que faltam. O arquivo inteiro, as regras e as mensagens estão no
+[guia da identidade em dados](https://github.com/syntelnet/genesi/blob/main/packages/tokens/experimental/README.md).
+
+## Escopo, modo e densidade
+
+O escopo diz onde a identidade vale, inclusive nas janelas que o trecho abre. A página em volta não muda.
+
+<Frameworks>
+<Framework name="Vue">
+
+```vue
+<script setup>
+import { GenesiScope } from '@syntelnet/ui-vue/experimental'
+import { mar } from './mar.js'
+</script>
+
+<template>
+  <GenesiScope :identity="mar" mode="dark" density="compact">
+    <slot />
+  </GenesiScope>
+</template>
+```
+
+</Framework>
+<Framework name="React">
+
+```tsx
+import type { ReactNode } from 'react'
+import { GenesiScope } from '@syntelnet/ui-react/experimental'
+import { mar } from './mar'
+
+export function Mar({ children }: { children: ReactNode }) {
+  return <GenesiScope identity={mar} mode="dark" density="compact">{children}</GenesiScope>
+}
+```
+
+</Framework>
+</Frameworks>
+
+<Unstyled>
+<RefTable
+  head={['Eixo', 'O que muda', 'Sem dizer nada']}
+  rows={[
+    ['Identidade', 'Tudo', 'É obrigatória no escopo'],
+    ['Modo: `light` ou `dark`', 'Cores, sombras e opacidade do vidro', 'Segue o escopo de fora; sem nenhum, o claro'],
+    ['Densidade: os nomes que a identidade criar', 'Altura do controle e recuo lateral', 'Segue o escopo de fora'],
+  ]}
+/>
+</Unstyled>
+
+Um escopo dentro de outro não herda valores: cada identidade se completa sozinha. Veja em [Temas e isolamento](./?path=/story/framework-playground-temas-e-isolamento--playground).
+
+## Receitas
+
+Uma receita devolve as classes de uma parte. A que você não escrever continua a padrão.
+
+```js
+import { recipes } from '@syntelnet/recipes/experimental'
+
+export const mar = {
+  name: 'mar',
+  recipes: {
+    // Soma: chama a padrão e acrescenta
+    button: { root: (variants) => `${recipes.button.root(variants)} rounded-full px-6` },
+    // Substitui: a padrão não chega à página
+    input: {
+      icon: () => 'right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground',
+      inset: () => 'pr-10',
+    },
+  },
+}
+```
+
+- **Quem vence:** a receita padrão perde para a da identidade, e as duas perdem para a classe de quem usa a peça.
+- **Quais partes existem:** a tabela **Partes**, na página de cada peça.
+- **Estados:** a mesma tabela diz quais cada parte pode tratar.
+- **Conferência:** `validateRecipes`, de `@syntelnet/recipes/experimental-check`, acusa parte e variante que não existem.
+
+Um exemplo inteiro, da decisão à tela, está em [Do desenho à peça](?path=/docs/criar-seu-design-system-do-desenho-à-peça--visão-geral). Compare a padrão, uma que soma e uma que
+substitui em [Receitas](./?path=/story/framework-playground-receitas--playground), no Playground.
+
+## Composição
+
+Quando a ordem das partes muda, monte a peça com elas. O comportamento continua no lugar: rótulo, ajuda e erro seguem ligados ao campo.
+
+<Frameworks>
+<Framework name="Vue">
+
+```vue
+<script setup>
+import { FieldDescription, FieldError, FieldLabel, FieldRoot } from '@syntelnet/ui-vue/experimental'
+import { Input } from '@syntelnet/ui-vue/input'
+</script>
+
+<template>
+  <FieldRoot label="Centro de custo" description="Está no contrato." v-slot="{ field }">
+    <FieldLabel />
+    <FieldDescription />
+    <Input v-bind="field" />
+    <FieldError />
+  </FieldRoot>
+</template>
+```
+
+</Framework>
+<Framework name="React">
+
+```tsx
+import { FieldDescription, FieldError, FieldLabel, FieldRoot } from '@syntelnet/ui-react/experimental'
+import { Input } from '@syntelnet/ui-react/input'
+
+export function CostCenter() {
+  return (
+    <FieldRoot label="Centro de custo" description="Está no contrato.">
+      {(field) => (
+        <>
+          <FieldLabel />
+          <FieldDescription />
+          <Input {...field} />
+          <FieldError />
+        </>
+      )}
+    </FieldRoot>
+  )
+}
+```
+
+</Framework>
+</Frameworks>
+
+## Extensões
+
+O que é só da sua organização fica no projeto dela, ao lado da identidade: ícones próprios, uma peça que combina outras, um teste com as preferências
+dela. Importe as peças de <In vue="@syntelnet/ui-vue" react="@syntelnet/ui-react" /> e passe a sua por cima, sem copiar o código do Genesi. O que serve a mais de uma
+organização pode virar um [pedido](https://github.com/syntelnet/genesi/blob/main/CONTRIBUTING.md#pedir-ou-propor).
+
+## Limites de hoje
+
+- **Receitas em oito peças:** botão, entrada de texto, campo, superfície, janela, caixa, opção e chave. As outras seguem só cores, cantos e fontes.
+- **Variante nova não entra por receita:** a identidade dá forma às que existem.
+- **Tamanho do texto** ainda não é papel. Escreva-o no CSS da identidade.
+- **O que abre fora do trecho:** só a janela leva a identidade. Lista, menu e dica ainda não.
+- **Ícones internos,** como o X da janela, ainda não se trocam.
+- **Arquivo de fonte:** a identidade diz a família, e o projeto importa a fonte.
+
+<Unstyled>
+<CardGrid>
+  <Card title="Do desenho à peça" href={docsHref('Criar seu design system/Do desenho à peça')}>Uma decisão visual inteira, da frase até a tela.</Card>
+  <Card title="Playground" href={docsHref('Playground/Visão geral')}>Duas identidades fictícias, com os valores e as formas para mudar na hora.</Card>
+</CardGrid>
+<Credits />
+</Unstyled>

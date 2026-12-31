@@ -1,35 +1,18 @@
 // Página de cada componente (autodocs), em português e com a camada acima do nome
-import React, { useEffect, useState } from 'react'
-import { Controls, Description, DocsContainer, Heading, Markdown, Primary, Source, Stories, Subtitle, Title, useOf } from '@storybook/addon-docs/blocks'
-import { addons } from 'storybook/preview-api'
-import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
+import React from 'react'
+import { Controls, DocsContainer, Heading, Markdown, Primary, Source, Stories, Subheading, Subtitle, Title, useOf } from '@storybook/addon-docs/blocks'
 import { ANATOMY } from '@syntelnet/recipes/experimental-check'
 import { exampleOf } from '../src/docs/examples.js'
 import { stateList, writeProps } from '../src/docs/guide.js'
-import { syntel, syntelDark } from './theme.js'
+import { pieces, STATUS, tech, useTheme } from '../src/docs/kit.jsx'
+import * as theme from './theme.js'
 
 // Moldura das páginas: segue o tema escolhido na barra (claro ou escuro), também na tabela de propriedades
 export const ThemedDocsContainer = ({ children, context }) => {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
-  useEffect(() => {
-    const channel = addons.getChannel()
-    const apply = ({ globals }) => setDark(globals?.theme === 'dark')
-    channel.on(SET_GLOBALS, apply)
-    channel.on(GLOBALS_UPDATED, apply)
-    return () => {
-      channel.off(SET_GLOBALS, apply)
-      channel.off(GLOBALS_UPDATED, apply)
-    }
-  }, [])
-  return <DocsContainer context={context} theme={dark ? syntelDark : syntel}>{children}</DocsContainer>
+  return <DocsContainer context={context} theme={theme[useTheme()]}>{children}</DocsContainer>
 }
 
-// Situação de cada componente (tags da história): a mesma do menu
-export const STATUS = {
-  stable: { label: 'Estável', hint: 'Pode usar; muda só com aviso.' },
-  preview: { label: 'Prévia', hint: 'Pode usar; a interface ainda pode mudar entre versões menores.' },
-  deprecated: { label: 'Descontinuado', hint: 'Vai sair; a descrição diz o que usar no lugar.' },
-}
+const side = window.genesi.current
 
 const Table = ({ head, rows }) => (
   <table>
@@ -38,8 +21,11 @@ const Table = ({ head, rows }) => (
   </table>
 )
 
-// Guia antes dos exemplos (parameters.docs.guide): quando usar, quando não, teclado e textos. Nas peças que leem receitas, também as
-// partes, como cada escolha do desenho se escreve e o que não se personaliza
+// O guia é escrito uma vez, na história em Vue (parameters.docs.guide), e chega às outras tecnologias pelo índice (.catalog/catalog.json)
+const guideOf = ({ use, avoid, keyboard, content, recipe, parts, choices, limits }) => ({ use, avoid, keyboard, content, recipe, limits, anatomy: parts && Object.fromEntries(parts.map(({ part, description }) => [part, description])), choices: choices?.map(({ label, props, component }) => [label, props, component]) })
+
+// Guia antes dos exemplos: quando usar, quando não, teclado e textos. Nas peças que leem receitas, também as partes, como cada escolha do
+// desenho se escreve e o que não se personaliza
 const Guide = ({ guide }) => (
   <>
     {guide.use && (
@@ -63,7 +49,7 @@ const Guide = ({ guide }) => (
     {guide.choices && (
       <>
         <Heading>Do desenho à propriedade</Heading>
-        <Table head={['No desenho', 'Vue', 'React']} rows={guide.choices.map(([label, props, owner]) => [label, ...['vue', 'react'].map((side) => <code>{owner && `${owner} `}{writeProps(props, side)}</code>)])} />
+        <Table head={['No desenho', `No ${tech}`]} rows={guide.choices.map(([label, props, owner]) => [label, <code>{owner && `${owner} `}{writeProps(props, side)}</code>])} />
       </>
     )}
     {guide.limits && (
@@ -109,39 +95,83 @@ const Guide = ({ guide }) => (
   </>
 )
 
-// A mesma página no outro framework. As histórias React entram na documentação do Vue como o grupo React (ids com
-// react_); a documentação do React, sozinha na porta 6007 durante o desenvolvimento, aponta para a do Vue na 6006
-const VUE_DOCS = import.meta.env.DEV ? 'http://localhost:6006/' : '../'
-const otherFramework = (framework, id) =>
-  framework === 'React'
-    ? { href: `${VUE_DOCS}?path=/docs/${id}--visão-geral`, label: 'Guia de uso e versão Vue' }
-    : { href: `./?path=/docs/react_${id}--visão-geral`, label: 'Versão React' }
+const kebab = (name) => name.replace(/([A-Z])/g, '-$1').toLowerCase()
+const names = (list) => list.map((name, at) => <React.Fragment key={name}>{at > 0 && ', '}<code>{name}</code></React.Fragment>)
+
+// O import e o que mais a peça pede, como se escrevem nesta tecnologia
+const Import = ({ api }) => {
+  const shown = api.exports.filter((name) => api.components[name] || api.functions?.some((item) => item.name === name))
+  return (
+    <>
+      <Heading>Importação</Heading>
+      <Source code={shown.length > 5 ? `import {\n${shown.map((name) => `  ${name},\n`).join('')}} from '${api.import}'` : `import { ${shown.join(', ')} } from '${api.import}'`} language="tsx" />
+      {api.needs.length > 0 && <p>Pede também: {names(api.needs.map(({ library, version, lazy }) => `npm install ${library}@${version}${lazy ? ' (só com o recurso que a usa)' : ''}`))}.</p>}
+    </>
+  )
+}
+
+// A API inteira, lida dos tipos e dos componentes: todas as partes que a peça exporta, com o que cada uma recebe e avisa
+const Api = ({ api }) => (
+  <>
+    <Heading>API</Heading>
+    {(api.functions ?? []).map(({ name, signature, description }) => (
+      <React.Fragment key={name}>
+        <Subheading>{name}()</Subheading>
+        {signature && <p><code>{signature}</code></p>}
+        {description && <Markdown>{description}</Markdown>}
+      </React.Fragment>
+    ))}
+    {Object.entries(api.components).map(([name, { props, events = [], slots = [], inherits }]) => {
+      const models = side === 'vue' ? events.filter((event) => event.startsWith('update:')).map((event) => (event === 'update:modelValue' ? 'v-model' : `v-model:${kebab(event.slice(7))}`)) : []
+      const heard = events.filter((event) => !event.startsWith('update:')).map((event) => `@${kebab(event)}`)
+      const current = props.filter((prop) => !prop.legacy)
+      return (
+        <React.Fragment key={name}>
+          <Subheading>{name}</Subheading>
+          {current.length > 0 && <Table head={['Propriedade', 'Valores ou tipo', 'Padrão', 'O que faz']} rows={current.map((prop) => [
+            <code>{side === 'vue' ? kebab(prop.name) : prop.name}</code>,
+            prop.values ? names(prop.values.map(String)) : prop.type && <code>{prop.type}</code>,
+            prop.required ? 'obrigatória' : prop.default === undefined || prop.default === '' || prop.default === null ? '' : <code>{String(prop.default)}</code>,
+            <Markdown>{prop.deprecated ? `**Descontinuada:** ${prop.deprecated}` : prop.description ?? ''}</Markdown>,
+          ])} />}
+          {models.length > 0 && <p>Ligação: {names(models)}.</p>}
+          {heard.length > 0 && <p>Eventos: {names(heard)}.</p>}
+          {slots.length > 0 && <p>Slots: {names(slots.map((slot) => `#${slot}`))}.</p>}
+          {inherits && <p>Aceita também os atributos do elemento ou da peça de comportamento por baixo.</p>}
+          {!current.length && !models.length && !heard.length && !slots.length && !inherits && <p>Sem propriedade própria.</p>}
+        </React.Fragment>
+      )
+    })}
+  </>
+)
 
 export const DocsPage = () => {
   const { preparedMeta } = useOf('meta')
-  const other = otherFramework(preparedMeta.parameters?.framework, preparedMeta.id)
-  const layer = preparedMeta.title.split('/')[0]
-  const status = Object.keys(STATUS).find((tag) => preparedMeta.tags?.includes(tag))
-  const guide = preparedMeta.parameters?.docs?.guide
-  const example = exampleOf(preparedMeta.title.split('/')[1])?.[preparedMeta.parameters?.framework === 'React' ? 'React' : 'Vue']
+  const { title, tags, parameters: { docs = {} } } = preparedMeta
+  const places = title.split('/')
+  const name = places.pop()
+  const status = Object.keys(STATUS).find((tag) => tags?.includes(tag))
+  const piece = pieces.find(({ id }) => id === preparedMeta.id)
+  const guide = docs.guide ?? (piece && guideOf(piece))
+  const example = exampleOf(name)?.[tech]
+  // O pacote do React diz, no resumo, que o guia está na página do Vue. Não está mais: aqui ele vem junto
+  const description = docs.description?.component?.replace(/ A forma de usar e o guia ficam na página do componente em Vue; aqui, a versão React\.$/, '')
   return (
     <>
-      <div className="sb-unstyled mb-1 flex items-center gap-2 text-sm font-medium">
-        <span className="text-link">{layer}</span>
-        {status && (
-          <span className="border border-border-strong px-1.5 text-xs font-normal text-muted-foreground" title={STATUS[status].hint}>
-            {STATUS[status].label}
-          </span>
-        )}
-        <a href={other.href} target="_top" className="ml-auto font-normal text-link underline-offset-2 hover:underline">
-          {other.label} <span aria-hidden="true">→</span>
-        </a>
-      </div>
+      <p className="sb-unstyled mb-1 flex flex-wrap items-center gap-2 text-sm font-medium">
+        <span className="text-doc-accent">{[...places, tech].join(' · ')}</span>
+        {status && <span className="rounded border border-doc-strong px-1.5 text-xs font-normal text-doc-muted">{STATUS[status].label}</span>}
+      </p>
       <Title />
       <Subtitle />
-      <Description />
+      {description && <Markdown>{description}</Markdown>}
+      {status && status !== 'stable' && <p><strong>{STATUS[status].label}.</strong> {STATUS[status].hint}</p>}
+      {piece && <Import api={piece[side]} />}
       {guide && <Guide guide={guide} />}
+      {piece?.customization === 'theme+recipes' && <p>Cores, cantos e fontes mudam pelo tema. A forma de cada parte muda por receita, um recurso <strong>experimental</strong> que ainda não está no npm.</p>}
+      {preparedMeta.component && <Heading>Experimente</Heading>}
       <Primary />
+      {preparedMeta.component && <Controls />}
       {example && (
         <>
           <Heading>Exemplo completo</Heading>
@@ -149,13 +179,8 @@ export const DocsPage = () => {
           <Source code={example.code} language={example.language} />
         </>
       )}
-      {preparedMeta.component && (
-        <>
-          <Heading>Propriedades</Heading>
-          <Controls />
-        </>
-      )}
       <Stories title="Exemplos" />
+      {piece && <Api api={piece[side]} />}
     </>
   )
 }

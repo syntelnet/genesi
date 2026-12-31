@@ -3,7 +3,7 @@ import { FieldGroup } from '../../blocks/field-group'
 import { RadioGroup, RadioGroupItem } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/RadioGroup', tags: ['stable'], component: RadioGroup, parameters: reactDocs('Escolha de uma opção entre poucas, todas à vista.') }
+export default { id: 'componentes-radiogroup', title: 'Componentes/Formulários/RadioGroup', tags: ['stable'], component: RadioGroup, parameters: reactDocs('Escolha de uma opção entre poucas, todas à vista.') }
 
 function Demo({ initial = 'team', description, error, orientation, disabled, descriptions, oneDisabled }: {
   initial?: string; description?: string; error?: string; orientation?: 'horizontal'; disabled?: boolean; descriptions?: boolean; oneDisabled?: boolean

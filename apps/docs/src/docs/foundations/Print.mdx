@@ -1,11 +1,11 @@
 import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
-import { PageIntro, DoDont, RefTable, Credits } from '../kit.jsx'
-import * as S from './Print.stories.js'
+import { PageIntro, DoDont, RefTable, Credits, OnlyIn } from '../kit.jsx'
+import * as S from './Print.stories.jsx'
 
-<Meta title="Fundamentos/Impressão" />
+<Meta title="Outros formatos/Impressão" />
 
 <Unstyled>
-<PageIntro eyebrow="Fundamentos" title="Impressão">
+<PageIntro eyebrow="Outros formatos" title="Impressão">
   Toda tela pode ir para o papel ou para um PDF. Sai só o conteúdo, claro, sem menus, botões nem nada partido ao meio.
 </PageIntro>
 </Unstyled>
@@ -34,7 +34,7 @@ tela não precisa fazer nada para o caso comum:
 relatório, comprovante ou currículo; nas outras, o atalho do navegador basta. `before` espera algo antes de abrir,
 como carregar a lista inteira.
 
-O [currículo de exemplo](?path=/story/modelos-documentos--curriculo) mostra uma página feita para o papel: duas
+O <OnlyIn adapter="vue" path="/story/modelos-documentos--curriculo">currículo de exemplo</OnlyIn> mostra uma página feita para o papel: duas
 colunas na folha, foto em preto e branco, troca de idioma e botão de imprimir que somem, e cada experiência inteira
 numa folha.
 

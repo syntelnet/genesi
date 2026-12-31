@@ -3,6 +3,7 @@ import { h } from 'vue'
 import { setup } from '@storybook/vue3-vite'
 import { genesi } from '@syntelnet/ui-vue/lib/genesi'
 import './frame.css'
+import '#identity'
 import './docs.css'
 
 // Nas histórias, os links do app não saem da página: o projeto real passa o do seu roteador ao plugin

@@ -36,7 +36,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Dialog',
+  id: 'componentes-dialog',
+  title: 'Componentes/Janelas e dicas/Dialog',
   tags: ['stable'],
   component: Dialog,
   parameters: { docs: { guide, description: { component: 'Base das janelas. Para confirmar uma ação, use o bloco `ConfirmDialog`; para um formulário curto, `FormDialog`. Tamanhos: sm (confirmação), md (padrão), lg (conteúdo largo). Foco entra na janela, Esc fecha e o foco volta ao botão. A janela se divide em cabeçalho (`DialogHeader`: o título, alinhado ao X), corpo (`DialogBody`: a única parte que rola; `flush` tira a margem dos lados, para uma lista de uma borda à outra) e rodapé (`DialogFooter`: as ações). `divider` põe uma linha sob o cabeçalho ou sobre o rodapé. `closable: false` tira o X enquanto algo está em andamento (o `ConfirmDialog` faz isso sozinho com `loading`).' } } },

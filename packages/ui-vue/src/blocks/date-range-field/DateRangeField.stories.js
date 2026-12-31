@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/DateRangeField',
+  id: 'padrões-daterangefield',
+  title: 'Componentes/Formulários/DateRangeField',
   tags: ['stable'],
   component: DateRangeField,
   parameters: {

@@ -58,7 +58,8 @@ const Screen = defineComponent({
 })
 
 export default {
-  title: 'Modelos/Animação explicativa',
+  id: 'modelos-animação-explicativa',
+  title: 'Outros formatos/Animação explicativa',
   component: ExplainerBrowser,
   parameters: {
     docs: {

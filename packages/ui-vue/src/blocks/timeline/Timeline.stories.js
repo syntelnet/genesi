@@ -11,7 +11,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Timeline',
+  id: 'padrões-timeline',
+  title: 'Componentes/Dados/Timeline',
   tags: ['preview'],
   component: Timeline,
   parameters: {

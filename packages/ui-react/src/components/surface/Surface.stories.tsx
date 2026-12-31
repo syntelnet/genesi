@@ -4,7 +4,8 @@ import { Button } from '../button'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Componentes/Surface',
+  id: 'componentes-surface',
+  title: 'Componentes/Estrutura/Surface',
   tags: ['preview'],
   component: Surface,
   parameters: reactDocs('Superfície do tema: fundo, camada ou painel, sólida ou de vidro fosco.'),

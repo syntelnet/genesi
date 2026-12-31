@@ -9,7 +9,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Section',
+  id: 'padrões-section',
+  title: 'Componentes/Estrutura/Section',
   tags: ['stable'],
   component: Section,
   parameters: {

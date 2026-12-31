@@ -20,7 +20,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/DatePicker',
+  id: 'componentes-datepicker',
+  title: 'Componentes/Formulários/DatePicker',
   tags: ['stable'],
   component: DatePicker,
   parameters: {

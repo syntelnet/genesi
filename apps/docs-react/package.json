@@ -1,12 +1,13 @@
 {
   "name": "@syntelnet/docs-react",
   "private": true,
-  "description": "Documentação dos componentes React do design system da Syntel (Storybook), ligada à documentação principal",
+  "description": "Documentação do Genesi (Storybook), com as páginas de apps/docs e as histórias em React",
   "type": "module",
   "scripts": {
-    "storybook": "storybook dev --port 6007 --no-open",
-    "build-storybook": "storybook build --output-dir storybook-static",
-    "build-storybook:pages": "storybook build --output-dir ../docs/storybook-static/react"
+    "storybook": "node ../docs/scripts/catalog.mjs && storybook dev --port 6007 --no-open",
+    "build-storybook": "node ../docs/scripts/catalog.mjs && storybook build --output-dir storybook-static",
+    "build-storybook:pages": "storybook build --output-dir ../docs/storybook-static/react",
+    "build-storybook:compat": "GENESI_DOCS=compat storybook build --output-dir ../docs/compat-static/react"
   },
   "dependencies": {
     "@syntelnet/brand": "workspace:*",

@@ -1,9 +1,8 @@
-import { AuthLayout } from '.'
+import { AuthLayout } from '../neutral/shell'
 import { Button } from '../components/button'
 import { Input } from '../components/input'
 import { PasswordInput } from '../components/password-input'
 import { TextLink } from '../components/text-link'
-import { SyntelCredit } from '../components/syntel-credit'
 import { FormField } from '../blocks/form-field'
 
 const guide = {
@@ -13,7 +12,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/AuthLayout',
+  id: 'padrões-authlayout',
+  title: 'Padrões e exemplos/Aplicação/AuthLayout',
   tags: ['preview'],
   component: AuthLayout,
   parameters: {
@@ -31,7 +31,7 @@ export default {
 
 export const Entrar = {
   render: () => ({
-    components: { AuthLayout, Button, FormField, Input, PasswordInput, SyntelCredit, TextLink },
+    components: { AuthLayout, Button, FormField, Input, PasswordInput, TextLink },
     template: `
       <AuthLayout title="Entrar" description="Use o e-mail cadastrado na sua organização.">
         <template #logo><span class="font-heading text-3xl font-semibold">Acme</span></template>
@@ -41,7 +41,7 @@ export const Entrar = {
           <Button type="submit" class="h-14 w-full">Entrar</Button>
         </form>
         <template #footer><TextLink href="#">Esqueci a senha</TextLink></template>
-        <template #brand><SyntelCredit source="genesi" campaign="entrada" /></template>
+        <template #brand><span>Acme Co.</span></template>
       </AuthLayout>`,
   }),
 }

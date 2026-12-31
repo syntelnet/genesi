@@ -1,6 +1,6 @@
 import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
 import { PageIntro, DoDont, RefTable, Credits } from '../kit.jsx'
-import * as S from './Colors.stories.js'
+import * as S from './Colors.stories.jsx'
 
 <Meta title="Fundamentos/Cores" />
 
@@ -16,10 +16,11 @@ import * as S from './Colors.stories.js'
 Uma tela nunca escolhe "um vermelho" ou "um cinza". Ela diz o que a cor faz, e o tema decide o valor. Os valores
 ficam num único lugar, o pacote `@syntelnet/tokens`, e o preset do Tailwind transforma cada nome em classe
 (`bg-primary`, `text-muted-foreground`, `border-border`). Por isso o tema escuro vale em todas as telas sem esforço,
-e o tema de um cliente troca só as variáveis.
+e outra identidade troca só as variáveis.
 
-A origem das cores, com o preto carbono, o vermelho carmim e os cinzas do Carbon, está em
-[Marca › Paleta](?path=/docs/marca-paleta--visão-geral). Esta página trata do uso delas na interface.
+As cores que você vê aqui são as da **identidade neutra** desta documentação. Os pacotes publicados trazem outro tema, com os mesmos nomes: a
+[comparação](#contraste) está mais abaixo, e o que copiar para ter estas cores, em
+[O que instalar hoje](?path=/docs/primeiros-passos-o-que-instalar-hoje--visão-geral).
 
 <Unstyled>
 <RefTable
@@ -30,15 +31,15 @@ A origem das cores, com o preto carbono, o vermelho carmim e os cinzas do Carbon
     ['Ação', '`primary` `primary-hover` `secondary` `accent` `destructive`', 'Ação principal, ação comum, item escolhido ou destaque leve, excluir'],
     ['Linhas', '`border` `border-strong` `input` `ring`', 'Divisões, base do campo e foco do teclado'],
     ['Situação', '`success` `warning` `error` `info`', 'Sempre com ícone e palavra, nunca só a cor'],
-    ['Marca', '`brand` `brand-symbol`', 'O carmim da identidade e o vermelho do símbolo, só no logotipo'],
+    ['Marca', '`brand`', 'A cor da identidade, para o que identifica e não para uma ação'],
     ['Gráficos', '`chart-1` a `chart-5`', 'Séries de um gráfico, na ordem'],
     ['Material', '`glass` e os tons de dentro do vidro', 'Vidro fosco (Fundamentos › Vidro fosco)'],
     ['Código', '`syntax-*`', 'Cores do código no CodeSnippet'],
   ]}
 />
 <DoDont
-  good="bg-primary, text-muted-foreground, border-border: o nome diz o papel e muda sozinho no tema escuro e no tema de um cliente."
-  bad="Um vermelho ou um cinza numerado do Tailwind, ou um código de cor escrito na tela. Fica igual nos dois temas e ignora o tema do cliente."
+  good="bg-primary, text-muted-foreground, border-border: o nome diz o papel e muda sozinho no tema escuro e em outra identidade."
+  bad="Um vermelho ou um cinza numerado do Tailwind, ou um código de cor escrito na tela. Fica igual nos dois temas e ignora a identidade."
 />
 </Unstyled>
 
@@ -48,42 +49,42 @@ Troque o tema na barra do alto para ver os valores do escuro.
 
 <Canvas of={S.Paleta} sourceState="none" />
 
-## Ação principal em preto
+## Ação principal e exclusão
 
-O botão principal é preto no tema claro (e quase branco no escuro), com o carmim nos detalhes: links, item
-escolhido, foco. Em interface, vermelho também quer dizer erro e exclusão; um botão principal carmim ficaria
-parecido com o botão de excluir. O `destructive` é o vermelho da exclusão, e o `error`, o da situação.
+A cor da ação principal (`primary`) é uma decisão de cada identidade. Em interface, vermelho também quer dizer erro e exclusão: se a cor da sua marca for um
+vermelho, use-a em links e destaques e escolha outra para o botão principal. É o que faz o tema dos pacotes publicados, com botão preto e links em carmim. O
+`destructive` é o vermelho da exclusão, e o `error`, o da situação.
 
 ## Contraste
 
 Texto e fundo seguem o nível AA das diretrizes de acessibilidade (WCAG): 4,5 para 1 no texto comum, 3 para 1
-em texto grande, ícones e contornos de campo. Os valores abaixo são os dos tokens, medidos nos dois temas.
+em texto grande, ícones e contornos de campo. Cada par foi medido nos dois temas, nas duas identidades.
 
 <Unstyled>
 <RefTable
-  head={['Combinação', 'Claro', 'Escuro', 'Serve para']}
+  head={['Combinação', 'Neutra, claro', 'Neutra, escuro', 'Publicada, claro', 'Publicada, escuro', 'Serve para']}
   rows={[
-    ['`foreground` sobre `background`', '18,1 : 1', '16,5 : 1', 'Texto'],
-    ['`muted-foreground` sobre `background`', '7,8 : 1', '10,6 : 1', 'Texto de apoio'],
-    ['`muted-foreground` sobre `layer`', '7,1 : 1', '8,9 : 1', 'Texto de apoio numa faixa'],
-    ['`placeholder` sobre `field`', '4,6 : 1', '6,4 : 1', 'Exemplo dentro do campo'],
-    ['`link` sobre `background`', '9,1 : 1', '7,6 : 1', 'Link e foco'],
-    ['`link` sobre `page`', '8,3 : 1', '7,6 : 1', 'Link sobre o fundo cinza da página'],
-    ['`primary-foreground` sobre `primary`', '18,1 : 1', '16,5 : 1', 'Botão principal'],
-    ['`destructive-foreground` sobre `destructive`', '5,0 : 1', '5,0 : 1', 'Botão de excluir'],
-    ['`border-strong` sobre `background`', '3,3 : 1', '3,6 : 1', 'Base do campo, contorno de botão'],
-    ['`success`, `error` e `info` sobre `background`', '5,0 a 7,8 : 1', '7,6 a 7,7 : 1', 'Ícone e texto da situação'],
-    ['`warning` sobre `background`', '3,3 : 1', '10,7 : 1', 'No claro, só ícone; a palavra ao lado fica em `foreground`'],
+    ['`foreground` sobre `background`', '15,6 : 1', '16,5 : 1', '18,1 : 1', '16,5 : 1', 'Texto'],
+    ['`muted-foreground` sobre `background`', '7,0 : 1', '10,6 : 1', '7,8 : 1', '10,6 : 1', 'Texto de apoio'],
+    ['`muted-foreground` sobre `layer`', '6,5 : 1', '9,3 : 1', '7,1 : 1', '8,9 : 1', 'Texto de apoio numa faixa'],
+    ['`placeholder` sobre `field`', '6,5 : 1', '9,3 : 1', '4,6 : 1', '6,4 : 1', 'Exemplo dentro do campo'],
+    ['`link` sobre `background`', '7,3 : 1', '9,7 : 1', '9,1 : 1', '7,6 : 1', 'Link e foco'],
+    ['`link` sobre `page`', '6,8 : 1', '9,7 : 1', '8,3 : 1', '7,6 : 1', 'Link sobre o fundo cinza da página'],
+    ['`primary-foreground` sobre `primary`', '7,3 : 1', '9,7 : 1', '18,1 : 1', '16,5 : 1', 'Botão principal'],
+    ['`destructive-foreground` sobre `destructive`', '6,6 : 1', '9,2 : 1', '5,0 : 1', '5,0 : 1', 'Botão de excluir'],
+    ['`border-strong` sobre `background`', '4,3 : 1', '6,4 : 1', '3,3 : 1', '3,6 : 1', 'Base do campo, contorno de botão'],
+    ['`success`, `error` e `info` sobre `background`', '5,7 a 6,6 : 1', '8,0 a 11,0 : 1', '5,0 a 7,8 : 1', '7,6 a 7,7 : 1', 'Ícone e texto da situação'],
+    ['`warning` sobre `background`', '5,7 : 1', '11,5 : 1', '3,3 : 1', '10,7 : 1', 'Na publicada, no claro, só ícone; a palavra ao lado fica em `foreground`'],
   ]}
 />
 </Unstyled>
 
-No tema escuro, o carmim vira o Red 40 do Carbon: o carmim sobre o preto não chega ao contraste mínimo. Dentro do
+Uma cor de marca escura raramente serve de link no tema escuro: escolha um tom mais claro para ele, como fazem os dois temas acima. Dentro do
 [vidro fosco](?path=/docs/fundamentos-vidro-fosco--visão-geral), texto de apoio e link sobem um tom sozinhos, para manter 4,5 para 1 com qualquer coisa atrás.
 
-## Tema de um cliente
+## As cores da sua identidade
 
-O tema fica no projeto do cliente: basta redefinir as variáveis no CSS dele, depois do Tailwind. Os valores são
+Elas ficam no seu projeto ou no seu design system: basta redefinir as variáveis no CSS, depois do Tailwind. Os valores são
 os três números do RGB, para as classes aceitarem transparência (`bg-primary/50`).
 
 ```css
@@ -91,6 +92,6 @@ os três números do RGB, para as classes aceitarem transparência (`bg-primary/
 .dark { --primary: 120 169 255; --link: 120 169 255; --ring: 120 169 255; }
 ```
 
-Confira o contraste de cada par trocado com a tabela acima: a cor da marca do cliente nem sempre serve para texto.
+Confira o contraste de cada par trocado com a tabela acima: a cor de uma marca nem sempre serve para texto.
 
 <Unstyled><Credits /></Unstyled>

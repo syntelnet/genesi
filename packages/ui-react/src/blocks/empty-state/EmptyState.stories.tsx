@@ -5,7 +5,8 @@ import { Button } from '../../components/button'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Padrões/EmptyState',
+  id: 'padrões-emptystate',
+  title: 'Componentes/Feedback/EmptyState',
   tags: ['stable'],
   component: EmptyState,
   parameters: reactDocs('Quando não há o que mostrar: o que aconteceu e o que fazer.'),

@@ -7,7 +7,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Separator',
+  id: 'componentes-separator',
+  title: 'Componentes/Estrutura/Separator',
   tags: ['stable'],
   component: Separator,
   parameters: {

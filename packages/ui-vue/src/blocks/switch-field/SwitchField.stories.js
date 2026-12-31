@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/SwitchField',
+  id: 'padrões-switchfield',
+  title: 'Componentes/Formulários/SwitchField',
   tags: ['stable'],
   component: SwitchField,
   parameters: {

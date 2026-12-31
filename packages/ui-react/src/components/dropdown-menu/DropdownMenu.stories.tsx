@@ -4,7 +4,7 @@ import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMe
 import { Button } from '../button'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/DropdownMenu', tags: ['stable'], component: DropdownMenu, parameters: reactDocs('Ações de uma linha ou de um item.') }
+export default { id: 'componentes-dropdownmenu', title: 'Componentes/Ações/DropdownMenu', tags: ['stable'], component: DropdownMenu, parameters: reactDocs('Ações de uma linha ou de um item.') }
 
 export const AcoesDaLinha = {
   name: 'Ações da linha',

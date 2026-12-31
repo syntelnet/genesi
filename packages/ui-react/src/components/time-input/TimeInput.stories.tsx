@@ -3,7 +3,7 @@ import { FormField } from '../../blocks/form-field'
 import { TimeInput } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/TimeInput', tags: ['stable'], component: TimeInput, parameters: reactDocs('Hora digitada, de 00:00 a 23:59, no fuso de Brasília.') }
+export default { id: 'componentes-timeinput', title: 'Componentes/Formulários/TimeInput', tags: ['stable'], component: TimeInput, parameters: reactDocs('Hora digitada, de 00:00 a 23:59, no fuso de Brasília.') }
 
 function Demo({ initial = '', label = 'Abre às', description, error, min, disabled }: { initial?: string; label?: string; description?: string; error?: string; min?: string; disabled?: boolean }) {
   const [value, setValue] = useState(initial)

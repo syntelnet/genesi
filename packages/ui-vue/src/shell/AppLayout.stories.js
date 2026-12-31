@@ -1,4 +1,4 @@
-import { AccountMenu, AppLayout } from '.'
+import { AccountMenu, AppLayout } from '../neutral/shell'
 import { Panel } from '../blocks/panel'
 import { accountLinks, context, menu, organizations, user } from './examples.js'
 
@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/AppLayout',
+  id: 'padrões-applayout',
+  title: 'Padrões e exemplos/Aplicação/AppLayout',
   tags: ['preview'],
   component: AppLayout,
   parameters: {
@@ -34,7 +35,7 @@ const shell = (content, props = '') => () => ({
   components: { AccountMenu, AppLayout, Panel },
   setup: () => ({ menu: menu(), user, context, accountLinks, organizations }),
   template: `
-    <AppLayout title="Projetos" :menu="menu" :breadcrumbs="[{ label: 'Início', href: '#' }, { label: 'Cadastros', href: '#' }]" credit="genesi" ${props}>
+    <AppLayout title="Projetos" :menu="menu" :breadcrumbs="[{ label: 'Início', href: '#' }, { label: 'Cadastros', href: '#' }]" ${props}>
       <template #logo="{ collapsed }"><span class="font-heading text-2xl font-semibold text-foreground">{{ collapsed ? 'A' : 'Acme' }}</span></template>
       <template #account><AccountMenu :user="user" :context="context" :links="accountLinks" :switch-to="organizations" /></template>
       <template #footer>Acme Co. · Administradora</template>

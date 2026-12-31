@@ -1,7 +1,7 @@
 import { CopyButton } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/CopyButton', tags: ['stable'], component: CopyButton, parameters: reactDocs('Copiar um valor ao lado dele: código, link de convite, chave.') }
+export default { id: 'componentes-copybutton', title: 'Componentes/Ações/CopyButton', tags: ['stable'], component: CopyButton, parameters: reactDocs('Copiar um valor ao lado dele: código, link de convite, chave.') }
 
 export const Padrao = {
   name: 'Padrão',

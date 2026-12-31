@@ -3,7 +3,7 @@ import { Stepper, type Step } from '.'
 import { Button } from '../../components/button'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Padrões/Stepper', tags: ['stable'], component: Stepper, parameters: reactDocs('Etapas de um fluxo (cadastro, importação), uma faixa por etapa.') }
+export default { id: 'padrões-stepper', title: 'Componentes/Navegação/Stepper', tags: ['stable'], component: Stepper, parameters: reactDocs('Etapas de um fluxo (cadastro, importação), uma faixa por etapa.') }
 
 function Flow({ steps, start = 1 }: { steps: Step[]; start?: number }) {
   const [step, setStep] = useState(start)

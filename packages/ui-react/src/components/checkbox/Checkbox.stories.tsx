@@ -3,7 +3,7 @@ import { Checkbox } from '.'
 import { FormField } from '../../blocks/form-field'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Checkbox', tags: ['stable'], component: Checkbox, parameters: reactDocs('Opção que vale ao salvar o formulário.') }
+export default { id: 'componentes-checkbox', title: 'Componentes/Formulários/Checkbox', tags: ['stable'], component: Checkbox, parameters: reactDocs('Opção que vale ao salvar o formulário.') }
 
 export const Estados = {
   render: () => (

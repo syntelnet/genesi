@@ -3,7 +3,7 @@ import { addDays, todayIso } from '@syntelnet/core/date'
 import { DateRangeField } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Padrões/DateRangeField', tags: ['stable'], component: DateRangeField, parameters: reactDocs('Período de datas: "de" e "até", cada um limitando o outro.') }
+export default { id: 'padrões-daterangefield', title: 'Componentes/Formulários/DateRangeField', tags: ['stable'], component: DateRangeField, parameters: reactDocs('Período de datas: "de" e "até", cada um limitando o outro.') }
 
 const today = todayIso()
 const presets = [

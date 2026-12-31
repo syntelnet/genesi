@@ -15,13 +15,13 @@ const { lab, state } = usePlayground()
     <main :class="css.main">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h1 :class="css.title">Identidades lado a lado</h1>
-        <Button size="sm" variant="outline" :aria-pressed="state.compare" @click="lab.view({ compare: !state.compare })">{{ state.compare ? 'Ocultar o Genesi atual' : 'Comparar com o Genesi atual' }}</Button>
+        <Button size="sm" variant="outline" :aria-pressed="state.compare" @click="lab.view({ compare: !state.compare })">{{ state.compare ? 'Ocultar o padrão' : 'Comparar com o padrão' }}</Button>
       </div>
       <div :class="state.compare ? css.three : css.columns">
         <IdentityColumn v-for="id in lab.ids" :id="id" :key="id" />
-        <section v-if="state.compare" :class="css.column" aria-label="Genesi atual">
-          <div :class="css.head"><h2 :class="css.title">Genesi atual</h2><p :class="css.note">Sem identidade: os componentes publicados, no tema da página.</p></div>
-          <div :class="css.scope" data-column="atual"><Specimen /></div>
+        <section v-if="state.compare" :class="css.column" aria-label="Padrão do Genesi">
+          <div :class="css.head"><h2 :class="css.title">Padrão do Genesi</h2><p :class="css.note">Sem identidade própria: as peças do pacote, nas cores desta página.</p></div>
+          <div :class="css.scope" data-column="padrao"><Specimen /></div>
         </section>
       </div>
     </main>

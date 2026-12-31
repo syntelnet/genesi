@@ -35,7 +35,8 @@ const jobs: TimelineItem[] = [
 ]
 
 const meta = {
-  title: 'Padrões/Timeline',
+  id: 'padrões-timeline',
+  title: 'Componentes/Dados/Timeline',
   tags: ['preview'],
   component: Timeline,
   parameters: reactDocs('Acontecimentos em ordem: experiência num currículo, histórico de um pedido, marcos de um projeto.'),

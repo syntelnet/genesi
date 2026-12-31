@@ -8,7 +8,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Avatar',
+  id: 'componentes-avatar',
+  title: 'Componentes/Dados/Avatar',
   tags: ['stable'],
   component: Avatar,
   parameters: { docs: { guide, description: { component: 'Foto de uma pessoa, redonda. Sem foto, as iniciais (`initials` tira "da", "de", "dos"). Sempre ao lado do nome escrito: a foto tem `alt=""`. `grayscale` na `AvatarImage` mostra a foto em preto e branco, para fotos de origens diferentes parecerem um conjunto.' } } },

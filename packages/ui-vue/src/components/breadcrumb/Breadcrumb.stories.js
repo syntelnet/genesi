@@ -12,7 +12,8 @@ const guide = {
 }
 
 export default {
-  title: 'Componentes/Breadcrumb',
+  id: 'componentes-breadcrumb',
+  title: 'Componentes/Navegação/Breadcrumb',
   tags: ['stable'],
   component: Breadcrumb,
   parameters: {

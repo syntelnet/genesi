@@ -5,7 +5,8 @@ import { MessageThread, type ThreadMessage } from '../message-thread'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Extras/MessageComposer',
+  id: 'extras-messagecomposer',
+  title: 'Padrões e exemplos/Conversa/MessageComposer',
   tags: ['stable'],
   component: MessageComposer,
   parameters: reactDocs('Escrever uma mensagem com formatação simples (negrito, itálico, listas e link) e anexo opcional, abaixo da `MessageThread`. Entrega HTML, que o servidor limpa. Conta os caracteres do texto lido (sem as marcas), confere tipo e tamanho do anexo e só envia com texto.'),

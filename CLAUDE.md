@@ -1,6 +1,7 @@
 # Genesi: orientações de trabalho
 
-Monorepo pnpm dos pacotes `@syntelnet/*`, em transição de design system da Syntel Soluções a framework.
+Monorepo pnpm do Genesi, a base em React e Vue para construir design systems. Os pacotes publicados se chamam `@syntelnet/*` e ainda trazem o tema e a marca da
+Syntel Soluções; a distribuição sem marca existe, mas não tem nome definitivo nem está no npm.
 
 | Leia | Para saber |
 |---|---|
@@ -9,8 +10,16 @@ Monorepo pnpm dos pacotes `@syntelnet/*`, em transição de design system da Syn
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Onde cada coisa mora, nomes, idioma, forma e cor, histórias, commits |
 | [README.md](README.md) | Instalação, temas e pacotes atuais |
 
-README, CONTRIBUTING e Storybook ainda descrevem o Genesi como o design system da Syntel. Valem como regra do código
-atual; a visão diz para onde ele vai. Não os reescreva fora de uma tarefa que peça isso.
+README, CONTRIBUTING e Storybook apresentam o Genesi como produto independente. Ao mexer neles:
+
+- O nome público é **Genesi.**, em letra, sem símbolo. A única assinatura é o texto "Tecnologia Syntel Soluções" no rodapé; sem rodapé, sem crédito.
+- Nome de pacote, link do repositório, autoria, histórico e licença ficam como são.
+- Diga sempre se algo está **publicado**, é **experimental**, é **candidato local** ou é **exemplo**. Os números saem de `inventory/catalog.csv`.
+- React e Vue têm o mesmo peso. Uma página de texto se escreve uma vez, em `apps/docs/src/docs`; o que muda por tecnologia vai em `<Framework>` ou `<In>`, e nada
+  do outro lado aparece. O menu, as tecnologias e os endereços que mudaram ficam em `apps/docs/.storybook/navigation.js`.
+- A aparência da documentação (`--doc-*`, em `apps/docs/.storybook`) não chega aos exemplos, e a dos exemplos (`apps/docs/.storybook/identity`) não chega a ela.
+- O que é da marca (`apps/docs/src/brand`, `src/legacy`, `BrainRed`, `SyntelCredit`) sai só no Storybook de compatibilidade. Não o apague: quem já instalou
+  depende dele.
 
 ## Antes de mudar
 
@@ -52,10 +61,15 @@ Definidos no `package.json` da raiz e dos pacotes, no CONTRIBUTING e em `.github
 | `corepack pnpm --filter @syntelnet/ui-react typecheck` | Tipos do pacote React, sem gerar arquivos |
 | `corepack pnpm storybook` | Documentação Vue, na porta 6006 |
 | `corepack pnpm storybook:react` | Documentação React, na porta 6007 |
-| `corepack pnpm build-storybook` | Os dois Storybooks, estáticos |
+| `corepack pnpm build-storybook` | Os dois Storybooks do site, estáticos |
+| `corepack pnpm --filter @syntelnet/docs site` | O site sem marca, e a moldura separada dos exemplos; exige o Storybook estático. Para React, `--dir storybook-static/react` |
+| `corepack pnpm --filter @syntelnet/docs navigation` | A navegação: escolher a tecnologia, buscar, trocar, voltar, endereços antigos. Exige o Storybook estático dos dois lados |
+| `corepack pnpm build-storybook:compat` | Os mesmos, com o tema publicado e o que é da marca, em `apps/docs/compat-static`. Não vai para o site |
+| `corepack pnpm --filter @syntelnet/docs compat` | O tema, as fontes e as peças da marca, para quem já usa; exige o de compatibilidade. Para React, `--dir compat-static/react` |
 | `corepack pnpm --filter @syntelnet/docs a11y` | Acessibilidade das histórias Vue; exige o Storybook estático |
 | `corepack pnpm --filter @syntelnet/docs a11y --dir storybook-static/react` | O mesmo, nas histórias React |
 | `corepack pnpm --filter @syntelnet/docs playground` | O roteiro do Framework Playground; exige o Storybook estático. Para React, `--dir storybook-static/react`; com um servidor aberto, `--url` |
+| `node --test quality/*.test.mjs architecture/*.test.mjs` | As regras de peso, e o registro das depreciações contra o código |
 | `corepack pnpm changeset` | Registra uma mudança a publicar |
 
 Nunca diga que um comando passou sem tê-lo executado nesta tarefa. Commit, push, versão e publicação, só quando pedidos.

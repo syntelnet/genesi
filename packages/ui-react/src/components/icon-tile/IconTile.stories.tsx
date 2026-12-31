@@ -4,7 +4,8 @@ import { IconTile } from '.'
 import { reactDocs } from '../../lib/story'
 
 const meta = {
-  title: 'Componentes/IconTile',
+  id: 'componentes-icontile',
+  title: 'Componentes/Estrutura/IconTile',
   tags: ['preview'],
   component: IconTile,
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, color: { control: 'select', options: PALETTE.map((color) => color.value) } },

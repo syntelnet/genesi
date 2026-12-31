@@ -1,7 +1,7 @@
 import { Badge } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Badge', tags: ['stable'], component: Badge, parameters: reactDocs('Contagem ao lado de um nome.') }
+export default { id: 'componentes-badge', title: 'Componentes/Dados/Badge', tags: ['stable'], component: Badge, parameters: reactDocs('Contagem ao lado de um nome.') }
 
 export const Variantes = {
   render: () => (

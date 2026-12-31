@@ -14,7 +14,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Pagination',
+  id: 'padrões-pagination',
+  title: 'Componentes/Navegação/Pagination',
   tags: ['stable'],
   component: Pagination,
   args: { page: 3, last: 42, perPage: 25, total: 1037 },

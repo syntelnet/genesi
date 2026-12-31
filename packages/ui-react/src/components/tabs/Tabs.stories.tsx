@@ -3,7 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '.'
 import { Badge } from '../badge'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Tabs', tags: ['stable'], component: Tabs, parameters: reactDocs('Abas: assuntos diferentes na mesma tela.') }
+export default { id: 'componentes-tabs', title: 'Componentes/Navegação/Tabs', tags: ['stable'], component: Tabs, parameters: reactDocs('Abas: assuntos diferentes na mesma tela.') }
 
 export const Padrao = {
   name: 'Padrão',

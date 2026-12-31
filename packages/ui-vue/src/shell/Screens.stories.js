@@ -2,7 +2,7 @@
 // modelo mais parecido. Tudo com dados inventados; na tela real, os dados e as ações vêm do projeto.
 import { computed, ref } from 'vue'
 import { Eye, Pencil, Plus, Trash2 } from 'lucide-vue-next'
-import { AccountMenu, AppLayout } from '.'
+import { AccountMenu, AppLayout } from '../neutral/shell'
 import { Button } from '../components/button'
 import { IconTile } from '../components/icon-tile'
 import { Input } from '../components/input'
@@ -27,7 +27,8 @@ import { Tag } from '../blocks/tag'
 import { accountLinks, context, menu, organizations, user } from './examples.js'
 
 export default {
-  title: 'Modelos/Telas do app',
+  id: 'modelos-telas-do-app',
+  title: 'Padrões e exemplos/Telas do app',
   tags: ['!autodocs'],
   parameters: { layout: 'fullscreen' },
 }
@@ -45,7 +46,7 @@ const screen = ({ name, story, title, active, crumbs = "[{ label: 'Início', hre
     components,
     setup: () => ({ menu: menu(active), user, context, accountLinks, organizations, ...setup() }),
     template: `
-      <AppLayout title="${title}" :menu="menu" :breadcrumbs="${crumbs}" credit="genesi" ${flush ? 'flush' : ''}>
+      <AppLayout title="${title}" :menu="menu" :breadcrumbs="${crumbs}" ${flush ? 'flush' : ''}>
         <template #logo="{ collapsed }"><span class="font-heading text-2xl font-semibold text-foreground">{{ collapsed ? 'A' : 'Acme' }}</span></template>
         <template #account><AccountMenu :user="user" :context="context" :links="accountLinks" :switch-to="organizations" /></template>
         <template #footer>Acme Co. · Administradora</template>

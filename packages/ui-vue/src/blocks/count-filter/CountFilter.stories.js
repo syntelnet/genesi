@@ -15,7 +15,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/CountFilter',
+  id: 'padrões-countfilter',
+  title: 'Padrões e exemplos/Listas e filtros/CountFilter',
   tags: ['stable'],
   component: CountFilter,
   parameters: {

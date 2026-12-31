@@ -4,7 +4,7 @@ import { Section } from '../section'
 import { toast, Toaster } from '../../components/toast'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Padrões/SwitchField', tags: ['stable'], component: SwitchField, parameters: reactDocs('Uma configuração que liga e desliga na hora, com o nome e o efeito explicados.') }
+export default { id: 'padrões-switchfield', title: 'Componentes/Formulários/SwitchField', tags: ['stable'], component: SwitchField, parameters: reactDocs('Uma configuração que liga e desliga na hora, com o nome e o efeito explicados.') }
 
 export const Sozinha = { render: () => <div className="max-w-xl"><SwitchField defaultChecked label="Inscrições abertas" description="Novas pessoas conseguem se inscrever pelo site. Desligue ao fim do período." /></div> }
 export const SemDescricao = { name: 'Sem descrição', render: () => <div className="max-w-xl"><SwitchField label="Receber resumo semanal por e-mail" /></div> }

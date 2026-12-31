@@ -13,7 +13,8 @@ const guide = {
 }
 
 export default {
-  title: 'Padrões/Metric',
+  id: 'padrões-metric',
+  title: 'Componentes/Dados/Metric',
   tags: ['stable'],
   component: Metric,
   subcomponents: { MetricGroup },

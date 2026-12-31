@@ -1,12 +1,8 @@
-<p align="center">
-  <img src="packages/brand/svg/syntel-symbol.svg" width="64" height="64" alt="">
-</p>
-
-<h1 align="center">Genesi</h1>
+<h1 align="center">Genesi.</h1>
 
 <p align="center">
-  O design system da Syntel: tokens, receitas e componentes Vue e React acessíveis,<br>
-  com a forma do IBM Carbon, temas claro e escuro e um tema por cliente.
+  <strong>Construa seu design system com React ou Vue.</strong><br>
+  Duas identidades podem compartilhar o comportamento e mudar a aparência e a composição.
 </p>
 
 <p align="center">
@@ -22,9 +18,10 @@
 
 <p align="center">
   <a href="https://syntelnet.github.io/genesi/"><strong>Documentação</strong></a> ·
-  <a href="https://syntelnet.github.io/genesi/?path=/docs/introdu%C3%A7%C3%A3o-comece-aqui--vis%C3%A3o-geral">Comece aqui</a> ·
-  <a href="https://syntelnet.github.io/genesi/?path=/docs/introdu%C3%A7%C3%A3o-qual-controle-usar--vis%C3%A3o-geral">Qual controle usar</a> ·
-  <a href="https://syntelnet.github.io/genesi/?path=/docs/introdu%C3%A7%C3%A3o-novidades--vis%C3%A3o-geral">Novidades</a> ·
+  <a href="https://syntelnet.github.io/genesi/?path=/story/framework-playground-laborat%C3%B3rio--playground">Playground</a> ·
+  <a href="https://syntelnet.github.io/genesi/?path=/docs/primeiros-passos-comece-aqui--vis%C3%A3o-geral">Comece aqui</a> ·
+  <a href="https://syntelnet.github.io/genesi/?path=/docs/componentes-qual-controle-usar--vis%C3%A3o-geral">Qual controle usar</a> ·
+  <a href="https://syntelnet.github.io/genesi/?path=/docs/refer%C3%AAncia-novidades--vis%C3%A3o-geral">Novidades</a> ·
   <a href="CONTRIBUTING.md">Contribuir</a>
 </p>
 
@@ -32,6 +29,7 @@
 
 ## Sumário
 
+- [O que dá para usar hoje](#o-que-dá-para-usar-hoje)
 - [Destaques](#destaques)
 - [Pacotes](#pacotes)
 - [Começando](#começando)
@@ -44,15 +42,28 @@
 - [Contribuir](#contribuir)
 - [Licença](#licença)
 
+## O que dá para usar hoje
+
+| Parte | Situação |
+|---|---|
+| **97 peças** em Vue e em React, com cores, cantos e fontes configuráveis | **Publicado** no npm, na série 0.x, como `@syntelnet/ui-vue` e `@syntelnet/ui-react` |
+| Identidade em dados, e receitas que trocam a forma e a composição de **8 peças** | **Experimental**, neste repositório |
+| Pacotes sem nenhuma marca, para ser a base do seu design system | **Candidato local**: [gere e experimente](distribution/RELEASE.md). O nome é provisório, e eles não estão no npm |
+
+Os pacotes publicados vêm com um tema próprio, com botão preto, links em carmim e as fontes Inter e Archivo. A documentação usa outra aparência, neutra. Para ter as
+cores dela, ou as suas, veja [O que instalar hoje](https://syntelnet.github.io/genesi/?path=/docs/primeiros-passos-o-que-instalar-hoje--vis%C3%A3o-geral).
+
+O destino e as fronteiras do projeto estão na [visão](VISION.md), e as fases, no [roteiro](ROADMAP.md).
+
 ## Destaques
 
-- **Forma do IBM Carbon.** Cantos retos, linhas finas, cinzas frios e uma grade de 4 px, com a identidade de cada
-  projeto por cima.
-- **Temas claro e escuro, e um tema por cliente.** As cores são papéis (`primary`, `layer`, `muted-foreground`),
-  não tons: um cliente redefine meia dúzia de variáveis no CSS dele, sem mexer em componente.
+- **A identidade é sua.** As cores são papéis (`primary`, `layer`, `muted-foreground`), não tons: redefina meia dúzia de variáveis no CSS, sem mexer em componente. Cantos
+  e fontes também são papéis.
+- **A forma também, onde já chegou.** Em oito peças, uma identidade troca o desenho e a disposição de cada parte, e o teclado, o foco e a validação ficam iguais. Veja Norte e Sul,
+  duas empresas fictícias, no [Playground](https://syntelnet.github.io/genesi/?path=/story/framework-playground-composi%C3%A7%C3%A3o--playground).
 - **Acessível por padrão.** Cada história do Storybook passa pelo axe (WCAG 2.1 A e AA) nos dois temas a cada pull
   request, e cada peça documenta o teclado, o foco e os textos para leitor de tela.
-- **Componentes, padrões e extras.** Mais de 90 peças, de botões e campos a tabelas com rolagem infinita, horário de
+- **Componentes, padrões e extras.** De botões e campos a tabelas com rolagem infinita, horário de
   funcionamento, linha do tempo, editor de texto e a casca completa de um app, cada uma com seus estados e o guia
   de quando usar.
 - **Vue e React, com o mesmo resultado.** A forma de cada variação vive em funções (cva) que devolvem classes, e as
@@ -74,7 +85,7 @@
 | [`@syntelnet/core`](packages/core) | 0.1 | As regras sem framework que o Vue e o React dividem: datas, máscaras, horário de funcionamento, linha do tempo e os textos fixos |
 | [`@syntelnet/tokens`](packages/tokens) | 0.4 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
 | [`@syntelnet/recipes`](packages/recipes) | 0.3 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
-| [`@syntelnet/brand`](packages/brand) | 0.4 | Logotipos da Syntel em SVG, cores da identidade e o Brain-Red animado, sem framework |
+| [`@syntelnet/brand`](packages/brand) | 0.4 | Os logotipos de quem mantém o Genesi, com licença própria. Os componentes publicados o trazem por compatibilidade; não é preciso usá-lo |
 
 O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.
 
@@ -88,7 +99,7 @@ O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.
 npm install @syntelnet/ui-vue
 ```
 
-O pacote traz junto os tokens, as receitas, a marca, as fontes e as bibliotecas de base (reka-ui, Lucide, VueUse).
+O pacote traz junto os tokens, as receitas, as fontes, o pacote de marca e as bibliotecas de base (reka-ui, Lucide, VueUse).
 
 ### 2. Importe os estilos
 
@@ -158,7 +169,7 @@ import { Input } from '@syntelnet/ui-vue/input'
 ```
 
 O guia completo, até a primeira tela, está em
-[Comece aqui](https://syntelnet.github.io/genesi/?path=/docs/introdu%C3%A7%C3%A3o-comece-aqui--vis%C3%A3o-geral).
+[Comece aqui](https://syntelnet.github.io/genesi/?path=/docs/primeiros-passos-comece-aqui--vis%C3%A3o-geral).
 
 <details>
 <summary>Com React</summary>
@@ -207,19 +218,26 @@ Estas pedem uma biblioteca a mais, que só o projeto que as usa instala:
 
 ## Temas
 
-O tema escuro vale com a classe `dark` no `<html>`. O tema de um cliente fica no projeto dele, não no Genesi:
+O tema escuro vale com a classe `dark` no `<html>`. As cores da sua organização ficam no seu projeto, não no Genesi:
 basta redefinir os papéis no CSS, depois do Tailwind.
 
 ```css
-@layer base {
-  :root {
-    --primary: 15 98 254;
-    --primary-hover: 0 80 230;
-    --link: 15 98 254;
-    --ring: 15 98 254;
-  }
+:root {
+  --primary: 15 98 254;
+  --primary-hover: 0 80 230;
+  --link: 15 98 254;
+  --ring: 15 98 254;
+}
+.dark {
+  --primary: 120 169 255;
+  --primary-hover: 166 200 255;
+  --primary-foreground: 22 22 22;
+  --link: 120 169 255;
+  --ring: 120 169 255;
 }
 ```
+
+Não ponha essas regras dentro de `@layer`: o tema do pacote está fora de camada e venceria.
 
 Os papéis apontam para a paleta de [`packages/tokens/src/palette.json`](packages/tokens/src/palette.json), com os
 tons do Carbon. Os nomes de todas as variáveis estão em
@@ -242,46 +260,51 @@ com rolagem infinita, filtro e ordem no servidor), `showFlashAsToast` e `useExpi
 
 **Casca do app.** `@syntelnet/ui-vue/shell` traz o `AppLayout` (cabeçalho, menu lateral que minimiza, conteúdo e
 rodapé), o `AuthLayout` das telas de entrada e o `AccountMenu`. Os modelos de lista, detalhe, configurações e
-cadastro estão em Modelos › Telas do app, no Storybook.
+cadastro estão em Padrões e exemplos › Telas do app, no Storybook.
 
 **Sites.** `Container`, `Surface` (com o material de vidro fosco), `SiteHeader`, `Hero`, `ContentSection` e
-`Carousel` montam sites institucionais e vitrines. Duas páginas inteiras de exemplo estão em Modelos › Páginas de
-site.
+`Carousel` montam sites institucionais e vitrines. Duas páginas inteiras de exemplo estão em Padrões e exemplos ›
+Site › Páginas de site, na documentação em Vue.
 
 ## Documentação
 
-A documentação é um Storybook, publicado junto com cada versão dos pacotes em
-**[syntelnet.github.io/genesi](https://syntelnet.github.io/genesi/)**:
+A documentação é publicada junto com cada versão dos pacotes em **[syntelnet.github.io/genesi](https://syntelnet.github.io/genesi/)**. Escolha React ou Vue
+na abertura ou no alto do menu: dali em diante, o código, a busca e o catálogo são só os da sua escolha, e trocar mantém a página aberta. São dois Storybooks com as
+mesmas páginas, na mesma ordem:
 
 | Seção | O que tem |
 |---|---|
-| Introdução | Comece aqui, os três caminhos abaixo, princípios, arquitetura, qual controle usar e novidades |
-| Fundamentos | Cores, tipografia, espaçamento e densidade, camadas, movimento, ícones, impressão, acessibilidade e escrita |
-| Componentes | As peças básicas, cada uma com uma função |
-| Padrões | Componentes combinados para uma tarefa: formulário, lista, cabeçalho de página |
-| Extras | Peças para um tipo de projeto: horário de funcionamento, animação explicativa, gráficos |
-| Modelos | Telas e páginas montadas, prontas para servir de partida |
+| Introdução | O que é o Genesi, o que já dá para usar e os princípios |
+| Primeiros passos | Instalar, configurar e montar a primeira tela |
+| Fundamentos | Cores, tipografia, espaçamento e densidade, camadas, movimento, ícones, acessibilidade e escrita |
+| Criar seu design system | Tema, identidade, receitas e composição, com o que é **experimental** e os limites de hoje |
+| Componentes | O catálogo com busca, qual controle usar e cada peça, por função: ações, formulários, navegação, dados |
+| Padrões e exemplos | Peças combinadas para uma tarefa, e telas montadas para servir de partida |
+| Playground | Duas identidades fictícias para mudar e comparar. **Experimental** |
+| Outros formatos | Slide, documento, impressão e animação, com o que já existe de cada um |
+| Referência | A API em comum, a orientação para agentes e as novidades de cada versão |
+| Contribuir | A arquitetura do repositório e o que se confere |
 
 Cada componente traz quando usar e quando não usar, o teclado, os textos e todos os estados, no tema claro e no
 escuro.
 
-Três caminhos curtos, na Introdução, com a saída esperada de cada passo: **Primeira tela**, para quem desenvolve; **Do desenho à peça**, para quem
+Três caminhos curtos, com a saída esperada de cada passo: **Primeira tela**, para quem desenvolve; **Do desenho à peça**, para quem
 desenha; **Da tela ao slide**, para quem comunica. Os [exemplos](examples/README.md) deles compilam num projeto de fora a cada pull request.
 
 Agentes e scripts leem o mesmo conteúdo sem navegador: `llms.txt`, na raiz do Storybook, aponta a ficha de cada peça em Markdown, e `catalog.json` traz
-tudo em dados. Os dois são gerados dos `exports`, dos tipos e das histórias.
+tudo em dados. Os dois são gerados dos `exports`, dos tipos e das histórias, e separam o que está publicado, o que é experimental e o que é legado.
 
 ## Arquitetura
 
 ```
-tokens  →  recipes  →  componentes  →  padrões  →  extras  →  modelos
+tokens  →  recipes  →  componentes  →  padrões  →  peças de um tipo de projeto  →  telas
 ```
 
 Cada camada usa só as de baixo, e um teste confere. Os tokens, as receitas e o `core` não dependem de framework. Os
 componentes e padrões existem em Vue 3, sobre o reka-ui, e em React 19, sobre o Ark UI; as duas bibliotecas cuidam
 do teclado, do foco e dos atributos ARIA. A explicação
-completa, com a regra de idioma e o glossário de propriedades, está em
-[Introdução › Arquitetura](https://syntelnet.github.io/genesi/?path=/docs/introdu%C3%A7%C3%A3o-arquitetura--vis%C3%A3o-geral).
+completa, com a regra de idioma, está em
+[Contribuir › Arquitetura](https://syntelnet.github.io/genesi/?path=/docs/contribuir-arquitetura--vis%C3%A3o-geral).
 
 ## Desenvolvimento
 
@@ -291,7 +314,7 @@ Node 24 (`.nvmrc`) e pnpm pelo Corepack.
 nvm use
 corepack pnpm install
 corepack pnpm storybook          # http://localhost:6006 (Vue)
-corepack pnpm storybook:react    # http://localhost:6007 (React), que aparece também dentro do de cima
+corepack pnpm storybook:react    # http://localhost:6007 (React). Um não precisa do outro; com os dois, o seletor troca entre eles
 corepack pnpm test               # testes de todos os pacotes
 corepack pnpm build              # tokens, logotipos e tipos
 corepack pnpm build-storybook && corepack pnpm --filter @syntelnet/docs a11y   # acessibilidade de todas as histórias
@@ -304,9 +327,10 @@ corepack pnpm build-storybook && corepack pnpm --filter @syntelnet/docs a11y   #
 | `packages/core` | Regras sem framework, comuns ao Vue e ao React |
 | `packages/ui-vue` | Componentes, padrões, extras, casca e adaptador do Inertia |
 | `packages/ui-react` | Os mesmos, em React |
-| `packages/brand` | Logotipos e Brain-Red; os originais ficam em `source/` |
-| `apps/docs` | Storybook, páginas de fundamentos e modelos |
-| `apps/docs-react` | Storybook das histórias React, publicado em `/react` e ligado ao principal |
+| `packages/brand` | Logotipos de quem mantém o Genesi; os originais ficam em `source/` |
+| `distribution` | A montagem dos pacotes sem marca e o candidato local |
+| `apps/docs` | A documentação em Vue, na raiz do site, e as páginas de texto das duas |
+| `apps/docs-react` | A documentação em React, publicada em `/react`: as mesmas páginas, com as histórias em React |
 
 ## Versionamento
 

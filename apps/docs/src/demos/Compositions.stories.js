@@ -14,7 +14,8 @@ import { Tag } from '@syntelnet/ui-vue/tag'
 import { ContentSection } from '@syntelnet/ui-vue/content-section'
 
 export default {
-  title: 'Modelos/Composições de site',
+  id: 'modelos-composições-de-site',
+  title: 'Padrões e exemplos/Site/Composições de site',
   tags: ['!autodocs'],
   parameters: { layout: 'fullscreen' },
 }

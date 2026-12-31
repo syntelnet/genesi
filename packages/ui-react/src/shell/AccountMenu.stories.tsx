@@ -1,11 +1,12 @@
 import type { ComponentProps } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AccountMenu } from '.'
+import { AccountMenu } from '../neutral/shell'
 import { reactDocs } from '../lib/story'
 import { accountLinks, context, organizations, user } from './examples'
 
 const meta = {
-  title: 'Padrões/AccountMenu',
+  id: 'padrões-accountmenu',
+  title: 'Padrões e exemplos/Aplicação/AccountMenu',
   tags: ['preview'],
   component: AccountMenu,
   parameters: reactDocs('Menu da conta, no canto do cabeçalho: a pessoa, a organização em que está, os links da conta, o tema escuro, a troca de organização (com busca a partir de `searchFrom`) e o Sair. O que cada perfil vê chega pronto do projeto.'),

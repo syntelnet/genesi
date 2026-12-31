@@ -1,7 +1,7 @@
 import { Skeleton } from '.'
 import { reactDocs } from '../../lib/story'
 
-export default { title: 'Componentes/Skeleton', tags: ['stable'], component: Skeleton, parameters: reactDocs('Forma cinza no lugar do conteúdo que ainda vem.') }
+export default { id: 'componentes-skeleton', title: 'Componentes/Feedback/Skeleton', tags: ['stable'], component: Skeleton, parameters: reactDocs('Forma cinza no lugar do conteúdo que ainda vem.') }
 
 export const Texto = { render: () => <div className="max-w-md" aria-busy="true"><Skeleton lines={3} /></div> }
 export const Cartao = {

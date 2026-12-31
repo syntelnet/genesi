@@ -30,7 +30,7 @@ export function Editor() {
 
       {tab === 'controls' && (
         <>
-          <p className={css.note}>Editando {slot.label}: tema {mode}{slot.density && `, densidade ${slot.density}`}.</p>
+          <p className={css.note}>{`Editando ${slot.label}: tema ${mode}${slot.density ? `, densidade ${slot.density}` : ''}.`}</p>
           <Controls id={id} />
         </>
       )}

@@ -1,6 +1,6 @@
 import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks'
 import { PageIntro, Credits, Framework, Frameworks } from '../kit.jsx'
-import * as Vidro from './FrostedGlass.stories.js'
+import * as Vidro from './FrostedGlass.stories.jsx'
 
 <Meta title="Fundamentos/Vidro fosco" />
 
@@ -158,7 +158,7 @@ nada além do efeito.
 - Um vidro dentro de outro vidro não desfoca a página: use o vidro só na superfície de fora.
 - A cor própria de um componente (um aviso em verde, uma etiqueta da marca) não muda dentro do vidro: só o texto
   secundário, o link e o foco. Texto pequeno numa dessas cores precisa de um fundo próprio, como a etiqueta já tem.
-- Logotipo em texto sobre o vidro: a cor de link já sobe um tom e mantém o contraste; o Brain Red (`text-brand-symbol`)
-  passa no escuro, mas fica perto de 3,6:1 no claro (logotipos não entram na regra, mas o verificador aponta).
+- Logotipo em texto sobre o vidro: a cor de link já sobe um tom e mantém o contraste. A cor da sua marca pode não chegar a 4,5 para 1: logotipos não entram na
+  regra, mas o verificador aponta.
 
 <Unstyled><Credits /></Unstyled>

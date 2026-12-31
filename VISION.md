@@ -3,8 +3,8 @@
 **A promessa:** uma equipe constrói e mantém o próprio design system sobre o Genesi, em React ou em Vue, com a
 identidade dela e sem manter uma cópia modificada do framework.
 
-Essa promessa ainda não está cumprida. O Genesi que se instala hoje é o design system da Syntel Soluções, com cores e
-cantos configuráveis. Esta página separa as duas coisas: o que o framework pretende ser e
+Essa promessa ainda não está cumprida. Os pacotes que se instalam hoje do npm trazem o tema da Syntel Soluções, com cores,
+cantos e fontes configuráveis; os pacotes sem marca só existem como [candidato local](distribution/RELEASE.md). Esta página separa as duas coisas: o que o framework pretende ser e
 [o que já existe](#o-que-existe-hoje). O caminho entre elas está no [ROADMAP.md](ROADMAP.md); como usar os pacotes
 atuais, no [README.md](README.md).
 
@@ -12,7 +12,7 @@ atuais, no [README.md](README.md).
 
 Genesi é a palavra italiana para gênese: a origem, a centelha que transforma uma ideia em algo concreto. O nome nasceu
 com a identidade da Syntel Soluções, em cujo símbolo convergem raízes, circuitos e sinapses (a história completa está
-em [Origem](apps/docs/src/docs/Origin.mdx)). Essa história explica a primeira implementação. Cada organização que usar
+em [Origem](apps/docs/src/brand/Origin.mdx)). Essa história explica a primeira implementação. Cada organização que usar
 o framework conta a sua, com linguagem própria.
 
 ## O problema
@@ -87,7 +87,8 @@ design system atual continuam no Storybook.
 
 ## O que existe hoje
 
-Levantado por leitura na revisão `10c99db`, sem executar os testes. O estágio é o da etiqueta atual do catálogo; onde não
+Levantado por leitura na revisão `10c99db`, sem executar os testes: é o ponto de partida, e não a situação de agora, que está no
+[roteiro](ROADMAP.md#situação) e em [O que instalar hoje](apps/docs/src/docs/Install.mdx). O estágio é o da etiqueta atual do catálogo; onde não
 há etiqueta, é uma leitura pela [escala de maturidade](#maturidade). A última coluna diz até onde vai o primeiro ciclo,
 que termina na fase 05K.
 

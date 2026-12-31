@@ -2,12 +2,13 @@ import { useState, type ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { App } from '@inertiajs/react'
 import { InfiniteTable, NewPasswordForm, type NewPasswordData, type NewPasswordFormState } from '.'
-import { AuthLayout } from '../shell'
+import { AuthLayout } from '../neutral/shell'
 import { StatusIndicator } from '../blocks/status-indicator'
 import { reactDocs } from '../lib/story'
 
 const meta = {
-  title: 'Extras/Inertia',
+  id: 'extras-inertia',
+  title: 'Referência/Inertia',
   tags: ['preview'],
   component: InfiniteTable,
   parameters: reactDocs('Adaptador do Inertia, em `@syntelnet/ui-react/inertia`: o que depende dele de verdade, num caminho separado, para o resto do pacote seguir sem ele. Instale `@inertiajs/react`. Nesta documentação não há servidor: a lista mostra só a primeira página.'),
