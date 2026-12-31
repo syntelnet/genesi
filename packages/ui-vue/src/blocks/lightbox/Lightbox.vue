@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { useEventListener } from '@vueuse/core'
+import { defaultDocument, useEventListener } from '@vueuse/core'
 import { ChevronLeft, ChevronRight, Download, ExternalLink, ImageOff } from 'lucide-vue-next'
 import DetailList from '../detail-list/DetailList.vue'
 import { Button } from '../../components/button'
@@ -58,7 +58,7 @@ const details = computed(() => [
 // A janela vai para o fim da página (portal): as setas são ouvidas no documento enquanto ela está aberta,
 // mas só com o foco nela; com outra janela por cima (confirmar, editar), as setas são do campo de lá
 const figure = ref(null)
-useEventListener(document, 'keydown', (event) => {
+useEventListener(defaultDocument, 'keydown', (event) => {
   if (!open.value || event.altKey || event.ctrlKey || event.metaKey) return
   if (!figure.value?.closest('[role=dialog]')?.contains(event.target)) return
   if (event.key === 'ArrowLeft') go(-1)

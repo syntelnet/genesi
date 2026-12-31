@@ -6,6 +6,17 @@ const guide = {
   use: 'Fundo de um conteúdo que não é um card: barra fixa, painel sobre foto, faixa de filtros que acompanha a rolagem.',
   avoid: 'Para um item com começo e fim, `Card`. Vidro fosco só sobre conteúdo que passa por trás; sobre fundo liso, use o sólido.',
   content: 'O texto sobre o vidro fosco precisa do mesmo contraste que teria no fundo sólido. Com "menos transparência" no sistema, vira sólido sozinho.',
+  recipe: 'surface',
+  anatomy: { root: 'O fundo e a linha em volta. O recuo e a posição são de quem usa.' },
+  choices: [
+    ['O fundo da página', { tone: 'background' }],
+    ['Um degrau acima do fundo', { tone: 'layer' }],
+    ['O fundo dos cartões', { tone: 'card' }],
+    ['Cor cheia', { material: 'solid' }],
+    ['Vidro fosco, sobre conteúdo que passa atrás', { material: 'frosted' }],
+    ['Com linha fina em volta', { bordered: true }],
+  ],
+  limits: 'Três tons e dois materiais. Não há cor livre, sombra, canto nem recuo por propriedade: posição e recuo entram pela classe, e cor nova é papel do tema. O grau do desfoque não se ajusta.',
 }
 
 export default {

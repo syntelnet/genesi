@@ -28,3 +28,18 @@ export const Horizontal = { render: () => <Demo orientation="horizontal" /> }
 export const ComErro = { name: 'Com erro', render: () => <Demo initial="" error="Escolha o tipo de conta." /> }
 export const Desabilitado = { render: () => <Demo disabled /> }
 export const OpcaoDesabilitada = { name: 'Uma opção desabilitada', render: () => <Demo oneDisabled descriptions /> }
+export const TextoComprido = {
+  name: 'Texto comprido, em coluna estreita',
+  render: () => (
+    <div className="max-w-64">
+      <FieldGroup legend="Quem recebe os avisos">
+        {(field) => (
+          <RadioGroup {...field} defaultValue="all">
+            <RadioGroupItem value="all" label="Todas as pessoas da organização, inclusive convidadas" description="Quem entrou por convite também recebe, até o acesso terminar." />
+            <RadioGroupItem value="admins" label="Só administradores" />
+          </RadioGroup>
+        )}
+      </FieldGroup>
+    </div>
+  ),
+}

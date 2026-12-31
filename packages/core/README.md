@@ -16,6 +16,7 @@ npm install @syntelnet/core
 | `@syntelnet/core/timeline` | Funções do tempo para animações que pausam e voltam (`presence`, `path`, `progress`, `narrate`) |
 | `@syntelnet/core/explainer` | Medidas das animações explicativas: navegador, celular e cursor (`pointer`) |
 | `@syntelnet/core/messages` | Os textos fixos dos componentes, em português, e a troca por outro idioma |
+| `@syntelnet/core/chart` | O gráfico em dados: o que é valor e o que falta, a marca de cada série e a configuração do desenho, na tela e no papel. Não importa o `chart.js` |
 | `@syntelnet/core/search` | Busca sem acento e sem diferença de maiúscula |
 | `@syntelnet/core/palette` | A paleta de cores por nome, como a de uma categoria |
 | `@syntelnet/core/motion` | Saída de itens de lista e a preferência por menos movimento |

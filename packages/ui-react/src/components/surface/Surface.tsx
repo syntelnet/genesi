@@ -1,5 +1,6 @@
+'use client'
 import type { CSSProperties, ElementType, HTMLAttributes } from 'react'
-import { surfaceVariants } from '@syntelnet/recipes'
+import { useRecipes } from '../../experimental/identity'
 import { cn } from '../../lib/utils'
 
 /**
@@ -21,7 +22,8 @@ export type SurfaceProps = HTMLAttributes<HTMLElement> & {
 }
 
 export function Surface({ as: Tag = 'div', tone = 'background', material = 'solid', bordered = false, className, style, ...rest }: SurfaceProps) {
+  const recipes = useRecipes('surface')
   // O vidro pega o tom da camada escolhida; sobre a camada, um pouco mais opaco, para o texto secundário manter 4,5:1
   const glass = material === 'frosted' && tone !== 'background' ? ({ '--glass': `var(--${tone})`, '--glass-lift': '0.06' } as CSSProperties) : undefined
-  return <Tag className={cn(surfaceVariants({ tone, material, bordered }), className)} style={{ ...glass, ...style }} data-material={material} {...rest} />
+  return <Tag className={cn(recipes.root({ tone, material, bordered }), className)} style={{ ...glass, ...style }} data-material={material} {...rest} />
 }

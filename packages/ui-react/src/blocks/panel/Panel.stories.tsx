@@ -30,7 +30,7 @@ export const ListaComContagem: Story = {
   name: 'Lista de borda a borda (flush)',
   render: () => (
     <div className="max-w-sm"><Panel title="Anexos" icon={Paperclip} count={files.length} flush>
-      <ul className="divide-y divide-border">{files.map((file) => <li key={file}><a href="#" className="flex items-center gap-2 px-4 py-3 text-sm text-link hover:bg-layer-hover"><Paperclip className="h-4 w-4 text-muted-foreground" />{file}</a></li>)}</ul>
+      <ul className="divide-y divide-border">{files.map((file) => <li key={file}><a href="#" className="flex items-center gap-2 px-4 py-3 text-sm text-link hover:bg-layer-hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"><Paperclip className="h-4 w-4 text-muted-foreground" />{file}</a></li>)}</ul>
     </Panel></div>
   ),
 }

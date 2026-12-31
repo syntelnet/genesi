@@ -1,6 +1,7 @@
 // Regras do Genesi sem framework. O realce de código (highlight) fica fora daqui, porque depende do highlight.js:
 // importe de @syntelnet/core/highlight
 export * from './businessHours.js'
+export * from './chart.js'
 export * from './clipboard.js'
 export * from './date.js'
 export * from './explainer.js'

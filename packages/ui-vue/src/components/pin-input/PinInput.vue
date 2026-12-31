@@ -39,7 +39,7 @@ const digits = computed({
       :index="index"
       :aria-label="`${label}, número ${index + 1} de ${length}`"
       :aria-invalid="invalid ? 'true' : undefined"
-      class="h-12 w-10 border-0 border-b border-border-strong bg-field text-center font-heading text-2xl tabular-nums text-foreground focus:border-border-strong focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-ring focus:ring-0 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:-outline-offset-2 aria-[invalid=true]:outline-error disabled:opacity-50"
+      class="h-12 w-10 border-0 border-b border-border-strong bg-field text-center font-heading text-2xl tabular-nums text-foreground focus:border-border-strong focus:outline focus:outline-2 focus:-outline-offset-2 focus:outline-ring focus:ring-0 aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:-outline-offset-2 aria-[invalid=true]:outline-error aria-[invalid=true]:focus:outline-4 aria-[invalid=true]:focus:-outline-offset-4 aria-[invalid=true]:focus:outline-ring disabled:opacity-50"
     />
   </PinInputRoot>
 </template>

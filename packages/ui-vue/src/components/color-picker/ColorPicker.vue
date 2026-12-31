@@ -18,7 +18,7 @@ const props = defineProps({
   // Sugestões: cores da paleta do Carbon que funcionam com texto branco
   swatches: {
     type: Array,
-    default: () => ['#960018', '#0F62FE', '#0043CE', '#198038', '#005D5D', '#8A3FFC', '#D02670', '#DA1E28', '#B28600', '#525252'],
+    default: () => ['#0F62FE', '#0043CE', '#198038', '#005D5D', '#8A3FFC', '#D02670', '#DA1E28', '#B28600', '#525252'],
   },
   disabled: { type: Boolean, default: false },
 })

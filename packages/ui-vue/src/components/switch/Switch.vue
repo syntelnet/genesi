@@ -1,6 +1,10 @@
 <script setup>
+import { useAttrs } from "vue";
 import { reactiveOmit } from "@vueuse/core";
 import { SwitchRoot, SwitchThumb, useForwardPropsEmits } from "reka-ui";
+import { publishedNative, structure } from "@syntelnet/recipes/experimental";
+import { useRecipes } from '../../experimental/identity.js';
+import { isInvalid, useMarks } from '../../experimental/marks.js';
 import { cn } from '../../lib/utils';
 
 const props = defineProps({
@@ -21,25 +25,19 @@ const emits = defineEmits(["update:modelValue"]);
 const delegatedProps = reactiveOmit(props, "class");
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
+
+const attrs = useAttrs();
+const { marks, focusEvents } = useMarks(() => isInvalid(attrs));
+const recipes = useRecipes("switch", publishedNative.switch);
 </script>
 
 <template>
   <SwitchRoot
-    v-bind="forwarded"
-    :class="
-      cn(
-        'peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input',
-        props.class,
-      )
-"
+    v-bind="{ ...forwarded, ...marks }"
+    :class="cn(structure.switch.root, recipes.root(), props.class)"
+    v-on="focusEvents"
   >
-    <SwitchThumb
-      :class="
-        cn(
-          'pointer-events-none block h-5 w-5 rounded-full bg-on-color ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=checked]:bg-primary-foreground',
-        )
-"
-    >
+    <SwitchThumb :class="cn(structure.switch.thumb, recipes.thumb())">
       <slot name="thumb" />
     </SwitchThumb>
   </SwitchRoot>

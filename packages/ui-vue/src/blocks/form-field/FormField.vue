@@ -3,8 +3,11 @@ import { computed, useId } from 'vue'
 import { CircleAlert } from 'lucide-vue-next'
 import { renamed } from '../../lib/deprecate.js'
 import { useMessages } from '../../lib/messages.js'
+import { useRecipes } from '../../experimental/identity.js'
+import { structure } from '@syntelnet/recipes/experimental'
 
 const m = useMessages()
+const recipes = useRecipes('field')
 
 /**
  * Rótulo, controle, ajuda e erro. O slot entrega `field`, para ligar tudo ao controle:
@@ -40,28 +43,27 @@ const field = computed(() => ({
 </script>
 
 <template>
-  <div class="min-w-0">
-    <div :class="inline ? 'flex items-start gap-3' : 'flex flex-col gap-2'">
-      <div :class="inline ? 'order-last' : 'flex items-baseline justify-between gap-4'">
+  <div :class="structure.field.box">
+    <div :class="recipes.root({ inline })">
+      <div :class="recipes.header({ inline })">
         <label
           :for="fieldId"
-          :class="inline ? 'block cursor-pointer text-sm leading-5 text-foreground' : 'text-xs text-muted-foreground'"
+          :class="recipes.label({ inline })"
         >
-          {{ label }}<span v-if="optional" class="text-muted-foreground">{{ ' ' + m.common.optional }}</span>
+          {{ label }}<span v-if="optional" :class="recipes.optional()">{{ ' ' + m.common.optional }}</span>
         </label>
-        <span v-if="limit" :id="`${fieldId}-count`" class="text-xs tabular-nums" :class="(count ?? 0) > limit ? 'text-error' : 'text-muted-foreground'">
+        <span v-if="limit" :id="`${fieldId}-count`" :class="recipes.count({ over: (count ?? 0) > limit })">
           {{ (count ?? 0).toLocaleString('pt-BR') }}/{{ limit.toLocaleString('pt-BR') }}<span class="sr-only"> caracteres</span>
         </span>
       </div>
-      <div :class="inline ? 'flex min-h-5 shrink-0 items-center' : 'min-w-0'"><slot :field="field" /></div>
+      <div :class="recipes.control({ inline })"><slot :field="field" /></div>
     </div>
     <p
       v-if="error || help"
       :id="`${fieldId}-help`"
-      class="mt-1.5 flex items-start gap-1.5 text-xs"
-      :class="error ? 'text-error' : 'text-muted-foreground'"
+      :class="error ? recipes.error() : recipes.description()"
     >
-      <CircleAlert v-if="error" class="h-4 w-4 shrink-0" aria-hidden="true" />
+      <CircleAlert v-if="error" :class="recipes.icon()" aria-hidden="true" />
       {{ error || help }}
     </p>
   </div>

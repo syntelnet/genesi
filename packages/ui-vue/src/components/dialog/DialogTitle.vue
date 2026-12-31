@@ -2,6 +2,7 @@
 import { reactiveOmit } from "@vueuse/core";
 import { DialogTitle, useForwardProps } from "reka-ui";
 import { cn } from '../../lib/utils';
+import { useRecipes } from '../../experimental/identity.js';
 
 const props = defineProps({
   asChild: { type: Boolean, required: false },
@@ -12,13 +13,14 @@ const props = defineProps({
 const delegatedProps = reactiveOmit(props, "class");
 
 const forwardedProps = useForwardProps(delegatedProps);
+const recipes = useRecipes('dialog');
 </script>
 
 <template>
   <DialogTitle
     v-bind="forwardedProps"
     :class="
-      cn('font-heading text-xl font-semibold leading-tight text-foreground pr-8', props.class)
+      cn(recipes.title(), props.class)
     "
   >
     <slot />

@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { cn } from '../../lib/utils.js'
-import { surfaceVariants } from '@syntelnet/recipes'
+import { useRecipes } from '../../experimental/identity.js'
 
 /**
  * Superfície do tema: fundo, camada ou painel, sólida ou de vidro fosco. É o que fica embaixo de um conteúdo
@@ -26,7 +26,8 @@ const props = defineProps({
 })
 
 // Os campos dentro da superfície sobem um tom, como no resto do Genesi (on-layer, on-card)
-const classes = computed(() => cn(surfaceVariants({ tone: props.tone, material: props.material, bordered: props.bordered }), props.class))
+const recipes = useRecipes('surface')
+const classes = computed(() => cn(recipes.value.root({ tone: props.tone, material: props.material, bordered: props.bordered }), props.class))
 // O vidro pega o tom da camada escolhida; o fundo do tema é o padrão do token. Sobre a camada, um pouco mais opaco:
 // o tom fica mais perto do texto, e o texto secundário precisa de mais fundo para manter 4,5:1
 const style = computed(() =>

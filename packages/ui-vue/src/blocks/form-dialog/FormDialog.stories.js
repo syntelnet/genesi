@@ -10,13 +10,14 @@ import FormField from '../form-field/FormField.vue'
 
 // Quando usar, quando não, teclado e textos: aparece antes dos exemplos
 const guide = {
-  use: 'Formulário curto sem sair da lista: convidar pessoa, mudar perfil, editar um item. `panel` para um formulário um pouco maior.',
+  use: 'Formulário curto sem sair da lista: convidar pessoa, mudar perfil, editar um item. `panel` para um formulário um pouco maior. Quem fecha depois de enviar é a tela: confira os campos no `submit` e, se estiver tudo certo, passe `open` para falso. Isso não pergunta nada. Sem o `useForm` do Inertia, passe `dirty` (algo mudou) e `loading` (enviando).',
   avoid: 'Formulário longo ou com várias partes merece uma tela própria. Para só confirmar, `ConfirmDialog`.',
   keyboard: [
     ['Enter', 'Envia'],
     ['Esc', 'Fecha (com alteração, pergunta antes)'],
     ['Tab', 'Passa pelos campos, sem sair da janela'],
   ],
+  limits: 'O botão de enviar é sempre grande (`lg`, 48 px) e o principal, ou o de risco com `destructive`: não há propriedade para outra cor nem outro tamanho. A validação do navegador fica desligada, e o erro vai no `error` de cada `FormField`; `required` e `type="email"` continuam valendo para o leitor de tela e o teclado do celular. A pergunta ao fechar com alterações é a do navegador (`confirm`).',
   content: 'Título com a tarefa (**Convidar pessoa**) e botão principal com o mesmo verbo (**Enviar convite**).',
 }
 

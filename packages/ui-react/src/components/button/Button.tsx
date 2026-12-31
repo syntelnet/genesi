@@ -1,8 +1,6 @@
+'use client'
 import { forwardRef, type ButtonHTMLAttributes } from 'react'
-import { ark } from '@ark-ui/react/factory'
-import { LoaderCircle } from 'lucide-react'
-import { buttonVariants } from '@syntelnet/recipes'
-import { cn } from '../../lib/utils'
+import { ButtonRoot, ButtonSpinner } from '../../experimental/Button'
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'default' | 'outline' | 'outline-success' | 'outline-primary' | 'outline-warning' | 'secondary' | 'ghost' | 'destructive' | 'link'
@@ -16,25 +14,6 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   loading?: boolean
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant, size = 'md', iconOnly = false, asChild = false, loading = false, className, children, disabled, ...rest },
-  ref,
-) {
-  return (
-    <ark.button
-      ref={ref}
-      asChild={asChild}
-      className={cn(buttonVariants({ variant, size, iconOnly }), className)}
-      disabled={loading || disabled}
-      aria-busy={loading || undefined}
-      {...rest}
-    >
-      {asChild ? children : (
-        <>
-          {loading && <LoaderCircle className="animate-spin" aria-hidden="true" />}
-          {children}
-        </>
-      )}
-    </ark.button>
-  )
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ children, ...props }, ref) {
+  return <ButtonRoot ref={ref} {...props}>{props.asChild ? children : <><ButtonSpinner />{children}</>}</ButtonRoot>
 })

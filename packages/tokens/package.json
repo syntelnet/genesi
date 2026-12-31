@@ -24,12 +24,20 @@
     "./css": "./dist/tokens.css",
     "./theme.css": "./dist/theme.css",
     "./fonts.css": "./fonts.css",
+    "./experimental": {
+      "types": "./dist/experimental.d.ts",
+      "default": "./experimental/index.js"
+    },
+    "./experimental.css": "./dist/experimental.css",
+    "./experimental/theme.css": "./dist/experimental-theme.css",
+    "./experimental/tailwind": "./experimental/tailwind.js",
     "./tailwind": "./tailwind-preset.js",
     "./src/*": "./src/*"
   },
   "files": [
     "dist",
     "src",
+    "experimental",
     "tailwind-preset.js",
     "fonts.css"
   ],

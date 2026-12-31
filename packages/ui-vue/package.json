@@ -65,6 +65,7 @@
     "./tag": "./src/blocks/tag/index.js",
     "./video-preview": "./src/blocks/video-preview/index.js",
     "./inertia": "./src/inertia/index.js",
+    "./experimental": "./src/experimental/index.js",
     "./shell": "./src/shell/index.js",
     "./blocks/Attachment.vue": "./src/blocks/attachment/Attachment.vue",
     "./blocks/BusinessHoursField.vue": "./src/blocks/business-hours-field/BusinessHoursField.vue",

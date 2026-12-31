@@ -20,7 +20,7 @@ export default {
       guide,
       description: {
         component:
-          'Um anexo, como botão ou link inteiro: imagem com miniatura, que emite `preview` para a tela abrir o `Lightbox`; outro arquivo com o ícone do tipo, que abre em nova aba. Mostra tipo e tamanho; `detail` acrescenta quem enviou e quando. `large` é a miniatura grande, para o anexo dentro da mensagem.',
+          'Um anexo, como botão ou link inteiro: imagem com miniatura, que emite `preview` para a tela abrir o `Lightbox`; outro arquivo com o ícone do tipo, que abre em nova aba. Mostra tipo e tamanho; `detail` acrescenta quem enviou e quando. `thumbnail-size="lg"` é a miniatura grande, para o anexo dentro da mensagem.',
       },
     },
   },

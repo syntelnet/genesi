@@ -46,7 +46,7 @@ export function Metric({ label, value = null, format = 'number', delta = null, d
       {loading ? (
         <>
           <span className="mt-3 block h-10 w-28 animate-pulse bg-layer-accent" aria-hidden="true" />
-          <span className="mt-auto block h-4 w-36 animate-pulse bg-layer-accent" aria-hidden="true" />
+          <span className="mt-auto block h-4 w-36 max-w-full animate-pulse bg-layer-accent" aria-hidden="true" />
           <span className="sr-only">{m.common.loading}</span>
         </>
       ) : (

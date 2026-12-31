@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { InlineLoading } from '.'
+import { Button } from '../button'
 import { reactDocs } from '../../lib/story'
 
 export default { title: 'Componentes/InlineLoading', tags: ['stable'], component: InlineLoading, parameters: reactDocs('Situação de uma ação no próprio lugar.') }
@@ -23,7 +24,7 @@ function Saving() {
   }
   return (
     <div className="flex h-10 items-center gap-6">
-      <button type="button" className="h-10 bg-primary px-4 text-sm text-primary-foreground hover:bg-primary-hover" onClick={save}>Salvar</button>
+      <Button onClick={save}>Salvar</Button>
       {status && <InlineLoading status={status} text={status === 'active' ? 'Salvando…' : 'Salvo'} />}
     </div>
   )

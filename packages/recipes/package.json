@@ -44,7 +44,8 @@
     "registry": "https://registry.npmjs.org"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.types.json"
+    "build": "tsc -p tsconfig.types.json",
+    "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
     "typescript": "^6.0.3"

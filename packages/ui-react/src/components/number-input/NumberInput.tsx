@@ -48,7 +48,7 @@ export function NumberInput({ value, defaultValue, onValueChange, min, max, step
       locale="pt-BR"
       ids={id ? { input: id } : undefined}
       className={cn(
-        'group/number flex h-10 w-full border-b border-border-strong bg-field has-[[aria-invalid=true]]:outline has-[[aria-invalid=true]]:outline-2 has-[[aria-invalid=true]]:-outline-offset-2 has-[[aria-invalid=true]]:outline-error has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring has-[input:disabled]:opacity-50',
+        'group/number flex h-10 w-full border-b border-border-strong bg-field has-[[aria-invalid=true]]:outline has-[[aria-invalid=true]]:outline-2 has-[[aria-invalid=true]]:-outline-offset-2 has-[[aria-invalid=true]]:outline-error has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring has-[[aria-invalid=true]]:has-[:focus-visible]:outline-4 has-[[aria-invalid=true]]:has-[:focus-visible]:-outline-offset-4 has-[[aria-invalid=true]]:has-[:focus-visible]:outline-ring has-[input:disabled]:opacity-50',
         className,
       )}
     >

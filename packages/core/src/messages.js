@@ -88,6 +88,8 @@ export const defaultMessages = {
     showTable: 'Ver como tabela',
     showChart: 'Ver como gráfico',
     category: 'Período',
+    missing: 'Sem dado',
+    omitted: (names) => (names.length === 1 ? `Mais 1 série só na tabela: ${names[0]}.` : `Mais ${names.length} séries só na tabela: ${names.join(', ')}.`),
     periodOf: (title) => `Período de ${title}`,
     summary: (totals) => `Total no período: ${totals}. Use "Ver como tabela" para ler cada valor.`,
     periods: [

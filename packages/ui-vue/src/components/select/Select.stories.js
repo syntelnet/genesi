@@ -3,7 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 
 // Quando usar, quando não, teclado e textos: aparece antes dos exemplos
 const guide = {
-  use: 'Escolher uma entre poucas opções conhecidas, de 6 a umas 15: estado, situação, ordem.',
+  use: 'Escolher uma entre poucas opções conhecidas, de 7 a umas 15: estado, situação, ordem.',
   avoid: 'Com até 5 opções que cabem na tela, `RadioGroup`. Com muitas opções ou que pedem busca, `Combobox`. Para várias ao mesmo tempo, `ChipGroup` ou `Checkbox`.',
   keyboard: [
     ['Enter', 'Abre a lista'],
@@ -21,7 +21,7 @@ export default {
   tags: ['stable'],
   component: Select,
   parameters: {
-    docs: { guide, description: { component: 'Para escolher uma entre poucas opções conhecidas (de 6 a umas 15): estado, situação, ordem. O `field` do `FormField` vai no `SelectTrigger`.' } },
+    docs: { guide, description: { component: 'Para escolher uma entre poucas opções conhecidas (de 7 a umas 15): estado, situação, ordem. O `field` do `FormField` vai no `SelectTrigger`.' } },
   },
 }
 

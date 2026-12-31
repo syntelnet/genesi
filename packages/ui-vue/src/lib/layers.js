@@ -20,6 +20,8 @@ const top = () => Math.max(LAYER_BASE, ...[...open].map((layer) => layer.value))
 
 export function useLayer(isOpen) {
   const z = ref(LAYER_BASE + 1)
+  // No servidor nada fecha a janela: a camada ficaria presa, e o pedido seguinte começaria uma acima
+  if (typeof window === 'undefined') return z
   const release = () => open.delete(z)
   watch(
     isOpen,

@@ -29,7 +29,7 @@ const chosen = computed(() => props.options.find((option) => option.value === mo
       <label v-for="option in options" :key="option.value" :title="option.label" class="cursor-pointer has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
         <input v-model="model" type="radio" :name="name" :value="option.value" :disabled="disabled" class="peer sr-only" />
         <span
-          class="flex h-8 w-8 items-center justify-center outline-offset-2 transition-shadow duration-100 peer-checked:ring-2 peer-checked:ring-foreground peer-checked:ring-offset-2 peer-checked:ring-offset-background peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ring"
+          class="flex h-8 w-8 items-center justify-center outline-offset-2 transition-shadow duration-100 peer-checked:ring-2 peer-checked:ring-foreground peer-checked:ring-offset-2 peer-checked:ring-offset-background peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ring peer-checked:peer-focus-visible:outline-offset-4"
           :style="{ backgroundColor: option.hex }"
         >
           <Check v-if="option.value === model" class="h-4 w-4 animate-pop text-on-color" aria-hidden="true" />

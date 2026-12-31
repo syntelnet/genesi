@@ -17,7 +17,7 @@ export default {
       guide,
       description: {
         component:
-          'Parte de uma tela: título, explicação, conteúdo e ações. Padrão: linha em cima, sem caixa (o mais comum). `split`: título à esquerda e conteúdo à direita no computador, para configurações e formulários longos (substitui `FormSection` e `ActionSection`). `bordered`: com moldura, para painéis lado a lado. `:divider="false"`: sem a linha, para telas de vitrine (como Sobre), em que o espaço entre as partes já separa os assuntos.',
+          'Parte de uma tela: título, explicação, conteúdo e ações. Padrão: linha em cima, sem caixa (o mais comum). `split`: título à esquerda e conteúdo à direita no computador, para configurações e formulários longos. `bordered`: com moldura, para painéis lado a lado. `:divider="false"`: sem a linha, para telas de vitrine (como Sobre), em que o espaço entre as partes já separa os assuntos.',
       },
     },
   },

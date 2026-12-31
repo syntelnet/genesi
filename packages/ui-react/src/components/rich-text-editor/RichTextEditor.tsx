@@ -132,24 +132,29 @@ export const RichTextEditor = forwardRef<{ focus: () => void }, RichTextEditorPr
   }, [editor, disabled])
   useImperativeHandle(ref, () => ({ focus: () => editor?.commands.focus('end') }), [editor])
 
+  // O foco vem antes do comando. No Safari, focar no meio dele muda o texto (o parágrafo depois da última lista), e o comando se perde
+  const command = (current: Editor) => {
+    current.view.focus()
+    return current.chain().focus()
+  }
   const setLink = () => {
     if (!editor) return
     const current = editor.getAttributes('link').href
     const url = window.prompt(m.richText.linkPrompt, current || 'https://')
     if (url === null) return
-    const chain = editor.chain().focus().extendMarkRange('link')
+    const chain = command(editor).extendMarkRange('link')
     if (url.trim() === '') chain.unsetLink().run()
     else chain.setLink({ href: url.trim() }).run()
   }
   const isActive = (tool: Tool) => !!tool.active && !!editor?.isActive(...([tool.active].flat() as [string, Record<string, unknown>?]))
-  const press = (tool: Tool) => (tool.link ? setLink() : editor && tool.run?.(editor.chain().focus()).run())
+  const press = (tool: Tool) => (tool.link ? setLink() : editor && tool.run?.(command(editor)).run())
   const groups = basic ? BASIC_GROUPS : ALL_GROUPS
 
   return (
     <div
       className={cn(
-        'rich-text overflow-hidden border-b border-border-strong bg-field dark:bg-layer-hover focus-within:outline focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-ring',
-        String(attrs['aria-invalid']) === 'true' && 'outline outline-2 -outline-offset-2 outline-error',
+        'rich-text overflow-hidden border-b border-border-strong bg-field dark:bg-layer-hover focus-within:outline focus-within:outline-ring',
+        String(attrs['aria-invalid']) === 'true' ? 'outline outline-2 -outline-offset-2 outline-error focus-within:outline-4 focus-within:-outline-offset-4' : 'focus-within:outline-2 focus-within:-outline-offset-2',
         disabled && 'opacity-60',
         className,
       )}

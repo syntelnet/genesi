@@ -12,13 +12,34 @@ const guide = {
     ['Shift + Tab', 'Volta'],
   ],
   content: 'O título diz a tarefa (**Renomear projeto**); a ação principal repete o verbo do título. Ao fechar, o foco volta a quem abriu a janela.',
+  recipe: 'dialog',
+  anatomy: {
+    overlay: 'O véu sobre a página.',
+    content: 'A janela: largura, fundo, canto e sombra.',
+    close: 'O X, no alto.',
+    header: 'A faixa do título (`DialogHeader`).',
+    title: 'O título, que dá nome à janela. É obrigatório (`DialogTitle`).',
+    description: 'A frase sob o título, lida junto com ele (`DialogDescription`).',
+    body: 'A parte que rola (`DialogBody`).',
+    footer: 'As ações, à direita; no celular, empilhadas (`DialogFooter`).',
+  },
+  choices: [
+    ['Janela estreita, para confirmar', { size: 'sm' }, 'DialogContent'],
+    ['Janela comum, para um formulário curto', { size: 'md' }, 'DialogContent'],
+    ['Janela larga', { size: 'lg' }, 'DialogContent'],
+    ['Sem o X, enquanto algo está em andamento', { closable: false }, 'DialogContent'],
+    ['Linha sob o título', { divider: true }, 'DialogHeader'],
+    ['Conteúdo de uma borda à outra', { flush: true }, 'DialogBody'],
+    ['Linha sobre as ações', { divider: true }, 'DialogFooter'],
+  ],
+  limits: 'Três larguras, sempre no centro: painel na lateral é o `Sheet`, e não há variante de tela cheia nem largura livre por propriedade. O título é obrigatório, mesmo quando o desenho não o mostra. A peça prende o foco, fecha com Esc e devolve o foco: não refaça nada disso na tela.',
 }
 
 export default {
   title: 'Componentes/Dialog',
   tags: ['stable'],
   component: Dialog,
-  parameters: { docs: { guide, description: { component: 'Base das janelas. Para confirmar uma ação, use o bloco `ConfirmDialog`; para um formulário curto, `FormDialog`. Tamanhos: sm (confirmação), md (padrão), lg (conteúdo largo). Foco entra na janela, Esc fecha e o foco volta ao botão. A janela se divide em cabeçalho (`DialogHeader`: o título, alinhado ao X), corpo (`DialogBody`: a única parte que rola; `flush` tira a margem dos lados, para uma lista de uma borda à outra) e rodapé (`DialogFooter`: as ações). `divider` põe uma linha sob o cabeçalho ou sobre o rodapé. `closable: false` tira o X enquanto algo está em andamento (o `ConfirmDialog` faz isso sozinho com `processing`).' } } },
+  parameters: { docs: { guide, description: { component: 'Base das janelas. Para confirmar uma ação, use o bloco `ConfirmDialog`; para um formulário curto, `FormDialog`. Tamanhos: sm (confirmação), md (padrão), lg (conteúdo largo). Foco entra na janela, Esc fecha e o foco volta ao botão. A janela se divide em cabeçalho (`DialogHeader`: o título, alinhado ao X), corpo (`DialogBody`: a única parte que rola; `flush` tira a margem dos lados, para uma lista de uma borda à outra) e rodapé (`DialogFooter`: as ações). `divider` põe uma linha sob o cabeçalho ou sobre o rodapé. `closable: false` tira o X enquanto algo está em andamento (o `ConfirmDialog` faz isso sozinho com `loading`).' } } },
 }
 
 const render = (size, text) => () => ({

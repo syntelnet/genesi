@@ -1,8 +1,17 @@
 <script setup>
+import { useAttrs } from "vue";
 import { reactiveOmit } from "@vueuse/core";
-import { Check } from "lucide-vue-next";
+import { Check, Minus } from "lucide-vue-next";
 import { CheckboxIndicator, CheckboxRoot, useForwardPropsEmits } from "reka-ui";
+import { publishedNative, structure } from "@syntelnet/recipes/experimental";
+import { useRecipes } from '../../experimental/identity.js';
+import { isInvalid, useMarks } from '../../experimental/marks.js';
 import { cn } from '../../lib/utils';
+
+/**
+ * Caixa de seleção: opção que vale ao salvar o formulário. Para o que vale na hora, Switch.
+ * v-model: true, false ou 'indeterminate' (parte dos itens marcada), que mostra um traço. Um clique marca tudo.
+ */
 
 const props = defineProps({
   defaultValue: { type: [Boolean, String], required: false },
@@ -21,23 +30,22 @@ const emits = defineEmits(["update:modelValue"]);
 const delegatedProps = reactiveOmit(props, "class");
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
+
+const attrs = useAttrs();
+const { marks, focusEvents } = useMarks(() => isInvalid(attrs));
+const recipes = useRecipes("checkbox", publishedNative.checkbox);
 </script>
 
 <template>
   <CheckboxRoot
-    v-bind="forwarded"
-    :class="
-      cn(
-        'peer h-4 w-4 shrink-0 border border-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[invalid=true]:border-error disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
-        props.class,
-      )
-"
+    v-slot="{ state }"
+    v-bind="{ ...forwarded, ...marks }"
+    :class="cn(structure.checkbox.root, recipes.root(), props.class)"
+    v-on="focusEvents"
   >
-    <CheckboxIndicator
-      class="flex h-full w-full items-center justify-center text-current"
-    >
+    <CheckboxIndicator :class="structure.checkbox.indicator">
       <slot>
-        <Check class="h-4 w-4" />
+        <component :is="state === 'indeterminate' ? Minus : Check" :class="recipes.icon()" />
       </slot>
     </CheckboxIndicator>
   </CheckboxRoot>

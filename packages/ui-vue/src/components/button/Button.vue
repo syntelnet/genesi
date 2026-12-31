@@ -1,10 +1,8 @@
 <script setup>
 import { computed } from "vue";
-import { LoaderCircle } from "lucide-vue-next";
-import { Primitive } from "reka-ui";
-import { cn } from '../../lib/utils';
 import { warnDeprecated } from '../../lib/deprecate.js';
-import { buttonVariants } from ".";
+import ButtonRoot from '../../experimental/ButtonRoot.vue';
+import ButtonSpinner from '../../experimental/ButtonSpinner.vue';
 
 /**
  * size: sm, md (o padrão) ou lg. iconOnly: só o ícone, quadrado; ponha aria-label.
@@ -35,13 +33,8 @@ const shape = computed(() => {
 </script>
 
 <template>
-  <Primitive
-    :as="as"
-    :as-child="asChild"
-    :class="cn(buttonVariants({ variant, ...shape }), props.class)"
-    v-bind="loading ? { disabled: true, 'aria-busy': true } : {}"
-  >
-    <LoaderCircle v-if="loading" class="animate-spin" aria-hidden="true" />
+  <ButtonRoot :as="as" :as-child="asChild" :variant="variant" v-bind="shape" :loading="loading" :class="props.class">
+    <ButtonSpinner v-if="!asChild" />
     <slot />
-  </Primitive>
+  </ButtonRoot>
 </template>

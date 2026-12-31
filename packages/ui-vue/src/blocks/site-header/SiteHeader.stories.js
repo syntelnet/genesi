@@ -87,10 +87,10 @@ export const ComFaixa = {
     setup: () => ({ args, symbol, symbolWhite }),
     template: `<div class="h-[420px] overflow-y-auto"><SiteHeader v-bind="args" bordered>${brand}${actions}
       <template #top>
-        <span class="flex items-center gap-4"><a href="mailto:contato@example.com" class="inline-flex items-center gap-1.5 hover:text-foreground hover:underline"><Mail class="size-3.5" aria-hidden="true" /> contato@example.com</a><span class="inline-flex items-center gap-1.5"><MapPin class="size-3.5" aria-hidden="true" /> Brasil</span></span>
+        <span class="flex items-center gap-4"><a href="mailto:contato@example.com" class="inline-flex items-center gap-1.5 hover:text-foreground hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"><Mail class="size-3.5" aria-hidden="true" /> contato@example.com</a><span class="inline-flex items-center gap-1.5"><MapPin class="size-3.5" aria-hidden="true" /> Brasil</span></span>
         <span>Atendimento de segunda a sexta, das 9h às 18h</span>
       </template>
-      <template #panel><a href="mailto:contato@example.com" class="text-sm text-muted-foreground hover:text-foreground">contato@example.com</a></template>
+      <template #panel><a href="mailto:contato@example.com" class="text-sm text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">contato@example.com</a></template>
     </SiteHeader>${content}</div>`,
   }),
 }

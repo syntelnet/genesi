@@ -38,7 +38,7 @@ export const Tamanhos = {
   render: (args) => ({
     components: { BrainRed },
     setup: () => ({ args, sizes: [24, 48, 96] }),
-    template: `<div class="flex items-center gap-4">
+    template: `<div class="flex flex-wrap items-center gap-4 overflow-hidden">
       <BrainRed v-for="size in sizes" :key="size" v-bind="args" :size="size" />
     </div>`,
   }),

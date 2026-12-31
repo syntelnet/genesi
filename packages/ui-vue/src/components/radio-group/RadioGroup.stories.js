@@ -12,6 +12,20 @@ const guide = {
     ['Espaço', 'Escolhe a opção em foco'],
   ],
   content: 'Opções paralelas, que começam da mesma forma. A pergunta vai na legenda do `FieldGroup`. Com uma opção recomendada, ela vem primeiro.',
+  recipe: 'radioGroup',
+  anatomy: {
+    root: 'O grupo: a direção e o espaço entre as opções.',
+    item: 'A opção inteira, com texto e círculo. É a área que se toca, e pode virar um cartão.',
+    control: 'O círculo.',
+    indicator: 'A bolinha da opção escolhida.',
+    label: 'O nome da opção.',
+    description: 'A explicação, sob o nome.',
+  },
+  choices: [
+    ['Uma opção embaixo da outra', { orientation: 'vertical' }],
+    ['Opções lado a lado, com nomes curtos', { orientation: 'horizontal' }],
+  ],
+  limits: 'Não há variante de cartão nem de botão por propriedade: a opção vira cartão pela receita da parte `item`, numa identidade, o que ainda é experimental. O nome aceita conteúdo próprio no lugar do texto (o slot da opção no Vue, `children` no React), mas `label` continua obrigatório. Não dá para desmarcar tudo depois da primeira escolha: ofereça **Nenhuma** como opção.',
 }
 
 export default {
@@ -48,3 +62,18 @@ export const Horizontal = { render: render({ orientation: 'horizontal' }) }
 export const ComErro = { name: 'Com erro', render: render({ value: '', error: 'Escolha o tipo de conta.' }) }
 export const Desabilitado = { render: render({ disabled: true }) }
 export const OpcaoDesabilitada = { name: 'Uma opção desabilitada', render: render({ oneDisabled: true, descriptions: true }) }
+export const TextoComprido = {
+  name: 'Texto comprido, em coluna estreita',
+  render: () => ({
+    components: { RadioGroup, RadioGroupItem, FieldGroup },
+    setup: () => ({ value: ref('all') }),
+    template: `<div class="max-w-64">
+      <FieldGroup legend="Quem recebe os avisos" v-slot="{ field }">
+        <RadioGroup v-model="value" v-bind="field">
+          <RadioGroupItem value="all" label="Todas as pessoas da organização, inclusive convidadas" description="Quem entrou por convite também recebe, até o acesso terminar." />
+          <RadioGroupItem value="admins" label="Só administradores" />
+        </RadioGroup>
+      </FieldGroup>
+    </div>`,
+  }),
+}

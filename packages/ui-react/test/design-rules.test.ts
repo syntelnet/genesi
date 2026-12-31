@@ -1,6 +1,14 @@
 // Regras do design system conferidas em todos os arquivos do pacote, a cada alteração: as mesmas do Vue (camadas,
 // cantos retos, sombra só no que flutua, cor só por nome, situação de cada componente e exemplos neutros).
 import { describe, expect, it } from 'vitest'
+// @ts-expect-error arquivo de teste, sem tipos
+import { RULES } from '../../recipes/test/rules.mjs'
+// @ts-expect-error script do repositório, sem tipos
+import { reach } from '../../../distribution/graph.mjs'
+
+// Em duas linhas: junto, o Vite troca por um endereço dele
+const here = import.meta.url
+const src = new URL('../src', here).pathname
 
 // Os arquivos como texto, pelo Vite (sem depender dos tipos do Node)
 declare global {
@@ -22,8 +30,6 @@ const FLOATING = [
   'components/popover/Popover.tsx', 'components/select/Select.tsx', 'blocks/lightbox/Lightbox.tsx',
   'explainer/MotionPlayer.tsx', 'shell/AuthLayout.tsx', ...ILLUSTRATIONS,
 ]
-const PALETTE = 'slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|black|white'
-const UTIL = 'bg|text|border|ring|from|to|via|fill|stroke|outline|divide|placeholder|decoration|shadow|accent|caret'
 const offenders = (list: File[], pattern: RegExp, allowed: string[] = []) => list.filter((f) => !allowed.includes(f.name) && pattern.test(f.text)).map((f) => f.name)
 
 describe('camadas', () => {
@@ -45,12 +51,37 @@ describe('camadas', () => {
   })
 })
 
-describe('forma', () => {
-  it('canto por papel (rounded-control, -surface, -window, em zero no Genesi), círculo (rounded-full) ou nenhum', () => {
-    expect(offenders(tsx, /\brounded(?!-(?:full|none|control|surface|window)\b)(-[\w[\]]+)?\b/, ILLUSTRATIONS)).toEqual([])
+// As definições, com exemplos do que passa e do que não passa, estão em recipes/test/rules.mjs
+describe('forma, para qualquer identidade', () => {
+  it('canto por papel (rounded-control, -surface, -window), círculo (rounded-full) ou nenhum', () => {
+    expect(offenders(tsx, RULES['canto só por papel'].pattern, ILLUSTRATIONS)).toEqual([])
   })
+  it('cor só por papel: sem a paleta do Tailwind e sem valor escrito na classe', () => {
+    expect(offenders(tsx, RULES['cor só por papel'].pattern)).toEqual([])
+  })
+})
+
+describe('aparência publicada: preferência da identidade de hoje, que vai com ela', () => {
   it('sombra só no que flutua; no resto, a linha fina (shadow, shadow-sm)', () => {
-    expect(offenders(tsx, /\bshadow-(md|lg|xl|2xl|float|\[)/, FLOATING)).toEqual([])
+    expect(offenders(tsx, RULES['sombra só no que flutua'].pattern, FLOATING)).toEqual([])
+  })
+})
+
+// O caminho neutro (distribution/) é montado com o que estas entradas alcançam. A instalação fora do repositório é conferida em
+// distribution/check.mjs; aqui, o mesmo a cada alteração
+describe('entrada neutra', () => {
+  const neutral = files.filter((f) => /^neutral\/[\w-]+\.ts$/.test(f.name)).map((f) => f.name)
+  const kits = ['explainer', 'inertia', 'experimental'].map((name) => `${name}/index.ts`)
+  it('não alcança a marca, a rota de transição nem um arquivo que falta', () => {
+    const { files: reached, outside, missing } = reach(src, [...neutral, ...kits])
+    expect(neutral).toContain('neutral/shell.ts')
+    expect(missing).toEqual([])
+    expect([...outside.keys()].filter((name) => /brand|fontsource/.test(name))).toEqual([])
+    expect([...reached].filter((name) => /^legacy\/|brain-red|syntel-credit|^index\./.test(name))).toEqual([])
+  })
+  it('a publicada alcança: a conferência enxerga', () => {
+    const { files: reached, outside } = reach(src, ['index.ts'])
+    expect([outside.has('@syntelnet/brand'), reached.has('legacy/AppLayout.tsx')]).toEqual([true, true])
   })
 })
 
@@ -60,15 +91,6 @@ describe('receitas', () => {
   it('componente com variação usa a receita, sem mapa de classes no .tsx', () => {
     const map = /const \w+ = \{\s*\n?\s*['"]?[\w-]+['"]?: ['"](?:[\w:[\]/.-]+ )*(?:bg|text|h|w|max-w|grid-cols|border|px|py)-[\w[\]/.-]+/
     expect(offenders(tsx, map)).toEqual([])
-  })
-})
-
-describe('cor só por nome', () => {
-  it('sem cor da paleta do Tailwind', () => {
-    expect(offenders(tsx, new RegExp(`\\b(${UTIL})-(${PALETTE})(-\\d+)?\\b`))).toEqual([])
-  })
-  it('sem cor escrita no valor da classe', () => {
-    expect(offenders(tsx, new RegExp(`\\b(${UTIL})-\\[(#|rgb|hsl)`))).toEqual([])
   })
 })
 

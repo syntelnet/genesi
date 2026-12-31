@@ -135,7 +135,7 @@ const clear = () => {
         <span class="truncate">{{ filter.label }}</span>
         <X class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       </button>
-      <button type="button" class="h-8 px-2 text-xs text-link hover:underline" @click="emit('reset')">{{ m.listToolbar.clearAll }}</button>
+      <button type="button" class="h-8 px-2 text-xs text-link hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring" @click="emit('reset')">{{ m.listToolbar.clearAll }}</button>
     </div>
   </div>
   </div>

@@ -20,7 +20,7 @@ export default {
       guide,
       description: {
         component:
-          'Abertura da tela. O título e o caminho (breadcrumb) ficam no cabeçalho do painel; aqui entram a explicação, as etiquetas e as ações. Uma única ação principal por tela. No celular, as ações ocupam a largura toda.',
+          'Abertura da tela. O título e o caminho (breadcrumb) ficam no cabeçalho do `AppLayout`; numa página sem ele, escreva o `h1` antes; aqui entram a explicação, as etiquetas e as ações. Uma única ação principal por tela. No celular, as ações ocupam a largura toda.',
       },
     },
   },

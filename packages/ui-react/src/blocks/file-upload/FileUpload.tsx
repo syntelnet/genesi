@@ -262,7 +262,7 @@ export function FileUpload({ value, defaultValue = null, onValueChange, multiple
                     {item.name}
                   </button>
                 ) : (
-                  <a href={item.url} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-link underline-offset-4 hover:underline">{item.name}</a>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-link underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">{item.name}</a>
                 )}
                 <span className="block text-xs text-muted-foreground">{m.fileUpload.current}{item.size ? ` · ${formatBytes(item.size)}` : null}</span>
               </span>

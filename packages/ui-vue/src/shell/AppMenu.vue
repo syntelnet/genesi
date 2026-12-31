@@ -1,6 +1,7 @@
 <script setup>
 import { watch } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
+import { useBrowserValue } from '../lib/hydration.js'
 import { ChevronDown, LayoutDashboard } from 'lucide-vue-next'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '../components/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../components/tooltip'
@@ -32,13 +33,16 @@ const navigation = useNavigation()
 
 const groupKey = (group) => group.key ?? group.name
 const opened = useLocalStorage('sidebar-groups', {})
-const isOpen = (group) => opened.value[groupKey(group)] ?? group.children.some((child) => child.active)
+const kept = useBrowserValue(() => opened.value, {})
+const isOpen = (group) => kept.value[groupKey(group)] ?? group.children.some((child) => child.active)
 const toggle = (group) => (opened.value = { ...opened.value, [groupKey(group)]: !isOpen(group) })
 const activeGroups = () => props.items.filter((item) => item.children?.some((child) => child.active)).map(groupKey)
 watch(activeGroups, (keys) => keys.length && (opened.value = { ...opened.value, ...Object.fromEntries(keys.map((key) => [key, true])) }), { immediate: true })
 
-const row = 'flex h-[52px] w-full items-center gap-4 whitespace-nowrap px-[22px] font-heading text-lg font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
-const tone = (active) => (active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-layer hover:text-foreground')
+const row = 'flex h-[52px] w-full items-center gap-4 whitespace-nowrap px-[22px] font-heading text-lg font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2'
+const idle = 'text-muted-foreground hover:bg-layer hover:text-foreground focus-visible:-outline-offset-2 focus-visible:outline-ring'
+// Sobre o fundo cheio do item atual, o contorno do foco usa a cor do texto: a do foco não teria contraste ali
+const tone = (active) => (active ? 'bg-primary text-primary-foreground focus-visible:-outline-offset-4 focus-visible:outline-primary-foreground' : idle)
 const groupActive = (group) => group.children.some((child) => child.active)
 </script>
 
@@ -79,7 +83,7 @@ const groupActive = (group) => group.children.some((child) => child.active)
           <template v-else>
             <button
               type="button"
-              :class="[row, 'text-muted-foreground hover:bg-layer hover:text-foreground', groupActive(item) && !isOpen(item) && 'relative text-foreground before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-primary']"
+              :class="[row, idle, groupActive(item) && !isOpen(item) && 'relative text-foreground before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-primary']"
               :aria-expanded="isOpen(item)"
               :aria-controls="`menu-${groupKey(item)}`"
               @click="toggle(item)"
@@ -94,7 +98,7 @@ const groupActive = (group) => group.children.some((child) => child.active)
                   :is="navigation.link"
                   :href="child.href"
                   :aria-current="child.active ? 'page' : undefined"
-                  class="flex h-11 items-center whitespace-nowrap pl-[58px] pr-[22px] font-heading text-base font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                  class="flex h-11 items-center whitespace-nowrap pl-[58px] pr-[22px] font-heading text-base font-medium transition-colors duration-100 focus-visible:outline focus-visible:outline-2"
                   :class="tone(child.active)"
                   @click="emit('navigate')"
                 >

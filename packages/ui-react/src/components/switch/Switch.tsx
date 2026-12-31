@@ -1,6 +1,8 @@
 'use client'
-import type { ReactNode } from 'react'
+import type { FocusEventHandler, ReactNode, Ref } from 'react'
 import { Switch as Ark } from '@ark-ui/react/switch'
+import { structure } from '@syntelnet/recipes/experimental'
+import { useRecipes } from '../../experimental/identity'
 import { cn } from '../../lib/utils'
 
 /**
@@ -19,6 +21,9 @@ export function Switch({ checked, defaultChecked, onCheckedChange, disabled, req
   className?: string
   /** Conteúdo dentro da bolinha, como um ícone */
   thumb?: ReactNode
+  ref?: Ref<HTMLInputElement>
+  onFocus?: FocusEventHandler<HTMLInputElement>
+  onBlur?: FocusEventHandler<HTMLInputElement>
   'aria-label'?: string
   'aria-labelledby'?: string
   'aria-describedby'?: string
@@ -26,6 +31,7 @@ export function Switch({ checked, defaultChecked, onCheckedChange, disabled, req
   'aria-busy'?: boolean
 }) {
   const { 'aria-invalid': invalid, ...rest } = aria
+  const recipes = useRecipes('switch')
   return (
     <Ark.Root
       checked={checked}
@@ -37,17 +43,15 @@ export function Switch({ checked, defaultChecked, onCheckedChange, disabled, req
       value={value}
       invalid={invalid === true || invalid === 'true'}
       ids={id ? { hiddenInput: id } : undefined}
-      className={cn(
-        'peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors data-[focus-visible]:outline data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2 data-[focus-visible]:outline-ring data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input',
-        className,
-      )}
+      className={cn(structure.switch.root, recipes.root(), className)}
     >
       <Ark.Control className="flex h-full w-full items-center">
-        <Ark.Thumb className="pointer-events-none block h-5 w-5 rounded-full bg-on-color ring-0 transition-transform data-[state=checked]:translate-x-5 data-[state=checked]:bg-primary-foreground">{thumb}</Ark.Thumb>
+        <Ark.Thumb className={cn(structure.switch.thumb, recipes.thumb())}>{thumb}</Ark.Thumb>
       </Ark.Control>
-      {/* Sem aria-labelledby, o Ark aponta para um rótulo próprio que não usamos: null tira a referência, e vale o
+      {/* O Ark usa uma caixa de seleção: com role, o leitor de tela diz que é uma chave.
+          Sem aria-labelledby, o Ark aponta para um rótulo próprio que não usamos: null tira a referência, e vale o
           <label> em volta ou o do campo */}
-      <Ark.HiddenInput {...rest} aria-labelledby={rest['aria-labelledby'] ?? (null as unknown as undefined)} />
+      <Ark.HiddenInput role="switch" {...rest} aria-labelledby={rest['aria-labelledby'] ?? (null as unknown as undefined)} />
     </Ark.Root>
   )
 }

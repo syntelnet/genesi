@@ -5,7 +5,7 @@ export default { title: 'Componentes/Avatar', tags: ['stable'], component: Avata
 
 export const Tamanhos = {
   render: () => (
-    <div className="flex items-end gap-4">
+    <div className="flex flex-wrap items-end gap-4">
       <Avatar size="xs"><AvatarFallback>{initials('Ana Maria de Souza')}</AvatarFallback></Avatar>
       <Avatar size="sm"><AvatarFallback>{initials('Carlos Lima')}</AvatarFallback></Avatar>
       <Avatar size="base"><AvatarFallback>{initials('Beatriz dos Santos')}</AvatarFallback></Avatar>

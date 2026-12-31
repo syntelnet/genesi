@@ -1,4 +1,6 @@
 // Nomes antigos: valem por uma versão depois da troca, com o mesmo resultado do nome novo e um aviso no console.
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { Button } from '../src/components/button'
@@ -16,8 +18,19 @@ import { PageHeader } from '../src/blocks/page-header'
 import { Attachment } from '../src/blocks/attachment'
 import { Pagination } from '../src/blocks/pagination'
 import { ConfirmDialog } from '../src/blocks/confirm-dialog'
+import { FieldGroup } from '../src/blocks/field-group'
+import { FormActions } from '../src/blocks/form-actions'
+import { FormDialog } from '../src/blocks/form-dialog'
+import { MessageComposer } from '../src/blocks/message-composer'
+import { SwitchField } from '../src/blocks/switch-field'
+import { DialogFooter, DialogHeader } from '../src/components/dialog'
 
-const html = (component, props, slots) => mount(component, { props, slots, attachTo: document.body }).html()
+const html = (component, props, slots) => {
+  const wrapper = mount(component, { props, slots, attachTo: document.body })
+  const result = wrapper.html()
+  wrapper.unmount()
+  return result
+}
 const field = { default: '<input />' }
 
 // [componente, props antigas, props novas, slots]
@@ -38,6 +51,12 @@ const CASES = [
   ['PageHeader plain', PageHeader, { plain: true }, { divider: false }],
   ['Attachment large', Attachment, { name: 'foto.png', url: '/foto.png', large: true }, { name: 'foto.png', url: '/foto.png', thumbnailSize: 'lg' }],
   ['Pagination current', Pagination, { current: 2, last: 5, perPage: 10, total: 50 }, { page: 2, last: 5, perPage: 10, total: 50 }],
+  ['FieldGroup hint', FieldGroup, { legend: 'Contato', hint: 'Um dos dois' }, { legend: 'Contato', description: 'Um dos dois' }, field],
+  ['FormActions processing', FormActions, { dirty: true, processing: true }, { dirty: true, loading: true }],
+  ['MessageComposer processing', MessageComposer, { processing: true }, { loading: true }],
+  ['SwitchField processing', SwitchField, { label: 'Avisos', processing: true }, { label: 'Avisos', loading: true }],
+  ['DialogHeader divided', DialogHeader, { divided: true }, { divider: true }],
+  ['DialogFooter divided', DialogFooter, { divided: true }, { divider: true }],
 ]
 
 describe('nomes antigos', () => {
@@ -57,6 +76,25 @@ describe('nomes antigos', () => {
     await flushPromises()
     expect(document.body.querySelector('button[aria-busy="true"]')?.textContent).toContain('Excluir')
     wrapper.unmount()
+  })
+
+  it('FormDialog processing ainda segura o envio', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const wrapper = mount(FormDialog, { props: { open: true, title: 'Convidar pessoa', processing: true }, attachTo: document.body })
+    await flushPromises()
+    const submit = document.body.querySelector('[role="dialog"] button[type="submit"]')
+    expect([submit.disabled, submit.textContent.trim()]).toEqual([true, 'Enviando…'])
+    expect(warn.mock.calls.flat().join(' ')).toMatch(/FormDialog.*"processing" foi descontinuado/)
+    wrapper.unmount()
+  })
+
+  it('todo nome trocado no código tem um caso aqui', () => {
+    const src = join(import.meta.dirname, '../src')
+    const code = readdirSync(src, { recursive: true }).filter((name) => name.endsWith('.vue')).map((name) => readFileSync(join(src, name), 'utf8')).join('\n')
+    const renamed = [...code.matchAll(/renamed\(props, '(\w+)', '\w+', '(\w+)'/g)].map(([, old, component]) => `${component} ${old}`)
+    const covered = [...CASES.map(([name]) => name), 'ConfirmDialog processing', 'FormDialog processing']
+    expect(renamed.length).toBeGreaterThan(15)
+    expect(renamed.filter((name) => !covered.includes(name))).toEqual([])
   })
 
   it('Pagination avisa a página nova pelos dois eventos', async () => {

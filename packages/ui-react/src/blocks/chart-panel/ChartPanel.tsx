@@ -1,27 +1,32 @@
 'use client'
-import { useEffect, useId, useReducer, useRef, useState, type ReactNode } from 'react'
-import { BarController, BarElement, CategoryScale, Chart, Filler, Legend, LinearScale, LineController, LineElement, PointElement, Tooltip, type ChartConfiguration } from 'chart.js'
+import { useContext, useEffect, useId, useReducer, useRef, useState, type ReactNode } from 'react'
+import { BarController, BarElement, CategoryScale, Chart, Filler, Legend, LinearScale, LineController, LineElement, PointElement, Tooltip } from 'chart.js'
+import { SERIES_LIMIT, chartConfig, fontArrived, chartValue, hasData, paperSize, seriesTotal } from '@syntelnet/core/chart'
 import { reducedMotion } from '@syntelnet/core/motion'
 import { Button } from '../../components/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/select'
+import { ScopeContext } from '../../experimental/identity'
 import { useMessages } from '../../lib/messages'
 
 Chart.register(LineController, BarController, LineElement, BarElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip, Legend)
 
-export type ChartSeries = { name: string; data: number[] }
+/** null: sem dado. Zero e negativo são valores */
+export type ChartSeries = { name: string; data: Array<number | null | undefined> }
 export type ChartPeriod = { value: number; label: string }
 
 /**
  * Gráfico com título, escolha de período e os estados de carregando, erro e vazio, sempre na mesma altura. Cores
  * (chart-1 a chart-5), letras e linhas vêm do tema e mudam junto com claro e escuro. "Ver como tabela" mostra os
  * mesmos números, para o leitor de tela e para conferir. Depende do chart.js, instalado pelo projeto.
+ * No papel, o gráfico sai claro, na largura da folha e com traço ou trama em cada série. Dentro de um GenesiScope, as
+ * séries têm essa marca também na tela.
  *
  *   <ChartPanel title="Cadastros por dia" unit="cadastros" period={period} onPeriodChange={setPeriod}
  *     categories={['14/12', '15/12']} series={[{ name: 'Manual', data: [3, 5] }]} />
  *
- * series: no máximo cinco. period: com ele (e periods), aparece a escolha de período.
+ * series: o desenho mostra as cinco primeiras; as outras, só a tabela. period: com ele (e periods), aparece a escolha de período.
  */
-export function ChartPanel({ title, description = '', headingLevel = 2, type = 'line', categories = [], series = [], unit = '', stacked = false, loading = false, error = '', periods, height = 280, period = null, onPeriodChange, empty: emptySlot, onRetry }: {
+export function ChartPanel({ title, description = '', headingLevel = 2, type = 'line', categories = [], series = [], unit = '', format, summary = '', horizontal = false, categoryLabel, stacked = false, loading = false, error = '', periods, height = 280, period = null, onPeriodChange, empty: emptySlot, onRetry }: {
   title: string
   description?: string
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6
@@ -29,6 +34,14 @@ export function ChartPanel({ title, description = '', headingLevel = 2, type = '
   categories?: string[]
   series?: ChartSeries[]
   unit?: string
+  /** Escreve cada valor, no lugar de número e unidade. O que falta chega como null */
+  format?: (value: number | null) => string
+  /** O que o gráfico diz, para o leitor de tela. Sem ele, o total de cada série, que não serve para saldo, taxa nem desvio */
+  summary?: string
+  /** Barras deitadas, para nome comprido. Com uma série só, o valor vai escrito ao lado da barra */
+  horizontal?: boolean
+  /** Título da primeira coluna da tabela */
+  categoryLabel?: string
   stacked?: boolean
   loading?: boolean
   error?: string
@@ -44,10 +57,12 @@ export function ChartPanel({ title, description = '', headingLevel = 2, type = '
   const [asTable, setAsTable] = useState(false)
   const choices: ChartPeriod[] = periods ?? m.chart.periods
   const number = new Intl.NumberFormat(m.locale)
-  const withUnit = (value: number) => `${number.format(value)}${unit ? ` ${unit}` : ''}`
-  const empty = !series.length || series.every((item) => !item.data?.some((value) => Number(value) > 0))
-  const total = (item: ChartSeries) => item.data.reduce((sum, value) => sum + Number(value || 0), 0)
-  const summary = m.chart.summary(series.map((item) => `${item.name}: ${withUnit(total(item))}`).join('; '))
+  const written = (value: number | null) => (value === null ? m.chart.missing : number.format(value))
+  const withUnit = (value: number | null) => (format ? format(value) : value === null ? m.chart.missing : `${number.format(value)}${unit ? ` ${unit}` : ''}`)
+  const cell = (value: unknown) => (format ?? written)(chartValue(value))
+  const empty = !hasData(series)
+  const spoken = summary || m.chart.summary(series.map((item) => `${item.name}: ${withUnit(seriesTotal(item))}`).join('; '))
+  const omitted = series.slice(SERIES_LIMIT).map((item) => item.name)
   const drawing = !loading && !error && !empty && !asTable
   const Heading = `h${headingLevel}` as const
 
@@ -59,92 +74,51 @@ export function ChartPanel({ title, description = '', headingLevel = 2, type = '
     return () => observer.disconnect()
   }, [])
 
+  const scope = useContext(ScopeContext)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const key = JSON.stringify([type, stacked, categories, series, unit, m.locale])
+  const sheet = paperSize(height)
+  // A função de escrever os valores pode ser outra a cada desenho da tela: vale o texto que ela dá
+  const texts = series.map((item) => categories.map((_, index) => withUnit(chartValue(item.data?.[index]))))
+  const key = JSON.stringify([type, stacked, horizontal, categories, series, texts, height, m.locale, scope?.attributes])
   useEffect(() => {
-    if (!drawing || !canvas.current) return
-    // Tema lido do CSS (os tokens são "R G B")
-    const css = getComputedStyle(canvas.current)
-    const color = (name: string, alpha = 1) => `rgb(${css.getPropertyValue(`--${name}`).trim()} / ${alpha})`
-    const font = css.fontFamily
-    const area = type === 'area'
-    const bar = type === 'bar'
-    const config = {
-      type: bar ? 'bar' : 'line',
-      data: {
-        labels: categories,
-        datasets: series.slice(0, 5).map((item, index) => {
-          const tone = `chart-${index + 1}`
-          return {
-            label: item.name,
-            data: item.data,
-            borderColor: bar ? color('card') : color(tone),
-            backgroundColor: color(tone, area ? 0.12 : 1),
-            // Linha fina; barras com 2 px de fundo entre as partes empilhadas
-            borderWidth: bar ? (stacked ? { top: 2 } : 0) : 2,
-            fill: area,
-            tension: 0,
-            pointRadius: 0,
-            pointHoverRadius: 4,
-            pointHoverBackgroundColor: color(tone),
-            pointHoverBorderColor: color('card'),
-            pointHoverBorderWidth: 2,
-            categoryPercentage: 0.7,
-            barPercentage: stacked ? 1 : 0.9,
-          }
-        }),
-      },
-      options: {
-        maintainAspectRatio: false,
-        animation: reducedMotion() ? false : { duration: 250 },
-        interaction: { mode: 'index', intersect: false },
-        font: { family: font },
-        scales: {
-          x: {
-            stacked,
-            grid: { display: false },
-            border: { color: color('border') },
-            ticks: { color: color('muted-foreground'), font: { family: font, size: 12 }, maxRotation: 0, autoSkipPadding: 12 },
-          },
-          y: {
-            stacked,
-            beginAtZero: true,
-            grid: { color: color('border') },
-            border: { display: false },
-            ticks: { color: color('muted-foreground'), font: { family: font, size: 12 }, precision: 0, callback: (value: number | string) => number.format(Number(value)) },
-          },
-        },
-        plugins: {
-          legend: {
-            display: series.length > 1,
-            position: 'top',
-            align: 'start',
-            labels: { color: color('foreground'), font: { family: font, size: 13 }, boxWidth: 8, boxHeight: 8, padding: 16 },
-          },
-          tooltip: {
-            backgroundColor: color('popover'),
-            titleColor: color('foreground'),
-            bodyColor: color('foreground'),
-            borderColor: color('border-strong'),
-            borderWidth: 1,
-            cornerRadius: 0,
-            padding: 10,
-            boxWidth: 8,
-            boxHeight: 8,
-            titleFont: { family: font, size: 12, weight: '600' },
-            bodyFont: { family: font, size: 12 },
-            callbacks: { label: (item: { dataset: { label?: string }; parsed: { y: number } }) => ` ${item.dataset.label}: ${withUnit(item.parsed.y)}` },
-          },
-        },
-      },
-    } as unknown as ChartConfiguration
-    const chart = new Chart(canvas.current, config)
-    return () => chart.destroy()
+    const element = canvas.current
+    if (!drawing || !element) return
+    let chart: Chart | undefined
+    const paint = (paper = false, animate = !reducedMotion()) => {
+      chart?.destroy()
+      // Tema lido do CSS (os tokens são "R G B")
+      const css = getComputedStyle(element)
+      if (paper) Object.assign(element, sheet)
+      chart = new Chart(element, chartConfig({
+        type, stacked, horizontal, categories, series,
+        height: paper ? sheet.height : height,
+        format: withUnit,
+        number: (value) => number.format(value),
+        read: (name) => css.getPropertyValue(name),
+        font: css.fontFamily,
+        marked: Boolean(scope),
+        paper,
+        animate,
+      }))
+    }
+    paint()
+    // O navegador avisa já com o CSS do papel valendo e espera o desenho terminar. As folhas ele conta antes: por isso
+    // a proporção do papel está no CSS do canvas
+    const print = window.matchMedia?.('print')
+    const onPrint = (event: MediaQueryListEvent) => paint(event.matches)
+    print?.addEventListener?.('change', onPrint)
+    const onFont = (event: Event) => { if (fontArrived(event, getComputedStyle(element).fontFamily)) paint(Boolean(print?.matches), false) }
+    document.fonts?.addEventListener?.('loadingdone', onFont)
+    return () => {
+      print?.removeEventListener?.('change', onPrint)
+      document.fonts?.removeEventListener?.('loadingdone', onFont)
+      chart?.destroy()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drawing, key, theme])
 
   return (
-    <section className="flex flex-col border border-border bg-card" aria-labelledby={`${id}-title`}>
+    <section className="flex min-w-0 flex-col border border-border bg-card print:break-inside-avoid" aria-labelledby={`${id}-title`}>
       <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pt-4 sm:px-5">
         <div className="min-w-0">
           <Heading id={`${id}-title`} className="text-base font-semibold">{title}</Heading>
@@ -160,7 +134,7 @@ export function ChartPanel({ title, description = '', headingLevel = 2, type = '
         )}
       </header>
 
-      <div className="relative px-2 pb-2 pt-3 sm:px-3" style={{ height: `${height + 20}px` }}>
+      <div className="relative px-2 pb-2 pt-3 sm:px-3 print:!h-auto" style={{ height: `${height + 20}px` }}>
         {loading ? (
           <div className="flex h-full items-end gap-2 px-3 pb-8" aria-busy="true">
             {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <span key={n} className="flex-1 animate-pulse bg-layer-accent" style={{ height: `${25 + ((n * 37) % 60)}%` }} aria-hidden="true" />)}
@@ -174,12 +148,12 @@ export function ChartPanel({ title, description = '', headingLevel = 2, type = '
         ) : empty ? (
           <div className="flex h-full items-center justify-center px-4 text-center text-sm text-muted-foreground">{emptySlot ?? m.chart.empty}</div>
         ) : asTable ? (
-          <div className="h-full overflow-auto px-2">
+          <div className="h-full overflow-auto px-2 print:h-auto print:overflow-visible">
             <table className="w-full text-sm tabular-nums">
               <caption className="sr-only">{title}</caption>
               <thead className="sticky top-0 bg-card">
                 <tr className="border-b border-border text-left text-xs text-muted-foreground">
-                  <th scope="col" className="py-2 pr-4 font-normal">{m.chart.category}</th>
+                  <th scope="col" className="py-2 pr-4 font-normal">{categoryLabel ?? m.chart.category}</th>
                   {series.map((item) => <th key={item.name} scope="col" className="py-2 pr-4 text-right font-normal">{item.name}</th>)}
                 </tr>
               </thead>
@@ -187,7 +161,7 @@ export function ChartPanel({ title, description = '', headingLevel = 2, type = '
                 {categories.map((label, index) => (
                   <tr key={label} className="border-b border-border">
                     <th scope="row" className="py-1.5 pr-4 text-left font-normal">{label}</th>
-                    {series.map((item) => <td key={item.name} className="py-1.5 pr-4 text-right">{number.format(item.data[index] ?? 0)}</td>)}
+                    {series.map((item) => <td key={item.name} className="py-1.5 pr-4 text-right">{cell(item.data[index])}</td>)}
                   </tr>
                 ))}
               </tbody>
@@ -195,14 +169,15 @@ export function ChartPanel({ title, description = '', headingLevel = 2, type = '
           </div>
         ) : (
           <>
-            <p className="sr-only">{summary}</p>
-            <div className="relative h-full"><canvas ref={canvas} aria-hidden="true" /></div>
+            <p className="sr-only">{spoken}</p>
+            <div className="relative h-full print:h-auto"><canvas ref={canvas} className="print:!h-auto print:!w-full" style={{ aspectRatio: `${sheet.width} / ${sheet.height}` }} aria-hidden="true" /></div>
           </>
         )}
       </div>
 
+      {omitted.length > 0 && drawing && <p className="px-4 pb-3 text-xs text-muted-foreground sm:px-5">{m.chart.omitted(omitted)}</p>}
       {!loading && !error && !empty && (
-        <footer className="flex justify-end border-t border-border px-2 py-1">
+        <footer className="flex justify-end border-t border-border px-2 py-1 print:hidden">
           <Button variant="ghost" size="sm" aria-pressed={asTable} onClick={() => setAsTable(!asTable)}>
             {asTable ? m.chart.showChart : m.chart.showTable}
           </Button>

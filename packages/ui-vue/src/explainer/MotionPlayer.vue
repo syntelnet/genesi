@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useResizeObserver, useStorage } from '@vueuse/core'
 import { Captions, CaptionsOff, Maximize, Minimize, Pause, Play, RotateCcw, Volume1, Volume2, VolumeX, X } from 'lucide-vue-next'
+import { fromServer, useBrowserValue } from '../lib/hydration.js'
 import { reducedMotion } from '../lib/motion.js'
 import { formatClock } from '../lib/timeline.js'
 import { useMessages } from '../lib/messages.js'
@@ -103,13 +104,12 @@ const advance = (elapsed) => {
 }
 // Volume de 0 a 1, guardado no navegador para o próximo vídeo. No iPhone o volume é só o do aparelho
 // (a página não consegue mudar): lá fica só o botão de som.
-const volume = useStorage('motion-player-volume', 1)
-const canSetVolume = (() => {
-  if (typeof Audio === 'undefined') return false
+const volume = useStorage('motion-player-volume', 1, undefined, { initOnMounted: fromServer() })
+const canSetVolume = useBrowserValue(() => {
   const probe = new Audio()
   probe.volume = 0.5
   return probe.volume === 0.5
-})()
+}, false)
 const silent = computed(() => muted.value || volume.value === 0)
 const setVolume = (value) => {
   volume.value = Math.round(Math.min(1, Math.max(0, value)) * 100) / 100
@@ -125,7 +125,7 @@ watch(
   ([track]) => {
     if (!track) return
     track.muted = muted.value
-    if (canSetVolume) track.volume = volume.value
+    if (canSetVolume.value) track.volume = volume.value
   },
   { immediate: true },
 )
@@ -250,7 +250,7 @@ function onPointerUp(event) {
 
 const root = ref(null)
 const fullscreen = ref(false)
-const canFullscreen = typeof document !== 'undefined' && Boolean(document.fullscreenEnabled)
+const canFullscreen = useBrowserValue(() => Boolean(document.fullscreenEnabled), false)
 const onFullscreen = () => (fullscreen.value = document.fullscreenElement === root.value)
 const toggleFullscreen = () => (fullscreen.value ? document.exitFullscreen() : root.value.requestFullscreen?.())
 
@@ -267,9 +267,9 @@ function onKeydown(event) {
     PageDown: () => goToChapter(chapterIndex.value + 1),
     c: () => (showCaptions.value = !showCaptions.value),
     m: toggleMute,
-    ArrowUp: () => canSetVolume && sources.value.length && setVolume(volume.value + 0.1),
-    ArrowDown: () => canSetVolume && sources.value.length && setVolume(volume.value - 0.1),
-    f: () => canFullscreen && toggleFullscreen(),
+    ArrowUp: () => canSetVolume.value && sources.value.length && setVolume(volume.value + 0.1),
+    ArrowDown: () => canSetVolume.value && sources.value.length && setVolume(volume.value - 0.1),
+    f: () => canFullscreen.value && toggleFullscreen(),
   }
   // Num botão, Espaço e Enter são o clique do próprio botão; no controle de volume, as setas são dele
   if (!keys[event.key] || (event.target.closest('button') && event.key === ' ') || event.target.type === 'range') return

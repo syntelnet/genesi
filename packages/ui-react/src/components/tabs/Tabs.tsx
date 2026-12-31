@@ -14,7 +14,7 @@ export function Tabs({ onValueChange, ...rest }: Omit<Ark.RootProps, 'onValueCha
 }
 
 export function TabsList({ className, ...rest }: Ark.ListProps) {
-  return <Ark.List className={cn('flex items-stretch overflow-x-auto border-b border-border text-muted-foreground', className)} {...rest} />
+  return <Ark.List className={cn('relative flex items-stretch overflow-x-auto border-b border-border text-muted-foreground', className)} {...rest} />
 }
 
 export function TabsTrigger({ className, children, ...rest }: Ark.TriggerProps) {

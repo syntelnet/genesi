@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react'
 import { formatClock } from '@syntelnet/core/timeline'
 import { VideoPreview } from '../blocks/video-preview'
+import { useBrowserValue } from '../hooks/useBrowserValue'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
 /**
@@ -21,6 +22,8 @@ export function ExplainerPreview({ title, description = '', duration, compact = 
   children?: (close: () => void) => ReactNode
 }) {
   const wide = useMediaQuery('(min-width: 640px)')
+  // A cena pode ter botões, e a miniatura já é um: no HTML do servidor, o navegador fecharia o de fora. Ela entra ao montar
+  const mounted = useBrowserValue(() => true, false)
   // Larguras da miniatura no VideoPreview: w-28 sm:w-36; compacta, w-20 sm:w-24
   const scale = (compact ? (wide ? 96 : 80) : wide ? 144 : 112) / width
   return (
@@ -31,7 +34,7 @@ export function ExplainerPreview({ title, description = '', duration, compact = 
       aspect={width / height}
       thumbnail={
         <>
-          <span className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${scale})` }} aria-hidden="true" inert>{scene?.(scale)}</span>
+          <span className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${scale})` }} aria-hidden="true" inert>{mounted && scene?.(scale)}</span>
           <span className="absolute bottom-1 right-1 bg-foreground/80 px-1 text-[10px] tabular-nums text-background" aria-hidden="true">{formatClock(duration)}</span>
         </>
       }
