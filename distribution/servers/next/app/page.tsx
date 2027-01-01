@@ -1,5 +1,5 @@
-import { Button } from '@framework/react/button'
-import { Notice } from '@framework/react/notice'
+import { Button } from '@genesi/react/button'
+import { Notice } from '@genesi/react/notice'
 import Form from './form'
 
 export const dynamic = 'force-dynamic'

@@ -1,0 +1,24 @@
+{
+  "name": "@exemplo/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": ["src", "dist"],
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "prepack": "node build.mjs"
+  },
+  "peerDependencies": {
+    "@genesi/recipes": "^0.1.0"
+  },
+  "devDependencies": {
+    "@genesi/recipes": "^0.1.0",
+    "@genesi/tokens": "^0.1.0"
+  }
+}

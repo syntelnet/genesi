@@ -1,5 +1,5 @@
-import { Button } from '@syntelnet/ui-react/button'
-import { Surface } from '@syntelnet/ui-react/surface'
+import { Button } from '@genesi/react/button'
+import { Surface } from '@genesi/react/surface'
 
 const orders = Array.from({ length: 12 }, (_, at) => 1001 + at)
 

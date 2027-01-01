@@ -31,8 +31,8 @@
         "gzip": 0
       },
       "css": {
-        "bytes": 118775,
-        "gzip": 20498
+        "bytes": 115303,
+        "gzip": 19833
       },
       "packages": [
         "@vue/reactivity",
@@ -40,93 +40,88 @@
         "@vue/runtime-dom",
         "@vue/shared"
       ],
-      "downloaded": [
-        "archivo-latin-wdth-normal.woff2"
-      ]
+      "downloaded": []
     },
     "button": {
       "js": {
-        "bytes": 110145,
-        "gzip": 39971
+        "bytes": 111301,
+        "gzip": 40436
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 118775,
-        "gzip": 20498
+        "bytes": 115303,
+        "gzip": 19833
       },
       "packages": [
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-vue",
+        "@genesi/core",
+        "@genesi/recipes",
+        "@genesi/vue",
+        "@lucide/vue",
         "@vue/reactivity",
         "@vue/runtime-core",
         "@vue/runtime-dom",
         "@vue/shared",
         "class-variance-authority",
         "clsx",
-        "lucide-vue-next",
         "reka-ui",
         "tailwind-merge"
       ],
-      "downloaded": [
-        "inter-latin-wght-normal.woff2"
-      ]
+      "downloaded": []
     },
     "button, pela entrada geral": {
       "js": {
-        "bytes": 110133,
-        "gzip": 39954
+        "bytes": 111295,
+        "gzip": 40379
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 118775,
-        "gzip": 20498
+        "bytes": 115303,
+        "gzip": 19833
       },
       "packages": [
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-vue",
+        "@genesi/core",
+        "@genesi/recipes",
+        "@genesi/vue",
+        "@lucide/vue",
         "@vue/reactivity",
         "@vue/runtime-core",
         "@vue/runtime-dom",
         "@vue/shared",
         "class-variance-authority",
         "clsx",
-        "lucide-vue-next",
         "reka-ui",
         "tailwind-merge"
       ],
-      "downloaded": [
-        "inter-latin-wght-normal.woff2"
-      ]
+      "downloaded": []
     },
     "data-table": {
       "js": {
-        "bytes": 265064,
-        "gzip": 91832
+        "bytes": 266474,
+        "gzip": 92501
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 118775,
-        "gzip": 20498
+        "bytes": 115303,
+        "gzip": 19833
       },
       "packages": [
         "@floating-ui/core",
         "@floating-ui/dom",
         "@floating-ui/utils",
         "@floating-ui/vue",
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-vue",
+        "@genesi/core",
+        "@genesi/recipes",
+        "@genesi/vue",
+        "@lucide/vue",
         "@tanstack/store",
         "@tanstack/table-core",
         "@tanstack/vue-table",
@@ -139,37 +134,35 @@
         "aria-hidden",
         "class-variance-authority",
         "clsx",
-        "lucide-vue-next",
         "ohash",
         "reka-ui",
         "tailwind-merge"
       ],
-      "downloaded": [
-        "inter-latin-wght-normal.woff2"
-      ]
+      "downloaded": []
     },
     "chart-panel": {
       "js": {
-        "bytes": 423867,
-        "gzip": 148094
+        "bytes": 426186,
+        "gzip": 148857
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 118775,
-        "gzip": 20498
+        "bytes": 115303,
+        "gzip": 19833
       },
       "packages": [
         "@floating-ui/core",
         "@floating-ui/dom",
         "@floating-ui/utils",
         "@floating-ui/vue",
+        "@genesi/core",
+        "@genesi/recipes",
+        "@genesi/vue",
         "@kurkle/color",
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-vue",
+        "@lucide/vue",
         "@vue/reactivity",
         "@vue/runtime-core",
         "@vue/runtime-dom",
@@ -180,40 +173,62 @@
         "chart.js",
         "class-variance-authority",
         "clsx",
-        "lucide-vue-next",
         "ohash",
         "reka-ui",
         "tailwind-merge"
       ],
-      "downloaded": [
-        "archivo-latin-wdth-normal.woff2",
-        "inter-latin-wght-normal.woff2"
-      ]
+      "downloaded": []
     },
-    "neutro, com escopo": {
+    "motion-player": {
       "js": {
-        "bytes": 110906,
-        "gzip": 40223
+        "bytes": 100064,
+        "gzip": 39153
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 114109,
-        "gzip": 19455
+        "bytes": 115303,
+        "gzip": 19833
       },
       "packages": [
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-vue",
+        "@genesi/core",
+        "@genesi/vue",
+        "@lucide/vue",
+        "@vue/reactivity",
+        "@vue/runtime-core",
+        "@vue/runtime-dom",
+        "@vue/shared",
+        "@vueuse/core",
+        "@vueuse/shared"
+      ],
+      "downloaded": []
+    },
+    "button, com GenesiScope": {
+      "js": {
+        "bytes": 112162,
+        "gzip": 40723
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 115303,
+        "gzip": 19833
+      },
+      "packages": [
+        "@genesi/core",
+        "@genesi/recipes",
+        "@genesi/vue",
+        "@lucide/vue",
         "@vue/reactivity",
         "@vue/runtime-core",
         "@vue/runtime-dom",
         "@vue/shared",
         "class-variance-authority",
         "clsx",
-        "lucide-vue-next",
         "reka-ui",
         "tailwind-merge"
       ],
@@ -251,36 +266,34 @@
         "gzip": 0
       },
       "css": {
-        "bytes": 117470,
-        "gzip": 20433
+        "bytes": 113795,
+        "gzip": 19765
       },
       "packages": [
         "react",
         "react-dom",
         "scheduler"
       ],
-      "downloaded": [
-        "archivo-latin-wdth-normal.woff2"
-      ]
+      "downloaded": []
     },
     "button": {
       "js": {
-        "bytes": 266469,
-        "gzip": 83421
+        "bytes": 268362,
+        "gzip": 84105
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 117470,
-        "gzip": 20433
+        "bytes": 113795,
+        "gzip": 19765
       },
       "packages": [
         "@ark-ui/react",
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-react",
+        "@genesi/core",
+        "@genesi/react",
+        "@genesi/recipes",
         "@zag-js/core",
         "@zag-js/utils",
         "class-variance-authority",
@@ -291,28 +304,26 @@
         "scheduler",
         "tailwind-merge"
       ],
-      "downloaded": [
-        "inter-latin-wght-normal.woff2"
-      ]
+      "downloaded": []
     },
     "button, pela entrada geral": {
       "js": {
-        "bytes": 266469,
-        "gzip": 83425
+        "bytes": 268362,
+        "gzip": 84109
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 117470,
-        "gzip": 20433
+        "bytes": 113795,
+        "gzip": 19765
       },
       "packages": [
         "@ark-ui/react",
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-react",
+        "@genesi/core",
+        "@genesi/react",
+        "@genesi/recipes",
         "@zag-js/core",
         "@zag-js/utils",
         "class-variance-authority",
@@ -323,31 +334,29 @@
         "scheduler",
         "tailwind-merge"
       ],
-      "downloaded": [
-        "inter-latin-wght-normal.woff2"
-      ]
+      "downloaded": []
     },
     "data-table": {
       "js": {
-        "bytes": 433675,
-        "gzip": 136257
+        "bytes": 438615,
+        "gzip": 138067
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 117470,
-        "gzip": 20433
+        "bytes": 113795,
+        "gzip": 19765
       },
       "packages": [
         "@ark-ui/react",
         "@floating-ui/core",
         "@floating-ui/dom",
         "@floating-ui/utils",
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-react",
+        "@genesi/core",
+        "@genesi/react",
+        "@genesi/recipes",
         "@tanstack/react-table",
         "@tanstack/table-core",
         "@zag-js/anatomy",
@@ -371,32 +380,30 @@
         "scheduler",
         "tailwind-merge"
       ],
-      "downloaded": [
-        "inter-latin-wght-normal.woff2"
-      ]
+      "downloaded": []
     },
     "chart-panel": {
       "js": {
-        "bytes": 578338,
-        "gzip": 191785
+        "bytes": 583510,
+        "gzip": 193646
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 117470,
-        "gzip": 20433
+        "bytes": 113795,
+        "gzip": 19765
       },
       "packages": [
         "@ark-ui/react",
         "@floating-ui/core",
         "@floating-ui/dom",
         "@floating-ui/utils",
+        "@genesi/core",
+        "@genesi/react",
+        "@genesi/recipes",
         "@kurkle/color",
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-react",
         "@zag-js/anatomy",
         "@zag-js/collection",
         "@zag-js/core",
@@ -419,29 +426,51 @@
         "scheduler",
         "tailwind-merge"
       ],
-      "downloaded": [
-        "archivo-latin-wdth-normal.woff2",
-        "inter-latin-wght-normal.woff2"
-      ]
+      "downloaded": []
     },
-    "neutro, com escopo": {
+    "motion-player": {
       "js": {
-        "bytes": 266855,
-        "gzip": 83553
+        "bytes": 280487,
+        "gzip": 89273
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 112453,
-        "gzip": 19297
+        "bytes": 113795,
+        "gzip": 19765
+      },
+      "packages": [
+        "@genesi/core",
+        "@genesi/react",
+        "clsx",
+        "lucide-react",
+        "react",
+        "react-dom",
+        "scheduler",
+        "tailwind-merge"
+      ],
+      "downloaded": []
+    },
+    "button, com GenesiScope": {
+      "js": {
+        "bytes": 268860,
+        "gzip": 84332
+      },
+      "later": {
+        "bytes": 0,
+        "gzip": 0
+      },
+      "css": {
+        "bytes": 113795,
+        "gzip": 19765
       },
       "packages": [
         "@ark-ui/react",
-        "@syntelnet/core",
-        "@syntelnet/recipes",
-        "@syntelnet/ui-react",
+        "@genesi/core",
+        "@genesi/react",
+        "@genesi/recipes",
         "@zag-js/core",
         "@zag-js/utils",
         "class-variance-authority",

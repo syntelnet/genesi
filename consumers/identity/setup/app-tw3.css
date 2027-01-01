@@ -1,0 +1,9 @@
+/* A forma das identidades, no arquivo do Tailwind: a camada components dele vale nela */
+@import './norte.css';
+@import './sul.css';
+@import '@genesi/tokens/scope.css';
+@import '@genesi/tokens/neutral.css';
+@import './identities.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

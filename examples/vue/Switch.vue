@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import { FormField } from '@syntelnet/ui-vue/form-field'
-import { Switch } from '@syntelnet/ui-vue/switch'
+import { FormField } from '@genesi/vue/form-field'
+import { Switch } from '@genesi/vue/switch'
 
 const open = ref(true)
 </script>

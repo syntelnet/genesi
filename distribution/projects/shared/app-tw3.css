@@ -1,0 +1,5 @@
+@import '@genesi/tokens/scope.css';
+@import '@genesi/tokens/neutral.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

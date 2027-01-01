@@ -1,9 +1,9 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { Checkbox } from '@syntelnet/ui-vue/checkbox'
-import { FormField } from '@syntelnet/ui-vue/form-field'
-import { Input } from '@syntelnet/ui-vue/input'
-import { Textarea } from '@syntelnet/ui-vue/textarea'
+import { Checkbox } from '@genesi/vue/checkbox'
+import { FormField } from '@genesi/vue/form-field'
+import { Input } from '@genesi/vue/input'
+import { Textarea } from '@genesi/vue/textarea'
 
 const name = ref('')
 const about = ref('')

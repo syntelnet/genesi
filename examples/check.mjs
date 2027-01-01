@@ -1,60 +1,31 @@
 /**
- * Os exemplos da documentação num projeto de fora: o do tutorial, arquivo por arquivo, com os pacotes deste checkout.
- *   node examples/check.mjs --out ~/ensaio                 instala, compila (com os tipos, no React) e usa pelo teclado
+ * Os exemplos da documentação num projeto de fora: o do tutorial, arquivo por arquivo, e o do design system em pacote próprio.
+ *   node examples/check.mjs --out ~/ensaio                 instala, compila, confere os tipos e usa pelo teclado
  *   node examples/check.mjs --out ~/ensaio --registry      o mesmo, com as versões publicadas no npm, como quem começa hoje
- *   … --experimental  com --registry, inclui os exemplos de entrada experimental, que a versão do npm pode não ter
  *   … --no-install    reaproveita a instalação; … --only vue
- *   … --packages ~/candidato/publicados    os tarballs de um candidato, em vez de empacotar este checkout
+ *   … --packages ~/genesi-pacotes    os tarballs de distribution/pack.mjs, em vez de empacotar este checkout
  *   … --record        grava o resultado em examples/evidence.json: é o que deixa a documentação dizer "testado fora". Pede os dois lados
  * Sempre grava o mesmo em <pasta>/evidencia.json.
  * Antes, sem --registry nem --packages: corepack pnpm build
  */
 import { cpSync, existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { basename, dirname, join, relative, resolve } from 'node:path'
-import { NPM, PACKAGES, integrity, json, option, run, save, sha256 } from '../reference/lib.mjs'
-import { serve } from '../reference/contract.mjs'
-import { FIRST, until } from './first-screen.mjs'
+import { basename, join, relative } from 'node:path'
+import { tarballs } from '../distribution/pack.mjs'
+import { integrity, json, npmEnv, option, output, packagesFor, repository, run, save, sha256 } from '../tools/lib.mjs'
+import { serve } from '../tools/serve.mjs'
+import { FIRST, until, useFirstScreen } from './first-screen.mjs'
 
 const here = import.meta.dirname
-const repository = join(here, '..')
 const need = createRequire(join(repository, 'apps/docs/package.json'))
 const { chromium } = need('playwright')
 const AXE = readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8')
-const versions = json(join(repository, 'reference/versions.json'))
+const versions = json(join(repository, 'tools/versions.json'))
 const registry = process.argv.includes('--registry')
-const ICONS = { vue: 'lucide-vue-next', react: 'lucide-react' }
-const EXPERIMENTAL = (name) => readFileSync(join(here, 'vue', `${name}.vue`), 'utf8').includes('/experimental')
-// Com --registry, a entrada experimental só entra depois de publicada
-const published = registry && !process.argv.includes('--experimental')
-const NAMES = globSync('*.vue', { cwd: join(here, 'vue') }).map((file) => basename(file, '.vue')).filter((name) => name !== 'FirstScreen' && !(published && EXPERIMENTAL(name))).sort()
+const ICONS = { vue: '@lucide/vue', react: 'lucide-react' }
+const NAMES = globSync('*.vue', { cwd: join(here, 'vue') }).map((file) => basename(file, '.vue')).filter((name) => name !== 'FirstScreen').sort()
 
-function output() {
-  if (!option('out')) throw new Error('Diga a pasta do ensaio: --out /caminho')
-  const dir = resolve(option('out'))
-  for (let at = dir; at !== dirname(at); at = dirname(at)) if (existsSync(join(at, 'pnpm-workspace.yaml'))) throw new Error(`${dir} está dentro do workspace ${at}`)
-  mkdirSync(dir, { recursive: true })
-  return dir
-}
 const out = output()
-
-async function pack() {
-  const ready = option('packages') && resolve(option('packages'))
-  if (ready) return Object.fromEntries(PACKAGES.map((name) => {
-    const [file] = globSync(`syntelnet-${name}-[0-9]*.tgz`, { cwd: ready })
-    if (!file) throw new Error(`falta o pacote ${name} em ${ready}`)
-    return [`@syntelnet/${name}`, join(ready, file)]
-  }))
-  const folder = join(out, 'pacotes')
-  rmSync(folder, { recursive: true, force: true })
-  mkdirSync(folder)
-  return Object.fromEntries(await Promise.all(PACKAGES.map(async (name) => {
-    const cwd = join(repository, 'packages', name)
-    const { code, output } = await run('corepack', ['pnpm', 'pack', '--pack-destination', folder], { cwd })
-    if (code) throw new Error(output)
-    return [`@syntelnet/${name}`, join(folder, `syntelnet-${name}-${json(join(cwd, 'package.json')).version}.tgz`)]
-  })))
-}
 
 /** O projeto do tutorial e, ao lado, uma página que abre um exemplo de cada vez */
 function files(side, dir) {
@@ -67,18 +38,17 @@ function files(side, dir) {
   const page = readFileSync(join(dir, 'index.html'), 'utf8')
   writeFileSync(join(dir, 'exemplos.html'), page.replace(/\/src\/main\.\w+/, `/src/examples.${side === 'vue' ? 'js' : 'tsx'}`).replace('<body>', '<body><main style="padding: 2rem">').replace('</div>', '</div></main>').replace('<title>Novo projeto', '<title>Exemplos'))
   writeFileSync(join(dir, `src/examples.${side === 'vue' ? 'js' : 'tsx'}`), side === 'vue'
-    ? "import { createApp, h } from 'vue'\nimport { genesi } from '@syntelnet/ui-vue'\nimport './app.css'\n\nconst pages = import.meta.glob('./examples/*.vue', { eager: true })\nconst page = pages[`./examples/${location.hash.slice(1)}.vue`].default\ncreateApp({ render: () => h('div', [h('h1', { class: 'sr-only' }, 'Exemplo'), h(page)]) }).use(genesi({})).mount('#app')\n"
-    : "import type { ComponentType } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport { GenesiProvider } from '@syntelnet/ui-react'\nimport './app.css'\n\nconst pages = import.meta.glob<{ default: ComponentType }>('./examples/*.tsx', { eager: true })\nconst Page = pages[`./examples/${location.hash.slice(1)}.tsx`].default\ncreateRoot(document.getElementById('app')!).render(<GenesiProvider><h1 className=\"sr-only\">Exemplo</h1><Page /></GenesiProvider>)\n")
+    ? "import { createApp, h } from 'vue'\nimport { genesi } from '@genesi/vue'\nimport './app.css'\n\nconst pages = import.meta.glob('./examples/*.vue', { eager: true })\nconst page = pages[`./examples/${location.hash.slice(1)}.vue`].default\ncreateApp({ render: () => h('div', [h('h1', { class: 'sr-only' }, 'Exemplo'), h(page)]) }).use(genesi({})).mount('#app')\n"
+    : "import type { ComponentType } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport { GenesiProvider } from '@genesi/react'\nimport './app.css'\n\nconst pages = import.meta.glob<{ default: ComponentType }>('./examples/*.tsx', { eager: true })\nconst Page = pages[`./examples/${location.hash.slice(1)}.tsx`].default\ncreateRoot(document.getElementById('app')!).render(<GenesiProvider><h1 className=\"sr-only\">Exemplo</h1><Page /></GenesiProvider>)\n")
   writeFileSync(join(dir, 'gallery.config.js'), "import base from './vite.config.js'\n\nexport default { ...base, build: { outDir: 'dist-exemplos', rollupOptions: { input: 'exemplos.html' }, chunkSizeWarningLimit: 5000 } }\n")
 }
 
-const npm = (args, dir) => run('npm', args, { cwd: dir, env: { ...NPM, npm_config_cache: option('cache', join(out, 'npm-cache')) } })
+const npm = (args, dir) => run('npm', args, { cwd: dir, env: npmEnv(out) })
 
 /** Os comandos do tutorial, letra por letra, com o que o npm serve hoje. Sempre numa pasta nova; devolve a do projeto */
 async function follow(side) {
   const parent = mkdtempSync(join(out, `npm-${side}-`))
-  const env = { ...NPM, npm_config_cache: option('cache', join(out, 'npm-cache')) }
-  const done = await run('sh', ['-e', join(here, 'project', side, 'install.sh')], { cwd: parent, env })
+  const done = await run('sh', ['-e', join(here, 'project', side, 'install.sh')], { cwd: parent, env: npmEnv(out) })
   if (done.code) throw new Error(`${side}: os comandos do tutorial falham\n${done.output.trim().split('\n').slice(-12).join('\n')}`)
   const dir = join(parent, 'primeira-tela')
   // Só para os exemplos com ícone, que não fazem parte do tutorial
@@ -90,27 +60,41 @@ async function follow(side) {
 async function install(side, dir, packages) {
   rmSync(dir, { recursive: true, force: true })
   mkdirSync(join(dir, 'src'), { recursive: true })
-  const wanted = Object.entries(packages).filter(([name]) => name !== `@syntelnet/ui-${side === 'vue' ? 'react' : 'vue'}`).map(([name, file]) => [name, `file:${relative(dir, file)}`])
+  const wanted = packagesFor(side).map((name) => [name, `file:${relative(dir, packages[name])}`])
   // Do checkout, o escopo aponta para uma porta fechada: um pacote interno que falte derruba a instalação
   writeFileSync(join(dir, '.gitignore'), 'node_modules\ndist\n')
-  writeFileSync(join(dir, '.npmrc'), '@syntelnet:registry=http://127.0.0.1:9/\n')
+  writeFileSync(join(dir, '.npmrc'), '@genesi:registry=http://127.0.0.1:9/\n')
   const { 'chart.js': _, playwright: __, ...common } = versions.common
   const { '@tanstack/vue-table': _v, '@tanstack/react-table': _r, ...framework } = versions[side]
   save(join(dir, 'package.json'), {
     name: `primeira-tela-${side}`, private: true, type: 'module', scripts: { dev: 'vite', build: 'vite build' },
     dependencies: { ...Object.fromEntries(wanted), ...framework, ...versions.tw4, ...common, [ICONS[side]]: versions[`${side}-transitive`][ICONS[side]] },
-    overrides: Object.fromEntries(wanted.map(([name]) => [name, `$${name}`])),
   })
   const done = await npm(['install', '--prefer-offline'], dir)
   if (done.code) throw new Error(`${side}: não instala\n${done.output.trim().split('\n').slice(0, 6).join('\n')}`)
 }
 
+/** Os tipos, no modo estrito: o que existe passa, e a propriedade inventada precisa ser acusada */
+async function typecheck(side, dir) {
+  const [command, file, wrong] = side === 'react'
+    ? ['tsc', 'src/errado.tsx', "import { Button } from '@genesi/react/button'\nexport const Wrong = () => <Button naoExiste=\"x\">x</Button>\n"]
+    : ['vue-tsc', 'src/errado.vue', "<script setup lang=\"ts\">\nimport { Button } from '@genesi/vue/button'\n</script>\n<template><Button :loading=\"{ a: 1 }\">x</Button></template>\n"]
+  if (side === 'vue') save(join(dir, 'tsconfig.json'), { compilerOptions: { target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler', lib: ['ES2022', 'DOM', 'DOM.Iterable'], strict: true, noEmit: true, allowJs: true, types: ['vite/client'] }, include: ['src'] })
+  const check = () => run('npx', [command, '-p', '.'], { cwd: dir })
+  const clean = await check()
+  if (clean.code) throw new Error(`${side}: os tipos não fecham\n${clean.output.slice(0, 1500)}`)
+  writeFileSync(join(dir, file), wrong)
+  const caught = await check()
+  rmSync(join(dir, file))
+  if (!caught.code || !caught.output.includes('rrado')) throw new Error(`${side}: os tipos não acusam o que não existe`)
+}
+
 async function compile(side, dir) {
-  const jobs = [['npx', ['vite', 'build', '--logLevel', 'error']], ['npx', ['vite', 'build', '--logLevel', 'error', '--config', 'gallery.config.js']], ...(side === 'react' ? [['npx', ['tsc', '-p', '.']]] : [])]
-  for (const [command, args] of jobs) {
-    const { code, output } = await run(command, args, { cwd: dir })
-    if (code) throw new Error(`${side}: ${args.join(' ')}\n${output.slice(0, 1500)}`)
+  for (const more of [[], ['--config', 'gallery.config.js']]) {
+    const { code, output } = await run('npx', ['vite', 'build', '--logLevel', 'error', ...more], { cwd: dir })
+    if (code) throw new Error(`${side}: vite build\n${output.slice(0, 1500)}`)
   }
+  await typecheck(side, dir)
 }
 
 /** O erro comum do tutorial, provocado de verdade: a tabela pede uma biblioteca que o projeto não instalou */
@@ -118,7 +102,7 @@ async function missingLibrary(side, dir) {
   const library = `@tanstack/${side}-table`
   if (existsSync(join(dir, 'node_modules', library))) return `${library} já estava instalada: o erro não se reproduz`
   for (const path of ['data-table', 'inertia']) {
-    writeFileSync(join(dir, `src/falta-${path}.js`), `import * as all from '@syntelnet/ui-${side}/${path}'\nconsole.log(all)\n`)
+    writeFileSync(join(dir, `src/falta-${path}.js`), `import * as all from '@genesi/${side}/${path}'\nconsole.log(all)\n`)
     // O Inertia em si fica de fora: o que se prova é que o adaptador dele também pede a tabela
     writeFileSync(join(dir, `falta-${path}.config.js`), `import base from './vite.config.js'\n\nexport default { ...base, build: { write: false, rollupOptions: { input: 'src/falta-${path}.js', external: [/^@inertiajs/] } } }\n`)
     const { code, output } = await run('npx', ['vite', 'build', '--logLevel', 'error', '--config', `falta-${path}.config.js`], { cwd: dir })
@@ -132,8 +116,14 @@ async function missingLibrary(side, dir) {
 
 /** O erro comum de quem desenha: o nome da parte. Sem a conferência, a receita some em silêncio */
 async function wrongPart(dir) {
-  const { output } = await run('node', ['--input-type=module', '-e', "import { validateRecipes } from '@syntelnet/recipes/experimental-check'\nconsole.log(validateRecipes({ name: 'cartoes', recipes: { radioGroup: { itens: () => 'p-4' } } }).errors.join())"], { cwd: dir })
+  const { output } = await run('node', ['--input-type=module', '-e', "import { validateRecipes } from '@genesi/recipes/check'\nconsole.log(validateRecipes({ recipes: { radioGroup: { itens: () => 'p-4' } } }).errors.join())"], { cwd: dir })
   return output.trim() === 'radioGroup.itens: não existe; você quis dizer "item"?' ? '' : output.trim().slice(0, 300)
+}
+
+/** Passa a página para o escuro. Com movimento reduzido a transição ainda dura um instante: lê depois dela */
+const darken = async () => {
+  document.documentElement.dataset.genesiMode = 'dark'
+  await new Promise((done) => setTimeout(done, 100))
 }
 
 const focused = (page) => page.evaluate(() => document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent?.trim() || document.activeElement?.id || document.activeElement?.tagName)
@@ -210,6 +200,65 @@ const PIECES = {
   },
 }
 
+/** O modelo de design system em pacote próprio (design-system/): instala, testa e empacota como quem o mantém. Devolve o tarball */
+async function designSystem() {
+  const dir = join(out, 'design-system')
+  rmSync(dir, { recursive: true, force: true })
+  cpSync(join(here, 'design-system'), dir, { recursive: true, filter: (file) => !/\/(?:node_modules|dist)$/.test(file) })
+  const manifest = json(join(dir, 'package.json'))
+  const { version } = json(join(repository, 'packages/recipes/package.json'))
+  const local = Object.fromEntries(Object.keys(manifest.devDependencies).map((name) => [name, `file:${relative(dir, packages[name])}`]))
+  save(join(dir, 'package.json'), { ...manifest, peerDependencies: { '@genesi/recipes': version }, devDependencies: local })
+  writeFileSync(join(dir, '.npmrc'), '@genesi:registry=http://127.0.0.1:9/\n')
+  for (const args of [['install', '--prefer-offline'], ['test'], ['pack']]) {
+    const done = await npm(args, dir)
+    if (done.code) throw new Error(`design system, npm ${args[0]}: ${done.output.trim().split('\n').slice(-12).join('\n')}`)
+  }
+  return join(dir, `exemplo-design-system-${manifest.version}.tgz`)
+}
+
+/** Um projeto que instala esse design system: os valores e a forma chegam às peças, na página e na janela, nos dois modos */
+async function design(side, browser) {
+  const dir = join(out, `com-design-system-${side}`)
+  await install(side, dir, packages)
+  files(side, dir)
+  const manifest = json(join(dir, 'package.json'))
+  save(join(dir, 'package.json'), { ...manifest, dependencies: { ...manifest.dependencies, '@exemplo/design-system': `file:${relative(dir, system)}` } })
+  const added = await npm(['install', '--prefer-offline'], dir)
+  if (added.code) throw new Error(`${side}: o design system não instala\n${added.output.slice(0, 600)}`)
+  const edit = (file, change) => writeFileSync(join(dir, file), change(readFileSync(join(dir, file), 'utf8')))
+  edit('index.html', (text) => text.replace('data-genesi-scope="neutral"', 'data-genesi-scope="mar"'))
+  edit('src/app.css', (text) => `${text}@import '@exemplo/design-system/styles.css';\n`)
+  const imports = `import { GenesiScope } from '@genesi/${side}/scope'\nimport { mar } from '@exemplo/design-system'\n`
+  edit(side === 'vue' ? 'src/main.js' : 'src/main.tsx', (text) => imports + (side === 'vue' ? text.replace("{ createApp }", '{ createApp, h }').replace('createApp(FirstScreen)', 'createApp({ render: () => h(GenesiScope, { identity: mar }, () => h(FirstScreen)) })') : text.replace('<FirstScreen />', '<GenesiScope identity={mar}><FirstScreen /></GenesiScope>')))
+  for (const command of [['vite', 'build', '--logLevel', 'error'], ...(side === 'react' ? [['tsc', '-p', '.']] : [])]) {
+    const { code, output: said } = await run('npx', command, { cwd: dir })
+    if (code) throw new Error(`${side}, com o design system: ${command[0]}\n${said.slice(0, 900)}`)
+  }
+  const copies = Object.keys(json(join(dir, 'package-lock.json')).packages).filter((path) => path.endsWith('node_modules/@genesi/recipes'))
+  const { url, close } = await serve(join(dir, 'dist'))
+  const { problems } = await useFirstScreen(browser, url)
+  const page = await browser.newPage({ reducedMotion: 'reduce' })
+  await page.goto(url)
+  const read = () => page.evaluate(() => {
+    const style = (element) => getComputedStyle(element)
+    const button = [...document.querySelectorAll('button')].find((item) => item.textContent.trim() === 'Criar projeto')
+    const card = [...document.querySelectorAll('label')].find((item) => item.textContent.includes('Só eu')).closest('.rounded-control')
+    return [style(button).backgroundColor, style(button).borderRadius, style(button).fontFamily.split(',')[0], card ? style(card).borderTopWidth : 'sem cartão']
+  })
+  const light = await read()
+  await page.getByRole('button', { name: 'Descartar rascunho' }).click()
+  const window_ = await page.getByRole('alertdialog').or(page.getByRole('dialog')).evaluate((element) => getComputedStyle(element).fontFamily.split(',')[0])
+  // Só no <html>, como faz useTheme: o GenesiScope sem mode acompanha
+  await page.evaluate(darken)
+  const [dark] = await read()
+  await page.close()
+  close()
+  const wrong = JSON.stringify([...light, window_, dark]) === JSON.stringify(['rgb(11, 85, 99)', '8px', 'Georgia', '1px', 'Georgia', 'rgb(143, 211, 224)']) ? [] : [`na tela: ${JSON.stringify([...light, window_, dark])}`]
+  const failed = [...problems, ...wrong, ...(copies.length === 1 ? [] : [`${copies.length} cópias das receitas`])]
+  return [`${failed.length ? '✗' : '✓'} ${side}: com o design system em pacote próprio, valores e forma na tela, na janela e no escuro${failed.length ? `: ${failed.join(' | ')}` : ''}`]
+}
+
 async function use(side, dir, browser) {
   const results = []
   const step = async (page, name, job) => {
@@ -227,7 +276,7 @@ async function use(side, dir, browser) {
     page.on('pageerror', (error) => page.problems.push(String(error).slice(0, 200)))
     await page.goto(url)
     await page.locator('h1').waitFor({ state: 'attached' })
-    if (dark) await page.evaluate(() => document.documentElement.classList.add('dark'))
+    if (dark) await page.evaluate(darken)
     return page
   }
   const [site, gallery] = await Promise.all([serve(join(dir, 'dist')), serve(join(dir, 'dist-exemplos'))])
@@ -246,7 +295,8 @@ async function use(side, dir, browser) {
 const sides = option('only') ? [option('only')] : ['vue', 'react']
 const missing = NAMES.filter((name) => !PIECES[name])
 if (missing.length) throw new Error(`exemplo sem conferência de comportamento: ${missing.join(', ')}`)
-const packages = registry || process.argv.includes('--no-install') ? {} : await pack()
+const packages = registry || process.argv.includes('--no-install') ? {} : await tarballs(out)
+const system = Object.keys(packages).length ? await designSystem() : ''
 const browser = await chromium.launch()
 const lines = (await Promise.all(sides.map(async (side) => {
   let dir = join(out, side)
@@ -256,9 +306,9 @@ const lines = (await Promise.all(sides.map(async (side) => {
     files(side, dir)
     await compile(side, dir)
     const wrong = await missingLibrary(side, dir)
-    const part = published ? '' : await wrongPart(dir)
-    const { version } = json(join(dir, `node_modules/@syntelnet/ui-${side}/package.json`))
-    return [`✓ ${side}: instalado (${version}${registry ? ', do npm' : ', deste checkout'}) e compilado${side === 'react' ? ', com os tipos' : ''}`, `${wrong ? '✗' : '✓'} ${side}: sem a biblioteca da tabela, o build acusa${wrong ? `: ${wrong}` : ''}`, ...(published ? [] : [`${part ? '✗' : '✓'} ${side}: nome de parte errado é acusado, com o certo${part ? `: ${part}` : ''}`]), ...(await use(side, dir, browser))]
+    const part = await wrongPart(dir)
+    const { version } = json(join(dir, `node_modules/@genesi/${side}/package.json`))
+    return [`✓ ${side}: instalado (${version}${registry ? ', do npm' : ', deste checkout'}) e compilado, com os tipos`, `${wrong ? '✗' : '✓'} ${side}: sem a biblioteca da tabela, o build acusa${wrong ? `: ${wrong}` : ''}`, `${part ? '✗' : '✓'} ${side}: nome de parte errado é acusado, com o certo${part ? `: ${part}` : ''}`, ...(await use(side, dir, browser)), ...(system ? await design(side, browser) : [])]
   } catch (error) { return [`✗ ${error.message}`] }
 }))).flat()
 const version = browser.version()
@@ -267,7 +317,7 @@ console.log(lines.join('\n'))
 
 /** Cada exemplo com o resumo do código que rodou: mudou o arquivo, a prova deixa de valer para ele */
 const names = ['FirstScreen', ...NAMES]
-/** A versão que foi instalada: a do tarball. A da árvore de trabalho é a anterior, quando o pacote veio de um candidato */
+/** A versão que foi instalada: a do tarball */
 const versionOf = async (file) => JSON.parse((await run('tar', ['-xzOf', file, 'package/package.json'])).output).version
 const git = async (...args) => (await run('git', args, { cwd: repository })).output.trim()
 const resultOf = (name, side) => {
@@ -276,7 +326,7 @@ const resultOf = (name, side) => {
 }
 const evidence = {
   schema: 1, origin: registry ? 'npm' : 'checkout', revision: await git('rev-parse', 'HEAD'), changes: Boolean(await git('status', '--porcelain', '--', 'packages', 'examples/vue', 'examples/react', 'examples/project')),
-  date: new Date().toISOString(), command: `node examples/check.mjs${registry ? ' --registry' : option('packages') ? ' --packages <candidato>/publicados' : ''}`, environment: { node: process.version, system: `${process.platform} ${process.arch}`, chromium: version },
+  date: new Date().toISOString(), command: `node examples/check.mjs${registry ? ' --registry' : option('packages') ? ' --packages <pacotes>' : ''}`, environment: { node: process.version, system: `${process.platform} ${process.arch}`, chromium: version },
   packages: Object.fromEntries(await Promise.all(Object.entries(packages).map(async ([name, file]) => [name, { version: await versionOf(file), integrity: integrity(file) }]))),
   examples: Object.fromEntries(names.map((name) => [name, Object.fromEntries(sides.map((side) => [side, resultOf(name, side)]))])),
 }

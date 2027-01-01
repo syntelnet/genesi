@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Checkbox } from '@syntelnet/ui-react/checkbox'
-import { FormField } from '@syntelnet/ui-react/form-field'
-import { Input } from '@syntelnet/ui-react/input'
-import { Textarea } from '@syntelnet/ui-react/textarea'
+import { Checkbox } from '@genesi/react/checkbox'
+import { FormField } from '@genesi/react/form-field'
+import { Input } from '@genesi/react/input'
+import { Textarea } from '@genesi/react/textarea'
 
 export default function FormFieldExample() {
   const [name, setName] = useState('')

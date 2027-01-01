@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react'
-import { Button } from '@syntelnet/ui-react/button'
-import { Checkbox } from '@syntelnet/ui-react/checkbox'
-import { ConfirmDialog } from '@syntelnet/ui-react/confirm-dialog'
-import { FieldGroup } from '@syntelnet/ui-react/field-group'
-import { FormField } from '@syntelnet/ui-react/form-field'
-import { Input } from '@syntelnet/ui-react/input'
-import { Notice } from '@syntelnet/ui-react/notice'
-import { RadioGroup, RadioGroupItem } from '@syntelnet/ui-react/radio-group'
+import { Button } from '@genesi/react/button'
+import { Checkbox } from '@genesi/react/checkbox'
+import { ConfirmDialog } from '@genesi/react/confirm-dialog'
+import { FieldGroup } from '@genesi/react/field-group'
+import { FormField } from '@genesi/react/form-field'
+import { Input } from '@genesi/react/input'
+import { Notice } from '@genesi/react/notice'
+import { RadioGroup, RadioGroupItem } from '@genesi/react/radio-group'
 
 const blank = { name: '', access: 'team', summary: false }
 

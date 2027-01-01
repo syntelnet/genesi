@@ -1,10 +1,10 @@
 <script setup>
 import { ref } from 'vue'
-import { Button } from '@framework/vue/button'
-import { ConfirmDialog } from '@framework/vue/confirm-dialog'
-import { FormField } from '@framework/vue/form-field'
-import { Input } from '@framework/vue/input'
-import { Notice } from '@framework/vue/notice'
+import { Button } from '@genesi/vue/button'
+import { ConfirmDialog } from '@genesi/vue/confirm-dialog'
+import { FormField } from '@genesi/vue/form-field'
+import { Input } from '@genesi/vue/input'
+import { Notice } from '@genesi/vue/notice'
 
 const open = ref(false)
 </script>

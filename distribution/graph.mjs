@@ -31,7 +31,9 @@ export function reach(root, entries) {
     if (declaration !== file && isFile(join(root, declaration))) queue.push(declaration)
     for (const name of imports(file, readFileSync(join(root, file), 'utf8'))) {
       if (!name.startsWith('.')) { outside.set(packageOf(name), [...(outside.get(packageOf(name)) ?? []), file]); continue }
-      const found = locate(root, file, name) ?? (file.endsWith('.d.ts') && isFile(join(root, normalize(join(dirname(file), `${name}.d.ts`)))) && normalize(join(dirname(file), `${name}.d.ts`)))
+      // Um tipo importa ./x.js e ./X.vue, e o que existe ao lado é x.d.ts e X.vue.d.ts
+      const declared = file.endsWith('.d.ts') && [`${name}.d.ts`, name.replace(/\.js$/, '.d.ts')].map((path) => normalize(join(dirname(file), path))).find((path) => path.endsWith('.d.ts') && isFile(join(root, path)))
+      const found = locate(root, file, name) ?? declared
       if (found) queue.push(found)
       else missing.push(`${file}: ${name}`)
     }

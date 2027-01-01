@@ -1,6 +1,6 @@
 <script setup>
-import { Button } from '@syntelnet/ui-vue/button'
-import { Surface } from '@syntelnet/ui-vue/surface'
+import { Button } from '@genesi/vue/button'
+import { Surface } from '@genesi/vue/surface'
 </script>
 
 <template>

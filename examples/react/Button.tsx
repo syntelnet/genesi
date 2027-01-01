@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
-import { Button } from '@syntelnet/ui-react/button'
+import { Button } from '@genesi/react/button'
 
 export default function ButtonExample() {
   const [saving, setSaving] = useState(false)

@@ -4,7 +4,7 @@ import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFile
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { run } from '../reference/lib.mjs'
+import { run } from '../tools/lib.mjs'
 import { applyRevision, saveRevision } from './revision.mjs'
 
 const git = async (cwd, ...args) => { const { code, output } = await run('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd }); assert.equal(code, 0, output); return output.trim() }

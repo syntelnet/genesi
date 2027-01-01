@@ -1,13 +1,13 @@
 <script setup>
 import { reactive, ref } from 'vue'
-import { Button } from '@syntelnet/ui-vue/button'
-import { Checkbox } from '@syntelnet/ui-vue/checkbox'
-import { ConfirmDialog } from '@syntelnet/ui-vue/confirm-dialog'
-import { FieldGroup } from '@syntelnet/ui-vue/field-group'
-import { FormField } from '@syntelnet/ui-vue/form-field'
-import { Input } from '@syntelnet/ui-vue/input'
-import { Notice } from '@syntelnet/ui-vue/notice'
-import { RadioGroup, RadioGroupItem } from '@syntelnet/ui-vue/radio-group'
+import { Button } from '@genesi/vue/button'
+import { Checkbox } from '@genesi/vue/checkbox'
+import { ConfirmDialog } from '@genesi/vue/confirm-dialog'
+import { FieldGroup } from '@genesi/vue/field-group'
+import { FormField } from '@genesi/vue/form-field'
+import { Input } from '@genesi/vue/input'
+import { Notice } from '@genesi/vue/notice'
+import { RadioGroup, RadioGroupItem } from '@genesi/vue/radio-group'
 
 const blank = { name: '', access: 'team', summary: false }
 const form = reactive({ ...blank })

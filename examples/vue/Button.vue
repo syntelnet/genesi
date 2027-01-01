@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import { Trash2 } from 'lucide-vue-next'
-import { Button } from '@syntelnet/ui-vue/button'
+import { Trash2 } from '@lucide/vue'
+import { Button } from '@genesi/vue/button'
 
 const saving = ref(false)
 function save() {

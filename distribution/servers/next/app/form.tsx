@@ -1,9 +1,9 @@
 'use client'
 import { useState } from 'react'
-import { Button } from '@framework/react/button'
-import { ConfirmDialog } from '@framework/react/confirm-dialog'
-import { FormField } from '@framework/react/form-field'
-import { Input } from '@framework/react/input'
+import { Button } from '@genesi/react/button'
+import { ConfirmDialog } from '@genesi/react/confirm-dialog'
+import { FormField } from '@genesi/react/form-field'
+import { Input } from '@genesi/react/input'
 
 export default function Form() {
   const [open, setOpen] = useState(false)

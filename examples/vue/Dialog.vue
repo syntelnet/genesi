@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import { Button } from '@syntelnet/ui-vue/button'
-import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@syntelnet/ui-vue/dialog'
+import { Button } from '@genesi/vue/button'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@genesi/vue/dialog'
 
 const open = ref(false)
 const topics = ['Prazos', 'Orçamento', 'Equipe', 'Riscos', 'Próximos passos']

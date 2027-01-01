@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import { FieldGroup } from '@syntelnet/ui-vue/field-group'
-import { RadioGroup, RadioGroupItem } from '@syntelnet/ui-vue/radio-group'
+import { FieldGroup } from '@genesi/vue/field-group'
+import { RadioGroup, RadioGroupItem } from '@genesi/vue/radio-group'
 
 const access = ref('team')
 </script>

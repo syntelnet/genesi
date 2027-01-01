@@ -1,4 +1,0 @@
-@import 'tailwindcss';
-@import '@syntelnet/tokens/experimental/theme.css';
-@import '@syntelnet/recipes/source.css';
-@source '../node_modules/@syntelnet/ui-vue/src';
