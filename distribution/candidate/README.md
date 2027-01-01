@@ -22,6 +22,7 @@ O npm busca as bibliotecas de fora. Os pacotes daqui vêm só de `pacotes/`.
 | `publicados/` | Os `@syntelnet/*` com a versão que os changesets pendentes pedem. Servem para ensaiar a migração de quem já usa, e trazem a marca, com a licença dela |
 | `api/` | O que cada entrada exporta, e a ficha de cada peça em Vue e em React |
 | `exemplos/` | Um projeto pequeno em cada framework, com uma identidade fictícia, trava e teste de uso |
+| `atualizacao/` | Um projeto por troca de versão, com a trava de antes e a de depois. É o que a prova instala, usa e desfaz |
 | `origem/` | O diff que ainda não estava gravado, quando havia um |
 | `manifesto.json` | Origem, ambiente, versões, dependências e SHA-256 de cada arquivo |
 

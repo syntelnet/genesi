@@ -3,9 +3,9 @@
 // Na primeira vez resolve as versões e guarda o package-lock.json; depois, instala exatamente o que ele diz.
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { KINDS, artifacts, here, json, option, run, save } from './lib.mjs'
+import { KINDS, NPM, artifacts, here, json, option, run, save } from './lib.mjs'
 
-const npm = (out) => ({ npm_config_userconfig: '/dev/null', npm_config_cache: join(out, 'npm-cache'), npm_config_update_notifier: 'false', npm_config_audit: 'false', npm_config_fund: 'false' })
+const npm = (out) => ({ ...NPM, npm_config_cache: join(out, 'npm-cache') })
 
 /** Cada @syntelnet/* instalado: de onde veio, se confere com o tarball e se há mais de uma cópia */
 export function verify(dir, out) {

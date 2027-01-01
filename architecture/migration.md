@@ -26,22 +26,38 @@ nova: só chega a quem pedir.
 | 1. Acrescentar (05B a 05D) | Ganham receitas por contexto, partes e escopo, em preview | Nasce dentro dos pacotes atuais | Retirar o que é preview |
 | 2. Separar (05E a 05K) | Viram fachada: reexportam o framework, com marca, fontes e valores atuais | Pacotes próprios, sem marca | Reinstalar a versão anterior |
 | 3. Ensaiar (06A a 06C) | Continuam iguais, comparados com a referência | Consumido pelo Design System da Syntel, em outro Git | Roteiro testado nos dois sentidos |
-| 4. Propor (05L, [parcial](#situação-na-05l)) | Avisos e versão de saída, se os seis critérios existirem | Segue o próprio ritmo de versões | A fachada só para de receber versões; as publicadas ficam no npm |
+| 4. Propor (05L, [parcial](#situação-depois-da-06c)) | Avisos e versão de saída, se os seis critérios existirem | Segue o próprio ritmo de versões | A fachada só para de receber versões; as publicadas ficam no npm |
 
-### Situação na 05L
+### Situação depois da 06C
 
-A 05L foi aberta **antes** da 06A, da 06B e da 06C, sem relatório de consumo. Fez o que não depende delas. **Nenhum contrato pode sair ainda:**
+A 05L foi aberta antes da 06A, da 06B e da 06C, e retomada depois delas. **Nenhum contrato pode sair ainda:**
 
 | Critério do roteiro | Situação |
 |---|---|
 | 1. Referência de antes | Cumprido na 05A |
-| 2. Instalação neutra e caminho legado, em separado | Cumprido na 05E |
+| 2. Instalação neutra e caminho legado, em separado | Cumprido na 05E, e conferido de novo na 05L |
 | 3. Instalações limpas fora daqui | Cumprido na 05K. A 05L somou o [design system em pacote próprio](../distribution/candidate/README.md#um-design-system-em-pacote-próprio), que não instalava |
-| 4. Migração e volta em projetos independentes | **Falta.** Só a atualização de versão e a volta foram ensaiadas, num projeto de exemplo. A troca pelo Design System da Syntel é da 06C |
+| 4. Migração e volta em projetos independentes | **Parcial.** A mantenedora informa a 06C concluída, em dois projetos sintéticos, React e Vue. Falta repetir com os pacotes corrigidos na 05L e trazer o resumo dos artefatos para cá. Ver [abaixo](#o-retorno-da-06a-à-06c) |
 | 5. Substituto, coexistência e aviso | **Parcial,** nome a nome, no [registro](deprecations.json) |
 | 6. Autoria, licenças e histórico | Preservados. A separação do histórico da marca foi ensaiada: ver [abaixo](#retirar-a-marca-do-monorepo) |
 
-A escolha E12 (prazo dos nomes antigos, de `SyntelCredit` e de `BrainRed`) continua aberta, pelo critério 4.
+Cumprir um critério não libera outro. A escolha E12 (prazo dos nomes antigos, de `SyntelCredit` e de `BrainRed`) continua aberta, pelos critérios 4 e 5.
+
+### O retorno da 06A à 06C
+
+O que o primeiro consumidor de fora mostrou, sem nada que seja só dele:
+
+| Pergunta | Resposta |
+|---|---|
+| Dá para construir um design system só com entradas públicas? | Sim, em outro repositório, com os tarballs do candidato, sem importar arquivo interno, sem `alias` e sem remendo em `node_modules` |
+| A identidade se escreve em dados e receitas? | As cores, as fontes e os cantos, sim. Onde a peça não lê receita, a diferença foi resolvida por composição ou ficou registrada |
+| Um projeto antigo troca e volta? | Sim, das versões publicadas antes (React 0.2.1, Vue 0.5.0) para o design system sobre os neutros, e de volta. Na volta, os arquivos montados foram iguais aos do começo |
+| Quanto custa? | JavaScript com gzip: React de 256,2 para 259,4 kB; Vue, de 235,6 para 239,8 kB. CSS, cerca de 6% a mais. Um pacote a menos na árvore, porque a marca sai |
+| O que se viu mudar? | 240 estados comparados: todos idênticos ou com a diferença explicada |
+
+**O que isto não prova.** Os dois projetos são sintéticos, feitos para o ensaio, e nenhum é um produto em uso. O candidato era o `8c13980a`, anterior às correções da 05L: o foco na
+espera, a caixa parcial, as camadas e a configuração por app não estavam nele. Atualizar entre versões de `@syntelnet/*` é outra prova, e tem a
+[sua matriz](../distribution/RELEASE.md#atualizar-e-voltar).
 
 ### A ordem mudou na 05E
 
@@ -93,13 +109,14 @@ provada.
 | Arquivo intermediário que avisa e reexporta | Caminhos de importação antigos | Não existe: hoje `./blocks/*.vue` aponta direto para o componente |
 | `npm deprecate` | Pacote inteiro | Só depois da 06C, com decisão da mantenedora |
 
-**O registro é [deprecations.json](deprecations.json):** cada nome antigo, o substituto, a versão em que foi trocado, o aviso que existe, o teste, o que falta e
-a condição para sair. O teste `node --test architecture/*.test.mjs` reprova nome antigo sem registro, registro que o código não cumpre e versão de saída
+**O registro é [deprecations.json](deprecations.json):** cada nome antigo, o substituto, a versão em que foi trocado, o aviso que existe, o teste, o que falta,
+a condição para sair, quem decide, como os dois convivem e como desfazer. O teste `node --test architecture/*.test.mjs` reprova nome antigo sem registro, registro que o código não cumpre e versão de saída
 (`removal`) marcada com critério em aberto, sem aviso ou sem substituto. Hoje todas estão vazias.
 
 | Grupo | Aviso hoje | Falta para poder sair, além do critério 4 |
 |---|---|---|
 | Propriedades antigas do Vue | Console | Nada |
+| Caixa parcial enviada como marcada, no Vue | Console | A versão em que a regra nova vira a padrão ([E03](../inventory/CATALOG.md#exceções)) |
 | Evento `go` da `Pagination` | Nenhum | Avisar quem ouve |
 | Tamanhos antigos das receitas | Os tipos do React recusam; no Vue, console no botão e no campo | Aviso na receita e no `Avatar` |
 | Brain-Red e horário em português | Nenhum | Aviso. O horário é dado gravado: quem usa converte antes, com `normalizeHours` |
@@ -201,7 +218,7 @@ Nenhum se resolve neste ciclo. "Janela" é o primeiro momento em que a mudança 
 
 ### Decisões separadas da próxima versão
 
-Nenhuma entra na [próxima versão](../distribution/RELEASE.md#recomendação-da-05l). Cada linha é uma decisão da mantenedora, numa versão menor própria:
+Nenhuma entra na [próxima versão](../distribution/RELEASE.md#minuta-da-próxima-versão). Cada linha é uma decisão da mantenedora, numa versão menor própria:
 
 | Proposta | Conflitos | Versão | Só depois de |
 |---|---|---|---|

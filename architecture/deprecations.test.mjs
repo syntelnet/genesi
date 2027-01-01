@@ -31,7 +31,7 @@ export function blockers({ removal, notice, names, package: owner }, met = crite
 
 test('cada registro está completo', () => {
   for (const entry of items) {
-    for (const key of ['id', 'contracts', 'package', 'since', 'state', 'notice', 'removal', 'names', 'test', 'condition']) assert.ok(key in entry, `${entry.id}: falta ${key}`)
+    for (const key of ['id', 'contracts', 'package', 'since', 'state', 'notice', 'removal', 'names', 'test', 'condition', 'owner', 'coexistence', 'revert']) assert.ok(key in entry, `${entry.id}: falta ${key}`)
     assert.ok(['deprecated', 'candidate'].includes(entry.state), entry.id)
     assert.ok(['console', 'types', 'none'].includes(entry.notice), entry.id)
     assert.ok(existsSync(join(root, entry.test)), `${entry.id}: ${entry.test} não existe`)
@@ -40,6 +40,19 @@ test('cada registro está completo', () => {
     for (const id of entry.contracts) assert.match(contracts, new RegExp(`^\\d+,${id},`, 'm'), `${entry.id}: ${id} não está no inventário`)
     if (entry.since) { const [name, version] = entry.since.split('@'); assert.match(read(`packages/${name}/CHANGELOG.md`), new RegExp(`^## ${version.replaceAll('.', '\\.')}$`, 'm'), `${entry.id}: ${entry.since} não foi publicada`) }
   }
+})
+
+test('critério dado por cumprido tem prova, e o que falta nos outros está escrito', () => {
+  for (const [number, { met, evidence, missing }] of Object.entries(criteria)) {
+    assert.ok(evidence?.length > 10, `critério ${number}: sem prova`)
+    assert.equal(Boolean(missing), !met, `critério ${number}: ${met ? 'cumprido, e diz que falta algo' : 'em aberto, e não diz o que falta'}`)
+  }
+})
+
+test('a caixa parcial do Vue: a publicada mantém a regra antiga e avisa; a neutra já tem a nova', () => {
+  assert.match(read('packages/ui-vue/src/legacy/Checkbox.vue'), /:submit-partial="submitPartial \?\? true"/)
+  assert.match(read('packages/ui-vue/src/legacy/Checkbox.vue'), /warnOnce\('Checkbox\.submitPartial'/)
+  assert.match(read('packages/ui-vue/src/neutral/checkbox.js'), /components\/checkbox\/Checkbox\.vue/)
 })
 
 test('nenhuma saída é anunciada antes dos critérios, e a conferência enxerga cada falta', () => {

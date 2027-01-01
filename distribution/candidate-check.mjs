@@ -2,14 +2,20 @@
 //   node distribution/candidate-check.mjs --from ~/candidato --out ~/ensaio [--cache ~/npm-cache]
 // No macOS, os comandos rodam com a leitura deste repositório proibida pelo sistema: um caminho que escapasse para cá falharia.
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { gunzipSync, gzipSync } from 'node:zlib'
-import { json, option, run, save, walk } from '../reference/lib.mjs'
+import { NPM, json, option, run, save, walk } from '../reference/lib.mjs'
+import { serve } from '../reference/contract.mjs'
+import { useFirstScreen } from '../examples/first-screen.mjs'
 import { contents } from './contents.mjs'
 import { NAMES, repository } from './neutral.mjs'
+import { readReleases } from './releases.mjs'
 import * as rules from './rules.mjs'
+import { checkLocks, checkPlan, trial } from './upgrade.mjs'
+
+const { chromium } = createRequire(join(repository, 'apps/docs/package.json'))('playwright')
 
 if (!option('from') || !option('out')) throw new Error('Diga o candidato e a pasta do ensaio: --from /candidato --out /ensaio')
 const [from, out] = [resolve(option('from')), resolve(option('out'))]
@@ -17,7 +23,7 @@ for (let at = out; at !== dirname(at); at = dirname(at)) if (existsSync(join(at,
 if (existsSync(out) && readdirSync(out).length) throw new Error(`${out} não está vazia: use uma pasta nova`)
 mkdirSync(out, { recursive: true })
 
-const env = { npm_config_userconfig: '/dev/null', npm_config_cache: resolve(option('cache', join(out, 'npm-cache'))), npm_config_audit: 'false', npm_config_fund: 'false', npm_config_update_notifier: 'false' }
+const env = { ...NPM, npm_config_cache: resolve(option('cache', join(out, 'npm-cache'))) }
 const locked = process.platform === 'darwin' && existsSync('/usr/bin/sandbox-exec')
 const WALL = `(version 1)(allow default)(deny file-read* (subpath ${JSON.stringify(repository.replace(/\/$/, ''))}))`
 /** Todo comando do ensaio passa por aqui */
@@ -28,7 +34,6 @@ let failures = 0
 const report = (title, problems) => { failures += problems.length ? 1 : 0; console.log(problems.length ? `✗ ${title}\n    ${problems.slice(0, 12).join('\n    ')}` : `✓ ${title}`) }
 const step = async (title, command, args, cwd) => { const { code, output } = await away(command, args, cwd); report(title, code ? [last(output, 14)] : []); return !code }
 const refused = async (title, wanted, command, args, cwd) => { const { code, output } = await away(command, args, cwd); report(title, code && wanted.test(output) ? [] : [code ? `falhou por outro motivo: ${last(output)}` : 'passou, e não devia']) }
-const digest = (dir) => createHash('sha256').update(walk(dir).map((file) => `${file}\0${createHash('sha256').update(readFileSync(join(dir, file))).digest('hex')}`).join('\n')).digest('hex')
 const copy = (name) => { const dir = join(out, name); cpSync(from, dir, { recursive: true, filter: (file) => !/\/(?:node_modules|dist)$/.test(file) }); return dir }
 
 const delivered = copy('entregue')
@@ -135,35 +140,46 @@ async function packaged(side) {
   ])
 }
 
-/** Quem já usa o Genesi: da versão do npm para a deste candidato, e de volta, com o mesmo código */
-async function upgrade(side) {
-  const [dir, root] = [join(out, `atualizacao-${side}`), `@syntelnet/ui-${side}`]
-  const versions = json(join(repository, 'reference/versions.json'))
-  cpSync(join(repository, 'examples/project', side), dir, { recursive: true, filter: (file) => !file.endsWith('.sh') })
-  const screen = `FirstScreen.${side === 'vue' ? 'vue' : 'tsx'}`
-  cpSync(join(repository, 'examples', side, screen), join(dir, 'src', screen))
-  // Sem isto o Tailwind lê o compilado anterior à procura de classes, e a volta nunca daria o mesmo
-  writeFileSync(join(dir, '.gitignore'), 'node_modules\ndist\n')
-  const project = { name: `projeto-${side}`, private: true, type: 'module', dependencies: { [root]: 'latest', ...versions[side], ...versions.tw4, vite: versions.common.vite, typescript: versions.common.typescript } }
-  save(join(dir, 'package.json'), project)
-  const build = async () => { for (const args of [['vite', 'build', '--logLevel', 'error'], ...(side === 'react' ? [['tsc', '-p', '.']] : [])]) { const { code, output } = await away('npx', args, dir); if (code) throw new Error(last(output)) } return digest(join(dir, 'dist')) }
-  const install = async (args) => { const { code, output } = await away('npm', [...args, '--prefer-offline'], dir); if (code) throw new Error(last(output)); return json(join(dir, `node_modules/${root}/package.json`)).version }
+/** Quem já usa o Genesi: de uma versão exata para outra e de volta, com o mesmo código, e cada estado usado no navegador */
+async function upgrades() {
+  const releases = readReleases()
+  const folder = copy('ensaio-atualizacao')
+  const chrome = await chromium.launch()
+  const use = async (dist) => { const site = await serve(dist); try { return await useFirstScreen(chrome, site.url) } finally { site.close() } }
   try {
-    const old = await install(['install'])
-    const before = await build()
-    const saved = ['package.json', 'package-lock.json'].map((file) => [file, readFileSync(join(dir, file), 'utf8')])
+    const rows = manifest.upgrades
+    report(`as trocas de versão são as fixadas: ${rows.map(({ id }) => id).join(', ')}`, [...checkPlan(rows, releases), ...rows.flatMap((row) => checkLocks(row, releases, manifest.packages)), ...json(join(repository, 'distribution/upgrades.json')).published.filter(({ side, from, to }) => !rows.some((row) => row.side === side && row.from === from && row.to === to)).map(({ side, from, to }) => `falta ${side} ${from} → ${to}`)])
+    for (const side of ['react', 'vue']) if (!rows.some((row) => row.side === side && row.kind === 'candidate')) console.log(`! ${side}: o candidato tem a mesma versão do npm, e não há troca nova a ensaiar`)
+    const results = await Promise.all(rows.map(async (row) => {
+      const title = `${row.side}: ${row.from} → ${row.to} → ${row.from}, com uso em cada estado, e a volta dá a mesma árvore, o mesmo HTML e o mesmo compilado`
+      try { const { problems, before, next, back } = await trial(join(folder, row.folder), row, { away, use }); report(title, problems); return [row.id, { origem: before, destino: next, volta: back }] } catch (error) { report(title, [error.message]); return [row.id, { erro: error.message }] }
+    }))
+    save(join(out, 'atualizacao.json'), Object.fromEntries(results))
+  } finally { await chrome.close() }
+}
 
-    const ours = ['brand', 'tokens', 'recipes', 'core', `ui-${side}`].map((name) => `@syntelnet/${name}`)
-    const files = Object.fromEntries(ours.map((name) => [name, `file:../entregue/${packageOf(name).file}`]))
-    save(join(dir, 'package.json'), { ...project, dependencies: { ...project.dependencies, ...files }, overrides: Object.fromEntries(ours.map((name) => [name, `$${name}`])) })
-    const next = await install(['install'])
-    const wrong = lock(dir, ours)
-    await build()
-    for (const [file, text] of saved) writeFileSync(join(dir, file), text)
-    const back = await install(['ci'])
-    const after = await build()
-    report(`${side}: ${root} ${old} → ${next} → ${back}, sem mudar o código, e a volta dá o mesmo compilado`, [...wrong, ...(next === old ? ['a versão não mudou'] : []), ...(back !== old ? [`voltou para ${back}`] : []), ...(after !== before ? ['o compilado da volta é outro'] : [])])
-  } catch (error) { report(`${side}: atualização e volta de ${root}`, [error.message]) }
+/** À parte da troca: o que alguém instala hoje pelo npm é a versão que o arquivo de publicações diz, com aqueles bytes */
+async function current(side) {
+  const [dir, root, releases] = [join(out, `corrente-${side}`), `@syntelnet/ui-${side}`, readReleases()]
+  mkdirSync(dir)
+  save(join(dir, 'package.json'), { name: `corrente-${side}`, private: true, dependencies: { [root]: 'latest' } })
+  if (!await step(`${side}: a versão corrente do npm instala`, 'npm', ['install', '--ignore-scripts'], dir)) return
+  const found = Object.entries(json(join(dir, 'package-lock.json')).packages).filter(([path]) => /node_modules\/@syntelnet\/[\w-]+$/.test(path)).map(([path, item]) => [path.split('node_modules/').pop(), item])
+  report(`${side}: e é a ${releases.packages[root].latest}, com os resumos de releases.json`, found.filter(([name, { version, integrity }]) => version !== releases.packages[name]?.latest || integrity !== releases.packages[name].versions[version].integrity).map(([name, { version }]) => `${name}@${version} não é o que releases.json diz: rode node distribution/releases.mjs --sync`))
+  // Mesmo número com outro conteúdo: falta um changeset, e quem já instalou não receberia a mudança. Compara os arquivos, e não o tarball,
+  // que muda com a versão do compactador
+  const changed = (await Promise.all(found.map(async ([name, { version }]) => {
+    const own = manifest.packages.find((item) => item.name === name && item.version === version)
+    if (!own) return []
+    const open = mkdtempSync(join(tmpdir(), 'genesi-corrente-'))
+    await run('tar', ['-xzf', join(delivered, own.file), '-C', open, '--strip-components', '1'])
+    const files = [...new Set([...walk(open), ...walk(join(dir, 'node_modules', name)).filter((file) => !file.startsWith('node_modules/'))])]
+    const read = (base, file) => (existsSync(join(base, file)) ? readFileSync(join(base, file), 'utf8') : null)
+    const different = files.filter((file) => read(open, file) !== read(join(dir, 'node_modules', name), file))
+    rmSync(open, { recursive: true, force: true })
+    return different.length ? [`${name}@${version}: ${different.length} arquivos não são os do npm (${different.slice(0, 3).join(', ')}); falta um changeset`] : []
+  }))).flat()
+  report(`${side}: o que tem o mesmo número no npm e no candidato tem o mesmo conteúdo`, changed)
 }
 
 /** Cada proteção, quebrada de propósito numa cópia */
@@ -205,9 +221,9 @@ async function controls() {
 
 await step(`a pasta chegou inteira: ${Object.keys(manifest.files).length} arquivos`, 'node', ['conferir.mjs'], delivered)
 report('cada pacote publicado traz a nota da versão que está na pasta', manifest.packages.filter(({ kind }) => kind === 'publicado').map(({ name, version }) => [`publicados/notas/${name.split('/')[1]}.md`, version]).filter(([file, version]) => !existsSync(join(delivered, file)) || !readFileSync(join(delivered, file), 'utf8').includes(`\n## ${version}\n`)).map(([file, version]) => `${file} não fala da ${version}`))
-await Promise.all([example('vue'), example('react'), controls()])
-await Promise.all([upgrade('vue'), upgrade('react')])
-await Promise.all([packaged('vue'), packaged('react')])
+// Dois grupos, cada um com o que não depende do outro: tudo de uma vez disputaria a máquina, e o navegador perderia o prazo
+await Promise.all([example('vue'), example('react'), controls(), current('vue'), current('react')])
+await Promise.all([upgrades(), packaged('vue'), packaged('react')])
 report('depois de instalada, compilada e usada, a pasta continua igual ao manifesto', (await away('node', ['conferir.mjs'], delivered)).output.split('\n').filter((line) => line.startsWith('✗') && !/direto\.mjs|nodenext\.tsx/.test(line)))
 if (!locked) console.log('! Neste sistema a leitura do repositório não foi bloqueada: rode numa máquina sem ele para a prova completa')
 console.log(failures ? `\n${failures} conferências falharam` : '\nTudo confere')

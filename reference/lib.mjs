@@ -27,6 +27,12 @@ export const integrity = (path) => `sha512-${createHash('sha512').update(readFil
 export const walk = (dir, root = dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(join(dir, entry.name), root) : [relative(root, join(dir, entry.name))])).sort()
 
+/**
+ * O npm de todo ensaio: sem a configuração de quem roda e sem avisos. O npm espera 5 minutos por uma conexão travada antes de tentar de
+ * novo; aqui, um, e tenta mais uma vez
+ */
+export const NPM = { npm_config_userconfig: '/dev/null', npm_config_audit: 'false', npm_config_fund: 'false', npm_config_update_notifier: 'false', npm_config_fetch_timeout: '60000', npm_config_fetch_retries: '3' }
+
 export function run(command, args, { cwd, env = {} } = {}) {
   return new Promise((resolve) => {
     const child = spawn(command, args, { cwd, env: { ...process.env, ...env } })

@@ -356,13 +356,13 @@ Ordenadas por quando passam a impedir o trabalho. Cada uma tem recomendação pa
 | E3 | Onde guardar a referência visual congelada | Resumos conferíveis no Git e imagens num artefato durável, fora do histórico | I1 |
 | E4 | Continuar com o Tailwind 3 | Manter nos `@syntelnet/*`; no framework, decidir depois de o 4 ser compilado no I2. Situação na 05C: a entrada neutra existe para os dois, e a do 3 usa o mesmo código do preset atual | I6 |
 | E5 | Prefixo nas variáveis CSS, hoje sem nenhum (`--border`, `--input`) | Manter os nomes neste ciclo. É a última janela barata para mudar. Situação na 05C: nomes mantidos, e 12 novos sem prefixo; ainda dá para mudar, porque a entrada é experimental | I6 |
-| E6 | Nome e escopo npm do framework, e se os pacotes novos são três | Três. O nome fica com a mantenedora. `@framework` é de outra organização no npm; os livres estão em [RELEASE.md](../distribution/RELEASE.md#o-que-bloqueia-a-publicação) | I9 |
-| E7 | Kit como entrada do adaptador, e não como pacote à parte, como diz a [visão](../VISION.md#quem-decide-o-quê) | Entrada agora; pacote quando houver dependência ou responsável próprios. Exige ajustar a visão | I9 |
+| E6 | Nome e escopo npm do framework, e se os pacotes novos são três | Três. O nome fica com a mantenedora. `@framework` é de outra organização no npm; as alternativas, com custo e volta, estão em [RELEASE.md](../distribution/RELEASE.md#nome-as-alternativas). **Em aberto: é o que bloqueia a publicação dos neutros** | I9 |
+| E7 | Kit como entrada do adaptador, ou como pacote à parte | Entrada agora; pacote quando houver dependência ou responsável próprios. Situação na 05L: é como está (12 linhas do [catálogo](../inventory/CATALOG.md)), e a [visão](../VISION.md#quem-decide-o-quê) foi ajustada. Voltar atrás é mover a entrada e manter o caminho antigo | I9 |
 | E8 | Idioma e fonte da base neutra | Português, como hoje, e fonte do sistema | I9 |
-| E9 | Quanto de reka-ui e Ark UI faz parte do contrato (`VUE-06`, `REA-03`) | Só os nomes, propriedades e estados do Genesi | I9 |
-| E10 | Fechar os curingas que publicam pastas internas (`VUE-03`, `REA-01`) | Não levar ao framework; manter nas fachadas | I9 |
+| E9 | Quanto de reka-ui e Ark UI faz parte do contrato (`VUE-06`, `REA-03`) | Só os nomes, propriedades e estados do Genesi. Situação na 05L: em aberto; os dois adaptadores ainda repassam o que a biblioteca aceita | I9 |
+| E10 | Fechar os curingas que publicam pastas internas (`VUE-03`, `REA-01`) | Não levar ao framework; manter nas fachadas. Situação na 05L: feito nos neutros, que só têm entradas declaradas; nos `@syntelnet/*`, os curingas continuam | I9 |
 | E11 | Navegadores suportados | As duas últimas versões de Chrome, Edge, Firefox e Safari, depois de testados | I12 |
-| E12 | Prazo de `SyntelCredit`, `BrainRed` e do nome antigo das propriedades | Só depois da 06C, pelos critérios do roteiro | 05L |
-| E13 | Quem passa a publicar `@syntelnet/brand` | O repositório do Design System da Syntel | 06A |
-| E14 | Identidade visual da documentação do Genesi | Moldura da mantenedora e exemplos neutros | I9 |
+| E12 | Prazo de `SyntelCredit`, `BrainRed` e do nome antigo das propriedades | Só depois da 06C, pelos critérios do roteiro. Situação na 05L: nenhum prazo marcado. Cada nome tem substituto, aviso, dono e volta em [deprecations.json](deprecations.json), e o critério 4 segue em aberto | 05L |
+| E13 | Quem passa a publicar `@syntelnet/brand` | O repositório do Design System da Syntel. Situação na 05L: em aberto; quem publica continua sendo este repositório | 06A |
+| E14 | Identidade visual da documentação do Genesi | Resolvida na 05K: identidade própria, e a mantenedora só no crédito do rodapé ([D14](decisions.md#d14--marca-na-documentação)) | I9 |
 | E15 | O que a versão 1.0 promete | Os cinco contratos, com dois consumidores externos em uso | Depois da 07A |

@@ -3,32 +3,40 @@
     "1": {
       "what": "Referência visual e funcional de antes",
       "phase": "05A",
-      "met": true
+      "met": true,
+      "evidence": "reference/, da revisão 10c99db"
     },
     "2": {
       "what": "Instalação neutra e caminho legado conferidos em separado",
       "phase": "05E",
-      "met": true
+      "met": true,
+      "evidence": "distribution/check.mjs"
     },
     "3": {
       "what": "Instalações limpas fora do repositório",
       "phase": "05K",
-      "met": true
+      "met": true,
+      "evidence": "distribution/candidate-check.mjs: npm e pnpm, Vue e React"
     },
     "4": {
       "what": "Migração e volta em projetos independentes, em React e em Vue",
       "phase": "06C",
-      "met": false
+      "met": false,
+      "evidence": "06C: dois projetos sintéticos, React e Vue, migrados e devolvidos, com os arquivos montados iguais aos do começo. Execução da mantenedora, fora deste repositório, com um candidato anterior às correções da 05L",
+      "missing": "Repetir a 06C com o candidato que tem as correções, e incorporar aqui o resumo dos artefatos. Um projeto em uso de verdade, antes de retirar qualquer nome"
     },
     "5": {
       "what": "Substituto publicado e documentado, com coexistência e aviso",
       "phase": "por item: ver notice",
-      "met": false
+      "met": false,
+      "evidence": "Nome a nome, em items",
+      "missing": "Os itens com \"missing\""
     },
     "6": {
       "what": "Autoria, licenças e histórico preservados",
       "phase": "05L",
-      "met": true
+      "met": true,
+      "evidence": "LICENSE em cada tarball, conferido por distribution/contents.mjs; separação do histórico da marca ensaiada"
     }
   },
   "items": [
@@ -70,7 +78,10 @@
         "SwitchField processing": "loading"
       },
       "test": "packages/ui-vue/test/deprecated-names.test.js",
-      "condition": "Critério 4. Há projeto em uso com esses nomes: medir de novo antes de propor"
+      "condition": "Critério 4. Há projeto em uso com esses nomes: medir de novo antes de propor",
+      "owner": "Genesi",
+      "revert": "O nome antigo volta a ser aceito em renamed(); quem trocou não precisa desfazer",
+      "coexistence": "O nome antigo e o novo valem juntos até a versão de removal, e no mínimo por uma versão menor inteira depois de o aviso existir"
     },
     {
       "id": "evento-go",
@@ -87,7 +98,30 @@
       },
       "test": "packages/ui-vue/test/deprecated-names.test.js",
       "condition": "Critério 4, e avisar antes: hoje o evento não diz que é antigo",
-      "missing": "Aviso ao ouvir `go`"
+      "missing": "Aviso ao ouvir `go`",
+      "owner": "Genesi",
+      "revert": "Voltar a emitir go ao lado de update:page",
+      "coexistence": "O nome antigo e o novo valem juntos até a versão de removal, e no mínimo por uma versão menor inteira depois de o aviso existir"
+    },
+    {
+      "id": "caixa-parcial-no-envio",
+      "contracts": [
+        "UI-01"
+      ],
+      "package": "ui-vue",
+      "since": null,
+      "state": "candidate",
+      "notice": "console",
+      "removal": null,
+      "names": {
+        "Checkbox parcial, com name, sem submit-partial": ":submit-partial=\"false\""
+      },
+      "test": "packages/ui-vue/test/checkbox-form.test.js",
+      "condition": "Não é um nome: é o que o formulário envia. A regra nova vira a padrão numa versão menor, anunciada, depois de uma com o aviso publicado. Os pacotes neutros já nascem com ela",
+      "missing": "A mantenedora escolher a versão (E03)",
+      "owner": "Mantenedora (E03)",
+      "revert": "Voltar o padrão de submitPartial a true em src/legacy/Checkbox.vue. Quem disse true ou false não percebe",
+      "coexistence": "As duas regras valem juntas: true mantém a de hoje sem aviso, e false adota a nova"
     },
     {
       "id": "tamanhos-das-receitas",
@@ -107,7 +141,10 @@
       },
       "test": "architecture/deprecations.test.mjs",
       "condition": "Critério 4, junto com propriedades-vue",
-      "missing": "Aviso para quem chama a receita direto. Os tipos do React já recusam; o Avatar do Vue aceita `base` em silêncio"
+      "missing": "Aviso para quem chama a receita direto. Os tipos do React já recusam; o Avatar do Vue aceita `base` em silêncio",
+      "owner": "Genesi",
+      "revert": "Devolver a chave antiga à receita, com as mesmas classes",
+      "coexistence": "O nome antigo e o novo valem juntos até a versão de removal, e no mínimo por uma versão menor inteira depois de o aviso existir"
     },
     {
       "id": "brain-red-em-portugues",
@@ -151,7 +188,10 @@
       },
       "test": "packages/brand/brain-red/legacy.test.js",
       "condition": "Critério 4, e decisão de quem passar a publicar a marca (E13)",
-      "missing": "Tipo marcado como `@deprecated`"
+      "missing": "Tipo marcado como `@deprecated`",
+      "owner": "Mantenedora, com quem publicar a marca (E13)",
+      "revert": "Reexportar os nomes dos arquivos em português",
+      "coexistence": "O nome antigo e o novo valem juntos até a versão de removal, e no mínimo por uma versão menor inteira depois de o aviso existir"
     },
     {
       "id": "horario-em-portugues",
@@ -168,7 +208,10 @@
       },
       "test": "packages/ui-vue/src/blocks/business-hours-field/BusinessHoursField.test.js",
       "condition": "Critério 4. São dados gravados: quem usa precisa convertê-los antes, com `normalizeHours`",
-      "missing": "Aviso ao receber o formato antigo"
+      "missing": "Aviso ao receber o formato antigo",
+      "owner": "Genesi",
+      "revert": "normalizeHours volta a aceitar o formato. Os dados gravados não são tocados",
+      "coexistence": "O nome antigo e o novo valem juntos até a versão de removal, e no mínimo por uma versão menor inteira depois de o aviso existir"
     },
     {
       "id": "caminhos-blocks",
@@ -226,7 +269,10 @@
       },
       "test": "architecture/deprecations.test.mjs",
       "condition": "Critério 4, e um arquivo que avise. Há projeto em uso com esses caminhos",
-      "missing": "Arquivo intermediário que avisa e reexporta"
+      "missing": "Arquivo intermediário que avisa e reexporta",
+      "owner": "Genesi",
+      "revert": "Devolver as linhas ./blocks/* ao exports",
+      "coexistence": "O nome antigo e o novo valem juntos até a versão de removal, e no mínimo por uma versão menor inteira depois de o aviso existir"
     },
     {
       "id": "core-pelo-vue",
@@ -251,7 +297,11 @@
         "./lib/utils": "@syntelnet/core/utils"
       },
       "test": "architecture/deprecations.test.mjs",
-      "condition": "Critério 4. Custa pouco manter: não há pressa"
+      "condition": "Critério 4. Custa pouco manter: não há pressa",
+      "owner": "Genesi",
+      "revert": "Devolver os arquivos de src/lib, que só reexportam",
+      "coexistence": "O nome antigo e o novo valem juntos até a versão de removal, e no mínimo por uma versão menor inteira depois de o aviso existir",
+      "missing": "Aviso. Não há pressa: o caminho só reexporta"
     },
     {
       "id": "modulos-internos",
@@ -273,7 +323,10 @@
       },
       "test": "architecture/deprecations.test.mjs",
       "condition": "Critério 4, e a lista fechada de entradas. Há projeto em uso com `./explainer/*.vue`, `./lib/genesi` e `./hooks/*`",
-      "missing": "Decidir quais ficam declaradas"
+      "missing": "Decidir quais ficam declaradas",
+      "owner": "Genesi, e a mantenedora decide quais ficam (E10)",
+      "revert": "Devolver o curinga ao exports",
+      "coexistence": "O nome antigo e o novo valem juntos até a versão de removal, e no mínimo por uma versão menor inteira depois de o aviso existir"
     },
     {
       "id": "marca-nos-adaptadores",
@@ -293,7 +346,10 @@
       },
       "test": "packages/ui-vue/test/published-contract.test.js",
       "condition": "Critério 4, e o Design System da Syntel publicado com os dois",
-      "missing": "O substituto ainda não existe"
+      "missing": "O substituto ainda não existe",
+      "owner": "Mantenedora (E12)",
+      "revert": "Publicar a versão seguinte com a dependência e as exportações de volta. Até lá, reinstalar a anterior",
+      "coexistence": "O nome antigo e o novo valem juntos até a versão de removal, e no mínimo por uma versão menor inteira depois de o aviso existir"
     }
   ]
 }
