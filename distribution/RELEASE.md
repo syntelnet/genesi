@@ -205,20 +205,20 @@ Aprovar uma versão é dizer que estes arquivos servem. **Publicar é outra auto
 
 Se um resumo mudar, a recomendação não vale mais para ele: gere e prove de novo.
 
-**Artefatos testados:** candidato `0.0.0-candidate-c1230f34`, da revisão `28a3347` mais as mudanças da consolidação, ainda não gravadas, em 1/1/2027. O identificador resume só os
+**Artefatos testados:** candidato `0.0.0-candidate-dc377612`, da revisão `b767d67`, em 1/1/2027. O identificador resume só os
 três pacotes neutros. Quem identifica um arquivo é o resumo dele.
 
 | Tarball | SHA-256 |
 |---|---|
 | `syntelnet-brand-0.4.0` | `a0f42eee7ddc1365c9df73f90639c5be5ab67219b4f24cbff0dd44bbad4281ff` |
 | `syntelnet-tokens-0.5.0` | `ce5942856b9bcb19d7a349a9dd5cd0ed2036c1226b27ae8585d789ac9f82cf77` |
-| `syntelnet-recipes-0.5.0` | `334ed1f2cf6c82a18b3663019c6b449f84717e9771cfefaf57595efddf945ba9` |
-| `syntelnet-core-0.3.0` | `9a56562e078225986e5eea0b445616881951ce5437cda83b1a3bef905e1c1e78` |
-| `syntelnet-ui-vue-0.7.0` | `9bddd5c92f4d22f6062535c199c20e6e9dfaa720af7beb1f786a0e62a64a6d65` |
-| `syntelnet-ui-react-0.4.0` | `36a9cf0223028dbabdbd7359ed88bec684d45715bd8cf35a825cf5c3e73088d4` |
-| `framework-base` | `8889ff3f63a33c49e7c4a8e03404cf75064872b8b0400831fc5fa79c92705452` |
-| `framework-vue` | `c34da5b5532e806a28595cdd47a1b5790fd099dc41d3711c59b69a501729f861` |
-| `framework-react` | `02758ac9d9928ca1cfcdad81a565814aaf4106a3b9379a17d91daf666252976f` |
+| `syntelnet-recipes-0.5.0` | `ec16b544ee1bef18d4f351f82ac79aa1dcb865a0d917c7cb93e1c3bc7f7974ca` |
+| `syntelnet-core-0.3.0` | `e99d141727bf9d217315782da3eba9cf0d30d19cdd1847115d340b9374f94b73` |
+| `syntelnet-ui-vue-0.7.0` | `c0af922ed2b15e1b151f8b8acda96628c8f6e754d0a888b9af6653ec4461b57e` |
+| `syntelnet-ui-react-0.4.0` | `cc536a76774f624ce4f90b8c4621682f19be025717a4fe24dc0fc8efa30c8a60` |
+| `framework-base` | `6d5fe597683049ed8d97d24144606da85a1c21c4876ee49750f1e32338543bff` |
+| `framework-vue` | `83fd72f0c4c665364547574d7df26717dc208aff5c0a6d1a66b243deebbfe8eb` |
+| `framework-react` | `e489110d8f70e2f10c2a958ecd9ad4f7d853db1e069fab1db4e9f49bac3e899c` |
 
 ### Candidatos anteriores
 
