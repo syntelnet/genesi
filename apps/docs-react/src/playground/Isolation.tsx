@@ -1,10 +1,16 @@
-import { Button, FormField, Input } from '@syntelnet/ui-react'
+import { useState } from 'react'
+import { Button, FormField, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@syntelnet/ui-react'
 import { GenesiScope } from '@syntelnet/ui-react/experimental'
 import { Nested } from '../../../../experiments/identity/react/src/Nested'
-import { css, modeName, text } from '../../../docs/src/playground/ui.js'
+import { css, modeName, text, transports } from '../../../docs/src/playground/ui.js'
 import { usePlayground } from './usePlayground'
 
 const both = ['light', 'dark'] as const
+
+function Save() {
+  const [saving, setSaving] = useState(false)
+  return <Button className="justify-self-start" loading={saving} onClick={() => { setSaving(true); setTimeout(() => setSaving(false), 1500) }}>Guardar</Button>
+}
 
 export function Isolation() {
   const { lab, state } = usePlayground()
@@ -16,7 +22,8 @@ export function Isolation() {
           <GenesiScope key={`${id}-${density}-${mode}`} identity={state.slots[id].identity} mode={mode} density={density || undefined} className="grid content-start gap-4 border border-border p-6" data-tile={`${id}-${mode}-${density || 'normal'}`}>
             <h2 className="font-heading font-semibold">{`${state.slots[id].label}, ${modeName[mode]}, ${density || 'normal'}`}</h2>
             <FormField label="Observação">{(field) => <Input {...field} autoComplete="off" />}</FormField>
-            <Button className="justify-self-start">Guardar</Button>
+            <Select defaultValue="rodoviario"><SelectTrigger aria-label="Transporte"><SelectValue /></SelectTrigger><SelectContent>{transports.map((item) => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}</SelectContent></Select>
+            <Save />
           </GenesiScope>
         ))))}
       </div>

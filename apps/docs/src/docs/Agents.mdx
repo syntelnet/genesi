@@ -39,7 +39,27 @@ Troque React por Vue, se for o caso.
 
 - **Deduzir uma propriedade.** O que a ficha não diz não é garantido.
 - **Instalar `@framework/*` do npm.** Esse nome é provisório aqui e pertence a outra organização.
-- **Usar o que é experimental em produto.** O índice diz quais são os caminhos.
+- **Usar o que é experimental em produto.** O índice diz quais são os caminhos e desde qual versão cada um está no npm.
+- **Tomar exemplo por prova.** Em `catalog.json`, `example` é código para copiar. `testedOutside` só é verdadeiro com uma execução registrada, em `evidence`.
+
+## O que cada campo do índice diz
+
+São perguntas separadas. Uma não responde à outra.
+
+<Unstyled>
+<RefTable
+  head={['Campo', 'Responde']}
+  rows={[
+    ['`api` e `availability`', 'Está no npm? Em qual versão? `unpublished` lista os nomes que só existem no repositório'],
+    ['`maturity`', 'Quanto pode mudar: `stable`, `preview`, `deprecated` ou `experimental`'],
+    ['`testedOutside` e `evidence`', 'Foi usado num projeto de fora? Com qual revisão e versão?'],
+    ['`packages`', 'A versão do npm e a deste repositório, que pode estar à frente'],
+    ['`sectionId` e `groupId`', 'O lugar no menu, com um nome que não muda quando o texto é traduzido'],
+  ]}
+/>
+</Unstyled>
+
+O nome permanente também abre a página: `?page=install` leva a **O que instalar hoje**.
 
 ## De onde vem
 

@@ -49,12 +49,13 @@ export const text = {
   recipes: 'Os mesmos componentes e os mesmos valores, com três receitas. A padrão vem do pacote; a que soma chama a padrão e acrescenta classes; a que substitui usa classes próprias. Nome, rótulo, foco e teclado são da peça, e não mudam.',
   approval: 'O último quadro de cada coluna não existe no Genesi: é uma composição de fora, feita com as partes do campo e do botão. A ajuda vem antes, o rótulo depois, o erro tem o ícone à direita, e a espera toma o lugar do ícone.',
   usage: 'Na linha Largo, px-10 e shadow-none vieram de quem usa a peça. Vencem nas três colunas.',
-  themes: 'Cada quadro é um trecho independente da mesma página. Os valores são os do Laboratório: o que você mudar lá aparece aqui.',
+  themes: 'Cada quadro é um trecho independente da mesma página. Os valores são os do Laboratório: o que você mudar lá aparece aqui. Abra a lista de um quadro escuro: ela também sai escura. E aperte Guardar pelo teclado: o foco fica no botão durante a espera.',
   shell: 'A casca não traz marca nenhuma: logotipo, rodapé e assinatura são lugares que o projeto preenche. Vazio, o lugar não existe: sem faixa, sem link e sem margem guardada.',
   planning: 'O mesmo conteúdo em gráfico, tabela, animação, slides e papel, com as duas identidades. A conta e a escrita ficam num lugar só: mude a nova previsão, e todas as saídas mudam.',
   weeks: 'As cinco cores de gráfico de cada identidade. Traço, ponto e trama distinguem as séries sem a cor: troque a visão para conferir.',
   nested: 'Abra a janela e, dentro dela, a segunda. A de dentro tem a identidade Sul e segue o tema escuro da de fora.',
 }
+export const transports = [{ value: 'rodoviario', label: 'Rodoviário' }, { value: 'aereo', label: 'Aéreo' }, { value: 'maritimo', label: 'Marítimo' }]
 /** O que se liga e desliga na página Casca */
 export const places = [
   { key: 'logo', label: 'Logotipo', description: 'No alto, à esquerda. Minimizado o menu, vira só a letra. No celular, aparece no painel do menu.' },

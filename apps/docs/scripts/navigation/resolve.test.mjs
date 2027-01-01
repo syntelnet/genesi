@@ -1,7 +1,7 @@
 // Para onde cada endereço leva, sem navegador: o que o endereço pede, a escolha guardada e a abertura, nesta ordem
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ADAPTERS, CATALOG, HOME, isCommon, MOVED, navigation, ORDER, pageId, resolve, START } from '../../.storybook/navigation.js'
+import { ADAPTERS, CATALOG, DOCUMENTS, HOME, isCommon, MOVED, navigation, ORDER, pageId, resolve, sectionId, SECTIONS, START } from '../../.storybook/navigation.js'
 
 const vue = navigation('vue', 'PRODUCTION')
 const react = navigation('react', 'PRODUCTION')
@@ -40,4 +40,14 @@ test('o menu tem as partes comuns e as páginas de partida', () => {
   assert.equal(isCommon(`${pageId('Fundamentos/Cores')}--visão-geral`), true)
   assert.equal(ADAPTERS.filter(({ path }) => !path).length, 1, 'uma só na raiz')
   assert.equal(new Set(ORDER.filter((item) => typeof item === 'string')).size, ORDER.filter((item) => typeof item === 'string').length)
+})
+test('o nome permanente abre a página, com tema e seção, e não depende do rótulo', () => {
+  assert.deepEqual(to(`${SITE}?page=getting-started&globals=theme:dark#x`), { url: `${SITE}?globals=theme:dark&path=/docs/${START}#x`, own: true })
+  assert.equal(to(`${SITE}?page=nao-existe`), null)
+  assert.ok([...Object.keys(DOCUMENTS), ...Object.keys(SECTIONS)].every((id) => /^[a-z][a-z-]+$/.test(id)))
+  for (const labels of [DOCUMENTS, SECTIONS]) assert.equal(new Set(Object.values(labels)).size, Object.keys(labels).length, 'dois nomes para o mesmo rótulo')
+  for (const label of ORDER.filter((item) => typeof item === 'string' && !['Marca', 'Compatibilidade'].includes(item))) assert.ok(sectionId(label), label)
+  // Traduzir o rótulo muda só o destino: quem guardou o nome chega à mesma página
+  const english = { ...vue, pages: { ...vue.pages, install: 'getting-started-what-to-install--overview' } }
+  assert.match(to(`${SITE}?page=install`, english).url, /what-to-install--overview$/)
 })

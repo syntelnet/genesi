@@ -9,7 +9,7 @@ import { catalogOf } from '../catalog.mjs'
 import { checkCounts, checkLevels } from './check.mjs'
 import { ROOT } from './packages.mjs'
 import { legacyText, pieceText } from './text.mjs'
-import { markLegacy } from './vue.mjs'
+import { markLegacy, passThrough } from './vue.mjs'
 
 const read = (file) => readFileSync(join(ROOT, file), 'utf8')
 
@@ -41,11 +41,11 @@ test('número de peças escrito num texto', () => {
 test('índice: publicado, experimental e legado não se misturam', () => {
   const shell = piece('Casca', { vue: { exports: ['Casca'], needs: [], components: markLegacy({ Casca: { props: [{ name: 'title' }, { name: 'credit' }] } }, { Casca: { props: [{ name: 'title' }] } }) } })
   const mark = piece('Marca', { legacy: true })
-  const index = catalogOf({ pieces: [piece('Button', { recipes: true }), shell, mark], anatomy: {}, versions: {}, examples: { Button: { vue: 'x' } }, experimental: { '@syntelnet/ui-vue/experimental': ['GenesiScope'] } })
-  assert.deepEqual(index.pieces.map((item) => [item.name, item.customization, item.testedOutside]), [['Button', 'theme+recipes', true], ['Casca', 'theme', false]])
+  const index = catalogOf({ pieces: [piece('Button', { recipes: true }), shell, mark], anatomy: {}, versions: {}, examples: { Button: { vue: 'x' } }, experimental: [{ import: '@syntelnet/ui-vue/experimental', exports: ['GenesiScope'], published: true, version: '0.6.0' }] })
+  assert.deepEqual(index.pieces.map((item) => [item.name, item.customization, item.testedOutside]), [['Button', 'theme+recipes', false], ['Casca', 'theme', false]], 'ter exemplo não é ter prova')
   assert.deepEqual(index.legacy.pieces.map((item) => item.name), ['Marca'])
   assert.deepEqual(index.legacy.props, [{ component: 'Casca', prop: 'credit' }])
-  assert.deepEqual(index.experimental, [{ import: '@syntelnet/ui-vue/experimental', exports: ['GenesiScope'], published: false }])
+  assert.deepEqual(index.experimental, [{ import: '@syntelnet/ui-vue/experimental', exports: ['GenesiScope'], published: true, version: '0.6.0' }])
   assert.ok(index.distributions.some(({ status, registry }) => status === 'candidate' && registry === null))
   const versions = { 'ui-vue': '1', 'ui-react': '1' }
   assert.match(pieceText(shell, versions, {}, {}), /\| `credit` \|.*\*\*Legada:\*\*/)
@@ -61,4 +61,11 @@ test('O que instalar hoje: as cores para copiar são as da identidade neutra', (
     assert.ok(told.length >= 13)
     for (const [, name, value] of told) assert.equal(value, rgb(modes[mode][name]), `${mode}: ${name}`)
   }
+})
+test('rota de transição: o que ela repassa à peça neutra conta como dela', () => {
+  const outer = { props: [{ name: 'submitPartial', description: 'a da rota' }], events: ['abrir'], slots: ['default'] }
+  const inner = { props: [{ name: 'modelValue' }, { name: 'submitPartial', description: 'a neutra' }], events: ['update:modelValue'], slots: ['outro'] }
+  assert.deepEqual(passThrough(outer, inner, {}), { props: [outer.props[0], { name: 'modelValue' }], events: ['abrir', 'update:modelValue'], slots: ['default'] })
+  assert.equal(passThrough(outer, inner, { inheritAttrs: false }), outer, 'quem não repassa não ganha nada')
+  assert.equal(passThrough(outer, undefined, {}), outer)
 })

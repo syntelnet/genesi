@@ -19,7 +19,7 @@ import { PageIntro, RefTable, Framework, Frameworks, In, Credits } from './kit.j
     ['Onde está', 'No npm, na série 0.x', 'Fora do npm. Os nomes são provisórios'],
     ['Aparência ao instalar', 'Um tema próprio: botão principal preto, links em carmim, fontes Inter e Archivo', 'Nenhuma: você traz a identidade'],
     ['Marca', 'Vem junto o pacote `@syntelnet/brand`, com logotipos e licença própria. Nada dele aparece sem você pedir', 'Não há'],
-    ['O que se personaliza', 'Cores, cantos e fontes de todas as peças', 'O mesmo, mais a forma de oito peças por receita. **Experimental**'],
+    ['O que se personaliza', 'Cores, cantos e fontes de todas as peças e, por receita, a forma de oito. As receitas são **experimentais**', 'O mesmo'],
     ['Use para', 'Começar um projeto hoje', 'Avaliar o Genesi como base de um design system seu'],
   ]}
 />
@@ -45,6 +45,9 @@ npm install @syntelnet/ui-react
 </Frameworks>
 
 O passo a passo está em [Comece aqui](?path=/docs/primeiros-passos-comece-aqui--visão-geral).
+
+Use o Tailwind **4.0.12** ou mais novo, ou o **3.4**. Nas primeiras versões do 4, as fontes não carregam. As outras versões mínimas estão em
+[Candidato e publicação](https://github.com/syntelnet/genesi/blob/main/distribution/RELEASE.md#versões-mínimas).
 
 ### Para ficar com a aparência destes exemplos
 
@@ -103,7 +106,7 @@ Comece pelo `LEIA.md` dela. Os detalhes e as provas estão em
 
 - **97 peças** em todas as tecnologias e nas duas distribuições. Todas seguem as cores, os cantos e as fontes do tema.
 - **8 peças** aceitam também trocar a forma por receita: botão, entrada de texto, campo, superfície, janela, caixa, opção e chave. São as mesmas
-  que têm exemplo completo, instalado e usado num projeto de fora a cada mudança.
+  que têm exemplo completo. A página de cada uma diz com qual versão ele foi usado num projeto de fora.
 - As outras têm testes e histórias aqui, mas a forma delas ainda está no componente.
 
 O [Catálogo](?path=/docs/componentes-catálogo--visão-geral) diz em qual caso está cada uma.

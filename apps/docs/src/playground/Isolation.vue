@@ -1,13 +1,15 @@
 <script setup>
-import { computed } from 'vue'
-import { Button, FormField, Input } from '@syntelnet/ui-vue'
+import { computed, reactive } from 'vue'
+import { Button, FormField, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@syntelnet/ui-vue'
 import { GenesiScope } from '@syntelnet/ui-vue/experimental'
 import Nested from '../../../../experiments/identity/vue/src/Nested.vue'
-import { css, modeName, text } from './ui.js'
+import { css, modeName, text, transports } from './ui.js'
 import { usePlayground } from './usePlayground.js'
 
 const { lab, state } = usePlayground()
 const tiles = computed(() => lab.ids.flatMap((id) => ['', ...(state.value && lab.densities(id))].flatMap((density) => ['light', 'dark'].map((mode) => ({ slot: state.value.slots[id], id, density, mode })))))
+const saving = reactive({})
+const save = (key) => { saving[key] = true; setTimeout(() => (saving[key] = false), 1500) }
 </script>
 
 <template>
@@ -17,7 +19,8 @@ const tiles = computed(() => lab.ids.flatMap((id) => ['', ...(state.value && lab
       <GenesiScope v-for="tile in tiles" :key="`${tile.id}-${tile.density}-${tile.mode}`" :identity="tile.slot.identity" :mode="tile.mode" :density="tile.density || undefined" class="grid content-start gap-4 border border-border p-6" :data-tile="`${tile.id}-${tile.mode}-${tile.density || 'normal'}`">
         <h2 class="font-heading font-semibold">{{ tile.slot.label }}, {{ modeName[tile.mode] }}, {{ tile.density || 'normal' }}</h2>
         <FormField label="Observação" v-slot="{ field }"><Input v-bind="field" autocomplete="off" /></FormField>
-        <Button class="justify-self-start">Guardar</Button>
+        <Select default-value="rodoviario"><SelectTrigger aria-label="Transporte"><SelectValue /></SelectTrigger><SelectContent><SelectItem v-for="item in transports" :key="item.value" :value="item.value">{{ item.label }}</SelectItem></SelectContent></Select>
+        <Button class="justify-self-start" :loading="saving[`${tile.id}-${tile.mode}-${tile.density}`]" @click="save(`${tile.id}-${tile.mode}-${tile.density}`)">Guardar</Button>
       </GenesiScope>
     </div>
     <section :class="css.column" aria-label="Uma identidade dentro da outra">

@@ -19,7 +19,7 @@ const rules = [
   ['Imagens', 'Imagem que informa tem texto alternativo; a decorativa, alt vazio. Texto nunca dentro da imagem.'],
   ['Movimento', 'Nada pisca. Quem pede menos movimento no sistema não vê animação; quem pede menos transparência vê o vidro sólido.'],
   ['Zoom', 'A tela funciona com o texto em 200% e em 320 px de largura, sem rolagem para o lado.'],
-  ['Idioma', 'Página em pt-BR; datas, números e horas no formato brasileiro, no fuso configurado pelo projeto (configureDates).'],
+  ['Idioma', 'Página em pt-BR; datas, números e horas no formato brasileiro, no fuso que o app configura (timeZone).'],
 ]
 
 const Rules = () => (

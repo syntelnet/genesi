@@ -156,7 +156,10 @@ texto, as peças de `apps/docs/src/docs/kit.jsx`.
 
 Nada disso se copia para outra lista. `apps/docs/scripts/catalog.mjs` monta, a partir das histórias, dos `exports` e dos tipos, o índice que agentes e
 scripts leem (`llms.txt` e `catalog.json`, na raiz do Storybook). Com `--check`, ele reprova nome que não existe, propriedade inventada ou descontinuada,
-link quebrado e biblioteca opcional fora da tabela. O que é da marca é conferido também, mas sai à parte, em `legacy`; o que ainda não está no npm, em `experimental`. Também reprova valor que a propriedade não aceita e seção que fica vazia na versão em texto.
+link quebrado e biblioteca opcional fora da tabela. O que é da marca é conferido também, mas sai à parte, em `legacy`; o que ainda pode mudar, em `experimental`. O que está no
+npm vem de `distribution/releases.json`, lido do registro por `node distribution/releases.mjs --sync`, e "testado fora" só aparece com a execução registrada em
+`examples/evidence.json` (`node examples/check.mjs --out … --record`). Propriedade de estado, foco, envio, portal ou acessibilidade precisa de descrição: no componente
+ou, se vale para todas, em `catalog/glossary.mjs`; `--gaps` lista o que falta nas outras. Também reprova valor que a propriedade não aceita e seção que fica vazia na versão em texto.
 
 Mudança grande na documentação se confere com quem nunca a leu: o [teste de adoção](experiments/adoption/README.md) tem a tarefa e a rubrica.
 
@@ -180,7 +183,7 @@ corepack pnpm --filter @syntelnet/docs navigation    # escolher a tecnologia, bu
 corepack pnpm --filter @syntelnet/docs a11y          # acessibilidade de todas as histórias, nos dois temas
 corepack pnpm --filter @syntelnet/docs interaction   # cada história só com o teclado e em 320 px (React: --side react --dir storybook-static/react)
 corepack pnpm --filter @syntelnet/docs server --side vue   # cada história no servidor, sem DOM, e hidratada (e --side react)
-corepack pnpm --filter @syntelnet/docs visual parity # o React igual ao Vue, pixel a pixel
+corepack pnpm --filter @syntelnet/docs visual parity # o React ao lado do Vue, pixel a pixel; diferença sem explicação reprova
 corepack pnpm --filter @syntelnet/docs playground    # o Framework Playground (React: --dir storybook-static/react)
 corepack pnpm --filter @syntelnet/docs catalog --check   # a documentação contra a API (depois do build)
 corepack pnpm build-storybook:compat && corepack pnpm --filter @syntelnet/docs compat   # o que os pacotes publicados têm e o site não mostra (React: --dir compat-static/react)

@@ -22,6 +22,8 @@ const commentsOf = (source) => {
   for (const [, block, line, name] of source.matchAll(/(?:\/\*\*((?:(?!\*\/)[\s\S])*)\*\/|((?:[ \t]*\/\/.*\n)+))\s*(\w+):\s*(?:\{|\[|String|Boolean|Number|Array|Object|Function)/g)) {
     found[name] = plain((block ?? line).replace(/^\s*(?:\/\/|\*)/gm, ' '))
   }
+  // E o comentário no fim da própria linha: open: { type: Boolean }, // abre a janela
+  for (const [, name, note] of source.matchAll(/^[ \t]+(\w+): \{[^\n]*\},?[ \t]*\/\/[ \t]*(.+)$/gm)) found[name] ??= plain(note)
   return found
 }
 
@@ -59,6 +61,13 @@ export const markLegacy = (published, neutral) => {
   return published
 }
 
+/** Uma rota de transição que só embrulha a peça neutra recebe, calada, tudo o que ela aceita: o que não declara passa direto */
+export const passThrough = (outer, inner, component) => {
+  if (!inner || component.inheritAttrs === false) return outer
+  const merge = (key, name = (item) => item) => [...outer[key], ...inner[key].filter((item) => !outer[key].some((own) => name(own) === name(item)))]
+  return { ...outer, props: merge('props', (item) => item.name), events: merge('events') }
+}
+
 /**
  * As peças do catálogo, com os textos das histórias, e o que cada caminho de `specs` exporta de verdade
  * @param {string[]} [specs] caminhos como @syntelnet/ui-vue/lib/date
@@ -87,7 +96,8 @@ export async function loadVue(specs = [], tables = []) {
       const neutral = existsSync(own) ? await vite.ssrLoadModule(own) : {}
       const main = Object.keys(exported).find((key) => exported[key] === meta.component || neutral[key] === meta.component)
       const components = Object.entries(exported).filter(([key, value]) => /^[A-Z][a-zA-Z]+$/.test(key) && value && typeof value === 'object' && (value.setup || value.render) && (!shared || key === main))
-      const described = markLegacy(Object.fromEntries(components.map(([key, value]) => [key, describe(value)])), Object.fromEntries(Object.entries(neutral).filter(([, value]) => value && typeof value === 'object').map(([key, value]) => [key, describe(value)])))
+      const inner = Object.fromEntries(Object.entries(neutral).filter(([, value]) => value && typeof value === 'object').map(([key, value]) => [key, describe(value)]))
+      const described = markLegacy(Object.fromEntries(components.map(([key, value]) => [key, neutral[key] === value ? inner[key] : passThrough(describe(value), inner[key], value)])), inner)
       pieces.push({
         id: meta.id ?? pageId(meta.title), title: meta.title, section: places[0], group: places.at(-2), label: places.at(-1), source: join('packages/ui-vue', file), name: main ?? meta.component?.__name, path, exported: main !== undefined, file: `packages/ui-vue/${file}`, argTypes: meta.argTypes ?? {},
         status, docs: meta.parameters?.docs ?? {},

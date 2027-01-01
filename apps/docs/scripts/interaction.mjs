@@ -8,6 +8,7 @@
 //   Esc não fecha       a janela, o menu ou a lista que um botão abriu continua aberta   2.1.2, 1.4.13
 //   foco perdido        fechou, e o foco não voltou a quem abriu                         2.4.3
 //   não cabe em 320 px  a página rola para o lado                                        1.4.10
+//   texto cortado       some com o texto em 200% ou com mais espaço entre as letras    1.4.4, 1.4.12
 //   movimento           com "menos movimento" ligado, algo continua animando sem parar   2.2.2, 2.3.3
 //   erro no console     usar a história escreveu um erro
 //
@@ -17,6 +18,7 @@ import { chromium, firefox, webkit } from 'playwright'
 import { option, pool, serve, stories, StoryError } from './storybook.mjs'
 import { indicator, unexplained } from './interaction/judge.mjs'
 import { EXCEPTIONS } from './interaction/exceptions.mjs'
+import { READINGS, cutTexts } from './interaction/reading.mjs'
 
 const STOPS = 40
 const server = await serve(option('dir', 'storybook-static'))
@@ -110,6 +112,19 @@ async function walk(page, say) {
   }
 }
 
+/** O que se lia antes e fica cortado com a letra maior ou mais espaçada */
+async function read(page, say) {
+  const before = new Set((await page.evaluate(cutTexts)).map(([at]) => at))
+  for (const [name, css] of Object.entries(READINGS)) {
+    const sheet = await page.addStyleTag({ content: css })
+    await page.waitForTimeout(60)
+    const lost = (await page.evaluate(cutTexts)).filter(([at]) => !before.has(at))
+    if (lost.length) say('texto cortado', `${name}: ${lost.slice(0, 3).map(([, text]) => `"${text}"`).join(', ')}${lost.length > 3 ? ` e mais ${lost.length - 3}` : ''}`)
+    await sheet.evaluate((node) => node.remove())
+  }
+  await page.waitForTimeout(60)
+}
+
 /** As janelas, menus e listas à vista */
 const layers = (page) => page.evaluate(() => [...document.querySelectorAll('[role=dialog],[role=alertdialog],[role=menu],[role=listbox],[role=tooltip]')].filter((node) => { const { width, height } = node.getBoundingClientRect(); return width > 4 && height > 4 && getComputedStyle(node).visibility !== 'hidden' && node.closest('[data-state=closed]') === null }).length)
 // O WebKit rola até o campo de texto um instante depois do foco
@@ -171,6 +186,7 @@ await pool(list, 6, async (story) => {
     if (wide) say('não cabe em 320 px', wide)
     await page.setViewportSize(SIZE)
     await page.waitForTimeout(100)
+    await read(page, say)
     await walk(page, say)
     const running = await page.evaluate(() => document.getAnimations().filter((item) => item.playState === 'running' && item.effect?.getComputedTiming().iterations === Infinity).map((item) => `${item.animationName ?? 'animação'} em ${item.effect.target?.tagName.toLowerCase()}`))
     if (running.length) say('movimento', [...new Set(running)].join(', '))
