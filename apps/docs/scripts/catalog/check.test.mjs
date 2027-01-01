@@ -1,7 +1,7 @@
 // Cada defeito que a conferência promete achar, plantado num trecho pequeno, ao lado do certo
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { checkImports, checkLibraries, checkLinks, checkNames, checkPieces, checkRetired, checkTags, codeBlocks, emptySections, genesiImports, jsxTags, propertyTable, vueTags } from './check.mjs'
+import { checkFiles, checkImports, checkLibraries, checkLinks, checkNames, checkPieces, checkRetired, checkTags, codeBlocks, emptySections, genesiImports, jsxTags, propertyTable, vueTags } from './check.mjs'
 import { sampleOf } from './sample.mjs'
 import { pageText } from './text.mjs'
 
@@ -53,6 +53,11 @@ test('guia do piloto: parte esquecida, parte que não existe, valor inventado, v
   for (const expected of ['falta descrever a parte "root"', 'descreve a parte "rot", que a receita não tem', 'variant="danger"; há default, outline', 'Button.color, que não existe no Vue', 'Button.color, que não existe no React', 'não mostra default, outline']) assert.ok(errors.includes(expected), expected)
   assert.match(checkPieces([piece({ argTypes: { variant: { options: ['default'] } } })], anatomy)[0], /oferece default na história e default, outline nos tipos/)
   assert.match(checkPieces([piece({ exported: false, react: undefined, docs: {} })], anatomy).join(), /não exporta a peça da história.*não é um caminho público/)
+})
+test('peça e página que gravariam o mesmo arquivo em texto', () => {
+  const pages = [{ slug: 'path-identity', title: 'Identidade e receitas' }]
+  assert.deepEqual(checkFiles([{ slug: 'identity', name: 'Identity' }], pages), [])
+  assert.deepEqual(checkFiles([{ slug: 'path-identity', name: 'Identity' }], pages), ['llms/path-identity.md: serve a Identity e a Identidade e receitas'])
 })
 test('página em texto: abas, tabelas, exemplos e links viram Markdown', () => {
   const source = "import { X } from './kit.jsx'\n\n<Meta title=\"Introdução/A\" />\n\n<Unstyled>\n<PageIntro eyebrow=\"x\" title=\"A\">\n  Texto.\n</PageIntro>\n</Unstyled>\n\n<Example name=\"Button\" />\n\n<RefTable\n  head={['a', 'b']}\n  rows={[\n    ['1', '`x|y`'],\n  ]}\n/>\n[l](?path=/docs/a--visão-geral)"

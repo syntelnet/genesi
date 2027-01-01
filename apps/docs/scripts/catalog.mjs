@@ -11,7 +11,7 @@
 import { existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path'
 import { availabilityOf, checkDelivered, checkIndex, checkReadme, checkReleases, evidenceOf, loadEvidence, loadReleases, packageStates, packedFiles } from './catalog/availability.mjs'
-import { checkCounts, checkExamples, checkImports, checkLibraries, checkLinks, checkNames, checkPieces, checkRetired, checkTags, codeBlocks, emptySections, genesiImports, jsxTags, propertyTable, vueTags } from './catalog/check.mjs'
+import { checkCounts, checkExamples, checkFiles, checkImports, checkLibraries, checkLinks, checkNames, checkPieces, checkRetired, checkTags, codeBlocks, emptySections, genesiImports, jsxTags, propertyTable, vueTags } from './catalog/check.mjs'
 import { manifest, optionalNeeds, PACKAGES, resolveExport, ROOT } from './catalog/packages.mjs'
 import { checkProps, describeProps, gapsOf } from './catalog/glossary.mjs'
 import { loadReact } from './catalog/react.mjs'
@@ -23,11 +23,12 @@ import { DOCUMENTS, ORDER, pageId, sectionId } from '../.storybook/navigation.js
 const read = (file) => readFileSync(join(ROOT, file), 'utf8')
 const files = (pattern) => globSync(pattern, { cwd: ROOT, exclude: (name) => ['node_modules', 'dist'].includes(basename(String(name))) }).map(String).sort()
 
-// As páginas que valem a pena em texto: os caminhos de adoção, a escolha de controles, a escrita e a contribuição
+// As páginas que valem a pena em texto: os caminhos de adoção, a escolha de controles, a escrita e a contribuição.
+// O primeiro item é o nome permanente da página (DOCUMENTS). O arquivo em llms/ tem o mesmo nome, salvo se uma peça já o usa: o quarto item diz qual
 const PAGES = [
   ['getting-started', 'apps/docs/src/docs/GettingStarted.mdx', 'instalar, configurar e usar o primeiro componente'],
   ['path-developer', 'apps/docs/src/docs/PathDeveloper.mdx', 'do projeto vazio a um formulário com janela, com as saídas esperadas'],
-  ['identity', 'apps/docs/src/docs/Identity.mdx', 'criar a identidade de um design system: valores, formas e os limites de hoje'],
+  ['identity', 'apps/docs/src/docs/Identity.mdx', 'criar a identidade de um design system: valores, formas e os limites de hoje', 'path-identity'],
   ['path-designer', 'apps/docs/src/docs/PathDesigner.mdx', 'levar uma decisão visual a uma parte e aos estados dela'],
   ['path-communication', 'apps/docs/src/docs/PathCommunication.mdx', 'a mesma informação em tela, slide e documento'],
   ['which-control', 'apps/docs/src/docs/WhichControl.mdx', 'qual peça serve a cada tarefa'],
@@ -131,6 +132,7 @@ export function check(data) {
   const readme = documents.find(({ file }) => file === 'README.md').text
   return [
     ...checkPieces(pieces, anatomy),
+    ...checkFiles(pieces, pageList(documents, examples)),
     // O nome permanente de cada página de texto, que não muda com o rótulo
     ...documents.map(({ file, text }) => [file, text.match(/<Meta title="([^"]+)"/)?.[1]]).filter(([, title]) => title && !Object.values(DOCUMENTS).includes(title)).map(([file, title]) => `${file}: "${title}" sem nome permanente em DOCUMENTS (navigation.js)`),
     ...PAGES.map(([slug, file]) => [slug, file, documents.find((item) => item.file === file)?.text.match(/<Meta title="([^"]+)"/)?.[1]]).filter(([slug, , title]) => title && DOCUMENTS[slug] !== title).map(([slug, file]) => `${file}: o nome ${slug} não é o desta página em DOCUMENTS (navigation.js)`),
@@ -170,7 +172,7 @@ export function check(data) {
 // Nomes de fora que a documentação cita entre crases
 const OUTSIDE = ['Link', 'Intl', 'Specimen', 'PieceSet', 'Genesi']
 
-const pageList = (documents, examples) => PAGES.map(([slug, file, summary]) => { const doc = documents.find((item) => item.file === file); return { slug, file, summary, source: doc?.text, stories: doc?.stories } }).filter((page) => page.source)
+const pageList = (documents, examples) => PAGES.map(([id, file, summary, slug = id]) => { const doc = documents.find((item) => item.file === file); return { slug, file, summary, source: doc?.text, stories: doc?.stories } }).filter((page) => page.source)
   .map(({ source, stories, ...page }) => ({ ...page, title: source.match(/<Meta title="[^"/]+\/([^"]+)"/)?.[1] ?? source.match(/^# (.+)$/m)[1], text: pageText(source, examples, LANGUAGE, stories) }))
 
 /** O índice em dados: só o que ajuda a escolher, importar e usar */
