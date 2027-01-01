@@ -50,7 +50,10 @@ jobs:
           path: apps/docs/storybook-static
           retention-days: 3
       # Por último, porque muda a pasta: a documentação com a próxima versão já aplicada, como vai estar no dia de publicar
-      - run: pnpm changeset version && pnpm --filter @genesi/docs catalog --check
+      # Sem changeset pendente não há próxima versão: o comando sairia com erro, e o catálogo de agora já foi conferido acima
+      - run: |
+          find .changeset -name '*.md' ! -name README.md | grep -q . || exit 0
+          pnpm changeset version && pnpm --filter @genesi/docs catalog --check
 
   stories:
     needs: check
