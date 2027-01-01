@@ -1,6 +1,6 @@
 {
   "name": "@syntelnet/ui-react",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Componentes e padrões do Genesi. em React, com o comportamento do Ark UI e a forma das receitas",
   "type": "module",
   "license": "MIT",

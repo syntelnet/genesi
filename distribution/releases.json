@@ -84,7 +84,7 @@
       }
     },
     "@syntelnet/recipes": {
-      "latest": "0.4.0",
+      "latest": "0.5.0",
       "versions": {
         "0.2.2": {
           "published": "2026-12-25T20:21:13.783Z",
@@ -109,6 +109,11 @@
         "0.4.0": {
           "published": "2026-12-31T22:30:39.076Z",
           "integrity": "sha512-xuJoBJFt/Llx6ov+4gPOSHLWLQs7xV0DThyDNuu1q3bs3Znv4TKAK6cpXg8xW8C+5V21UqoGnFHzycQwP7bSmA==",
+          "provenance": true
+        },
+        "0.5.0": {
+          "published": "2027-01-01T17:08:45.089Z",
+          "integrity": "sha512-pbDExzKUMtgmeV/+Clqw+VDNNPMH13zlen1PrFqfKVPQvvNJ3s2tvhMJssl2mJpVleVIMIJMvhUdXci0Xt4rOw==",
           "provenance": true
         }
       },
@@ -156,7 +161,7 @@
       }
     },
     "@syntelnet/core": {
-      "latest": "0.2.0",
+      "latest": "0.3.0",
       "versions": {
         "0.1.0": {
           "published": "2026-12-25T23:31:13.784Z",
@@ -171,6 +176,11 @@
         "0.2.0": {
           "published": "2026-12-31T22:30:31.009Z",
           "integrity": "sha512-KokphNRaJpBQAgmQj9JCGjyCtDuK/vk8r07FaS23oONt2X3RUC4ozSdPHl47KgrhGssCR0rzyVNqLe5HZfUYig==",
+          "provenance": true
+        },
+        "0.3.0": {
+          "published": "2027-01-01T17:10:22.487Z",
+          "integrity": "sha512-BOyxDH6Iazd2AYgoASAcP966FKLHUFyGWgcxb08U39DqfkaP4Ztt8qJdsOdAkgL2yVXeUE5/QINXxnaPKXPZvQ==",
           "provenance": true
         }
       },
@@ -195,7 +205,7 @@
       "experimental": {}
     },
     "@syntelnet/ui-vue": {
-      "latest": "0.6.0",
+      "latest": "0.7.0",
       "versions": {
         "0.3.2": {
           "published": "2026-12-25T20:18:44.394Z",
@@ -225,6 +235,11 @@
         "0.6.0": {
           "published": "2026-12-31T22:42:57.848Z",
           "integrity": "sha512-jJM9dg7uJjLEXqSXktGHTsBqbTLdqbwFnfYeQWoN2RH0IRfaJV7bRMlKav0RRz9CImek5bj7bD7cCrbg93/n2Q==",
+          "provenance": true
+        },
+        "0.7.0": {
+          "published": "2027-01-01T17:11:59.168Z",
+          "integrity": "sha512-oRnd90I78ceFZcqSTAsMN62lmMGrjaitnE5urLaUF92obsgiJ7bkbetVJQxUtMByhgNOxKKPJYeQg7A8AvYt1Q==",
           "provenance": true
         }
       },
@@ -333,6 +348,7 @@
         "./label",
         "./lib/businessHours",
         "./lib/date",
+        "./lib/dates",
         "./lib/deprecate",
         "./lib/form",
         "./lib/genesi",
@@ -349,6 +365,7 @@
         "./lib/time",
         "./lib/timeline",
         "./lib/utils",
+        "./lib/waiting",
         "./lightbox",
         "./list-toolbar",
         "./locale-switcher",
@@ -416,7 +433,7 @@
       }
     },
     "@syntelnet/ui-react": {
-      "latest": "0.3.0",
+      "latest": "0.4.0",
       "versions": {
         "0.1.0": {
           "published": "2026-12-25T23:31:42.115Z",
@@ -441,6 +458,11 @@
         "0.3.0": {
           "published": "2026-12-31T22:45:35.674Z",
           "integrity": "sha512-buhBIO48IpSY+sYB1oUxhyjgvLuAqjM/C2PWmxKrC1gJC7r8UiiRG8dL62grWFOGd7l0stFJvkjWB5D9Vz1wPQ==",
+          "provenance": true
+        },
+        "0.4.0": {
+          "published": "2027-01-01T17:13:57.289Z",
+          "integrity": "sha512-pXq0KXFbbxmGRyp0XyO6HV92i5RkXntfBeAo8CHfP4L0LR5E8fdgsDhb0543oTr+zICN4DflsxP7ZSCkvs/FkQ==",
           "provenance": true
         }
       },
@@ -505,6 +527,7 @@
         "./lib/asset",
         "./lib/children",
         "./lib/controllable",
+        "./lib/dates",
         "./lib/form",
         "./lib/genesi",
         "./lib/icons",
@@ -514,6 +537,7 @@
         "./lib/positioning",
         "./lib/story",
         "./lib/utils",
+        "./lib/waiting",
         "./lightbox",
         "./list-toolbar",
         "./locale-switcher",

@@ -1,5 +1,45 @@
 # @syntelnet/ui-vue
 
+## 0.7.0
+
+### Minor Changes
+
+- f1da289: `Checkbox` parcial num formulário enviado pelo navegador: `:submit-partial="false"` adota a regra do React, em que a caixa parcial com `name` só vai no envio, e só satisfaz `required`, depois de confirmada.
+  
+  **Nada muda sem essa propriedade:** a parcial continua indo, como se marcada, com um aviso no console. Quem envia por `v-model` não é afetado. Diga `"true"` para manter a regra de hoje sem aviso; numa versão futura, anunciada no CHANGELOG, `false` passa a ser o padrão.
+  
+  - Limpar o formulário (`reset`) volta a caixa ao estado de abertura. Antes, ela continuava marcada na tela, e o formulário já não a enviava.
+- f1da289: Tudo o que abre fora do lugar leva a identidade, o modo e a densidade do `GenesiScope` de onde foi aberto: `Select`, `DropdownMenu` e o submenu, `Popover`, `Tooltip`, `Sheet`, `DialogScrollContent` e o que se monta com eles (`Combobox`, `DatePicker`, `Toggletip`). Antes, só a janela comum levava: uma lista aberta num trecho escuro saía clara.
+  
+  - `Stepper` e `RichTextEditor` seguem o modo do escopo, não só o da página.
+  - Fora de um escopo, nada muda.
+- f1da289: Idioma, fuso e lista de ícones ficam presos ao app, no plugin `genesi` e no `GenesiProvider`. Antes, o último app criado mudava a data dos outros: no servidor, um pedido em inglês trocava o formato do pedido seguinte.
+  
+  **O que fazer:** se o projeto passa `timeZone` ou `messages.locale` ao Genesi. **e** usa `formatDate`, `formatTime`, `formatDay` ou `todayIso` direto, essas funções soltas voltam ao padrão (pt-BR, horário de Brasília). Dentro dos componentes, troque por `const { formatDate } = useDates()`. Num app só no navegador, também serve chamar `configureDates({ timeZone, locale })` uma vez, no início. Quem usa o padrão não precisa fazer nada.
+  
+  - `useDates()`, novo, no Vue e no React: as mesmas funções de data, com o idioma e o fuso do app.
+  - `createDates({ locale, timeZone })`, novo, em `@syntelnet/core/date`, para rotinas e servidores. `formatDate`, `formatTime` e `todayIso` aceitam o fuso como último parâmetro; `formatBytes`, o idioma.
+  - Números seguem o idioma do app em `Metric`, `CountFilter`, `RankingList`, `FormField`, `MessageComposer`, `Lightbox`, `Combobox` e `Attachment`: antes, sempre no formato brasileiro.
+  - No Vue, `messages` e `timeZone` aceitam um `ref`, e o dia marcado como hoje no `Calendar` é o do fuso do app, não o do navegador.
+  - "Hoje", no `DatePicker`, é o dia do clique, mesmo numa tela que passou da meia-noite aberta.
+  - `toast()` chamado durante a renderização no servidor não guarda mais o aviso: no React, ele aparecia na página do pedido seguinte.
+- f1da289: `Button` em espera (`loading`) fica com o foco. Antes ele recebia `disabled`, o navegador tirava o foco dele, e quem usa o teclado voltava ao começo da página. Agora recebe `aria-disabled` e barra o clique, o Enter, o espaço e o envio do formulário.
+  
+  **O que fazer:** seletor, CSS ou teste que procura o botão em espera por `:disabled` passa a procurar por `[aria-busy="true"]`. Receita própria de botão que só trata `disabled:` ganha também `aria-busy:opacity-50 aria-busy:focus-visible:opacity-100` (pela metade, o contorno do foco perde contraste). Em CSS próprio, `[aria-busy='true']:not(:focus-visible)`. Quem só usa o componente não precisa fazer nada.
+  
+  - `disabled` pedido pela tela continua desligando o botão. No Vue, `:disabled="false"` junto de `loading` deixava o botão ativo; não deixa mais.
+  - O mesmo vale em `ButtonRoot`, `ConfirmDialog`, `FormDialog`, `FormActions`, `MessageComposer` e na troca de organização e no Sair do `AccountMenu`.
+  - Com `asChild`, o link em espera também não age.
+  - O cursor em cima do botão em espera volta a mostrar a cor de `hover`, mais clara pela espera: ele precisa receber o clique para não perder o foco.
+
+### Patch Changes
+
+- f1da289: Importar pela entrada geral (`import { Button } from '@syntelnet/ui-vue'`) pesa o mesmo que pela entrada da peça: eram 6 KB a mais, com gzip, e a marca vinha junto. O pacote passa a dizer que importar um arquivo dele não tem efeito por si, como o do React já dizia. Não há nada a fazer.
+- Updated dependencies [f1da289]
+- Updated dependencies [f1da289]
+  - @syntelnet/core@0.3.0
+  - @syntelnet/recipes@0.5.0
+
 ## 0.6.0
 
 ### Minor Changes
