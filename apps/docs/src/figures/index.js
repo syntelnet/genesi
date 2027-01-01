@@ -4,22 +4,23 @@ import { createElement } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { h, onBeforeUnmount, onMounted, ref } from 'vue'
-import { Button } from '@syntelnet/ui-vue/button'
-import { ConfirmDialog } from '@syntelnet/ui-vue/confirm-dialog'
-import { ContentSwitcher } from '@syntelnet/ui-vue/content-switcher'
-import { InlineLoading } from '@syntelnet/ui-vue/inline-loading'
-import { Input } from '@syntelnet/ui-vue/input'
-import { Metric } from '@syntelnet/ui-vue/metric'
-import { MetricGroup } from '@syntelnet/ui-vue/metric-group'
-import { Notice } from '@syntelnet/ui-vue/notice'
-import { PrintButton } from '@syntelnet/ui-vue/print-button'
-import { SiteHeader } from '@syntelnet/ui-vue/site-header'
-import { SortableList } from '@syntelnet/ui-vue/sortable-list'
-import { Surface } from '@syntelnet/ui-vue/surface'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@syntelnet/ui-vue/table'
-import { Tag } from '@syntelnet/ui-vue/tag'
-import { TextLink } from '@syntelnet/ui-vue/text-link'
-import { useHighlight } from '@syntelnet/ui-vue/composables/useHighlight'
+import { Button } from '@genesi/vue/button'
+import { ConfirmDialog } from '@genesi/vue/confirm-dialog'
+import { ContentSwitcher } from '@genesi/vue/content-switcher'
+import { InlineLoading } from '@genesi/vue/inline-loading'
+import { GenesiScope } from '@genesi/vue/scope'
+import { Input } from '@genesi/vue/input'
+import { Metric } from '@genesi/vue/metric'
+import { MetricGroup } from '@genesi/vue/metric-group'
+import { Notice } from '@genesi/vue/notice'
+import { PrintButton } from '@genesi/vue/print-button'
+import { SiteHeader } from '@genesi/vue/site-header'
+import { SortableList } from '@genesi/vue/sortable-list'
+import { Surface } from '@genesi/vue/surface'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@genesi/vue/table'
+import { Tag } from '@genesi/vue/tag'
+import { TextLink } from '@genesi/vue/text-link'
+import { useHighlight } from '@genesi/vue'
 import FirstScreen from '../../../../examples/vue/FirstScreen.vue'
 import OptionCard from '../../../../examples/vue/OptionCard.vue'
 import { covers, filters, metrics, questions, regions, siteItems, speeds, symbol, symbolWhite } from './data.js'
@@ -182,13 +183,13 @@ const backgrounds = [
   { name: 'Cor da marca', layer: `<div class="absolute inset-0 bg-brand"></div>` },
   { name: 'Misturado: foto e texto', layer: `<img src="./exemplos/mesa.svg" alt="" class="absolute inset-0 h-1/2 w-full object-cover" /><p class="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden bg-background p-3 text-3xl font-semibold leading-tight text-foreground">Texto grande de fundo, com letras que cruzam a superfície</p>` },
 ]
-const grid = (theme) => `<div class="${theme} grid gap-4 bg-background p-4 sm:grid-cols-2 xl:grid-cols-4">
+const grid = () => `<div class="grid gap-4 bg-background p-4 sm:grid-cols-2 xl:grid-cols-4">
   ${backgrounds.map((b) => `<div class="relative isolate flex min-h-56 items-center overflow-hidden p-4"><div class="absolute inset-0 -z-10" aria-hidden="true">${b.layer}</div>${card(b.name)}</div>`).join('')}
 </div>`
 
 export const glassBackgrounds = () => ({
-  components: { Surface, Button, TextLink },
-  template: `<div><p class="px-4 pt-4 text-sm font-semibold">Tema da página (troque no alto do Storybook)</p>${grid('')}<p class="px-4 pt-4 text-sm font-semibold">Trecho com a classe dark, escuro em qualquer tema</p>${grid('dark')}</div>`,
+  components: { Surface, Button, TextLink, GenesiScope },
+  template: `<div><p class="px-4 pt-4 text-sm font-semibold">Tema da página (troque no alto do Storybook)</p>${grid()}<p class="px-4 pt-4 text-sm font-semibold">Trecho num GenesiScope escuro, em qualquer tema</p><GenesiScope mode="dark">${grid()}</GenesiScope></div>`,
 })
 
 export const glassFallback = () => ({

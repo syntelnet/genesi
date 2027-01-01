@@ -1,5 +1,5 @@
 <script setup>
-import { Button } from '@syntelnet/ui-vue'
+import { Button } from '@genesi/vue'
 import Editor from './Editor.vue'
 import IdentityColumn from './IdentityColumn.vue'
 import Specimen from './Specimen.vue'

@@ -3,7 +3,7 @@
 import {
   Award, BarChart3, Building2, ClipboardCheck, Compass, GraduationCap, Handshake, Headphones, Layers, LineChart,
   Lightbulb, Map, Rocket, Search, ShieldCheck, Users,
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 
 export const brand = { name: 'Acme', logo: './exemplos/logo.svg', logoWhite: './exemplos/logo-branco.svg' }
 

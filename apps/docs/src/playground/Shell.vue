@@ -1,10 +1,9 @@
 <script setup>
 import { reactive, ref } from 'vue'
-import { ContentSwitcher, Panel, SwitchField } from '@syntelnet/ui-vue'
-import { GenesiScope } from '@syntelnet/ui-vue/experimental'
-// O que a distribuição neutra entrega em ./shell. Ainda sem nome público: por isso o caminho do código
-import { AppLayout } from '../../../../packages/ui-vue/src/neutral/shell.js'
-import { menu } from '../../../../packages/ui-vue/src/shell/examples.js'
+import { ContentSwitcher, Panel, SwitchField } from '@genesi/vue'
+import { GenesiScope } from '@genesi/vue/scope'
+import { AppLayout } from '@genesi/vue/shell'
+import { menu } from '../../../../packages/vue/src/shell/examples.js'
 import { places, text } from './ui.js'
 import { usePlayground } from './usePlayground.js'
 

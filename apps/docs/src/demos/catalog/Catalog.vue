@@ -6,20 +6,21 @@
  */
 import { computed, ref } from 'vue'
 import { usePreferredReducedMotion } from '@vueuse/core'
-import { ArrowUp, ArrowUpRight, Check, Play, SearchX } from 'lucide-vue-next'
-import { Button } from '@syntelnet/ui-vue/button'
-import { Card } from '@syntelnet/ui-vue/card'
-import { Container } from '@syntelnet/ui-vue/container'
-import { Surface } from '@syntelnet/ui-vue/surface'
-import { ContentSwitcher } from '@syntelnet/ui-vue/content-switcher'
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@syntelnet/ui-vue/dialog'
-import { SiteHeader } from '@syntelnet/ui-vue/site-header'
-import { Hero } from '@syntelnet/ui-vue/hero'
-import { Carousel } from '@syntelnet/ui-vue/carousel'
-import { DetailList } from '@syntelnet/ui-vue/detail-list'
-import { EmptyState } from '@syntelnet/ui-vue/empty-state'
-import { Lightbox } from '@syntelnet/ui-vue/lightbox'
-import { Tag } from '@syntelnet/ui-vue/tag'
+import { ArrowUp, ArrowUpRight, Check, Play, SearchX } from '@lucide/vue'
+import { Button } from '@genesi/vue/button'
+import { Card } from '@genesi/vue/card'
+import { Container } from '@genesi/vue/container'
+import { Surface } from '@genesi/vue/surface'
+import { ContentSwitcher } from '@genesi/vue/content-switcher'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@genesi/vue/dialog'
+import { GenesiScope } from '@genesi/vue/scope'
+import { SiteHeader } from '@genesi/vue/site-header'
+import { Hero } from '@genesi/vue/hero'
+import { Carousel } from '@genesi/vue/carousel'
+import { DetailList } from '@genesi/vue/detail-list'
+import { EmptyState } from '@genesi/vue/empty-state'
+import { Lightbox } from '@genesi/vue/lightbox'
+import { Tag } from '@genesi/vue/tag'
 import { brand, collections, filters, items, nav } from './content.js'
 
 const filter = ref('all')
@@ -60,8 +61,8 @@ const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior:
     </SiteHeader>
 
     <main>
+      <GenesiScope mode="dark">
       <Hero
-        class="dark"
         fill
         offset
         size="full"
@@ -77,6 +78,7 @@ const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior:
           <Button size="lg" variant="outline" @click="scrollTo('sobre')">Saiba mais</Button>
         </template>
       </Hero>
+      </GenesiScope>
 
       <!-- Filtro por tipo, de vidro, preso logo abaixo do cabeçalho enquanto o catálogo rola -->
       <Surface material="frosted" class="sticky top-16 z-30 border-b border-border">

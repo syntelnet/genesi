@@ -35,7 +35,7 @@ const levels = [
   ['z-10', 'Títulos de tabela e barra de ações presos ao rolar; camadas de fundo do Hero'],
   ['z-20', 'Barra de busca presa no celular, barra de carregamento, ações da linha'],
   ['z-40', 'Cabeçalho de site (SiteHeader) fixo ou preso'],
-  ['z-50 em diante', 'Janela e painel lateral (Dialog, Sheet): começam em 51 e sobem uma por janela aberta (useLayer)'],
+  ['z-50 em diante', 'Janela e painel lateral (Dialog, Sheet): começam em 51 e sobem uma por janela aberta'],
   ['z-[100]', 'Aviso rápido (toast): fica acima das janelas'],
   ['z-[200]', 'O que abre de dentro de uma janela: lista de opções, menu, calendário, dica'],
 ]

@@ -1,8 +1,8 @@
 import { create } from 'storybook/theming/create'
-import identity from '../../../distribution/identity.json'
+import identity from '../../../packages/tokens/src/neutral.json'
 
 // A moldura do Storybook (menu, barra e páginas de texto): neutra, com a fonte do sistema e um só acento. Os valores partem da
-// paleta de distribution/identity.json, mas a moldura não é a identidade de nenhum exemplo: docs.css os repete com nomes
+// paleta de packages/tokens/src/neutral.json, mas a moldura não é a identidade de nenhum exemplo: docs.css os repete com nomes
 // próprios (--doc-*), e trocar a identidade de um exemplo não muda nada aqui.
 const { palette } = identity
 const gray = (step) => palette[`cinza-${step}`]

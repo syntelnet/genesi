@@ -2,11 +2,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { ROLES } from '@syntelnet/tokens/experimental'
+import { ROLES } from '@genesi/tokens'
 import { SECTIONS, createLab, fromText, primitivesOf, toText, unplaced } from './lab.js'
 
-const example = new URL('../../../../experiments/identity/', import.meta.url)
-const files = { neutral: '../../distribution/identity.json' }
+const example = new URL('../../../../consumers/identity/', import.meta.url)
+const files = { neutral: '../../packages/tokens/src/neutral.json' }
 const read = (name) => JSON.parse(readFileSync(new URL(files[name] ?? `shared/${name}.json`, example), 'utf8'))
 const make = () => createLab({
   slots: { norte: { label: 'Norte', source: read('norte') }, sul: { label: 'Sul', source: read('sul') } },

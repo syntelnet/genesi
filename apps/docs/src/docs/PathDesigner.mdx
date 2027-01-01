@@ -24,13 +24,13 @@ Pare no primeiro que resolve.
 
 <Unstyled>
 <RefTable
-  head={['A decisão é', 'Caminho', 'Situação']}
+  head={['A decisão é', 'Caminho']}
   rows={[
-    ['Uma escolha que já existe (ação secundária, janela larga)', 'A propriedade, na tabela **Do desenho à propriedade** da peça', 'Estável'],
-    ['Cor, canto ou fonte de tudo', 'Um papel do tema: página [Cores](?path=/docs/fundamentos-cores--visão-geral)', 'Estável'],
-    ['Onde a peça fica, ou a largura dela', 'A classe de quem usa', 'Estável'],
-    ['A forma de uma parte, em toda a organização', 'A receita da parte, numa identidade', 'Experimental: está no npm, e pode mudar em qualquer versão'],
-    ['Nenhum dos anteriores', 'Um pedido', '—'],
+    ['Uma escolha que já existe (ação secundária, janela larga)', 'A propriedade, na tabela **Do desenho à propriedade** da peça'],
+    ['Cor, canto ou fonte de tudo', 'Um papel da identidade: página [Cores](?path=/docs/fundamentos-cores--visão-geral)'],
+    ['Onde a peça fica, ou a largura dela', 'A classe de quem usa'],
+    ['A forma de uma parte, em toda a organização', 'A receita da parte, numa identidade'],
+    ['Nenhum dos anteriores', 'Um pedido'],
   ]}
 />
 </Unstyled>
@@ -80,7 +80,7 @@ A receita está escrita, e a tela continua igual. Quase sempre é o nome da part
 desconhecida é ignorada. A conferência acusa e sugere:
 
 ```js
-import { validateRecipes } from '@syntelnet/recipes/experimental-check'
+import { validateRecipes } from '@genesi/recipes/check'
 
 validateRecipes(identity).errors // ['radioGroup.itens: não existe; você quis dizer "item"?']
 ```

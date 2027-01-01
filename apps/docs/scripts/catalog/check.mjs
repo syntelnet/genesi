@@ -5,15 +5,15 @@ import { parse } from 'vue/compiler-sfc'
 import { pageId } from '../../.storybook/navigation.js'
 import { ROOT } from './packages.mjs'
 
-const ts = createRequire(join(ROOT, 'packages/ui-react/package.json'))('typescript')
+const ts = createRequire(join(ROOT, 'packages/react/package.json'))('typescript')
 const camel = (name) => name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase())
 const lineOf = (text, at) => text.slice(0, at).split('\n').length
 
 /** Os blocos de código de um .md ou .mdx, com a linguagem e a linha onde começam */
 export const codeBlocks = (text) => [...text.matchAll(/^```(\w+)[^\n]*\n([\s\S]*?)^```/gm)].map((match) => ({ language: match[1], code: match[2], line: lineOf(text, match.index) + 1 }))
 
-/** import { a, b as c } from '@syntelnet/…' */
-export const genesiImports = (code) => [...code.matchAll(/import\s+(?:type\s+)?(?:([\w*\s{},]+?)\s+from\s+)?['"](@syntelnet\/[^'"]+)['"]/g)].map(([, names = '', spec]) => ({
+/** import { a, b as c } from '@genesi/…' */
+export const genesiImports = (code) => [...code.matchAll(/import\s+(?:type\s+)?(?:([\w*\s{},]+?)\s+from\s+)?['"](@genesi\/[^'"]+)['"]/g)].map(([, names = '', spec]) => ({
   spec, names: (names.match(/\{([^}]*)\}/)?.[1] ?? '').split(',').map((item) => item.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0]).filter(Boolean),
 }))
 
@@ -105,10 +105,10 @@ export const checkLibraries = (text, pieces, side, where) => {
 export const checkPieces = (pieces, anatomy) => pieces.flatMap((piece) => {
   const errors = []
   const say = (message) => errors.push(`${piece.name}: ${message}`)
-  if (!piece.vue.entry) say(`@syntelnet/ui-vue/${piece.path} não é um caminho público`)
-  else if (!piece.exported) say(`@syntelnet/ui-vue/${piece.path} não exporta a peça da história`)
-  if (!piece.react) say(`@syntelnet/ui-react/${piece.path} não é um caminho público`)
-  else if (!piece.react.components[piece.name]) say(`@syntelnet/ui-react/${piece.path} não a exporta`)
+  if (!piece.vue.entry) say(`@genesi/vue/${piece.path} não é um caminho público`)
+  else if (!piece.exported) say(`@genesi/vue/${piece.path} não exporta a peça da história`)
+  if (!piece.react) say(`@genesi/react/${piece.path} não é um caminho público`)
+  else if (!piece.react.components[piece.name]) say(`@genesi/react/${piece.path} não a exporta`)
   for (const [name, { options }] of Object.entries(piece.argTypes)) {
     const values = piece.react?.components[piece.name]?.props.find((prop) => prop.name === name)?.values
     if (options && values && [...options].sort().join() !== [...values].sort().join()) say(`"${name}" oferece ${options.join(', ')} na história e ${values.join(', ')} nos tipos`)
@@ -136,22 +136,12 @@ export const checkPieces = (pieces, anatomy) => pieces.flatMap((piece) => {
   return errors
 })
 
-/** O catálogo contra o inventário da migração: a mesma lista, e "concluída" só para quem lê receita e tem exemplo de fora */
-export const checkLevels = (pieces, { rows, recipes }, examples) => {
-  const ids = new Set(rows.map(({ id }) => id))
-  const seen = new Set(pieces.map((piece) => piece.inventory))
-  return [
-    ...pieces.filter((piece) => !ids.has(piece.inventory)).map((piece) => `inventory/catalog.csv: falta ${piece.inventory}`),
-    ...[...ids].filter((id) => !seen.has(id)).map((id) => `inventory/catalog.csv: ${id} não está no catálogo`),
-    ...pieces.filter((piece) => recipes.has(piece.inventory) !== Boolean(piece.docs.guide?.recipe)).map((piece) => `${piece.name}: o inventário ${recipes.has(piece.inventory) ? 'a dá por concluída, e ela não descreve receita' : 'não a dá por concluída, e ela descreve uma receita'}`),
-    ...pieces.filter((piece) => recipes.has(piece.inventory) && !(examples[piece.name]?.vue && examples[piece.name]?.react)).map((piece) => `${piece.name}: concluída sem exemplo de fora nos dois lados`),
-  ]
-}
+/** Quem troca a forma por receita prova isso com um exemplo de fora, nos dois lados */
+export const checkExamples = (pieces, examples) => pieces.filter((piece) => piece.recipes && !(examples[piece.name]?.vue && examples[piece.name]?.react)).map((piece) => `${piece.name}: lê receita e não tem exemplo em examples/ nos dois lados`)
 
 /** "**97 peças**" num texto: tem de ser o total do catálogo ou o das que leem receita */
 export const checkCounts = (text, pieces, where) => {
-  const ours = pieces.filter((piece) => !piece.legacy)
-  const counts = [ours.length, ours.filter((piece) => piece.recipes).length]
+  const counts = [pieces.length, pieces.filter((piece) => piece.recipes).length]
   return [...text.matchAll(/\*\*(\d+) peças\*\*/g)].filter(([, told]) => !counts.includes(Number(told))).map((match) => `${where}:${lineOf(text, match.index)}: diz ${match[1]} peças; são ${counts[0]} no catálogo e ${counts[1]} com receita`)
 }
 

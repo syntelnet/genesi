@@ -7,12 +7,12 @@
  * O conteúdo, nos quatro idiomas, fica em content.js; o CSS próprio é zero.
  */
 import { computed, ref } from 'vue'
-import { AtSign, Award, Code, Globe, GraduationCap, Lightbulb, Mail, MapPin, MessageSquare, Phone } from 'lucide-vue-next'
-import { Avatar, AvatarFallback, AvatarImage, initials } from '@syntelnet/ui-vue/avatar'
-import { LocaleSwitcher } from '@syntelnet/ui-vue/locale-switcher'
-import { PrintButton } from '@syntelnet/ui-vue/print-button'
-import { Timeline } from '@syntelnet/ui-vue/timeline'
-import { Tag } from '@syntelnet/ui-vue/tag'
+import { AtSign, Award, Code, Globe, GraduationCap, Lightbulb, Mail, MapPin, MessageSquare, Phone } from '@lucide/vue'
+import { Avatar, AvatarFallback, AvatarImage, initials } from '@genesi/vue/avatar'
+import { LocaleSwitcher } from '@genesi/vue/locale-switcher'
+import { PrintButton } from '@genesi/vue/print-button'
+import { Timeline } from '@genesi/vue/timeline'
+import { Tag } from '@genesi/vue/tag'
 import { locales, cv } from './content.js'
 
 const locale = ref(locales[0].value)

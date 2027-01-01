@@ -1,6 +1,6 @@
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { compat, pieces } from './identity/config.js'
+import { pieces } from './identity/config.js'
 import { bootScript, dataScript, navigation, ORDER } from './navigation.js'
 import { docsAddon, PAGES } from './pages.js'
 
@@ -11,9 +11,7 @@ export default {
   stories: [
     ...PAGES,
     '../src/{playground,demos}/**/*.stories.js',
-    ...pieces('ui-vue', 'js'),
-    // As páginas da marca ficam fora do site: só a conferência do publicado as abre
-    ...(compat ? ['../src/brand/*.mdx'] : []),
+    ...pieces('vue', 'js'),
   ],
   addons: [docsAddon, '@storybook/addon-a11y'],
   framework: '@storybook/vue3-vite',
@@ -23,8 +21,6 @@ export default {
     // O índice em texto e em dados (catalog.json, llms.txt e llms/), gerado antes por scripts/catalog.mjs: arquivos comuns, para quem lê
     // sem navegador
     '../.catalog',
-    // Os logotipos, só para as páginas da marca
-    ...(compat ? [{ from: '../node_modules/@syntelnet/brand/svg', to: '/brand' }] : []),
   ],
   docs: { defaultName: 'Visão geral' },
   // Cada tecnologia tem a documentação inteira, com as mesmas páginas e o mesmo menu; o seletor, no topo, troca de uma para a outra

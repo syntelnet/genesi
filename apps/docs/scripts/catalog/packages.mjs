@@ -4,13 +4,13 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..')
-export const PACKAGES = ['brand', 'tokens', 'recipes', 'core', 'ui-vue', 'ui-react']
+export const PACKAGES = ['tokens', 'recipes', 'core', 'vue', 'react']
 const manifests = Object.fromEntries(PACKAGES.map((name) => [name, JSON.parse(readFileSync(join(ROOT, 'packages', name, 'package.json'), 'utf8'))]))
 export const manifest = (name) => manifests[name]
 
 // O React publica dist; o índice lê o código de onde ele sai, para não depender de um build antigo
 const source = (name, target) => {
-  if (name !== 'ui-react') return target
+  if (name !== 'react') return target
   const base = target.replace('./dist/', './src/').replace(/(\.d\.ts|\.js)$/, '')
   return ['.ts', '.tsx'].map((ext) => base + ext).find((file) => existsSync(join(ROOT, 'packages', name, file))) ?? target
 }
@@ -47,8 +47,8 @@ export const optionalNeeds = (name, entry) => {
       const later = lazy || Boolean(dynamic)
       const library = optional.find((item) => from === item || from.startsWith(`${item}/`))
       if (library) needs.set(library, (needs.get(library) ?? true) && later)
-      else if (from.startsWith('@syntelnet/')) {
-        // As regras comuns moram em @syntelnet/core, e uma delas usa uma biblioteca opcional
+      else if (from.startsWith('@genesi/')) {
+        // As regras comuns moram em @genesi/core, e uma delas usa uma biblioteca opcional
         const [, owner, ...rest] = from.split('/')
         const target = resolveExport(owner, rest.length ? `./${rest.join('/')}` : '.')
         if (target && /\.(vue|js|tsx?)$/.test(target)) visit(target, later)

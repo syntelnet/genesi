@@ -1,7 +1,7 @@
 import { applyTheme, shared } from './shared.js'
 import { h } from 'vue'
 import { setup } from '@storybook/vue3-vite'
-import { genesi } from '@syntelnet/ui-vue/lib/genesi'
+import { genesi } from '@genesi/vue'
 import './frame.css'
 import '#identity'
 import './docs.css'

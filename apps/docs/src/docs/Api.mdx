@@ -19,11 +19,13 @@ Cada peça tem o próprio caminho, e a página dela mostra o import pronto.
 <RefTable
   head={['Caminho', 'O que traz']}
   rows={[
-    ['`@syntelnet/ui-vue/button`', 'Uma peça. O nome é o da página, em minúsculas e com hífen'],
-    ['`@syntelnet/ui-vue`', 'O plugin `genesi`, os avisos rápidos, o tema e as peças que não pedem biblioteca a mais'],
-    ['`@syntelnet/ui-vue/inertia`', 'O adaptador do Inertia: navegação, lista com rolagem infinita, aviso do servidor'],
-    ['`@syntelnet/ui-vue/styles.css`', 'O tema, as fontes e o que o Tailwind 4 precisa ler'],
-    ['`@syntelnet/ui-vue/experimental`', 'Escopo e partes. **Experimental:** está no npm, e pode mudar em qualquer versão'],
+    ['`@genesi/vue/button`', 'Uma peça. O nome é o da página, em minúsculas e com hífen'],
+    ['`@genesi/vue`', 'O plugin `genesi`, os avisos rápidos, o tema e as peças que não pedem biblioteca a mais'],
+    ['`@genesi/vue/inertia`', 'O adaptador do Inertia: navegação, lista com rolagem infinita, aviso do servidor'],
+    ['`@genesi/vue/styles.css`', 'O tema e o que o Tailwind 4 precisa ler'],
+    ['`@genesi/vue/shell`', 'A casca do app: `AppLayout`, `AuthLayout`, `AccountMenu`'],
+    ['`@genesi/vue/scope`', 'O `GenesiScope`: outra identidade, modo ou densidade num trecho, e as receitas'],
+    ['`@genesi/vue/parts`', 'O botão e o campo em partes, para montar outra composição'],
   ]}
 />
 </Framework>
@@ -31,11 +33,13 @@ Cada peça tem o próprio caminho, e a página dela mostra o import pronto.
 <RefTable
   head={['Caminho', 'O que traz']}
   rows={[
-    ['`@syntelnet/ui-react/button`', 'Uma peça. O nome é o da página, em minúsculas e com hífen'],
-    ['`@syntelnet/ui-react`', 'O `GenesiProvider`, os avisos rápidos, o tema e as peças que não pedem biblioteca a mais'],
-    ['`@syntelnet/ui-react/inertia`', 'O adaptador do Inertia: navegação, lista com rolagem infinita, aviso do servidor'],
-    ['`@syntelnet/ui-react/styles.css`', 'O tema, as fontes e o que o Tailwind 4 precisa ler'],
-    ['`@syntelnet/ui-react/experimental`', 'Escopo e partes. **Experimental:** está no npm, e pode mudar em qualquer versão'],
+    ['`@genesi/react/button`', 'Uma peça. O nome é o da página, em minúsculas e com hífen'],
+    ['`@genesi/react`', 'O `GenesiProvider`, os avisos rápidos, o tema e as peças que não pedem biblioteca a mais'],
+    ['`@genesi/react/inertia`', 'O adaptador do Inertia: navegação, lista com rolagem infinita, aviso do servidor'],
+    ['`@genesi/react/styles.css`', 'O tema e o que o Tailwind 4 precisa ler'],
+    ['`@genesi/react/shell`', 'A casca do app: `AppLayout`, `AuthLayout`, `AccountMenu`'],
+    ['`@genesi/react/scope`', 'O `GenesiScope`: outra identidade, modo ou densidade num trecho, e as receitas'],
+    ['`@genesi/react/parts`', 'O botão e o campo em partes, para montar outra composição'],
   ]}
 />
 </Framework>
@@ -122,7 +126,7 @@ No <In vue="genesi" react="GenesiProvider" />, ao criar o app. O código está e
 </Unstyled>
 
 Idioma, fuso e textos valem para aquele app, e não para a página: dois apps lado a lado, ou dois pedidos no servidor, não se misturam. Nas suas telas, leia
-as datas com `useDates()`, que já traz o idioma e o fuso do app. Fora dos componentes, `createDates({ locale, timeZone })`, de `@syntelnet/core/date`.
+as datas com `useDates()`, que já traz o idioma e o fuso do app. Fora dos componentes, `createDates({ locale, timeZone })`, de `@genesi/core/date`.
 Três coisas ainda são da página inteira: o tema, os avisos rápidos e o que fica guardado no navegador.
 
 ## Compatibilidade
@@ -134,9 +138,9 @@ Três coisas ainda são da página inteira: o tema, os avisos rápidos e o que f
   head={['Com', 'Versão', 'Situação']}
   rows={[
     ['Vue', '3.5 ou mais nova', 'Conferida a cada mudança'],
-    ['Tailwind', '3.4 ou 4', 'Conferidas a cada mudança'],
+    ['Tailwind', '3.4, ou 4.0.12 em diante', 'Conferidas a cada mudança'],
     ['Inertia', '2', 'Adaptador no pacote'],
-    ['Nuxt', '—', '**Experimental:** provado num projeto, com o desenho no servidor'],
+    ['Nuxt', '4', "Conferido antes de publicar, com o desenho no servidor. Pede `build: { transpile: ['@genesi/vue'] }`"],
     ['Navegador', 'Chromium a cada mudança; WebKit antes de publicar', 'O Firefox ainda não faz parte da conferência'],
   ]}
 />
@@ -146,9 +150,9 @@ Três coisas ainda são da página inteira: o tema, os avisos rápidos e o que f
   head={['Com', 'Versão', 'Situação']}
   rows={[
     ['React', '19', 'Conferida a cada mudança'],
-    ['Tailwind', '3.4 ou 4', 'Conferidas a cada mudança'],
+    ['Tailwind', '3.4, ou 4.0.12 em diante', 'Conferidas a cada mudança'],
     ['Inertia', '2', 'Adaptador no pacote'],
-    ['Next.js', '—', '**Experimental:** provado num projeto, com o desenho no servidor'],
+    ['Next.js', '16', 'Conferido antes de publicar, com o desenho no servidor'],
     ['Navegador', 'Chromium a cada mudança; WebKit antes de publicar', 'O Firefox ainda não faz parte da conferência'],
   ]}
 />

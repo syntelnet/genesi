@@ -2,16 +2,16 @@
 // índice e página não encontrada. Só componentes e padrões que já existem: nenhuma delas virou componente, porque o texto, as regras e os
 // destinos mudam de um site para outro.
 import { computed, ref } from 'vue'
-import { SearchX } from 'lucide-vue-next'
-import { Button } from '@syntelnet/ui-vue/button'
-import { Container } from '@syntelnet/ui-vue/container'
-import { Surface } from '@syntelnet/ui-vue/surface'
-import { TextLink } from '@syntelnet/ui-vue/text-link'
-import { Prose } from '@syntelnet/ui-vue/prose'
-import { useActiveSection } from '@syntelnet/ui-vue/composables/useActiveSection'
-import { EmptyState } from '@syntelnet/ui-vue/empty-state'
-import { Tag } from '@syntelnet/ui-vue/tag'
-import { ContentSection } from '@syntelnet/ui-vue/content-section'
+import { SearchX } from '@lucide/vue'
+import { Button } from '@genesi/vue/button'
+import { Container } from '@genesi/vue/container'
+import { Surface } from '@genesi/vue/surface'
+import { TextLink } from '@genesi/vue/text-link'
+import { Prose } from '@genesi/vue/prose'
+import { useActiveSection } from '@genesi/vue'
+import { EmptyState } from '@genesi/vue/empty-state'
+import { Tag } from '@genesi/vue/tag'
+import { ContentSection } from '@genesi/vue/content-section'
 
 export default {
   id: 'modelos-composições-de-site',

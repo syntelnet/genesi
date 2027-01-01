@@ -31,8 +31,8 @@ test('valor que a propriedade não aceita', () => {
   assert.deepEqual(checkTags(vueTags('<Button :variant="shape" />'), vue, 'a'), [], 'valor calculado não se confere aqui')
 })
 test('caminho que não é público e nome que ele não exporta', () => {
-  const imports = genesiImports("import { Button, buttonVariants as shape } from '@syntelnet/ui-vue/button'\nimport { Chip } from '@syntelnet/ui-vue/button'\nimport '@syntelnet/ui-vue/src/x'")
-  assert.deepEqual(checkImports(imports, { '@syntelnet/ui-vue/button': ['Button', 'buttonVariants'] }, 'a'), ['a: @syntelnet/ui-vue/button não exporta Chip', 'a: @syntelnet/ui-vue/src/x não é um caminho público'])
+  const imports = genesiImports("import { Button, buttonVariants as shape } from '@genesi/vue/button'\nimport { Chip } from '@genesi/vue/button'\nimport '@genesi/vue/src/x'")
+  assert.deepEqual(checkImports(imports, { '@genesi/vue/button': ['Button', 'buttonVariants'] }, 'a'), ['a: @genesi/vue/button não exporta Chip', 'a: @genesi/vue/src/x não é um caminho público'])
 })
 test('nome entre crases, fora dos blocos de código', () => {
   const text = 'Use `Button`, e não `FormSection`.\n```js\n`Nada`\n```\n`<FormSection />`'

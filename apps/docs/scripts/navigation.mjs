@@ -1,10 +1,10 @@
 // A documentação como quem chega a usa: escolher a tecnologia, ler, trocar e voltar. Monta o site numa subpasta, como no GitHub Pages, e
 // confere o destino, o que está escrito na página e o código que se copia, e não só o endereço.
-//   pnpm build-storybook && pnpm --filter @syntelnet/docs navigation                  [--dir storybook-static] [--only voltar]
+//   pnpm build-storybook && pnpm --filter @genesi/docs navigation                  [--dir storybook-static] [--only voltar]
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { ADAPTERS, CATALOG, HOME, MOVED, START } from '../.storybook/navigation.js'
+import { ADAPTERS, CATALOG, HOME, START } from '../.storybook/navigation.js'
 import { browser, option, pool, serve } from './storybook.mjs'
 
 const dir = option('dir', 'storybook-static')
@@ -17,7 +17,7 @@ const index = Object.fromEntries(await Promise.all(ADAPTERS.map(async ({ id, pat
 const docs = (id) => `?path=/docs/${id}--visão-geral`
 
 /** Como cada lado se escreve no código: nenhum pode aparecer no outro */
-const MARK = { react: /@syntelnet\/ui-react|useState|className=/, vue: /@syntelnet\/ui-vue|<script setup>|v-model/ }
+const MARK = { react: /@genesi\/react|useState|className=/, vue: /@genesi\/vue|<script setup>|v-model/ }
 
 const scenes = []
 const scene = (name, run, options = {}) => scenes.push({ name, run, options })
@@ -51,14 +51,14 @@ async function visit(context, problems) {
       await body.locator('.docblock-source pre').first().waitFor()
       const code = (await body.locator('.docblock-source').allInnerTexts()).join('\n')
       assert.match(code, MARK[side], `falta código em ${NAME[side]}`)
-      for (const { id } of ADAPTERS) if (id !== side) assert.doesNotMatch(await body.innerText(), new RegExp(`@syntelnet/ui-${id}`), `a página em ${NAME[side]} mostra o pacote de ${NAME[id]}`)
+      for (const { id } of ADAPTERS) if (id !== side) assert.doesNotMatch(await body.innerText(), new RegExp(`@genesi/${id}`), `a página em ${NAME[side]} mostra o pacote de ${NAME[id]}`)
       assert.ok((await page.title()).endsWith(` · ${NAME[side]} · Genesi.`), `a aba diz "${await page.title()}"`)
       assert.match(await body.innerText(), new RegExp(` · ${NAME[side]}\\b`), 'a página não diz a tecnologia')
     },
     /** O tema fica no endereço, que o Storybook completa logo depois de abrir a página */
     dark: async () => {
       await page.waitForURL(/globals=[^#]*theme:dark/)
-      await frame.locator('html.dark').waitFor({ state: 'attached' })
+      await frame.locator('html[data-genesi-mode=dark]').waitFor({ state: 'attached' })
     },
   }
   return own
@@ -76,7 +76,7 @@ for (const { id, name } of ADAPTERS) scene(`começar com ${name}: instalação, 
   await frame.getByRole('link', { name: `Começar com ${name}` }).click()
   await at(id, START); await says(id); await only(id)
   const text = await frame.locator('.sbdocs-content').innerText()
-  for (const need of [`npm install @syntelnet/ui-${id}`, `@syntelnet/ui-${id}/styles.css`, `@syntelnet/ui-${id}/button`, id === 'react' ? 'GenesiProvider' : 'app.use(genesi(']) assert.ok(text.includes(need), `falta ${need}`)
+  for (const need of [`npm install @genesi/${id}`, `@genesi/${id}/styles.css`, `@genesi/${id}/button`, id === 'react' ? 'GenesiProvider' : 'app.use(genesi(']) assert.ok(text.includes(need), `falta ${need}`)
   await page.reload(); await at(id, START); await says(id)
 })
 for (const { id, name } of ADAPTERS) for (const piece of ['Button', 'Dialog']) scene(`buscar ${piece} em ${name}: um resultado principal, com guia, exemplo e API de ${name}`, async ({ go, at, says, only, frame, page }) => {
@@ -163,11 +163,6 @@ for (const { id, name } of ADAPTERS) scene(`com a outra documentação fora do a
   await adapter(other.name).click()
   await page.getByText(`A documentação em ${other.name} não respondeu`).waitFor()
   await at(id, 'componentes-dialog--visão-geral'); await says(id); await only(id)
-})
-scene('endereços antigos: páginas que mudaram de lugar e o grupo React do menu', async ({ go, at, says, dark }) => {
-  for (const [old, now] of Object.entries(MOVED)) { await go(`${root}?path=/docs/${old}&globals=theme:dark`); await at('vue', now); await dark() }
-  for (const id of ['componentes-button', 'padrões-siteheader', 'extras-inertia']) { await go(`${root}?path=/docs/react_${encodeURIComponent(id)}--vis%C3%A3o-geral`); await at('react', `${id}--visão-geral`); await says('react') }
-  await go(`${root}?path=/story/react_componentes-dialog--grande`); await at('react', 'componentes-dialog--grande', 'story')
 })
 scene('celular: o seletor está no menu, com alvo de toque, e troca', async ({ go, at, page, adapter }) => {
   await go(`${base.react}${docs('componentes-button')}`); await at('react', 'componentes-button--visão-geral')

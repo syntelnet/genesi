@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
-import { ContentSwitcher } from '@syntelnet/ui-vue'
-import { GenesiScope } from '@syntelnet/ui-vue/experimental'
+import { ContentSwitcher } from '@genesi/vue'
+import { GenesiScope } from '@genesi/vue/scope'
 import Specimen from './Specimen.vue'
 import { MODES, css } from './ui.js'
 import { usePlayground } from './usePlayground.js'

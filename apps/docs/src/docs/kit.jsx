@@ -29,7 +29,7 @@ export const PageLink = ({ href, ...rest }) => <a href={href} target="_top" onCl
 
 const choose = (id) => (event) => {
   try { localStorage.setItem(nav.key, id) } catch {}
-  if (document.documentElement.classList.contains('dark')) event.currentTarget.href += '&globals=theme:dark'
+  if (document.documentElement.dataset.genesiMode === 'dark') event.currentTarget.href += '&globals=theme:dark'
 }
 /** A primeira decisão: abre os primeiros passos da tecnologia escolhida */
 export const StartLink = ({ adapter }) => {
@@ -60,7 +60,7 @@ export const Example = ({ name }) => {
 /* O índice das peças, gerado por scripts/catalog.mjs das próprias histórias: o mesmo de llms.txt e das conferências */
 
 export const pieces = data.pieces
-export const inventory = {
+export const totals = {
   pieces: pieces.length,
   groups: new Set(pieces.map(({ section, group }) => `${section}/${group}`)).size,
   recipes: pieces.filter(({ customization }) => customization === 'theme+recipes').length,
@@ -85,11 +85,11 @@ export const QuietLink = ({ href, children }) => <PageLink href={href} className
 
 /** 'light' ou 'dark', o da barra: shared.js o põe no <html>, às vezes depois de a página abrir */
 export const useTheme = () => {
-  const now = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+  const now = () => document.documentElement.dataset.genesiMode ?? 'light'
   const [theme, setTheme] = useState(now)
   useEffect(() => {
     const observer = new MutationObserver(() => setTheme(now()))
-    observer.observe(document.documentElement, { attributeFilter: ['class'] })
+    observer.observe(document.documentElement, { attributeFilter: ['data-genesi-mode'] })
     return () => observer.disconnect()
   }, [])
   return theme
@@ -196,7 +196,7 @@ export const Catalog = () => {
                     <td className="px-4 py-2.5 font-medium"><PageLink href={`./?path=/docs/${item.id}--visão-geral`} className="text-doc-accent underline-offset-2 hover:underline">{item.label}</PageLink></td>
                     <td className="px-4 py-2.5 leading-relaxed text-doc-muted">{item.summary}</td>
                     <td className="whitespace-nowrap px-4 py-2.5 text-doc-muted">{STATUS[item.status].label}</td>
-                    <td className="min-w-44 px-4 py-2.5 text-doc-muted">{item.customization === 'theme+recipes' ? <><strong className="font-semibold text-doc-text">Também a forma</strong> (experimental)</> : 'Cores, cantos e fontes'}</td>
+                    <td className="min-w-44 px-4 py-2.5 text-doc-muted">{item.customization === 'theme+recipes' ? <strong className="font-semibold text-doc-text">Valores e forma</strong> : 'Valores'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -212,9 +212,9 @@ export const Catalog = () => {
 
 const changelogs = import.meta.glob('../../../../packages/*/CHANGELOG.md', { query: '?raw', import: 'default', eager: true })
 
-const PACKAGE_ORDER = [`@syntelnet/ui-${nav.current}`, '@syntelnet/core', '@syntelnet/tokens', '@syntelnet/recipes', '@syntelnet/brand']
+const PACKAGE_ORDER = [`@genesi/${nav.current}`, '@genesi/core', '@genesi/tokens', '@genesi/recipes']
 const byPackage = (a, b) => PACKAGE_ORDER.indexOf(a) - PACKAGE_ORDER.indexOf(b) || a.localeCompare(b)
-const shortName = (name) => name.replace('@syntelnet/', '')
+const shortName = (name) => name.replace('@genesi/', '')
 const KIND = { 'Major Changes': 'Muda o uso', 'Minor Changes': 'Novidades', 'Patch Changes': 'Correções' }
 
 // Lista em Markdown: o primeiro parágrafo é o resumo; cada "- " é um item, e "  - " um subitem
@@ -245,7 +245,7 @@ const releasedChanges = Object.values(changelogs)
     return { name, versions }
   })
   // Os pacotes comuns e o desta tecnologia
-  .filter(({ name }) => name && !nav.adapters.some(({ id }) => id !== nav.current && name === `@syntelnet/ui-${id}`))
+  .filter(({ name }) => name && !nav.adapters.some(({ id }) => id !== nav.current && name === `@genesi/${id}`))
   .sort((a, b) => byPackage(a.name, b.name))
 
 const ItemList = ({ items }) => (
@@ -269,6 +269,7 @@ const ItemList = ({ items }) => (
 // Publicado: um bloco por pacote, com as versões da mais nova para a mais antiga
 export const ReleasedChanges = () => (
   <div className="sb-unstyled my-6 grid gap-10">
+    {!releasedChanges.length && <p className="text-doc-muted">Nenhuma versão saiu ainda. A primeira é a 0.1.0.</p>}
     {releasedChanges.map((item) => (
       <section key={item.name}>
         <h3 id={`publicado-${shortName(item.name)}`} className="text-xl font-semibold text-doc-text">{item.name}</h3>

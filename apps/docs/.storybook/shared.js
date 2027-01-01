@@ -8,7 +8,6 @@ import { DocsPage, ThemedDocsContainer } from './DocsPage.jsx'
 // Preto e branco: confere que nada depende só da cor (situação, gráfico, link). No <html>, o filtro não muda o
 // que fica preso na janela
 export const applyTheme = (globals) => {
-  document.documentElement.classList.toggle('dark', globals?.theme === 'dark')
   applyIdentity(globals?.theme === 'dark')
   document.documentElement.style.filter = globals?.color === 'gray' ? 'grayscale(1)' : ''
 }

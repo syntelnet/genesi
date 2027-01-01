@@ -1,6 +1,6 @@
 import type { ChangeEvent } from 'react'
-import { Button, ContentSwitcher } from '@syntelnet/ui-react'
-import { GenesiScope } from '@syntelnet/ui-react/experimental'
+import { Button, ContentSwitcher } from '@genesi/react'
+import { GenesiScope } from '@genesi/react/scope'
 import { MODES, css } from '../../../docs/src/playground/ui.js'
 import { Editor } from './Editor'
 import { Specimen } from './Specimen'

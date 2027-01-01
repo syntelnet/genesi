@@ -1,8 +1,8 @@
 <script setup>
 import { computed, reactive } from 'vue'
-import { Button, FormField, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@syntelnet/ui-vue'
-import { GenesiScope } from '@syntelnet/ui-vue/experimental'
-import Nested from '../../../../experiments/identity/vue/src/Nested.vue'
+import { Button, FormField, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@genesi/vue'
+import { GenesiScope } from '@genesi/vue/scope'
+import Nested from '../../../../consumers/identity/vue/src/Nested.vue'
 import { css, modeName, text, transports } from './ui.js'
 import { usePlayground } from './usePlayground.js'
 

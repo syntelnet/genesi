@@ -16,7 +16,7 @@ import { PageIntro, RefTable, Credits } from './kit.jsx'
 <RefTable
   head={['Endereço', 'O que tem', 'Para quê']}
   rows={[
-    ['[`llms.txt`](https://syntelnet.github.io/genesi/llms.txt)', 'O índice: as peças por função, os caminhos e o que ainda é experimental', 'O ponto de partida. Dê só este, e o agente segue os links'],
+    ['[`llms.txt`](https://syntelnet.github.io/genesi/llms.txt)', 'O índice: as peças por função e os caminhos', 'O ponto de partida. Dê só este, e o agente segue os links'],
     ['[`llms/button.md`](https://syntelnet.github.io/genesi/llms/button.md)', 'A ficha de uma peça: import, propriedades, valores, teclado, limites e exemplo', 'Escrever código com aquela peça. Há uma por peça'],
     ['[`catalog.json`](https://syntelnet.github.io/genesi/catalog.json)', 'Tudo isso em dados', 'Ferramentas, buscas e conferências'],
   ]}
@@ -38,8 +38,8 @@ Troque React por Vue, se for o caso.
 ## O que ele não deve fazer
 
 - **Deduzir uma propriedade.** O que a ficha não diz não é garantido.
-- **Instalar `@framework/*` do npm.** Esse nome é provisório aqui e pertence a outra organização.
-- **Usar o que é experimental em produto.** O índice diz quais são os caminhos e desde qual versão cada um está no npm.
+- **Escrever uma cor ou uma medida na tela.** Use o papel, como `bg-primary`: é o que acompanha o tema e a identidade.
+- **Copiar o componente para mudar a forma.** Há um caminho para isso: a receita, ou as partes.
 - **Tomar exemplo por prova.** Em `catalog.json`, `example` é código para copiar. `testedOutside` só é verdadeiro com uma execução registrada, em `evidence`.
 
 ## O que cada campo do índice diz
@@ -51,7 +51,7 @@ São perguntas separadas. Uma não responde à outra.
   head={['Campo', 'Responde']}
   rows={[
     ['`api` e `availability`', 'Está no npm? Em qual versão? `unpublished` lista os nomes que só existem no repositório'],
-    ['`maturity`', 'Quanto pode mudar: `stable`, `preview`, `deprecated` ou `experimental`'],
+    ['`maturity`', 'Quanto pode mudar: `stable`, `preview` ou `deprecated`'],
     ['`testedOutside` e `evidence`', 'Foi usado num projeto de fora? Com qual revisão e versão?'],
     ['`packages`', 'A versão do npm e a deste repositório, que pode estar à frente'],
     ['`sectionId` e `groupId`', 'O lugar no menu, com um nome que não muda quando o texto é traduzido'],
@@ -59,11 +59,10 @@ São perguntas separadas. Uma não responde à outra.
 />
 </Unstyled>
 
-O nome permanente também abre a página: `?page=install` leva a **O que instalar hoje**.
+O nome permanente também abre a página: `?page=getting-started` leva a **Comece aqui**.
 
 ## De onde vem
 
 O índice, as fichas e os dados saem do código, dos tipos e das histórias a cada publicação. Uma conferência reprova a página que cita o que não existe.
-Quem recebe os pacotes numa pasta, sem este site, encontra as mesmas fichas dentro dela.
 
 <Unstyled><Credits /></Unstyled>

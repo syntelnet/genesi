@@ -3,8 +3,8 @@
  * identidade em uso (#identity) ou, na moldura, de docs.css, com nomes próprios (doc-*).
  */
 /* A forma das identidades do Framework Playground, na camada components daqui */
-@import '../../../experiments/identity/shared/norte.css';
-@import '../../../experiments/identity/shared/sul.css';
+@import '../../../consumers/identity/shared/norte.css';
+@import '../../../consumers/identity/shared/sul.css';
 
 @tailwind base;
 @tailwind components;

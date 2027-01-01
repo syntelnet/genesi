@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, CodeSnippet, ContentSwitcher, Notice } from '@syntelnet/ui-react'
+import { Button, CodeSnippet, ContentSwitcher, Notice } from '@genesi/react'
 import { pretty } from '../../../docs/src/playground/lab.js'
 import { TABS, css, modeName, text } from '../../../docs/src/playground/ui.js'
 import { RoleField, type Field } from './RoleField'

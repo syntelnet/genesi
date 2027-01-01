@@ -1,36 +1,30 @@
 // A documentação pública se apresenta como o Genesi, e não como o material de uma empresa. Olha o site pronto, o do Vue ou o do React:
 // aba, ícone, menu, arquivos, o que cada página busca e o texto que se lê. E prova que a moldura e os exemplos não se misturam.
-//   pnpm build-storybook && pnpm --filter @syntelnet/docs site                         (React: --dir storybook-static/react)
+//   pnpm build-storybook && pnpm --filter @genesi/docs site                         (React: --dir storybook-static/react)
 import { readFile, readdir } from 'node:fs/promises'
-import { dirname, extname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { checkClaims, checkIndex, loadEvidence, loadReleases } from './catalog/availability.mjs'
+import { extname, join } from 'node:path'
+import { checkIndex, loadEvidence, loadReleases } from './catalog/availability.mjs'
 import { browser, open, option, pool, serve } from './storybook.mjs'
-import { PROMISE, SIGNATURE, drawings, judgeFiles, judgeFrame, judgeIndex, judgeIsolation, judgeRequests, judgeSide, judgeText } from './site/judge.mjs'
+import { PROMISE, SIGNATURE, judgeFrame, judgeIsolation, judgeRequests, judgeSide, judgeText } from './site/judge.mjs'
 
 const dir = option('dir', 'storybook-static')
-const svgs = join(dirname(fileURLToPath(import.meta.url)), '../../../packages/brand/svg')
-const marks = drawings(await Promise.all((await readdir(svgs)).map((file) => readFile(join(svgs, file), 'utf8'))))
 const entries = Object.values(JSON.parse(await readFile(join(dir, 'index.json'), 'utf8')).entries)
 const problems = []
 const opening = entries.find(({ title, type }) => title === 'Introdução/Boas-vindas' && type === 'docs')
 if (!opening) problems.push('falta a abertura')
 
-problems.push(...judgeIndex(entries.map(({ title }) => title)))
 const paths = (await readdir(dir, { recursive: true, withFileTypes: true })).filter((item) => item.isFile()).map((item) => join(item.parentPath, item.name))
-problems.push(...judgeFiles(await Promise.all(paths.map(async (path) => ({ path: path.slice(dir.length + 1), text: ['.js', '.svg', '.css', '.html'].includes(extname(path)) ? await readFile(path, 'utf8') : '' }))), marks))
 
 const server = await serve(dir)
 // O que um agente recebe, pelo endereço: o índice em dados e o em texto dizem o que o registro diz, e cada ficha citada existe
 {
   const get = async (path) => { const answer = await fetch(`${server.url}/${path}`); if (!answer.ok) { problems.push(`${path}: o site não entrega (${answer.status})`); return '' } return answer.text() }
-  const [index, list, releases] = [JSON.parse((await get('catalog.json')) || '{"pieces":[],"experimental":[]}'), await get('llms.txt'), loadReleases()]
-  problems.push(...checkIndex(index, releases, loadEvidence(), Object.fromEntries(index.pieces.map((piece) => [piece.name, piece.example]))))
-  for (const [name, { published }] of Object.entries(index.packages ?? {})) if (published !== releases.packages[`@syntelnet/${name}`]?.latest) problems.push(`catalog.json: ${name} diz ${published} no npm`)
-  if (!index.pieces.length || !index.experimental.length) problems.push('catalog.json: sem peças ou sem as entradas experimentais')
-  for (const { import: spec } of index.experimental) if (!list.includes(spec)) problems.push(`llms.txt não cita ${spec}`)
+  const [index, list, releases] = [JSON.parse((await get('catalog.json')) || '{"pieces":[]}'), await get('llms.txt'), loadReleases()]
+  problems.push(...checkIndex(index, loadEvidence(), Object.fromEntries(index.pieces.map((piece) => [piece.name, piece.example]))))
+  for (const [name, { published }] of Object.entries(index.packages ?? {})) if (published !== releases.packages[`@genesi/${name}`]?.latest && published !== null) problems.push(`catalog.json: ${name} diz ${published} no npm`)
+  if (!index.pieces.length) problems.push('catalog.json: sem peças')
   const sheets = [...new Set([...list.matchAll(/\]\((llms\/[\w-]+\.md)\)/g)].map(([, path]) => path))]
-  await pool(sheets, 12, async (path) => { problems.push(...checkClaims(await get(path), index.experimental, path)) })
+  await pool(sheets, 12, get)
 }
 const chrome = await browser()
 const watch = (page) => { const urls = []; page.on('request', (request) => urls.push(request.url())); return urls }
@@ -42,12 +36,12 @@ const watch = (page) => { const urls = []; page.on('request', (request) => urls.
   await page.goto(`${server.url}/`)
   await page.frameLocator('#storybook-preview-iframe').locator('body.sb-show-main').waitFor({ state: 'attached', timeout: 20000 })
   await page.waitForFunction(() => /Genesi\.$/.test(document.title), null, { timeout: 5000 }).catch(() => {})
-  const seen = await page.evaluate(async () => {
+  const seen = await page.evaluate(() => {
     const top = document.querySelector('.sidebar-header')
-    const icons = await Promise.all([...document.querySelectorAll('link[rel~=icon]')].map(async (link) => ({ href: link.getAttribute('href'), text: await (await fetch(link.href)).text() })))
+    const icons = [...document.querySelectorAll('link[rel~=icon]')].map((link) => link.getAttribute('href'))
     return { title: document.title, name: (top?.innerText ?? '').split('\n').map((line) => line.trim()).filter((line) => line && line !== 'Skip to content').join(' '), adapters: [...document.querySelectorAll('.genesi-adapters-label, .genesi-adapter')].map((node) => node.innerText), images: top?.querySelectorAll('img').length ?? 0, icons, description: document.querySelector('meta[name=description]')?.content }
   })
-  problems.push(...judgeFrame(seen, marks), ...judgeRequests('chegada', urls, server.url))
+  problems.push(...judgeFrame(seen), ...judgeRequests('chegada', urls, server.url))
   await page.close()
 }
 
