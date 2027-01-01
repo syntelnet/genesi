@@ -22,16 +22,23 @@ para gravar na `main`.
 
 ### A primeira vez de um pacote
 
-O npm só liga o publicador confiável a um pacote que já existe. Por isso a primeira versão de cada um sai à mão, por quem é dono da organização `@genesi`:
+O npm só liga o publicador confiável a um pacote que já existe. Por isso a primeira versão de cada um sai à mão, por quem é dono da organização `@genesi`, a partir da
+`main` já com o número:
 
 ```sh
-corepack pnpm changeset version && corepack pnpm install && corepack pnpm build
+git switch main && git pull
+corepack pnpm install --frozen-lockfile && corepack pnpm build
 node distribution/pack.mjs --out ~/genesi-pacotes
+node distribution/publish.mjs --from ~/genesi-pacotes --plan           # só lê o npm, e diz o que falta enviar
 npm publish ~/genesi-pacotes/genesi-tokens-0.1.0.tgz --access public   # e recipes, core, vue, react, nesta ordem
 ```
 
-Depois, em cada pacote no npmjs.com, *Trusted publisher*: este repositório e o workflow `publish.yml`. Nenhum token fica guardado. Com a primeira versão no ar, retire do
-README e do guia Comece aqui a parte "Enquanto não está no npm".
+Depois, para o workflow seguir daí:
+
+1. Em cada pacote no npmjs.com, *Trusted publisher*: este repositório e o workflow `publish.yml`. Nenhum token fica guardado.
+2. Marque a revisão de onde os arquivos saíram, que está no `manifesto.json`: uma tag por pacote, como `@genesi/tokens@0.1.0`.
+3. Rode `node distribution/releases.mjs --sync`, retire do README e dos guias a parte "Enquanto não está no npm", e leve à `main`.
+4. Rode o workflow Pacotes. Ele reconhece pelo conteúdo o que já está no npm, não envia de novo, cria a release de cada tag e publica a documentação.
 
 ## Atualizar um projeto
 
