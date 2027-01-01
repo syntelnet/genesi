@@ -17,12 +17,6 @@ export const EXCEPTIONS = [
     review: 'Se a cena passar a ter um controle de verdade, e não um desenho dele.',
   },
   {
-    story: 'interno-fundamentos-vidro-fosco--fundos',
-    rule: 'texto cortado',
-    why: 'O texto é o fundo atrás do vidro, posto ali para se ver o desfoque. Já é cortado de propósito, e não informa nada.',
-    review: 'Se o exemplo passar a ter texto para ler.',
-  },
-  {
     story: 'modelos-páginas-de-site--institucional',
     rule: 'erro no console',
     browser: 'webkit',
@@ -34,5 +28,24 @@ export const EXCEPTIONS = [
     rule: 'erro no console',
     why: 'É o próprio assunto da história: a imagem não existe, e o navegador registra o 404.',
     review: 'Se a história deixar de pedir uma imagem que não existe.',
+  },
+]
+
+// Num desenho recortado de propósito, a fonte da máquina decide se o texto já começa
+// cortado. Confira que o desenho existe, em vez de exigir que o corte aconteça.
+export const DRAWINGS = [
+  {
+    story: 'interno-fundamentos-vidro-fosco--fundos',
+    selector: '[aria-hidden="true"] > p',
+    text: 'Texto grande de fundo, com letras que cruzam a superfície',
+    why: 'É o fundo atrás do vidro, posto ali para se ver o desfoque.',
+    review: 'Se o exemplo passar a ter texto para ler.',
+  },
+  {
+    story: 'modelos-animação-explicativa--em-pe',
+    selector: '[aria-hidden="true"][inert] p',
+    text: 'Dados do perfil',
+    why: 'A miniatura deitada mostra só a faixa de cima do desenho em pé. O título do vídeo fica fora dela.',
+    review: 'Se a miniatura passar a exibir informação que só aparece nela.',
   },
 ]

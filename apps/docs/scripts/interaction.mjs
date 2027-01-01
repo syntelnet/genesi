@@ -17,7 +17,7 @@ import { writeFile } from 'node:fs/promises'
 import { chromium, firefox, webkit } from 'playwright'
 import { option, pool, serve, stories, StoryError } from './storybook.mjs'
 import { indicator, unexplained } from './interaction/judge.mjs'
-import { EXCEPTIONS } from './interaction/exceptions.mjs'
+import { DRAWINGS, EXCEPTIONS } from './interaction/exceptions.mjs'
 import { READINGS, cutTexts } from './interaction/reading.mjs'
 
 const STOPS = 40
@@ -113,12 +113,17 @@ async function walk(page, say) {
 }
 
 /** O que se lia antes e fica cortado com a letra maior ou mais espaçada */
-async function read(page, say) {
-  const before = new Set((await page.evaluate(cutTexts)).map(([at]) => at))
+async function read(page, id, say) {
+  const drawing = DRAWINGS.find((item) => item.story === id)
+  if (drawing) {
+    const texts = await page.locator(drawing.selector).allTextContents()
+    if (!texts.some((text) => text.trim() === drawing.text)) say('exceção sobrando', drawing.text)
+  }
+  const before = new Set((await page.evaluate(cutTexts, drawing)).map(([at]) => at))
   for (const [name, css] of Object.entries(READINGS)) {
     const sheet = await page.addStyleTag({ content: css })
     await page.waitForTimeout(60)
-    const lost = (await page.evaluate(cutTexts)).filter(([at]) => !before.has(at))
+    const lost = (await page.evaluate(cutTexts, drawing)).filter(([at]) => !before.has(at))
     if (lost.length) say('texto cortado', `${name}: ${lost.slice(0, 3).map(([, text]) => `"${text}"`).join(', ')}${lost.length > 3 ? ` e mais ${lost.length - 3}` : ''}`)
     await sheet.evaluate((node) => node.remove())
   }
@@ -186,7 +191,7 @@ await pool(list, 6, async (story) => {
     if (wide) say('não cabe em 320 px', wide)
     await page.setViewportSize(SIZE)
     await page.waitForTimeout(100)
-    await read(page, say)
+    await read(page, story.id, say)
     await walk(page, say)
     const running = await page.evaluate(() => document.getAnimations().filter((item) => item.playState === 'running' && item.effect?.getComputedTiming().iterations === Infinity).map((item) => `${item.animationName ?? 'animação'} em ${item.effect.target?.tagName.toLowerCase()}`))
     if (running.length) say('movimento', [...new Set(running)].join(', '))

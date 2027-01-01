@@ -10,7 +10,7 @@ export const READINGS = {
  * As linhas de texto cortadas por um bloco que esconde o que passa dele. Reticências e número fixo de linhas são corte escolhido, e não entram;
  * o que rola também não. Cada linha de texto é reconhecida pelo elemento, para comparar com a leitura normal
  */
-export const cutTexts = () => {
+export const cutTexts = (drawing) => {
   window.__texts ??= new Map()
   const found = []
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
@@ -20,6 +20,7 @@ export const cutTexts = () => {
     const text = walker.currentNode
     const owner = text.parentElement
     if (!text.data.trim() || owner.closest('script, style, [hidden]') || style(owner).visibility === 'hidden') continue
+    if (drawing && owner.matches(drawing.selector) && text.data.trim() === drawing.text) continue
     const range = document.createRange()
     range.selectNodeContents(text)
     const lines = [...range.getClientRects()].filter(({ width, height }) => width > 1 && height > 1)

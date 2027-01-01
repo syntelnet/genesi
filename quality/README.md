@@ -83,7 +83,7 @@ que não explica mais nada reprova: apague.
 | Lista | Hoje |
 |---|---|
 | [Paridade](../apps/docs/scripts/visual/exceptions.mjs) | O botão de menos do `NumberInput` vazio, o código que o Playground mostra e as páginas que só existem no Storybook do Vue. O trecho fica escondido, e o resto da foto é comparado |
-| [Uso](../apps/docs/scripts/interaction/exceptions.mjs) | O palco solto da animação, de 960 px, que não cabe em 320 px; dois textos que são desenho, a tela do celular na animação e o fundo atrás do vidro, com a letra em 200%; o 404 da história em que a imagem não carrega; e, só no WebKit, o aviso de `ResizeObserver` do carrossel ao alargar a janela |
+| [Uso](../apps/docs/scripts/interaction/exceptions.mjs) | O palco solto da animação, de 960 px, que não cabe em 320 px; a tela desenhada do celular na animação com a letra em 200%. No fundo atrás do vidro e na miniatura em pé, só o texto decorativo indicado pode ser cortado, e sua ausência reprova; o 404 da história em que a imagem não carrega; e, só no WebKit, o aviso de `ResizeObserver` do carrossel ao alargar a janela |
 | [Servidor](../apps/docs/scripts/server/exceptions.mjs) | Quatro exemplos do `FileUpload` que desenham a imagem de teste num canvas, e o aviso de botão dentro de botão na miniatura animada do React |
 
 Um defeito conhecido não vira exceção: ou é corrigido, ou fica em [Lacunas abertas](#lacunas-abertas).
