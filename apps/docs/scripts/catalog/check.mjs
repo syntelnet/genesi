@@ -136,6 +136,9 @@ export const checkPieces = (pieces, anatomy) => pieces.flatMap((piece) => {
   return errors
 })
 
+/** Um arquivo de llms/ para cada peça e cada página: com o mesmo nome, a segunda apagaria a primeira */
+export const checkFiles = (pieces, pages) => [...Map.groupBy([...pieces, ...pages], ({ slug }) => slug)].filter(([, items]) => items.length > 1).map(([slug, items]) => `llms/${slug}.md: serve a ${items.map(({ name, title }) => name ?? title).join(' e a ')}`)
+
 /** Quem troca a forma por receita prova isso com um exemplo de fora, nos dois lados */
 export const checkExamples = (pieces, examples) => pieces.filter((piece) => piece.recipes && !(examples[piece.name]?.vue && examples[piece.name]?.react)).map((piece) => `${piece.name}: lê receita e não tem exemplo em examples/ nos dois lados`)
 
