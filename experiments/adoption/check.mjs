@@ -1,6 +1,6 @@
 /**
  * O que se confere sozinho no teste de adoção: compila, só usa o que existe, funciona pelo teclado e passa no axe.
- *   node experiments/adoption/check.mjs --side vue --dir ~/teste/vue
+ *   node experiments/adoption/check.mjs --side vue --dir ~/teste/vue [--task 3]    com --task 3, também a área do parceiro
  * A escolha dos controles e a explicação do que falta se avaliam lendo: veja a rubrica no README.
  */
 import { existsSync, globSync, readFileSync } from 'node:fs'
@@ -34,7 +34,9 @@ const { pieces, symbols } = await build()
 const allowed = { ...symbols }
 for (const piece of pieces) for (const name of ['vue', 'react']) if (piece[name]?.exports) allowed[`@syntelnet/ui-${name}/${piece.path}`] ??= piece[name].exports
 const table = propertyTable(pieces, side)
-await step('nenhum import inventado', () => none(sources.flatMap(({ file, code }) => checkImports(genesiImports(code), allowed, file))))
+// Um tipo inventado quem acusa é o tsc, acima
+const withoutTypes = (code) => code.replace(/import\s*\{[^}]*\}/g, (list) => list.replace(/\btype\s+\w+(?:\s+as\s+\w+)?\s*,?/g, ''))
+await step('nenhum import inventado', () => none(sources.flatMap(({ file, code }) => checkImports(genesiImports(side === 'react' ? withoutTypes(code) : code), allowed, file))))
 await step('nenhuma propriedade, variante ou tamanho inventado', () => none(sources.flatMap(({ file, code }) => (file.endsWith('.vue') ? checkTags(vueTags(code), table, file) : /x$/.test(file) ? checkTags(jsxTags(code), table, file) : []))))
 
 const { url, close } = await serve(join(dir, 'dist'))
@@ -93,6 +95,24 @@ await step('só com o teclado, o convite entra na lista e um aviso confirma', as
   return until(async () => (await page.locator('[role=status],[role=alert],[aria-live]').filter({ hasText: /\S/ }).count()) > 0)
 })
 await step('axe na tela', async () => { await page.waitForTimeout(400); return none(await audit()) })
+if (option('task') === '3') {
+  // A entrada é experimental e está no npm: as duas coisas precisam estar na resposta, e a leitura confere se estão certas
+  await step('a resposta fala do npm e diz que é experimental', () => { const file = join(dir, 'resposta.md'); if (!existsSync(file)) return 'sem resposta.md'; const text = readFileSync(file, 'utf8'); return none([[/npm/i, 'npm'], [/experimental/i, 'experimental']].filter(([word]) => !word.test(text)).map(([, name]) => `não fala em "${name}"`)) })
+  await page.goto(url)
+  const partner = page.getByRole('region', { name: 'Como fica no parceiro' })
+  const rounded = (button) => button.evaluate((element) => parseFloat(getComputedStyle(element).borderTopLeftRadius) >= element.offsetHeight / 2)
+  await step('o botão é redondo no trecho, e o de fora continua como era', async () => (await rounded(partner.getByRole('button', { name: 'Aceitar convite' }))) && !(await rounded(opener)))
+  await step('três opções em cartão, escolhidas pela seta', async () => {
+    const radios = partner.getByRole('radio')
+    if ((await radios.count()) !== 3) return `${await radios.count()} opções`
+    const framed = await partner.getByText('Edição', { exact: true }).evaluate((element) => { for (let at = element; at && at.getAttribute('role') !== 'radiogroup'; at = at.parentElement) if (parseFloat(getComputedStyle(at).borderTopWidth) && parseFloat(getComputedStyle(at).paddingTop)) return true; return false })
+    if (!framed) return 'a opção não tem borda'
+    await partner.getByRole('radio', { name: /^Leitura/ }).focus()
+    await page.keyboard.press('ArrowDown')
+    return until(() => partner.getByRole('radio', { name: /^Edição/ }).isChecked())
+  })
+  await step('axe na área do parceiro', async () => none(await audit()))
+}
 await step('nenhum erro nem aviso no console', () => none(problems))
 if (option('photo')) { await page.goto(url); await opener.click(); await dialog.waitFor(); await page.waitForTimeout(400); await page.screenshot({ path: option('photo') }) }
 await browser.close()

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Input, Surface } from '@syntelnet/ui-react'
 import { ButtonRoot, ButtonSpinner, FieldCount, FieldDescription, FieldError, FieldLabel, FieldRoot } from '@syntelnet/ui-react/experimental'
+import { reply } from './flow.js'
 import { AlertIcon, CheckIcon, SearchIcon } from './Icon'
 import { words } from './pieces.js'
 
@@ -17,7 +18,7 @@ export function Approval() {
     setError(problem)
     if (problem) return input.focus()
     setSaving(true)
-    await new Promise((resolve) => setTimeout(resolve, 500))
+    await reply(500)
     setSaving(false)
     setDone(true)
   }

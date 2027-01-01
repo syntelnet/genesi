@@ -26,13 +26,13 @@ Para o React, `--dir storybook-static/react`.
 | A peça deixa de fazer o que promete; a marcação perde nome, papel ou erro associado | Testes dos pacotes, no Vue e no React, e o contrato publicado | `pnpm test` | `packages/*/src/**/*.test.*` e `packages/*/test` | DOM simulado: não mede foco visível, tamanho nem cor |
 | Uma conferência fica verde sem conferir nada | Uso, servidor, fotos e peso são testados com um defeito de propósito em cada regra. Zero casos reprova, também no axe | `… test:browser` e `node --test quality/*.test.mjs` | `apps/docs/scripts/*/*.browser-test.mjs` e `quality/size-rules.test.mjs` | Cobre as regras listadas aqui, não as que ninguém escreveu |
 | Contraste, nome acessível, estrutura e tamanho de alvo (24 px) | axe com as regras A e AA, até a 2.2, em toda história, nos dois temas | `… a11y` | Artefatos `acessibilidade-*` | Página parada, no estado inicial. Só reprova o que é grave ou crítico. O axe não vê a maior parte dos critérios |
-| Foco invisível, fraco ou encoberto; teclado preso; Esc que não fecha; foco perdido; página que rola para o lado em 320 px; movimento que ignora a preferência; erro ao usar | Cada história percorrida com Tab e Shift+Tab, com foto de cada parada, e cada botão aberto e fechado | `… interaction --side vue` | Artefatos `uso-vue` e `uso-react`: cada problema, por história | Chromium, tema claro. Até 40 paradas por história. Só o primeiro nível de cada janela. Não julga se a ordem do foco faz sentido |
+| Foco invisível, fraco ou encoberto; teclado preso; Esc que não fecha; foco perdido; página que rola para o lado em 320 px; texto que some em 200% ou com mais espaço; movimento que ignora a preferência; erro ao usar | Cada história percorrida com Tab e Shift+Tab, com foto de cada parada, e cada botão aberto e fechado | `… interaction --side vue` | Artefatos `uso-vue` e `uso-react`: cada problema, por história | Chromium, tema claro. Até 40 paradas por história. Só o primeiro nível de cada janela. Não julga se a ordem do foco faz sentido. O texto cortado é o que um bloco esconde: letra por cima de letra não é vista |
 | O React e o Vue se afastam; uma história fica sem par | Paridade, pixel a pixel, sem tolerância | `… visual parity --vue … --react …` | Resumo da execução e artefato `paridade` | Tema claro, 1024 px, no estado inicial |
 | Mudança visual sem querer, para quem já usa os pacotes | Regressão contra a main, com o tema publicado | `… visual compare … --fail` | Resumo e artefato `diferencas-visuais` | Tema claro, 1024 px, no estado inicial. A aparência neutra do site não é comparada com a main, só entre Vue e React |
 | O site volta a mostrar uma marca: título, ícone, página, fonte, logotipo dentro de um arquivo, crédito fora do rodapé. A moldura muda um exemplo, ou um exemplo muda a página | Índice, arquivos, pedidos e texto de cada página; a mesma peça medida sozinha e dentro da página | `… site` | Saída do passo `site-publico` | Uma peça serve de amostra da herança de estilo. Não julga se o texto convence |
 | Quem escolhe React encontra Vue, ou o contrário; a troca de tecnologia perde a página, a seção ou o tema; um endereço antigo não abre | Um percurso no site montado numa subpasta: entrar, escolher, buscar, ler, trocar, voltar, sem armazenamento, no celular e só com o teclado | `… navigation` | Saída do passo `navegacao`; `apps/docs/scripts/navigation.mjs` | Chromium. Button e Dialog são a amostra das páginas de peça; o pacote do outro lado é procurado em todas, no `site` |
 | O que saiu do site deixa de funcionar para quem já instalou: tema, fontes, crédito, lugares guardados da casca, símbolo animado, páginas da marca | Um segundo Storybook, com o tema publicado: roteiro próprio, axe em toda história, teclado e paridade nas que o site não tem | `pnpm build-storybook:compat` e `… compat` | Trabalhos `compat-*` | Não vai para o site |
-| Usar `window` no servidor; HTML que o navegador refaz; o idioma ou o estado de um pedido passar para outro | Cada história desenhada no Node, sem DOM, junto com as outras e em dois idiomas, e depois hidratada | `… server --side vue` | Saída do passo, por história | Passa pelo Vite. Importar o `dist` direto no Node continua sem suporte. O fuso ainda é do módulo inteiro ([D10](../architecture/decisions.md#d10--configuração-do-app-e-estado-global)) |
+| Usar `window` no servidor; HTML que o navegador refaz; o idioma ou o estado de um pedido passar para outro | Cada história desenhada no Node, sem DOM, junto com as outras e em dois idiomas, e depois hidratada | `… server --side vue` | Saída do passo, por história | Passa pelo Vite. O `.vue` não abre direto no Node. Fusos diferentes lado a lado se conferem nos testes `isolation` dos dois pacotes |
 | Uma peça fica pesada; uma biblioteca opcional, uma fonte ou a marca vem sem ninguém pedir | Projeto de fora, com os pacotes deste checkout, contra a linha de base | `node quality/size.mjs --out ~/peso` | [size.json](size.json), a linha de base | Vite e Tailwind 4. Sete casos por lado; as outras peças não têm limite |
 | O exemplo não compila, os tipos quebram, o que devia dar erro passa | Os exemplos e os tutoriais instalados fora do repositório | `node examples/check.mjs --out ~/exemplos` | [examples/](../examples/README.md) | Oito peças. Os componentes Vue ainda não têm tipos |
 | A documentação cita o que não existe | Páginas contra os exports, os tipos e as histórias | `… catalog --check` | Saída do passo; `apps/docs/scripts/catalog/` | Não julga se o texto é claro |
@@ -52,6 +52,8 @@ antes de publicar e ao mexer em foco, janelas, identidade, entradas ou impressã
 | O pacote leva o que não devia, falta um arquivo ou só funciona dentro deste repositório | Uma pasta entregue, instalada em Vue e React sem acesso a ele; a atualização e a volta; um design system em pacote próprio, com npm e pnpm; catorze controles | `node distribution/candidate-check.mjs --from ~/candidato --out ~/prova` | [distribution/RELEASE.md](../distribution/RELEASE.md) | O bloqueio de leitura só existe no macOS |
 | Next.js ou Nuxt param de funcionar | Um projeto de cada, instalado do candidato, com dez pedidos e uso pelo teclado | `node distribution/servers.mjs --from ~/candidato --out ~/servidores` | A mesma | Uma tela, uma versão de cada |
 | Identidades fictícias, portais, densidade, Tailwind 3 e 4, entrada neutra | Quatro consumidores de fora, o mesmo roteiro | `node experiments/identity/check.mjs --out ~/ensaio` | [experiments/identity/](../experiments/identity/README.md) | Só as peças com receita |
+| Uma versão antiga, que o pacote diz aceitar, não funciona | Os mesmos roteiros, com a menor versão aceita de cada biblioteca | `node experiments/identity/install.mjs --minimum --out ~/minimos`, e `check.mjs --minimum` | [Versões mínimas](../distribution/RELEASE.md#versões-mínimas) | À mão, antes de publicar. O Node mínimo não é conferido |
+| O botão em espera perde o foco; a caixa parcial vai no envio; a camada aberta num escopo sai sem a identidade, ou some do leitor de tela dentro de outra janela; um app muda o idioma e o fuso do outro | As mesmas cenas nos quatro consumidores, com as duas bases | `node experiments/behavior/check.mjs --out ~/ensaio --browser webkit` | [experiments/behavior/](../experiments/behavior/README.md) | Passou no Chromium e no WebKit. O Firefox está no workflow e ainda não rodou |
 | Idioma, daltonismo, cinza e papel do gráfico, da tabela e da cena | O PDF lido, e o valor comparado em cada saída | `node experiments/planning/check.mjs --out ~/ensaio` | [experiments/planning/](../experiments/planning/README.md) | A4 em pé, Chromium |
 | Slides e memorando | O PDF lido, página a página | `node experiments/formats/check.mjs --out ~/ensaio` | [experiments/formats/](../experiments/formats/README.md) | Chromium |
 
@@ -68,7 +70,8 @@ Fora do CI, por serem de uma fase: `reference/`, que congela o que estava public
 | Nome acessível, contraste, tamanho do alvo | `a11y`, em toda história e nos dois temas |
 | Erro associado ao campo | Testes do `FormField` e de cada campo, nos dois lados: `aria-invalid` e `aria-describedby` |
 | Alternativa ao arrastar | Testes da `SortableList`, nos dois lados: setas na alça, e cliques em Subir e Descer |
-| Portais | Janelas abertas pelo teclado em `interaction`; identidade dentro da janela em `playground` e `experiments/identity` |
+| Portais, também um dentro do outro | Janelas abertas pelo teclado em `interaction`; identidade na janela em `playground` e `experiments/identity`; as oito camadas, e lista dentro de janela, em `experiments/behavior` |
+| Texto em 200% e espaçamento do texto | `interaction`, em toda história, nos dois lados |
 | Localização | `server` desenha toda história em dois idiomas; `experiments/planning` confere o inglês na tela e no papel |
 | Impressão | PDF lido em `experiments/planning` e `experiments/formats` |
 
@@ -80,7 +83,7 @@ que não explica mais nada reprova: apague.
 | Lista | Hoje |
 |---|---|
 | [Paridade](../apps/docs/scripts/visual/exceptions.mjs) | O botão de menos do `NumberInput` vazio, o código que o Playground mostra e as páginas que só existem no Storybook do Vue. O trecho fica escondido, e o resto da foto é comparado |
-| [Uso](../apps/docs/scripts/interaction/exceptions.mjs) | O palco solto da animação, de 960 px, que não cabe em 320 px; o 404 da história em que a imagem não carrega; e, só no WebKit, o aviso de `ResizeObserver` do carrossel ao alargar a janela |
+| [Uso](../apps/docs/scripts/interaction/exceptions.mjs) | O palco solto da animação, de 960 px, que não cabe em 320 px; dois textos que são desenho, a tela do celular na animação e o fundo atrás do vidro, com a letra em 200%; o 404 da história em que a imagem não carrega; e, só no WebKit, o aviso de `ResizeObserver` do carrossel ao alargar a janela |
 | [Servidor](../apps/docs/scripts/server/exceptions.mjs) | Quatro exemplos do `FileUpload` que desenham a imagem de teste num canvas, e o aviso de botão dentro de botão na miniatura animada do React |
 
 Um defeito conhecido não vira exceção: ou é corrigido, ou fica em [Lacunas abertas](#lacunas-abertas).
@@ -89,20 +92,23 @@ Um defeito conhecido não vira exceção: ou é corrigido, ou fica em [Lacunas a
 
 | Vite + Tailwind 4, em KB com gzip | JS, Vue | CSS, Vue | JS, React | CSS, React |
 |---|---|---|---|---|
-| Projeto vazio, só com o Tailwind | 25,6 | 6,8 | 69,1 | 6,7 |
-| Mais a folha do Genesi, sem peça | 25,6 | 21,8 | 69,1 | 21,7 |
-| Um botão | 39,8 | 21,8 | 83,3 | 21,7 |
-| Um botão, importado da entrada geral | 45,8 | 21,8 | 83,3 | 21,7 |
-| Uma tabela | 91,3 | 21,8 | 135,6 | 21,7 |
-| Um gráfico | 147,6 | 21,8 | 191,3 | 21,7 |
-| Um botão com a folha neutra | 40,0 | 20,7 | 83,4 | 20,5 |
+| Projeto vazio, só com o Tailwind | 25,6 | 1,4 | 69,1 | 1,4 |
+| Mais a folha do Genesi, sem peça | 25,6 | 20,5 | 69,1 | 20,4 |
+| Um botão | 40,0 | 20,5 | 83,4 | 20,4 |
+| Um botão, importado da entrada geral | 40,0 | 20,5 | 83,4 | 20,4 |
+| Uma tabela | 91,8 | 20,5 | 136,3 | 20,4 |
+| Um gráfico | 148,1 | 20,5 | 191,8 | 20,4 |
+| Um botão com a folha neutra | 40,2 | 19,5 | 83,6 | 19,3 |
 
-O limite é o medido mais 5 %, ou 1 KB quando 5 % é menos que isso. A medida não varia, porque as versões são fixas: a folga existe para o código crescer
+O limite é o medido mais 5 %, ou 1 KB quando 5 % é menos que isso. A medida não varia, porque as versões são fixas e o Tailwind não lê o compilado dos outros casos (até a 05L lia, e os números de CSS daqui para trás são maiores por isso): a folga existe para o código crescer
 um pouco sem burocracia. Biblioteca, fonte ou arquivo a mais reprova com qualquer tamanho. Para aceitar um valor novo, use `--record` e
 diga no pull request o que cresceu e por quê.
 
-- **A folha pesa mais que a peça.** São cerca de 15 KB de CSS, iguais para uma peça ou para todas.
-- **No Vue, importe pelo caminho da peça.** `@syntelnet/ui-vue` inteiro acrescenta 6 KB ao mesmo botão e traz a marca. No React, não muda.
+- **A folha pesa mais que a peça.** São 19 KB de CSS, iguais para uma peça ou para todas: 3 são valores e fontes, 8 são as classes das receitas e 8 as das peças. Com
+  o Tailwind lendo só as do botão, a folha toda teria 5,6 KB. Não há caminho público para isso: a pasta de uma peça dentro do pacote não é contrato, e uma peça usa
+  classes de outras. É o custo de não ter de dizer quais peças se usa.
+- **Entrada geral e entrada da peça pesam o mesmo,** nos dois. No Vue, a geral trazia 6 KB a mais e a marca, porque o pacote não dizia que importar não tem efeito.
+  Prefira a da peça mesmo assim: ela não carrega o resto durante o desenvolvimento.
 - **Tabela e gráfico trazem a própria biblioteca,** e só eles.
 - **A folha neutra não baixa fonte nem marca.** A da Syntel baixa só o arquivo de fonte que a página usa.
 
@@ -124,11 +130,15 @@ Três conferências que já existiam passavam sem conferir nada: `a11y` com um f
 
 Em ordem de risco. A primeira é um defeito conhecido.
 
-1. **O botão em espera perde o foco,** porque fica `disabled` ([D07](../architecture/decisions.md#d07--comportamento)).
-2. **O fuso horário é do módulo inteiro.** Num servidor com pedidos em fusos diferentes, um pode mudar a data do outro.
-3. **Importar o `dist` direto no Node falha** nos dois adaptadores: os componentes React importam pastas, e o Vue distribui `.vue`.
-4. **O segundo nível de uma janela** (menu dentro da janela, por exemplo) só é usado nos testes das peças, com DOM simulado.
-5. **Zoom de texto em 200 % e espaçamento de texto** (1.4.4 e 1.4.12) não têm conferência.
+1. **O controle que se desativa ao chegar ao limite perde o foco:** a seta da última página, da última foto, do mês final. É outro caso, e não o do botão em espera, que já
+   guarda o foco.
+2. **A caixa parcial no Vue ainda vai no envio do formulário,** por compatibilidade, com aviso no console ([E03](../inventory/CATALOG.md#exceções)).
+3. **Oito peças têm receita.** As outras não respondem à forma de uma identidade, e nenhuma conferência de identidade as alcança.
+4. **O Vue não tem tipos dos componentes.** Propriedade inventada só é acusada aqui dentro, pela documentação.
+5. **Da direita para a esquerda** não tem suporte nem conferência.
+
+Fechadas na revisão depois da 06C, com o teste escrito antes: o foco do botão em espera, o fuso do módulo inteiro, o segundo nível de uma janela e o texto em 200%.
+Importar o React direto no Node funciona desde a 05K; o Vue distribui `.vue`, por decisão.
 
 ## Falta uma pessoa
 
@@ -141,3 +151,27 @@ Nada disto foi feito, e nenhuma automação substitui. Falta definir quem respon
 - **Movimento e legenda** da animação narrada: se dá para acompanhar.
 
 Registre cada sessão com data, versão, navegador, leitor e o que falhou.
+
+### Roteiros curtos
+
+Cada um cabe em 15 minutos. Abra o Storybook publicado, ou `corepack pnpm storybook`. Anote o que ouviu ou fez, e não só se passou.
+
+**Leitor de tela,** com VoiceOver e Safari, e de novo com NVDA e Firefox:
+
+1. `Dialog`, aberto pelo botão: diz o título da janela? O que está atrás fica mudo? Esc volta ao botão?
+2. `FormField` com erro: ao chegar ao campo, diz o nome, que é obrigatório e o erro, uma vez cada?
+3. `Button` em espera: diz que está ocupado ou indisponível? Ao terminar, o foco continua ali?
+4. `Select` dentro de uma janela: as opções são lidas, com a posição?
+5. `Checkbox` parcial: diz "parcialmente marcada", ou o equivalente?
+6. `ChartPanel`: dá para dizer, sem ver, qual é o maior valor?
+
+**Celular de verdade,** um iPhone e um Android:
+
+1. Preencher o formulário do modelo de tela: o teclado cobre o campo? A página aumenta sozinha ao focar?
+2. Abrir menu, lista e janela com o polegar: algum alvo pede duas tentativas?
+3. Aumentar o texto do sistema ao máximo e repetir.
+
+**Primeira vez, quem programa:** projeto vazio e a página [Primeira tela](https://syntelnet.github.io/genesi/), sem ajuda. Anote o tempo até a tela abrir, a primeira parada e o que a
+pessoa procurou e não achou.
+
+**Primeira vez, quem desenha:** a página "Do desenho à peça". Peça para mudar o canto e a ordem de uma opção, e para dizer o que **não** dá para mudar. Anote em que palavra travou.

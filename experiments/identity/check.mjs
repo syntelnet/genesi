@@ -75,23 +75,28 @@ async function scenario(name, page) {
   // Espera: um pedido só, sem fechar
   await openWindow()
   same('reabre sem o erro', [await input.inputValue(), await input.getAttribute('aria-invalid')], ['Ana Souza', null])
+  // O servidor só responde quando a prova manda: com a máquina cheia, a resposta chegava antes do Esc, e a janela fechava
+  await page.evaluate(() => { window.__server = {} })
+  const answer = () => page.evaluate(() => window.__server.reply())
   await input.fill('Falha')
   await save.focus()
   await page.keyboard.press('Enter')
-  await page.waitForTimeout(100)
+  await page.waitForFunction(() => window.__server.reply)
+  await settle(page)
   same('salvando', [await save.getAttribute('aria-busy'), await save.isDisabled(), await dialog.getByRole('button', { name: 'Cancelar' }).isDisabled()], ['true', true, true])
-  // Falha conhecida, de antes deste ensaio: em espera, o botão fica disabled e o navegador tira o foco dele. Se um dia
-  // ele ficar, esta linha acusa a mudança. O Tab seguinte volta para dentro da janela
+  // Em espera, o botão não fica disabled: o navegador tiraria o foco dele
   const inside = () => dialog.evaluate((element) => element.contains(document.activeElement))
-  same('foco no botão em espera (falha conhecida)', await inside(), false)
+  same('foco no botão em espera', [await inside(), await save.evaluate((element) => element === document.activeElement && !element.disabled)], [true, true])
   await page.keyboard.press('Tab')
   same('Tab enquanto salva', await inside(), true)
   await page.keyboard.press('Escape')
   await settle(page)
   same('Esc não fecha enquanto salva', await dialog.count(), 1)
+  await answer()
   await dialog.getByText('Não foi possível salvar').waitFor()
   await settle(page)
   same('erro do servidor', [await focused(page), await save.isDisabled()], ['name', false])
+  await page.evaluate(() => { window.__server = undefined })
   await input.fill('Bia Lima')
   await page.keyboard.press('Enter')
   await dialog.waitFor({ state: 'detached' })
@@ -346,7 +351,7 @@ async function rules(page, url) {
 }
 
 const browser = await chromium.launch()
-// Poucas páginas por vez: com a máquina cheia, a espera simulada acaba antes de ser conferida
+// Poucas páginas por vez, para não disputar a máquina
 const PAGES = 8
 const waiting = []
 let busy = 0

@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "origin": "checkout",
+  "revision": "28a33472e8d9b77461c12f57741282605ed87ec1",
+  "changes": true,
+  "date": "2027-01-01T05:06:18.865Z",
+  "command": "node examples/check.mjs --packages <candidato>/publicados",
+  "environment": {
+    "node": "v24.20.0",
+    "system": "darwin arm64",
+    "chromium": "161.0.8219.4"
+  },
+  "packages": {
+    "@syntelnet/brand": {
+      "version": "0.4.0",
+      "integrity": "sha512-J+Xu/2yWJBrSuMHNots7GEoP3A87kspApknwJ4FIOppMIuTLb5GKmUdAbhHUPcC7j1g3E8C9/ccaVpkpvOVWPg=="
+    },
+    "@syntelnet/tokens": {
+      "version": "0.5.0",
+      "integrity": "sha512-OnxLbqYk3i/sb6JVqQnp9uIyp8HxV9E0F6iDRIJO8prWa3kPhBL6mEkoEfOqlHlG3uGrqFurBcjQV1plEgxPiQ=="
+    },
+    "@syntelnet/recipes": {
+      "version": "0.5.0",
+      "integrity": "sha512-5DyG0Kgw38rIcC5Zh0swH85PnZLOgwjN8ofMDupcglvZW3DBdHH3NV3bUsVW24w8Z9lJ7vxumV2G1/lmg5ZdAQ=="
+    },
+    "@syntelnet/core": {
+      "version": "0.3.0",
+      "integrity": "sha512-U9Vwra+vYPOj5cNLHFdV78Upna2rpP5RVUnfZyTj2lP0UnjsTQRGfoH1GWnMtY2ZsK8eP0oSK7KdpFCGrBqFjg=="
+    },
+    "@syntelnet/ui-vue": {
+      "version": "0.7.0",
+      "integrity": "sha512-2QuhXJIC6X32bAZMa+mQEs4Pi8XfqTyKjwj037NfUNppIVYL6b1Y0g1BPxkKpIeBoX1uMZ2NuWeivKLdpAJ82Q=="
+    },
+    "@syntelnet/ui-react": {
+      "version": "0.4.0",
+      "integrity": "sha512-g3oaKhY2sZ8ZLFcdTObnIn75NcsrNOVM17/Ov5lGtfPWZZ6bk/DQLsS5wwsUjg/lnr6JFl0qw/i4CPFL3mm/Tg=="
+    }
+  },
+  "examples": {
+    "FirstScreen": {
+      "vue": {
+        "source": "9984699b42e3d802cfac254834ea6ea693b9970520efde8fb517349841407014",
+        "checks": 6,
+        "passed": true
+      },
+      "react": {
+        "source": "39791020f24d59a03faab5284a167d63726c793bbfc387b8b55f4fa045175f4f",
+        "checks": 6,
+        "passed": true
+      }
+    },
+    "Button": {
+      "vue": {
+        "source": "853eb87888ca699ac6109b7f5d156a538ca087bb6e3af3d92348209dcdc82835",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "99585b0e32ec9faa860209a667367d88f018a23dbc5371f8eb4a3b6cec12f166",
+        "checks": 3,
+        "passed": true
+      }
+    },
+    "Checkbox": {
+      "vue": {
+        "source": "06ceb505931a96829e0a2b75027574e4c4a586cba0afefcb6edf7e63f47b1e86",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "77e5e54116bfccb3f8370d87a0da27c7a85a10842b02782168a8ce31659e70bc",
+        "checks": 3,
+        "passed": true
+      }
+    },
+    "Dialog": {
+      "vue": {
+        "source": "4306b4f77e9c6dc8330afc56fb66905c1e4c0aab37d2c67f29cd9901ecdfdf54",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "98ab177d93fc102d7dc5a52d6daba14883e9dc4c4934ebef68391c670a078620",
+        "checks": 3,
+        "passed": true
+      }
+    },
+    "FormField": {
+      "vue": {
+        "source": "165b0b8edac665ce49663bb3bee5e73d1c0cc6f1759c6b19c33a7ce3c2c53c77",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "a08283ab75691e48a7be73ad8c2e43428a87fdf9594d1892332879eecc30fe7f",
+        "checks": 3,
+        "passed": true
+      }
+    },
+    "Input": {
+      "vue": {
+        "source": "86a79c499fe52939945db7739148fb8183f2c0784addbc777ae03c723db5760d",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "f88858e32304d13d99067dbf278919e85a210960419dece45f5bf0ca4a39e9c0",
+        "checks": 3,
+        "passed": true
+      }
+    },
+    "OptionCard": {
+      "vue": {
+        "source": "7d681ba72fe9da0dac43e576fe686fb3ce61a92bb8291b8cde90c811c99368d7",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "ce7a3a319acf846816776db77fa8987fbf7e1eff4220669193d5994fbd750113",
+        "checks": 3,
+        "passed": true
+      }
+    },
+    "RadioGroup": {
+      "vue": {
+        "source": "43f67b078eba506f8b8020fc59d1205e69aad95d7af40f6d9ffec9d4b2f127d7",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "113320eacee1496919868d8104cd51e6f5a62e1510b81dab8d15e34904176132",
+        "checks": 3,
+        "passed": true
+      }
+    },
+    "Surface": {
+      "vue": {
+        "source": "f33c404d4e7c90da6ecbb2f1624011c155fd67a829cae84f298c0bb6f89a308e",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "5f71abcb18772f558198da5abf3bd57b4c239d2831f289f9ed47b00e7734b944",
+        "checks": 3,
+        "passed": true
+      }
+    },
+    "Switch": {
+      "vue": {
+        "source": "dda67f2ee155cf752a0ee18a2a84cd37df5ea915f0cb2d5f54a49fda57398d25",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "2af8d72d3e5d0b612c1d774a1be4da96f42ca71d6ff40b7455b4c013fcfe20d7",
+        "checks": 3,
+        "passed": true
+      }
+    }
+  }
+}

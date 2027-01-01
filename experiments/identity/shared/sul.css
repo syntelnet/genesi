@@ -7,7 +7,8 @@
   .sul-button { transition: background-color var(--duration-fast) var(--curve-standard); display: inline-flex; min-height: var(--control-height); align-items: center; justify-content: center; gap: 0.5rem; padding: 0 1.5rem; border: 2px solid transparent; border-radius: 999px; }
   .sul-button svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
   .sul-button:focus-visible { outline: 3px solid rgb(var(--ring)); outline-offset: 3px; }
-  .sul-button:disabled { opacity: 0.5; }
+  /* Em espera, o botão não fica :disabled. Com o foco, volta inteiro: pela metade, o contorno perde contraste */
+  .sul-button:disabled, .sul-button[aria-busy='true']:not(:focus-visible) { opacity: 0.5; }
   .sul-button--sm { min-height: calc(var(--control-height) - 0.5rem); padding: 0 1rem; font-size: 0.875em; }
   .sul-button--lg { min-height: calc(var(--control-height) + 0.75rem); padding: 0 2rem; }
   .sul-button--icon { min-width: var(--control-height); padding: 0; }

@@ -3,6 +3,7 @@ import { nextTick, ref } from 'vue'
 import { Input, Surface } from '@syntelnet/ui-vue'
 import { ButtonRoot, ButtonSpinner, FieldCount, FieldDescription, FieldError, FieldLabel, FieldRoot } from '@syntelnet/ui-vue/experimental'
 import Icon from './Icon.vue'
+import { reply } from './flow.js'
 import { words } from './pieces.js'
 
 // Composição de fora: não existe no Genesi. Só ordem e lugar são dela; nome, erro, foco e espera vêm das partes
@@ -14,7 +15,7 @@ async function submit(event) {
   error.value = reason.value.trim() ? '' : words.empty
   if (error.value) return input.focus()
   saving.value = true
-  await new Promise((resolve) => setTimeout(resolve, 500))
+  await reply(500)
   saving.value = false
   done.value = true
   await nextTick()
