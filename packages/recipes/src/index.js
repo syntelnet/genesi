@@ -3,7 +3,7 @@
  * Ícones, textos e comportamento ficam no componente; aqui, só as classes. */
 export { buttonVariants } from './button.js'
 export { badgeVariants } from './badge.js'
-export { avatarVariant, avatarVariant as avatarVariants } from './avatar.js'
+export { avatarVariants } from './avatar.js'
 export { sheetVariants } from './sheet.js'
 export { toastVariants } from './toast.js'
 export { fieldBase, fieldVariants, searchFieldVariants, searchClearVariants } from './field.js'
@@ -29,3 +29,8 @@ export {
   timelineTagsVariants,
   timelineMarkerVariants,
 } from './timeline.js'
+// As receitas por parte, que uma identidade substitui, e o que cada peça precisa para funcionar
+export { recipes, recipesOf, structure } from './recipes.js'
+/** @typedef {import('./recipes.js').Identity} Identity */
+/** @typedef {import('./recipes.js').Recipes} Recipes */
+/** @typedef {import('./recipes.js').ButtonVariant} ButtonVariant */

@@ -66,23 +66,23 @@ function hatch(/** @type {CanvasRenderingContext2D} */ context, /** @type {strin
 /**
  * A configuração do Chart.js.
  * read: lê uma variável do tema ('--chart-1' → '193 18 31'). format: escreve um valor, ou o que falta (null).
- * marked: séries com traço, ponto ou trama próprios, além da cor. paper: no papel, sem animação, sempre marcadas e em tamanho fixo.
+ * Com mais de uma série, cada uma tem traço, ponto ou trama próprios, além da cor. paper: no papel, sem animação e em tamanho fixo.
  * height: a altura do desenho; deitado, diz quantas linhas de nome cabem em cada barra.
  * @param {{
  *   type?: 'line' | 'area' | 'bar', stacked?: boolean, horizontal?: boolean, categories: string[],
  *   series: Array<{ name: string, data: unknown[] }>, format: (value: number | null) => string, number: (value: number) => string,
- *   read: (name: string) => string, font: string, height?: number, marked?: boolean, paper?: boolean, animate?: boolean,
+ *   read: (name: string) => string, font: string, height?: number, paper?: boolean, animate?: boolean,
  * }} options
  * @returns {any}
  */
-export function chartConfig({ type = 'line', stacked = false, horizontal = false, categories, series, format, number, read, font, height = 280, marked = false, paper = false, animate = true }) {
+export function chartConfig({ type = 'line', stacked = false, horizontal = false, categories, series, format, number, read, font, height = 280, paper = false, animate = true }) {
   // Identidade que não declara as cores de gráfico: a do texto, e a marca de cada série as distingue
   const channels = (/** @type {string} */ name) => read(`--${name}`).trim() || read('--foreground').trim()
   const color = (/** @type {string} */ name, alpha = 1) => `rgb(${channels(name)} / ${alpha})`
   const area = type === 'area'
   const bar = type === 'bar' || horizontal
   const shown = series.slice(0, SERIES_LIMIT)
-  const distinct = (marked || paper) && shown.length > 1
+  const distinct = shown.length > 1
   const data = shown.map((item) => categories.map((_, index) => chartValue(item.data?.[index])))
   const negative = data.some((values) => values.some((value) => value < 0))
   // Valor sozinho entre dois que faltam não tem linha que o mostre: ganha o ponto

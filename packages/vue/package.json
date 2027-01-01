@@ -1,0 +1,503 @@
+{
+  "name": "@genesi/vue",
+  "version": "0.0.0",
+  "description": "Componentes e padrões do Genesi. em Vue 3, com o comportamento do reka-ui e a forma das receitas",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://syntelnet.github.io/genesi/",
+  "bugs": {
+    "url": "https://github.com/syntelnet/genesi/issues"
+  },
+  "keywords": [
+    "design-system",
+    "vue",
+    "vue3",
+    "components",
+    "tailwind",
+    "reka-ui",
+    "accessibility",
+    "genesi"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./scope": {
+      "types": "./types/scope/index.d.ts",
+      "default": "./src/scope/index.js"
+    },
+    "./parts": {
+      "types": "./types/parts/index.d.ts",
+      "default": "./src/parts/index.js"
+    },
+    "./shell": {
+      "types": "./types/shell/index.d.ts",
+      "default": "./src/shell/index.js"
+    },
+    "./explainer": {
+      "types": "./types/explainer/index.d.ts",
+      "default": "./src/explainer/index.js"
+    },
+    "./inertia": {
+      "types": "./types/inertia/index.d.ts",
+      "default": "./src/inertia/index.js"
+    },
+    "./accordion": {
+      "types": "./types/components/accordion/index.d.ts",
+      "default": "./src/components/accordion/index.js"
+    },
+    "./avatar": {
+      "types": "./types/components/avatar/index.d.ts",
+      "default": "./src/components/avatar/index.js"
+    },
+    "./badge": {
+      "types": "./types/components/badge/index.d.ts",
+      "default": "./src/components/badge/index.js"
+    },
+    "./breadcrumb": {
+      "types": "./types/components/breadcrumb/index.d.ts",
+      "default": "./src/components/breadcrumb/index.js"
+    },
+    "./button": {
+      "types": "./types/components/button/index.d.ts",
+      "default": "./src/components/button/index.js"
+    },
+    "./calendar": {
+      "types": "./types/components/calendar/index.d.ts",
+      "default": "./src/components/calendar/index.js"
+    },
+    "./card": {
+      "types": "./types/components/card/index.d.ts",
+      "default": "./src/components/card/index.js"
+    },
+    "./checkbox": {
+      "types": "./types/components/checkbox/index.d.ts",
+      "default": "./src/components/checkbox/index.js"
+    },
+    "./chip-group": {
+      "types": "./types/components/chip-group/index.d.ts",
+      "default": "./src/components/chip-group/index.js"
+    },
+    "./code-snippet": {
+      "types": "./types/components/code-snippet/index.d.ts",
+      "default": "./src/components/code-snippet/index.js"
+    },
+    "./color-picker": {
+      "types": "./types/components/color-picker/index.d.ts",
+      "default": "./src/components/color-picker/index.js"
+    },
+    "./combobox": {
+      "types": "./types/components/combobox/index.d.ts",
+      "default": "./src/components/combobox/index.js"
+    },
+    "./container": {
+      "types": "./types/components/container/index.d.ts",
+      "default": "./src/components/container/index.js"
+    },
+    "./content-switcher": {
+      "types": "./types/components/content-switcher/index.d.ts",
+      "default": "./src/components/content-switcher/index.js"
+    },
+    "./copy-button": {
+      "types": "./types/components/copy-button/index.d.ts",
+      "default": "./src/components/copy-button/index.js"
+    },
+    "./date-picker": {
+      "types": "./types/components/date-picker/index.d.ts",
+      "default": "./src/components/date-picker/index.js"
+    },
+    "./dialog": {
+      "types": "./types/components/dialog/index.d.ts",
+      "default": "./src/components/dialog/index.js"
+    },
+    "./dropdown-menu": {
+      "types": "./types/components/dropdown-menu/index.d.ts",
+      "default": "./src/components/dropdown-menu/index.js"
+    },
+    "./icon-tile": {
+      "types": "./types/components/icon-tile/index.d.ts",
+      "default": "./src/components/icon-tile/index.js"
+    },
+    "./inline-loading": {
+      "types": "./types/components/inline-loading/index.d.ts",
+      "default": "./src/components/inline-loading/index.js"
+    },
+    "./input": {
+      "types": "./types/components/input/index.d.ts",
+      "default": "./src/components/input/index.js"
+    },
+    "./label": {
+      "types": "./types/components/label/index.d.ts",
+      "default": "./src/components/label/index.js"
+    },
+    "./locale-switcher": {
+      "types": "./types/components/locale-switcher/index.d.ts",
+      "default": "./src/components/locale-switcher/index.js"
+    },
+    "./masked-input": {
+      "types": "./types/components/masked-input/index.d.ts",
+      "default": "./src/components/masked-input/index.js"
+    },
+    "./number-input": {
+      "types": "./types/components/number-input/index.d.ts",
+      "default": "./src/components/number-input/index.js"
+    },
+    "./password-input": {
+      "types": "./types/components/password-input/index.d.ts",
+      "default": "./src/components/password-input/index.js"
+    },
+    "./pin-input": {
+      "types": "./types/components/pin-input/index.d.ts",
+      "default": "./src/components/pin-input/index.js"
+    },
+    "./popover": {
+      "types": "./types/components/popover/index.d.ts",
+      "default": "./src/components/popover/index.js"
+    },
+    "./print-button": {
+      "types": "./types/components/print-button/index.d.ts",
+      "default": "./src/components/print-button/index.js"
+    },
+    "./progress-bar": {
+      "types": "./types/components/progress-bar/index.d.ts",
+      "default": "./src/components/progress-bar/index.js"
+    },
+    "./prose": {
+      "types": "./types/components/prose/index.d.ts",
+      "default": "./src/components/prose/index.js"
+    },
+    "./radio-group": {
+      "types": "./types/components/radio-group/index.d.ts",
+      "default": "./src/components/radio-group/index.js"
+    },
+    "./rich-text-editor": {
+      "types": "./types/components/rich-text-editor/index.d.ts",
+      "default": "./src/components/rich-text-editor/index.js"
+    },
+    "./search-input": {
+      "types": "./types/components/search-input/index.d.ts",
+      "default": "./src/components/search-input/index.js"
+    },
+    "./select": {
+      "types": "./types/components/select/index.d.ts",
+      "default": "./src/components/select/index.js"
+    },
+    "./separator": {
+      "types": "./types/components/separator/index.d.ts",
+      "default": "./src/components/separator/index.js"
+    },
+    "./sheet": {
+      "types": "./types/components/sheet/index.d.ts",
+      "default": "./src/components/sheet/index.js"
+    },
+    "./skeleton": {
+      "types": "./types/components/skeleton/index.d.ts",
+      "default": "./src/components/skeleton/index.js"
+    },
+    "./surface": {
+      "types": "./types/components/surface/index.d.ts",
+      "default": "./src/components/surface/index.js"
+    },
+    "./swatch-picker": {
+      "types": "./types/components/swatch-picker/index.d.ts",
+      "default": "./src/components/swatch-picker/index.js"
+    },
+    "./switch": {
+      "types": "./types/components/switch/index.d.ts",
+      "default": "./src/components/switch/index.js"
+    },
+    "./table": {
+      "types": "./types/components/table/index.d.ts",
+      "default": "./src/components/table/index.js"
+    },
+    "./tabs": {
+      "types": "./types/components/tabs/index.d.ts",
+      "default": "./src/components/tabs/index.js"
+    },
+    "./text-link": {
+      "types": "./types/components/text-link/index.d.ts",
+      "default": "./src/components/text-link/index.js"
+    },
+    "./textarea": {
+      "types": "./types/components/textarea/index.d.ts",
+      "default": "./src/components/textarea/index.js"
+    },
+    "./time-input": {
+      "types": "./types/components/time-input/index.d.ts",
+      "default": "./src/components/time-input/index.js"
+    },
+    "./toast": {
+      "types": "./types/components/toast/index.d.ts",
+      "default": "./src/components/toast/index.js"
+    },
+    "./toggletip": {
+      "types": "./types/components/toggletip/index.d.ts",
+      "default": "./src/components/toggletip/index.js"
+    },
+    "./tooltip": {
+      "types": "./types/components/tooltip/index.d.ts",
+      "default": "./src/components/tooltip/index.js"
+    },
+    "./attachment": {
+      "types": "./types/blocks/attachment/index.d.ts",
+      "default": "./src/blocks/attachment/index.js"
+    },
+    "./business-hours-field": {
+      "types": "./types/blocks/business-hours-field/index.d.ts",
+      "default": "./src/blocks/business-hours-field/index.js"
+    },
+    "./business-hours-summary": {
+      "types": "./types/blocks/business-hours-summary/index.d.ts",
+      "default": "./src/blocks/business-hours-summary/index.js"
+    },
+    "./carousel": {
+      "types": "./types/blocks/carousel/index.d.ts",
+      "default": "./src/blocks/carousel/index.js"
+    },
+    "./chart-panel": {
+      "types": "./types/blocks/chart-panel/index.d.ts",
+      "default": "./src/blocks/chart-panel/index.js"
+    },
+    "./confirm-dialog": {
+      "types": "./types/blocks/confirm-dialog/index.d.ts",
+      "default": "./src/blocks/confirm-dialog/index.js"
+    },
+    "./content-section": {
+      "types": "./types/blocks/content-section/index.d.ts",
+      "default": "./src/blocks/content-section/index.js"
+    },
+    "./count-filter": {
+      "types": "./types/blocks/count-filter/index.d.ts",
+      "default": "./src/blocks/count-filter/index.js"
+    },
+    "./data-table": {
+      "types": "./types/blocks/data-table/index.d.ts",
+      "default": "./src/blocks/data-table/index.js"
+    },
+    "./date-range-field": {
+      "types": "./types/blocks/date-range-field/index.d.ts",
+      "default": "./src/blocks/date-range-field/index.js"
+    },
+    "./detail-list": {
+      "types": "./types/blocks/detail-list/index.d.ts",
+      "default": "./src/blocks/detail-list/index.js"
+    },
+    "./empty-state": {
+      "types": "./types/blocks/empty-state/index.d.ts",
+      "default": "./src/blocks/empty-state/index.js"
+    },
+    "./field-group": {
+      "types": "./types/blocks/field-group/index.d.ts",
+      "default": "./src/blocks/field-group/index.js"
+    },
+    "./file-upload": {
+      "types": "./types/blocks/file-upload/index.d.ts",
+      "default": "./src/blocks/file-upload/index.js"
+    },
+    "./form-actions": {
+      "types": "./types/blocks/form-actions/index.d.ts",
+      "default": "./src/blocks/form-actions/index.js"
+    },
+    "./form-dialog": {
+      "types": "./types/blocks/form-dialog/index.d.ts",
+      "default": "./src/blocks/form-dialog/index.js"
+    },
+    "./form-field": {
+      "types": "./types/blocks/form-field/index.d.ts",
+      "default": "./src/blocks/form-field/index.js"
+    },
+    "./hero": {
+      "types": "./types/blocks/hero/index.d.ts",
+      "default": "./src/blocks/hero/index.js"
+    },
+    "./icon-picker": {
+      "types": "./types/blocks/icon-picker/index.d.ts",
+      "default": "./src/blocks/icon-picker/index.js"
+    },
+    "./identity": {
+      "types": "./types/blocks/identity/index.d.ts",
+      "default": "./src/blocks/identity/index.js"
+    },
+    "./lightbox": {
+      "types": "./types/blocks/lightbox/index.d.ts",
+      "default": "./src/blocks/lightbox/index.js"
+    },
+    "./list-toolbar": {
+      "types": "./types/blocks/list-toolbar/index.d.ts",
+      "default": "./src/blocks/list-toolbar/index.js"
+    },
+    "./message-composer": {
+      "types": "./types/blocks/message-composer/index.d.ts",
+      "default": "./src/blocks/message-composer/index.js"
+    },
+    "./message-thread": {
+      "types": "./types/blocks/message-thread/index.d.ts",
+      "default": "./src/blocks/message-thread/index.js"
+    },
+    "./metric": {
+      "types": "./types/blocks/metric/index.d.ts",
+      "default": "./src/blocks/metric/index.js"
+    },
+    "./metric-group": {
+      "types": "./types/blocks/metric-group/index.d.ts",
+      "default": "./src/blocks/metric-group/index.js"
+    },
+    "./notice": {
+      "types": "./types/blocks/notice/index.d.ts",
+      "default": "./src/blocks/notice/index.js"
+    },
+    "./page-header": {
+      "types": "./types/blocks/page-header/index.d.ts",
+      "default": "./src/blocks/page-header/index.js"
+    },
+    "./pagination": {
+      "types": "./types/blocks/pagination/index.d.ts",
+      "default": "./src/blocks/pagination/index.js"
+    },
+    "./panel": {
+      "types": "./types/blocks/panel/index.d.ts",
+      "default": "./src/blocks/panel/index.js"
+    },
+    "./ranking-list": {
+      "types": "./types/blocks/ranking-list/index.d.ts",
+      "default": "./src/blocks/ranking-list/index.js"
+    },
+    "./repeatable-list": {
+      "types": "./types/blocks/repeatable-list/index.d.ts",
+      "default": "./src/blocks/repeatable-list/index.js"
+    },
+    "./row-actions": {
+      "types": "./types/blocks/row-actions/index.d.ts",
+      "default": "./src/blocks/row-actions/index.js"
+    },
+    "./section": {
+      "types": "./types/blocks/section/index.d.ts",
+      "default": "./src/blocks/section/index.js"
+    },
+    "./site-header": {
+      "types": "./types/blocks/site-header/index.d.ts",
+      "default": "./src/blocks/site-header/index.js"
+    },
+    "./sortable-list": {
+      "types": "./types/blocks/sortable-list/index.d.ts",
+      "default": "./src/blocks/sortable-list/index.js"
+    },
+    "./status-indicator": {
+      "types": "./types/blocks/status-indicator/index.d.ts",
+      "default": "./src/blocks/status-indicator/index.js"
+    },
+    "./stepper": {
+      "types": "./types/blocks/stepper/index.d.ts",
+      "default": "./src/blocks/stepper/index.js"
+    },
+    "./switch-field": {
+      "types": "./types/blocks/switch-field/index.d.ts",
+      "default": "./src/blocks/switch-field/index.js"
+    },
+    "./tag": {
+      "types": "./types/blocks/tag/index.d.ts",
+      "default": "./src/blocks/tag/index.js"
+    },
+    "./timeline": {
+      "types": "./types/blocks/timeline/index.d.ts",
+      "default": "./src/blocks/timeline/index.js"
+    },
+    "./video-preview": {
+      "types": "./types/blocks/video-preview/index.d.ts",
+      "default": "./src/blocks/video-preview/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "types",
+    "styles.css",
+    "!src/**/*.test.js",
+    "!src/**/*.stories.js",
+    "!src/**/examples.js"
+  ],
+  "scripts": {
+    "build": "rm -rf types && vue-tsc -p tsconfig.types.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@inertiajs/vue3": "^2.0.0",
+    "@internationalized/date": "^3.12.4",
+    "@tanstack/vue-table": "^9.3.4",
+    "@tiptap/extensions": "^3.22.3",
+    "@tiptap/starter-kit": "^3.22.3",
+    "@tiptap/vue-3": "^3.22.3",
+    "chart.js": "^4.4.0",
+    "highlight.js": "^11.13.0",
+    "sortablejs": "^1.15.6",
+    "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "highlight.js": {
+      "optional": true
+    },
+    "@internationalized/date": {
+      "optional": true
+    },
+    "@tanstack/vue-table": {
+      "optional": true
+    },
+    "@tiptap/vue-3": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "sortablejs": {
+      "optional": true
+    },
+    "chart.js": {
+      "optional": true
+    },
+    "@inertiajs/vue3": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@genesi/core": "workspace:*",
+    "@genesi/recipes": "workspace:*",
+    "@genesi/tokens": "workspace:*",
+    "@vueuse/core": "^13.9.0",
+    "@lucide/vue": "^1.90.0",
+    "reka-ui": "^2.5.0"
+  },
+  "devDependencies": {
+    "@inertiajs/vue3": "^2.3.29",
+    "@internationalized/date": "^3.12.4",
+    "@tanstack/vue-table": "^9.3.4",
+    "@tiptap/extensions": "^3.22.3",
+    "@tiptap/starter-kit": "^3.22.3",
+    "@tiptap/vue-3": "^3.22.3",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@vue/test-utils": "^2.4.6",
+    "chart.js": "^4.6.4",
+    "highlight.js": "^11.13.0",
+    "jsdom": "^29.1.1",
+    "sortablejs": "^1.15.6",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12",
+    "vue": "^3.5.22",
+    "vue-tsc": "^3.4.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/syntelnet/genesi.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

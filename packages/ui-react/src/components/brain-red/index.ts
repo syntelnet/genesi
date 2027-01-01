@@ -1,1 +1,0 @@
-export { BrainRed } from './BrainRed'

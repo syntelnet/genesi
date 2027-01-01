@@ -1,5 +1,5 @@
 // Movimento das listas, em JavaScript porque depende de medir as linhas.
-// Curvas e tempos do Carbon, os mesmos de Fundamentos/Movimento. Quem pede menos movimento não vê nada.
+// Curvas e tempos, os mesmos de Fundamentos/Movimento. Quem pede menos movimento não vê nada.
 
 export const EXIT = 'cubic-bezier(0.2, 0, 1, 0.9)'
 export const STANDARD = 'cubic-bezier(0.2, 0, 0.38, 0.9)'

@@ -1,38 +1,39 @@
-# @syntelnet/recipes
+# @genesi/recipes
 
-Receitas do [Genesi.](https://github.com/syntelnet/genesi), o design system da Syntel: a forma de cada componente com
-variação (variantes, tamanhos, tons) em funções que devolvem classes do Tailwind, feitas com
-[cva](https://cva.style). Não dependem de framework: o `@syntelnet/ui-vue` usa hoje, e um pacote React pode partir
-das mesmas.
+As receitas do [Genesi.](https://github.com/syntelnet/genesi): a forma de cada parte de uma peça, em funções que devolvem classes do
+Tailwind. O `@genesi/vue` e o `@genesi/react` desenham com as mesmas, e por isso têm o mesmo visual. Quem usa um dos dois já recebe este pacote.
 
 ```sh
-npm install @syntelnet/recipes
+npm install @genesi/recipes
 ```
 
+| Entrada | Para quê |
+|---|---|
+| `@genesi/recipes` | `recipes`, com as receitas padrão por peça e por parte, e as funções avulsas, como `buttonVariants` |
+| `@genesi/recipes/check` | `validateRecipes` e `classesOf`, para os testes da sua identidade, e o contrato das peças em dados |
+| `@genesi/recipes/source.css` | As classes que o Tailwind 4 precisa ler. Já vem no `styles.css` dos componentes |
+
 ```js
-import { buttonVariants } from '@syntelnet/recipes'
+import { buttonVariants } from '@genesi/recipes'
 
 buttonVariants({ variant: 'outline', size: 'sm' }) // classes do botão com borda, pequeno
 ```
 
-O Tailwind do projeto precisa ler as classes das receitas: no Tailwind 4, `@import '@syntelnet/recipes/source.css'`;
-no 3, `node_modules/@syntelnet/recipes/src` em `content`. Com o `@syntelnet/ui-vue`, isso já vem em `styles.css`.
+## A forma de uma identidade
 
-## Experimental: a forma de uma identidade
-
-**Pode mudar ou sair em qualquer versão: não use em produto.** Os valores (cores, medidas, fontes) são dados, e estão no
-[guia dos tokens](../tokens/experimental/README.md). Aqui é a forma: que classe cada parte da peça recebe dentro de um
-`GenesiScope`. Teclado, foco, nome acessível e estado são da peça, e nenhuma receita precisa refazê-los.
+Os valores (cores, medidas, fontes) são dados, e estão em [@genesi/tokens](../tokens/README.md). Aqui é a forma: que classe cada parte da
+peça recebe dentro de um `GenesiScope`. Teclado, foco, nome acessível e estado são da peça, e nenhuma receita precisa refazê-los.
 
 Desça só quando o nível anterior não bastar:
 
-1. **Use a padrão.** Uma identidade só com o nome já funciona: `{ name: 'norte' }`.
+1. **Use a padrão.** Uma identidade só com o nome já funciona: `{ name: 'norte' }`. Sem o nome, ela muda só a forma, e
+   os valores continuam os de fora.
 2. **Troque uma parte.** A receita recebe as variantes e devolve nomes de classe. O que não for declarado continua o padrão.
 3. **Componha.** Monte com `ButtonRoot`, `ButtonSpinner`, `FieldRoot`, `FieldLabel`, `FieldDescription`, `FieldError` e
-   `FieldCount`, de `@syntelnet/ui-vue/experimental` ou `@syntelnet/ui-react/experimental`, na ordem que quiser.
+   `FieldCount`, de `@genesi/vue/parts` ou `@genesi/react/parts`, na ordem que quiser.
 
 ```js
-import { recipes } from '@syntelnet/recipes/experimental'
+import { recipes } from '@genesi/recipes'
 
 export const norte = {
   name: 'norte',
@@ -78,7 +79,7 @@ O `item` da opção também os tem. Dá para fazer dela um cartão, sem mexer na
 .meu-cartao[data-state='checked'] { border-color: rgb(var(--primary)); }
 ```
 
-Quais estados cada parte pode tratar está em `ANATOMY`; como se escrevem, em `STATES` e `MARKS`, todos em `experimental-check`.
+Quais estados cada parte pode tratar está em `ANATOMY`; como se escrevem, em `STATES` e `MARKS`, todos em `@genesi/recipes/check`.
 
 ### Quem vence
 
@@ -89,16 +90,15 @@ Com classes do Tailwind, isso já acontece. **Com CSS comum, ponha as regras em 
 arquivo do Tailwind**, nunca pelo JavaScript. Fora dali, `.minha-classe { padding: 0 24px }` vence o `px-10` de quem usa, sem aviso.
 
 ```css
-/* tailwind.css. No Tailwind 4, depois de @import 'tailwindcss' */
+/* app.css. No Tailwind 3, antes de @tailwind base */
+@import 'tailwindcss';
+@import '@genesi/vue/styles.css';
 @import './norte.css';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 ```
 
 ### Onde o Tailwind procura
 
-- As classes do pacote vêm pelo caminho de instalação acima. O repositório do Genesi. não precisa estar por perto.
+- As classes do pacote: no Tailwind 4, pelo `styles.css` dos componentes; no 3, com `./node_modules/@genesi/recipes/src/**/*.js` em `content`.
 - O arquivo de receitas da identidade também precisa ser lido. No projeto, costuma já estar em `content`. Se ela vier de um pacote,
   acrescente `./node_modules/seu-pacote/**/*.js` (Tailwind 3) ou `@source '../node_modules/seu-pacote'` (Tailwind 4).
 - **Escreva cada classe inteira.** `botao--${variant}` não é encontrada; use uma tabela de nomes.
@@ -106,7 +106,7 @@ arquivo do Tailwind**, nunca pelo JavaScript. Fora dali, `.minha-classe { paddin
 ### Conferir
 
 ```js
-import { classesOf, validateRecipes } from '@syntelnet/recipes/experimental-check'
+import { classesOf, validateRecipes } from '@genesi/recipes/check'
 
 validateRecipes(norte) // { errors: ['button.rot: não existe; você quis dizer "root"?'], warnings: [] }
 
@@ -123,6 +123,6 @@ tira o contorno de foco sem pôr outro. Ela lê só as classes: contraste e cont
 - `size="sm"` e `size="lg"` têm altura fixa. Quem muda `control-height` ajusta as duas na receita.
 - Variante nova não entra pelo tipo: a identidade dá forma às que existem.
 - `data-material`, na superfície, diz o que foi pedido, e não o material que a identidade escolheu.
-- O X da janela e o círculo do erro no `FormField` ainda são do Lucide. No campo em partes, o `FieldError` aceita outro ícone.
+- O X da janela e o círculo do erro no `FormField` são do Lucide. No campo em partes, o `FieldError` aceita outro ícone.
 
 Licença [MIT](LICENSE).

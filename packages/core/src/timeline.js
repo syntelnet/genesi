@@ -1,6 +1,6 @@
 // Animação contada pelo tempo: cada quadro é uma função do segundo atual, e não uma sequência de transições.
 // Assim o player pausa, volta e pula de capítulo sem perder nada, e o teste confere qualquer instante.
-// Curvas do Carbon, as mesmas de Fundamentos/Movimento e de lib/motion.js.
+// As curvas, as mesmas de Fundamentos/Movimento e de lib/motion.js.
 
 // Curva de Bézier cúbica (x1, y1, x2, y2), como no CSS: recebe o tempo de 0 a 1 e devolve o avanço
 export function cubicBezier(x1, y1, x2, y2) {

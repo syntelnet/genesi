@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
-import { classesOf } from '../src/experimental-check.js'
-import { recipes, structure } from '../src/experimental.js'
+import { classesOf } from '../src/check.js'
+import { recipes, structure } from '../src/recipes.js'
 import { APPEARANCE, RULES, breaks } from './rules.mjs'
 
 const packages = join(import.meta.dirname, '../..')
@@ -12,11 +12,11 @@ const read = (path) => ({ path, text: readFileSync(join(packages, path), 'utf8')
 const folder = (path, pattern) => readdirSync(join(packages, path)).filter((name) => pattern.test(name)).map((name) => read(`${path}/${name}`))
 /** As peças que já não têm aparência própria. A peça que passar a ler receita entra aqui */
 const PIECES = [
-  ...folder('ui-vue/src/experimental', /\.(vue|js)$/), ...folder('ui-react/src/experimental', /\.tsx?$/),
-  ...['components/button/Button', 'components/input/Input', 'components/surface/Surface', 'blocks/form-field/FormField', 'components/checkbox/Checkbox', 'components/radio-group/RadioGroup', 'components/switch/Switch'].flatMap((name) => [read(`ui-vue/src/${name}.vue`), read(`ui-react/src/${name}.tsx`)]),
-  read('ui-vue/src/components/radio-group/RadioGroupItem.vue'),
+  ...['scope', 'parts'].flatMap((name) => [...folder(`vue/src/${name}`, /\.(vue|js)$/), ...folder(`react/src/${name}`, /\.tsx?$/)]),
+  ...['components/button/Button', 'components/input/Input', 'components/surface/Surface', 'blocks/form-field/FormField', 'components/checkbox/Checkbox', 'components/radio-group/RadioGroup', 'components/switch/Switch'].flatMap((name) => [read(`vue/src/${name}.vue`), read(`react/src/${name}.tsx`)]),
+  read('vue/src/components/radio-group/RadioGroupItem.vue'),
 ]
-const RECIPES = ['button', 'field', 'surface', 'dialog', 'experimental', 'experimental-dialog', 'experimental-choice', 'experimental-check'].map((name) => read(`recipes/src/${name}.js`))
+const RECIPES = ['button', 'field', 'surface', 'dialog', 'recipes', 'dialog-parts', 'choice', 'check'].map((name) => read(`recipes/src/${name}.js`))
 /** Os textos de classe escritos no componente, sem comentário */
 const written = (text) => [...text.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$|<!--[\s\S]*?-->/gm, '').matchAll(/class(?:Name)?=(?:"([^"]*)"|\{(.*?)\}(?=[\s/>]))|\bcn\((.*)\)/g)].map((match) => match[1] ?? match[2] ?? match[3])
 
@@ -46,10 +46,10 @@ test('a estrutura não tem cor, canto, sombra, letra nem espaço', () => {
   assert.match('absolute rounded-control', APPEARANCE)
 })
 
-test('a aparência publicada é conferida à parte: outra identidade a contraria sem quebrar o framework', () => {
-  // A janela flutua, e a opção e a chave são redondas: é como o Genesi as publica
+test('a preferência da identidade neutra é conferida à parte: outra identidade a contraria sem quebrar o framework', () => {
+  // A janela flutua, e a opção e a chave são redondas: é como a neutra as desenha
   const usual = { dialog: 'sombra só no que flutua', radioGroup: 'sem pílula em controle', switch: 'sem pílula em controle' }
-  const flat = (identity) => classesOf(identity).filter(({ piece, classes }) => breaks(classes, 'published').some((name) => name !== usual[piece])).map(({ piece, part }) => `${piece}.${part}`)
+  const flat = (identity) => classesOf(identity).filter(({ piece, classes }) => breaks(classes, 'neutral').some((name) => name !== usual[piece])).map(({ piece, part }) => `${piece}.${part}`)
   assert.deepEqual(flat(), [])
   const raised = { name: 'relevo', recipes: { surface: { root: (variants) => `${recipes.surface.root(variants)} shadow-lg` }, button: { root: () => 'h-control rounded-full bg-primary' } } }
   assert.deepEqual([...new Set(flat(raised))], ['button.root', 'surface.root'])

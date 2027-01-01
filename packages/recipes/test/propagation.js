@@ -1,7 +1,7 @@
 // O que cada parte de uma peça recebe, medido na página. Chamar useRecipes numa pasta não prova que a variante chega à receita: aqui cada
-// receita vira uma sonda, que escreve numa classe o que recebeu. Quem desenha é o teste de cada adaptador (packages/ui-*/test/propagation.test.*).
-import { recipesOf } from '../src/experimental.js'
-import { ANATOMY, MARKS, STATES } from '../src/experimental-check.js'
+// receita vira uma sonda, que escreve numa classe o que recebeu. Quem desenha é o teste de cada adaptador (packages/{vue,react}/test/propagation.test.*).
+import { recipes } from '../src/recipes.js'
+import { ANATOMY, MARKS, STATES } from '../src/check.js'
 
 const combinations = (variants = {}) => Object.entries(variants).reduce((list, [name, values]) => list.flatMap((item) => values.map((value) => ({ ...item, [name]: value }))), [{}])
 const mark = (piece, part, choice) => ['sonda', piece, part, ...Object.entries(choice).map(([name, value]) => `${name}=${value}`)].join('_')
@@ -32,11 +32,8 @@ export async function lost(piece, draw, { lose } = {}) {
   return missing
 }
 
-/**
- * Onde a forma padrão não é a esperada: no mesmo elemento que a sonda achou, dentro de um escopo; e, fora dele, a publicada em algum elemento
- * merge: o cn do adaptador. own: a forma publicada que só ele tem
- */
-export async function wrongDefaults(piece, draw, { merge, own = {} }) {
+/** Onde a forma padrão não é a esperada: no mesmo elemento que a sonda achou, dentro de um escopo; e, fora dele, em algum elemento. merge: o cn do adaptador */
+export async function wrongDefaults(piece, draw, { merge }) {
   const wrong = []
   const has = (node, classes) => merge(classes).split(' ').filter(Boolean).every((name) => node?.classList.contains(name))
   const all = () => [...document.querySelectorAll('*')]
@@ -44,15 +41,15 @@ export async function wrongDefaults(piece, draw, { merge, own = {} }) {
     await draw(piece, { part, choice, identity: probe() })
     const at = all().indexOf(found(piece, part, choice))
     await draw(piece, { part, choice, identity: { name: 'padrao' } })
-    if (!has(all()[at], recipesOf({ name: 'padrao' }, piece)[part](choice))) wrong.push(`no escopo: ${mark(piece, part, choice)}`)
+    if (!has(all()[at], recipes[piece][part](choice))) wrong.push(`no escopo: ${mark(piece, part, choice)}`)
     await draw(piece, { part, choice })
     if (document.querySelector('[data-genesi-scope]')) wrong.push('fora do escopo, ficou um')
-    if (!all().some((node) => has(node, recipesOf(null, piece, own[piece])[part](choice)))) wrong.push(`fora do escopo: ${mark(piece, part, choice)}`)
+    if (!all().some((node) => has(node, recipes[piece][part](choice)))) wrong.push(`fora do escopo: ${mark(piece, part, choice)}`)
   }
   return wrong
 }
 
-/** Só no navegador: experiments/identity/check-pieces.mjs (ponteiro, foco pelo teclado) e a saída da janela */
+/** Só no navegador: consumers/identity/check-pieces.mjs (ponteiro, foco pelo teclado) e a saída da janela */
 export const IN_BROWSER = ['hover', 'focus', 'closed']
 /** Os estados que a parte promete à receita e não mostra, pelo seletor que o guia ensina */
 export async function missingStates(piece, draw) {

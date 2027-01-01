@@ -1,9 +1,9 @@
-// A troca com o formato do Design Tokens Community Group (2025.10): só o subconjunto declarado em experimental/dtcg.js
+// A troca com o formato do Design Tokens Community Group (2025.10): só o subconjunto declarado em src/dtcg.js
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { fromDtcg, identityCss, toDtcg, validateIdentity } from '../experimental/index.js'
+import { fromDtcg, identityCss, toDtcg, validateIdentity } from '../src/index.js'
 
 const read = (name) => JSON.parse(readFileSync(join(import.meta.dirname, 'fixtures', name), 'utf8'))
 const farol = read('farol.json')

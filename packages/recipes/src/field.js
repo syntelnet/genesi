@@ -12,10 +12,8 @@ export const fieldBase =
 export const fieldVariants = cva(fieldBase, {
   variants: {
     size: {
-      md: "h-10",
+      md: "h-control",
       lg: "h-14 sm:text-base",
-      // Descontinuado: default é md
-      default: "h-10",
     },
     multiline: {
       true: "h-auto min-h-20",
@@ -27,12 +25,12 @@ export const fieldVariants = cva(fieldBase, {
 
 /** Busca: o campo com a lupa à esquerda e o X à direita. size: md (40 px) ou lg (48 px, acima de listas). */
 export const searchFieldVariants = cva(`${fieldBase} pl-10 pr-10`, {
-  variants: { size: { md: "h-10", lg: "h-12" } },
+  variants: { size: { md: "h-control", lg: "h-12" } },
   defaultVariants: { size: "md" },
 });
 
 /** O botão de limpar da busca, na altura do campo. */
 export const searchClearVariants = cva(
   "absolute right-0 flex w-10 items-center justify-center text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-  { variants: { size: { md: "h-10", lg: "h-12" } }, defaultVariants: { size: "md" } },
+  { variants: { size: { md: "h-control", lg: "h-12" } }, defaultVariants: { size: "md" } },
 );

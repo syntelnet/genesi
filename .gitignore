@@ -1,8 +1,6 @@
 node_modules
 dist
 storybook-static
-# O Storybook com o tema publicado, só para conferir (build-storybook:compat)
-compat-static
 .DS_Store
 *.log
 debug-storybook.log
