@@ -3,7 +3,7 @@
 # (axe), uso só com o teclado, o Framework Playground, a navegação entre as tecnologias, a paridade do React com o Vue, a
 # apresentação do site e, num pull request, a comparação visual com a main. Diferença visual reprova, a não ser que o pull
 # request tenha o rótulo "mudança visual": quem revisa confere as imagens e põe o rótulo. Diferença entre o React e o Vue
-# reprova sempre: a que tem explicação fica, caso a caso, em apps/docs/scripts/visual/exceptions.mjs.
+# reprova sempre que se repete: a que tem explicação fica, caso a caso, em apps/docs/scripts/visual/exceptions.mjs.
 # O que cada passo protege, e o que nenhum deles vê: quality/README.md. O que é mais caro roda à mão, no workflow Qualidade.
 # As histórias se dividem em trabalhos ao mesmo tempo, para o resultado sair em poucos minutos; cada um tem um teto.
 name: Conferência

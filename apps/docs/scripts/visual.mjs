@@ -5,12 +5,12 @@
 //   paridade    o React desenha o mesmo que o Vue? Compara os dois lados da mesma revisão.
 //     node scripts/visual.mjs parity --vue storybook-static --react storybook-static/react --out shots/paridade [--photos shots/head]
 // Na regressão, sem --fail só relata: a diferença pode ser a mudança pedida. Na paridade, só passa o que está em visual/exceptions.mjs.
-// Foto que não saiu e comparação sem nenhum par reprovam sempre.
+// Par diferente é fotografado de novo, uma vez: reprova o que se repete. Foto que não saiu e comparação sem nenhum par reprovam sempre.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { browser, open, option, pool, retry, serve, stories } from './storybook.mjs'
-import { compareSeries, difference, pairStories, regressionErrors } from './visual/compare.mjs'
+import { compareSeries, confirmDifferences, difference, differences, pairStories, regressionErrors } from './visual/compare.mjs'
 import { EXCEPTIONS } from './visual/exceptions.mjs'
 
 const mode = process.argv[2]
@@ -78,18 +78,21 @@ if (mode === 'shoot') {
   // As do Vue já foram tiradas para a regressão: --photos as reaproveita
   const ready = option('photos')
   if (ready) for (const id of pairs) if (existsSync(join(ready, `${id}.png`))) photos.vue[id] = await readFile(join(ready, `${id}.png`))
-  const shots = []
-  for (const side of ['vue', 'react']) shots.push(shoot(chrome, servers[side].url, pairs.filter((id) => !photos[side][id]), async (page, id) => { photos[side][id] = await page.screenshot({ fullPage: true }) }))
-  errors.push(...(await Promise.all(shots)).flat())
-
-  const different = []
-  for (const id of pairs.filter((one) => photos.vue[one] && photos.react[one])) {
-    const found = difference(photos.vue[id], photos.react[id])
-    if (found.pixels || found.size) different.push({ id, ...found })
+  /** As fotos que faltam em `into`, dos dois lados */
+  const fill = async (ids, into) => {
+    const failed = await Promise.all(['vue', 'react'].map((side) => shoot(chrome, servers[side].url, ids.filter((id) => !into[side][id]), async (page, id) => { into[side][id] = await page.screenshot({ fullPage: true }) })))
+    errors.push(...failed.flat())
+    return into
   }
+  await fill(pairs, photos)
+
+  const cases = EXCEPTIONS.filter(({ story }) => story && pairs.includes(story))
+  const expected = ({ id }) => cases.some(({ story }) => story === id)
+  const found = differences(pairs, photos)
+  const { different: confirmed, unstable } = await confirmDifferences(found.filter((item) => !expected(item)), (ids) => fill(ids, { vue: {}, react: {} }))
+  const different = [...found.filter(expected), ...confirmed]
   const explained = []
   const hidden = { vue: {}, react: {} }
-  const cases = EXCEPTIONS.filter(({ story }) => story && pairs.includes(story))
   for (const side of ['vue', 'react']) errors.push(...(await shoot(chrome, servers[side].url, cases.map(({ story }) => story), async (page, id) => {
     const count = await page.evaluate((selector) => { const list = [...document.querySelectorAll(selector)]; list.forEach((element) => { element.style.visibility = 'hidden' }); return list.length }, cases.find(({ story }) => story === id).hide)
     if (!count) throw new Error('o trecho da exceção não existe na página')
@@ -111,6 +114,7 @@ if (mode === 'shoot') {
     `${pairs.length} pares comparados: ${pairs.length - different.length} iguais, ${explained.length} com diferença explicada. ${alone.length} histórias só de um lado, explicadas.`,
     '',
     ...explained.map(({ id, pixels, why }) => `- ${id}: ${pixels} pixels. ${why}`),
+    ...unstable.map(({ id, pixels }) => `- ${id}: ${pixels} pixels só na primeira foto, e igual na segunda`),
   ]
   await writeFile(join(out, 'README.md'), lines.join('\n') + '\n')
   console.log(lines.join('\n'))

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { PNG } from 'pngjs'
-import { compareSeries, difference, pairStories, regressionErrors } from './compare.mjs'
+import { compareSeries, confirmDifferences, difference, differences, pairStories, regressionErrors } from './compare.mjs'
 import { EXCEPTIONS } from './exceptions.mjs'
 
 const photo = (width, height, dots = []) => {
@@ -43,6 +43,15 @@ test('o programa sai com erro quando não há o que comparar, com ou sem --fail'
   const other = await series({ a: photo(9, 9, [[2, 2]]) })
   assert.equal((await run(['compare', '--base', same, '--head', other, '--out', out])).code, 0, 'sem --fail, a mudança só é relatada')
   assert.equal((await run(['compare', '--base', same, '--head', other, '--out', out, '--fail'])).code, 1)
+})
+test('paridade: a diferença que se repete reprova; a que só apareceu na primeira foto é relatada', async () => {
+  const [same, dot] = [photo(9, 9), photo(9, 9, [[4, 4]])]
+  const found = differences(['igual', 'outra', 'letra', 'sem-foto'], { vue: { igual: same, outra: same, letra: same, 'sem-foto': same }, react: { igual: same, outra: dot, letra: dot } })
+  assert.deepEqual(found.map(({ id }) => id), ['outra', 'letra'])
+  const names = async (again) => { const { different, unstable } = await confirmDifferences(found, async () => again); return [different, unstable].map((list) => list.map(({ id }) => id)) }
+  assert.deepEqual(await names({ vue: { outra: same, letra: same }, react: { outra: dot, letra: same } }), [['outra'], ['letra']])
+  assert.deepEqual(await names({ vue: { outra: same }, react: {} }), [['outra', 'letra'], []], 'sem a segunda foto, vale a primeira')
+  assert.deepEqual(await confirmDifferences([], () => assert.fail('nada a repetir')), { different: [], unstable: [] })
 })
 test('paridade: sem par, zero pares e exceção que sobrou', () => {
   const button = { id: 'button', title: 'Componentes/Button' }
