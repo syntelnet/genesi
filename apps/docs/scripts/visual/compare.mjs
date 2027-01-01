@@ -36,6 +36,25 @@ export async function compareSeries(base, head, save = async () => {}) {
   return { compared: pairs.length, changed, added: after.filter((file) => !existsSync(join(base, file))), removed: before.filter((file) => !existsSync(join(head, file))) }
 }
 
+/** Os pares que não são iguais. Só olha quem tem as duas fotos: a que não saiu já reprova por si */
+export const differences = (ids, photos) => ids.filter((id) => photos.vue[id] && photos.react[id]).flatMap((id) => {
+  const found = difference(photos.vue[id], photos.react[id])
+  return found.pixels || found.size ? [{ id, ...found }] : []
+})
+
+/**
+ * Cada diferença, fotografada de novo uma vez, dos dois lados. Uma peça diferente aparece nas duas vezes; uma letra que o navegador
+ * desenhou de outro jeito numa foto só, não. retake recebe os ids e devolve { vue, react }. Sem a segunda foto, vale a primeira
+ */
+export async function confirmDifferences(found, retake) {
+  if (!found.length) return { different: [], unstable: [] }
+  const ids = found.map(({ id }) => id)
+  const photos = await retake(ids)
+  const again = new Map(differences(ids, photos).map((item) => [item.id, item]))
+  const settled = ({ id }) => photos.vue[id] && photos.react[id] && !again.has(id)
+  return { different: found.filter((item) => !settled(item)).map((item) => again.get(item.id) ?? item), unstable: found.filter(settled) }
+}
+
 /** Por que a regressão reprova: nada comparado não é o mesmo que nada mudou, e história que sumiu também é mudança */
 export const regressionErrors = ({ compared, changed, removed }) => [
   ...(compared ? [] : ['nenhuma história comparada']),
