@@ -33,6 +33,30 @@ export const MOVED = Object.fromEntries([
   ['Introdução/Qualidade', 'Contribuir/Qualidade'],
 ].map((pair) => pair.map((title) => page(pageId(title)))))
 
+/**
+ * O nome permanente de cada parte do menu e de cada página de texto, separado do rótulo. Uma tradução troca o rótulo, à direita; o nome, à
+ * esquerda, fica. ?page=install abre a página em qualquer idioma, e o catálogo em dados traz os dois. As peças usam o slug delas
+ */
+export const SECTIONS = {
+  introduction: 'Introdução', start: 'Primeiros passos', foundations: 'Fundamentos', 'design-system': 'Criar seu design system', components: 'Componentes', patterns: 'Padrões e exemplos',
+  playground: 'Playground', formats: 'Outros formatos', reference: 'Referência', contribute: 'Contribuir',
+  actions: 'Ações', forms: 'Formulários', navigation: 'Navegação', data: 'Dados', feedback: 'Feedback', overlays: 'Janelas e dicas', structure: 'Estrutura', media: 'Mídia',
+  'lists-and-filters': 'Listas e filtros', application: 'Aplicação', conversation: 'Conversa', site: 'Site', 'app-screens': 'Telas do app',
+}
+export const DOCUMENTS = {
+  welcome: 'Introdução/Boas-vindas', principles: 'Introdução/Princípios',
+  'getting-started': 'Primeiros passos/Comece aqui', 'path-developer': 'Primeiros passos/Primeira tela', install: 'Primeiros passos/O que instalar hoje',
+  colors: 'Fundamentos/Cores', typography: 'Fundamentos/Tipografia', spacing: 'Fundamentos/Espaçamento e grade', layers: 'Fundamentos/Camadas', glass: 'Fundamentos/Vidro fosco', motion: 'Fundamentos/Movimento', icons: 'Fundamentos/Ícones', accessibility: 'Fundamentos/Acessibilidade', writing: 'Fundamentos/Escrita',
+  identity: 'Criar seu design system/Identidade e receitas', 'path-designer': 'Criar seu design system/Do desenho à peça',
+  catalog: 'Componentes/Catálogo', 'which-control': 'Componentes/Qual controle usar',
+  playground: 'Playground/Visão geral',
+  'path-communication': 'Outros formatos/Da tela ao slide', print: 'Outros formatos/Impressão',
+  api: 'Referência/API em comum', agents: 'Referência/Para agentes', 'whats-new': 'Referência/Novidades',
+  architecture: 'Contribuir/Arquitetura', quality: 'Contribuir/Qualidade',
+}
+/** O nome permanente de um rótulo do menu */
+export const sectionId = (label) => Object.keys(SECTIONS).find((id) => SECTIONS[id] === label)
+
 /** A ordem do menu, a mesma em todas. Marca e Compatibilidade só existem na conferência do publicado, fora do site */
 export const ORDER = [
   'Introdução', ['Boas-vindas', 'Princípios'],
@@ -60,7 +84,7 @@ export const navigation = (current, configType) => {
   const development = configType === 'DEVELOPMENT'
   const own = ADAPTERS.find(({ id }) => id === current)
   const up = '../'.repeat(own.path.split('/').length - 1)
-  return { current, development, home: HOME, start: START, catalog: CATALOG, moved: MOVED, adapters: ADAPTERS.map(({ id, name, path, port }) => ({ id, name, root: !path, base: id === current ? './' : development ? `http://localhost:${port}/` : `${up}${path}` || './' })) }
+  return { current, development, home: HOME, start: START, catalog: CATALOG, moved: MOVED, pages: Object.fromEntries(Object.entries(DOCUMENTS).map(([id, title]) => [id, page(pageId(title))])), adapters: ADAPTERS.map(({ id, name, path, port }) => ({ id, name, root: !path, base: id === current ? './' : development ? `http://localhost:${port}/` : `${up}${path}` || './' })) }
 }
 
 /**
@@ -71,6 +95,9 @@ export function resolve(href, nav, preference) {
   const url = new URL(href)
   const other = (id) => nav.adapters.find((adapter) => adapter.id === id && id !== nav.current)
   const move = (base) => { const to = new URL(base, `${url.origin}${url.pathname}`); to.search = url.search; to.hash = url.hash; return to.href }
+  // ?page=install: o nome permanente da página, que não depende do idioma do menu
+  const asked = nav.pages && nav.pages[url.searchParams.get('page')]
+  if (asked) { url.searchParams.delete('page'); url.searchParams.set('path', `/docs/${asked}`); return { url: url.href, own: true } }
   const [, view, id] = (url.searchParams.get('path') || '').match(/^\/(docs|story)\/(.+)$/) || []
   if (!id) {
     const chosen = other(preference)

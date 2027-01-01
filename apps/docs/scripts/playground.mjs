@@ -198,6 +198,28 @@ await scene('uma identidade dentro da outra', 'temas-e-isolamento', async (page)
   assert.deepEqual(colors, ['rgb(11, 25, 34)', 'rgb(38, 22, 16)'])
 })
 
+await scene('a lista aberta num trecho leva a identidade dele, e a espera não tira o foco', 'temas-e-isolamento', async (page) => {
+  for (const [id, mode] of [['norte', 'dark'], ['sul', 'light'], ['sul', 'dark']]) {
+    const tile = page.locator(`[data-tile="${id}-${mode}-normal"]`)
+    const values = (node) => { const { backgroundColor, fontFamily } = getComputedStyle(node); return { font: fontFamily, token: getComputedStyle(node).getPropertyValue('--popover').trim(), backgroundColor } }
+    const wanted = await tile.evaluate((node) => ({ font: getComputedStyle(node).fontFamily, token: getComputedStyle(node).getPropertyValue('--popover').trim() }))
+    await tile.getByRole('combobox', { name: 'Transporte' }).click()
+    const list = page.getByRole('listbox')
+    await list.waitFor()
+    const { backgroundColor, ...found } = await list.evaluate(values)
+    assert.deepEqual(found, wanted, `${id} ${mode}`)
+    await page.keyboard.press('Escape')
+    await list.waitFor({ state: 'hidden' })
+  }
+  const save = page.locator('[data-tile="norte-light-normal"]').getByRole('button', { name: 'Guardar' })
+  await save.focus()
+  await page.keyboard.press('Enter')
+  await page.locator('[data-tile="norte-light-normal"] button[aria-busy=true]').waitFor()
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-busy')), 'true', 'o foco fica no botão')
+  await page.locator('[data-tile="norte-light-normal"] button[aria-busy=true]').waitFor({ state: 'detached' })
+  assert.match(await page.evaluate(() => document.activeElement?.textContent ?? ''), /Guardar/)
+})
+
 await scene('a casca neutra só tem o que se liga', 'casca', async (page) => {
   const home = page.locator('header a', { hasText: 'Ir para o início' })
   const seen = async () => [await home.count(), await page.locator('footer').count(), await page.locator('main').evaluate((node) => getComputedStyle(node).paddingBottom)]

@@ -11,6 +11,18 @@ export const EXCEPTIONS = [
     review: 'Se o palco passar a ser usado sem o MotionPlayer.',
   },
   {
+    story: 'modelos-animação-explicativa--celular',
+    rule: 'texto cortado',
+    why: 'A cena é um desenho de 540 × 960 px, encolhido. Com o zoom do navegador ela aumenta inteira; só a letra maior, sem o resto, não cabe na tela do celular desenhado.',
+    review: 'Se a cena passar a ter um controle de verdade, e não um desenho dele.',
+  },
+  {
+    story: 'interno-fundamentos-vidro-fosco--fundos',
+    rule: 'texto cortado',
+    why: 'O texto é o fundo atrás do vidro, posto ali para se ver o desfoque. Já é cortado de propósito, e não informa nada.',
+    review: 'Se o exemplo passar a ter texto para ler.',
+  },
+  {
     story: 'modelos-páginas-de-site--institucional',
     rule: 'erro no console',
     browser: 'webkit',

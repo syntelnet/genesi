@@ -168,14 +168,14 @@ export const DocsPage = () => {
       {status && status !== 'stable' && <p><strong>{STATUS[status].label}.</strong> {STATUS[status].hint}</p>}
       {piece && <Import api={piece[side]} />}
       {guide && <Guide guide={guide} />}
-      {piece?.customization === 'theme+recipes' && <p>Cores, cantos e fontes mudam pelo tema. A forma de cada parte muda por receita, um recurso <strong>experimental</strong> que ainda não está no npm.</p>}
+      {piece?.customization === 'theme+recipes' && <p>Cores, cantos e fontes mudam pelo tema. A forma de cada parte muda por receita, um recurso <strong>experimental</strong>: está no npm, e pode mudar em qualquer versão.</p>}
       {preparedMeta.component && <Heading>Experimente</Heading>}
       <Primary />
       {preparedMeta.component && <Controls />}
       {example && (
         <>
           <Heading>Exemplo completo</Heading>
-          <p>Para copiar. É compilado e usado pelo teclado num projeto instalado, a cada mudança.</p>
+          <p>{piece?.testedOutside ? `Para copiar. Este código foi compilado e usado pelo teclado num projeto de fora, com a versão ${piece.evidence.versions[side]}.${piece[side].availability.version === piece.evidence.versions[side] ? '' : ` No npm está a ${piece[side].availability.version}.`}` : 'Para copiar. Este código ainda não tem execução registrada num projeto de fora.'}</p>
           <Source code={example.code} language={example.language} />
         </>
       )}

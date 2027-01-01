@@ -56,6 +56,8 @@ const STORIES = {
   'teclado preso': '<a href="#">Antes</a> <button id="trap">Preso</button> <a href="#">Depois</a><script>document.querySelector("#trap").onkeydown = (event) => { if (event.key === "Tab") event.preventDefault() }</script>',
   'Esc não fecha': '<button id="open">Abrir</button><div role="dialog" id="box" hidden>Janela</div><script>document.querySelector("#open").onclick = () => { document.querySelector("#box").hidden = false }</script>',
   'foco perdido': '<button id="open">Abrir</button><div role="dialog" id="box" hidden><button>Dentro</button></div><script>const box = document.querySelector("#box"); document.querySelector("#open").onclick = () => { box.hidden = false; box.firstChild.focus() }; onkeydown = (event) => { if (event.key === "Escape") box.hidden = true }</script>',
+  // Altura em px não acompanha a letra; a linha com reticências e a que já estava cortada não contam
+  'texto cortado': '<div style="height: 24px; overflow: hidden; font-size: 1rem">Salvar alterações</div><div style="width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Com reticências</div><div style="height: 4px; overflow: hidden">Já cortado</div><button>Um</button>',
   'não cabe em 320 px': '<div style="width: 600px">Largo</div><button>Um</button>',
   movimento: '<style>@keyframes gira { to { rotate: 1turn } } i { display: block; width: 20px; height: 20px; animation: gira .01ms infinite }</style><i></i><button>Um</button>',
   'erro no console': '<button>Um</button><script>setTimeout(() => { throw new Error("quebrou") })</script>',

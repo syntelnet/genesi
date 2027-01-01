@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Vue-3.5-42b883" alt="Vue 3.5">
   <img src="https://img.shields.io/badge/React-19-58c4dc" alt="React 19">
   <img src="https://img.shields.io/badge/Tailwind-3.4%20%7C%204-38bdf8" alt="Tailwind 3.4 e 4">
-  <img src="https://img.shields.io/badge/WCAG-2.1%20AA-5a3fc0" alt="WCAG 2.1 AA">
+  <img src="https://img.shields.io/badge/meta-WCAG%202.2%20AA-5a3fc0" alt="Meta: WCAG 2.2 AA">
 </p>
 
 <p align="center">
@@ -47,7 +47,7 @@
 | Parte | Situação |
 |---|---|
 | **97 peças** em Vue e em React, com cores, cantos e fontes configuráveis | **Publicado** no npm, na série 0.x, como `@syntelnet/ui-vue` e `@syntelnet/ui-react` |
-| Identidade em dados, e receitas que trocam a forma e a composição de **8 peças** | **Experimental**, neste repositório |
+| Identidade em dados, e receitas que trocam a forma e a composição de **8 peças** | **Experimental**: está no npm, nas entradas com `experimental` no nome, e pode mudar em qualquer versão |
 | Pacotes sem nenhuma marca, para ser a base do seu design system | **Candidato local**: [gere e experimente](distribution/RELEASE.md). O nome é provisório, e eles não estão no npm |
 
 Os pacotes publicados vêm com um tema próprio, com botão preto, links em carmim e as fontes Inter e Archivo. A documentação usa outra aparência, neutra. Para ter as
@@ -61,14 +61,15 @@ O destino e as fronteiras do projeto estão na [visão](VISION.md), e as fases, 
   e fontes também são papéis.
 - **A forma também, onde já chegou.** Em oito peças, uma identidade troca o desenho e a disposição de cada parte, e o teclado, o foco e a validação ficam iguais. Veja Norte e Sul,
   duas empresas fictícias, no [Playground](https://syntelnet.github.io/genesi/?path=/story/framework-playground-composi%C3%A7%C3%A3o--playground).
-- **Acessível por padrão.** Cada história do Storybook passa pelo axe (WCAG 2.1 A e AA) nos dois temas a cada pull
-  request, e cada peça documenta o teclado, o foco e os textos para leitor de tela.
+- **Acessibilidade conferida, com a WCAG 2.2 AA como meta.** Cada história passa pelo axe nos dois temas, e é percorrida só com o teclado, em 320 px e com o texto em 200%, a
+  cada pull request. Falta a escuta com leitor de tela, por uma pessoa: o que já se confere e o que não está em [quality/](quality/README.md).
 - **Componentes, padrões e extras.** De botões e campos a tabelas com rolagem infinita, horário de
   funcionamento, linha do tempo, editor de texto e a casca completa de um app, cada uma com seus estados e o guia
   de quando usar.
-- **Vue e React, com o mesmo resultado.** A forma de cada variação vive em funções (cva) que devolvem classes, e as
+- **Vue e React, com a mesma API.** A forma de cada variação vive em funções (cva) que devolvem classes, e as
   regras sem framework (datas, máscaras, textos, linha do tempo) num pacote comum: as duas versões partem delas, e
-  cada história do React é comparada, imagem por imagem, com a mesma do Vue.
+  cada história do React é comparada, imagem por imagem, com a mesma do Vue. As poucas diferenças conhecidas ficam
+  [escritas, uma a uma](inventory/CATALOG.md#exceções).
 - **Leve no projeto.** Os componentes vão em código-fonte e entram um a um, pelo próprio caminho: uma tela de
   formulário acrescenta cerca de 18 KB (gzip) ao Vue.
 - **Do celular ao papel.** Densidade de documento, impressão e conferência em preto e branco fazem parte dos
@@ -78,14 +79,14 @@ O destino e as fronteiras do projeto estão na [visão](VISION.md), e as fases, 
 
 ## Pacotes
 
-| Pacote | Versão | O que tem |
+| Pacote | No npm | O que tem |
 |---|---|---|
-| [`@syntelnet/ui-vue`](packages/ui-vue) | 0.5 | Componentes, padrões e extras para Vue 3, sobre o [reka-ui](https://reka-ui.com) |
-| [`@syntelnet/ui-react`](packages/ui-react) | 0.2 | Os mesmos componentes, padrões e extras para React 19, sobre o [Ark UI](https://ark-ui.com) |
-| [`@syntelnet/core`](packages/core) | 0.1 | As regras sem framework que o Vue e o React dividem: datas, máscaras, horário de funcionamento, linha do tempo e os textos fixos |
-| [`@syntelnet/tokens`](packages/tokens) | 0.4 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
-| [`@syntelnet/recipes`](packages/recipes) | 0.3 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
-| [`@syntelnet/brand`](packages/brand) | 0.4 | Os logotipos de quem mantém o Genesi, com licença própria. Os componentes publicados o trazem por compatibilidade; não é preciso usá-lo |
+| [`@syntelnet/ui-vue`](packages/ui-vue) | 0.6.0 | Componentes, padrões e extras para Vue 3, sobre o [reka-ui](https://reka-ui.com) |
+| [`@syntelnet/ui-react`](packages/ui-react) | 0.3.0 | Os mesmos componentes, padrões e extras para React 19, sobre o [Ark UI](https://ark-ui.com) |
+| [`@syntelnet/core`](packages/core) | 0.2.0 | As regras sem framework que o Vue e o React dividem: datas, máscaras, horário de funcionamento, linha do tempo e os textos fixos |
+| [`@syntelnet/tokens`](packages/tokens) | 0.5.0 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
+| [`@syntelnet/recipes`](packages/recipes) | 0.4.0 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
+| [`@syntelnet/brand`](packages/brand) | 0.4.0 | Os logotipos de quem mantém o Genesi, com licença própria. Os componentes publicados o trazem por compatibilidade; não é preciso usá-lo |
 
 O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.
 

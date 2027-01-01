@@ -23,15 +23,18 @@ const propRows = (props, side) => props.map(({ name, type = '', values, required
 /** O nome da página e, se for outro, o do componente */
 const nameOf = (piece) => (piece.label && piece.label !== piece.name ? `${piece.label} (${code(piece.name)})` : piece.name)
 
-export const pieceText = (piece, versions, examples, anatomy) => {
+/** A versão que se instala, quando a ficha descreve outra */
+const aheadText = ({ published, development, ahead } = {}) => (ahead ? `No npm: ${published ? `a ${published}. Esta ficha descreve o que virá depois dela${development === published ? '' : `, na ${development}`}, e pode ter algo que ela ainda não tem` : 'ainda não'}.` : '')
+
+export const pieceText = (piece, versions, examples, anatomy, packages = {}) => {
   const { guide = {} } = piece.docs
   const out = [`# ${nameOf(piece)}`, piece.docs.description?.component ?? '', `Situação: **${{ stable: 'estável', preview: 'prévia (a interface pode mudar em versão menor)', deprecated: 'descontinuado' }[piece.status]}**.${piece.legacy ? '' : ` Página: [Vue](${pageUrl(piece.id)}) e [React](${pageUrl(piece.id, 'react')}).`}`]
-  if (!piece.legacy) out.push(piece.recipes ? 'O que se personaliza: cores, cantos e fontes, pelo tema. A forma de cada parte também, por receita, mas isso é **experimental** e ainda não está no npm.' : 'O que se personaliza: cores, cantos e fontes, pelo tema. A forma ainda não se troca.')
+  if (!piece.legacy) out.push(piece.recipes ? 'O que se personaliza: cores, cantos e fontes, pelo tema. A forma de cada parte também, por receita, mas isso é **experimental**: está no npm, e pode mudar em qualquer versão.' : 'O que se personaliza: cores, cantos e fontes, pelo tema. A forma ainda não se troca.')
   const sideText = (side, name, language) => {
     const { exports, needs, components, functions = [] } = piece[side]
-    out.push(`## ${name}`, fence(language, `import { ${exports.filter((item) => components[item] || functions.some(({ name: one }) => one === item)).join(', ')} } from '@syntelnet/ui-${side}/${piece.path}'`), `Versão ${versions[`ui-${side}`]} de ${code(`@syntelnet/ui-${side}`)}.`)
+    out.push(`## ${name}`, fence(language, `import { ${exports.filter((item) => components[item] || functions.some(({ name: one }) => one === item)).join(', ')} } from '@syntelnet/ui-${side}/${piece.path}'`), `Versão ${versions[`ui-${side}`]} de ${code(`@syntelnet/ui-${side}`)}.`, aheadText(packages[`ui-${side}`]))
     if (needs.length) out.push(`Pede também: ${needs.map((need) => `${code(`npm install ${need.library}@${need.version}`)}${need.lazy ? ' (só com o recurso que a usa)' : ''}`).join(', ')}.`)
-    if (examples[side]) out.push('Exemplo completo, compilado num projeto instalado a cada mudança:', fence(language === 'js' ? 'vue' : 'tsx', examples[side]))
+    if (examples[side]) out.push(piece.evidence ? `Exemplo completo, compilado e usado num projeto de fora com a versão ${piece.evidence.versions[side]}${piece.evidence.changes ? ' e mudanças ainda não gravadas' : ''} (revisão ${code(piece.evidence.revision.slice(0, 7))}, ${piece.evidence.date.slice(0, 10)}):` : 'Exemplo completo. Ainda sem execução registrada, num projeto de fora, do código que está aqui:', fence(language === 'js' ? 'vue' : 'tsx', examples[side]))
     for (const { name: one, signature, description } of functions) out.push(`### ${one}()`, [signature && code(signature), description].filter(Boolean).join('\n\n'))
     for (const [component, { props, events = [], slots = [], inherits }] of Object.entries(components)) {
       out.push(`### ${component}`)
@@ -96,19 +99,27 @@ export const pageText = (source, examples = {}, languages = {}, stories = {}) =>
   .replace(/\]\((?:\.\/)?(\?path=|iframe\.html)/g, `](${SITE}$1`)
   .replace(/\n{3,}/g, '\n\n').trim() + '\n'
 
-export const indexText = ({ pieces, versions, pages, experimental = {} }) => {
+/** O experimental que já se instala e o que só existe no repositório, sem misturar os dois */
+const experimentalText = (experimental, recipes, total) => {
+  const line = ({ import: spec, version, unpublished }) => `${code(spec)}${version ? ` (desde a ${version}${unpublished ? `; ${unpublished.map(code).join(', ')} ainda não` : ''})` : ''}`
+  const [out, inside] = [experimental.filter(({ published }) => published), experimental.filter(({ published }) => !published)]
+  const what = `Trocam a forma de ${recipes.length} das ${total} peças: ${recipes.map((piece) => piece.name).join(', ')}. Podem mudar ou sair em qualquer versão: avalie, e não use em produto.`
+  return [out.length && `- **Experimental, publicado no npm:** ${out.map(line).join(', ')}. ${what}`, inside.length && `- **Experimental, ainda não publicado:** ${inside.map(line).join(', ')}.${out.length ? '' : ` ${what}`}`].filter(Boolean).join('\n')
+}
+
+export const indexText = ({ pieces, versions, pages, experimental = [], packages = {} }) => {
   const place = ({ section, group }) => (section === group ? section : `${section} · ${group}`)
   const list = ([name, items]) => `## ${name}\n\n${items.map((piece) => `- [${nameOf(piece)}](llms/${piece.slug}.md)${piece.status === 'stable' ? '' : ' (prévia)'}: ${piece.summary}`).join('\n')}`
   return `# Genesi
 
-> Base em Vue 3 e React 19 para construir um design system: componentes acessíveis, com as mesmas peças e propriedades nos dois. ${Object.entries(versions).map(([name, version]) => `${name} ${version}`).join(', ')}.
+> Base em Vue 3 e React 19 para construir um design system: componentes acessíveis, com as mesmas peças e propriedades nos dois. ${Object.entries(versions).map(([name, version]) => `${name} ${version}${packages[name]?.ahead ? ` (no npm, ${packages[name].published ?? 'ainda não'})` : ''}`).join(', ')}.
 
 Comece por uma página de "Caminhos". Cada peça tem uma ficha com importação, propriedades, valores aceitos, teclado e limites; o mesmo, em dados, está em [catalog.json](catalog.json). O que não aparece na ficha não é garantido: não deduza propriedade nem variante de outra biblioteca. No Vue, atributo fora da ficha (\`placeholder\`, \`aria-label\`) vai ao elemento, e uma propriedade inventada também, sem aviso e sem efeito. Exemplo com ícone pede \`lucide-vue-next\` ou \`lucide-react\`. Se faltar algo, veja "Limites" na ficha e [Como contribuir](llms/contributing.md).
 
 ## O que dá para usar
 
 - **Publicado no npm:** todas as fichas abaixo, nos pacotes \`@syntelnet/ui-vue\` e \`@syntelnet/ui-react\`. Toda peça troca cores, cantos e fontes pelo tema.
-- **Experimental, ainda não publicado:** ${Object.keys(experimental).map(code).join(', ')}. Trocam a forma de ${pieces.filter((piece) => piece.recipes).length} das ${pieces.length} peças: ${pieces.filter((piece) => piece.recipes).map((piece) => piece.name).join(', ')}. Não use em produto.
+${experimentalText(experimental, pieces.filter((piece) => piece.recipes), pieces.length)}
 - **Candidato local:** os pacotes sem marca, \`@framework/*\`. O nome é provisório e pertence a outra organização no npm: **nunca instale \`@framework/*\` do registro**. Veja [O que instalar hoje](llms/install.md).
 - **Legado:** o que é da marca de quem mantém o Genesi. Só para quem já usa: [Legado](llms/legacy.md).
 

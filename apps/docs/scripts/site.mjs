@@ -4,6 +4,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { checkClaims, checkIndex, loadEvidence, loadReleases } from './catalog/availability.mjs'
 import { browser, open, option, pool, serve } from './storybook.mjs'
 import { PROMISE, SIGNATURE, drawings, judgeFiles, judgeFrame, judgeIndex, judgeIsolation, judgeRequests, judgeSide, judgeText } from './site/judge.mjs'
 
@@ -20,6 +21,17 @@ const paths = (await readdir(dir, { recursive: true, withFileTypes: true })).fil
 problems.push(...judgeFiles(await Promise.all(paths.map(async (path) => ({ path: path.slice(dir.length + 1), text: ['.js', '.svg', '.css', '.html'].includes(extname(path)) ? await readFile(path, 'utf8') : '' }))), marks))
 
 const server = await serve(dir)
+// O que um agente recebe, pelo endereço: o índice em dados e o em texto dizem o que o registro diz, e cada ficha citada existe
+{
+  const get = async (path) => { const answer = await fetch(`${server.url}/${path}`); if (!answer.ok) { problems.push(`${path}: o site não entrega (${answer.status})`); return '' } return answer.text() }
+  const [index, list, releases] = [JSON.parse((await get('catalog.json')) || '{"pieces":[],"experimental":[]}'), await get('llms.txt'), loadReleases()]
+  problems.push(...checkIndex(index, releases, loadEvidence(), Object.fromEntries(index.pieces.map((piece) => [piece.name, piece.example]))))
+  for (const [name, { published }] of Object.entries(index.packages ?? {})) if (published !== releases.packages[`@syntelnet/${name}`]?.latest) problems.push(`catalog.json: ${name} diz ${published} no npm`)
+  if (!index.pieces.length || !index.experimental.length) problems.push('catalog.json: sem peças ou sem as entradas experimentais')
+  for (const { import: spec } of index.experimental) if (!list.includes(spec)) problems.push(`llms.txt não cita ${spec}`)
+  const sheets = [...new Set([...list.matchAll(/\]\((llms\/[\w-]+\.md)\)/g)].map(([, path]) => path))]
+  await pool(sheets, 12, async (path) => { problems.push(...checkClaims(await get(path), index.experimental, path)) })
+}
 const chrome = await browser()
 const watch = (page) => { const urls = []; page.on('request', (request) => urls.push(request.url())); return urls }
 

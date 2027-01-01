@@ -50,8 +50,9 @@ construído sobre ele, nem do da Syntel Soluções.
 | Convenções de dados | Formas de representar e alternativa acessível | Integrações com bibliotecas | Formatos, cores de série e regras editoriais | Cálculo, unidade, fonte e decisão |
 | Conteúdo | Textos fixos traduzíveis | Textos fixos traduzíveis | Tom de voz e vocabulário | O que a tela diz |
 
-O **kit opcional** é um pacote à parte, para o que serve a alguns projetos e não a todos. A casca de aplicação, a
-integração com um roteador e a animação explicativa são candidatas. Hoje fazem parte dos pacotes de componentes.
+O **kit opcional** fica à parte, para o que serve a alguns projetos e não a todos. A casca de aplicação, a
+integração com um roteador e a animação explicativa são candidatas. Hoje são entradas próprias dos pacotes de componentes: quem não importa não leva. Virar
+pacote é escolha em aberto ([E7](architecture/README.md#escolhas-humanas-antes-de-congelar-a-api)).
 
 ## Cinco decisões de exemplo
 

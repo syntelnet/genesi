@@ -23,7 +23,7 @@ Cada peça tem o próprio caminho, e a página dela mostra o import pronto.
     ['`@syntelnet/ui-vue`', 'O plugin `genesi`, os avisos rápidos, o tema e as peças que não pedem biblioteca a mais'],
     ['`@syntelnet/ui-vue/inertia`', 'O adaptador do Inertia: navegação, lista com rolagem infinita, aviso do servidor'],
     ['`@syntelnet/ui-vue/styles.css`', 'O tema, as fontes e o que o Tailwind 4 precisa ler'],
-    ['`@syntelnet/ui-vue/experimental`', 'Escopo e partes. **Experimental:** ainda não está no npm'],
+    ['`@syntelnet/ui-vue/experimental`', 'Escopo e partes. **Experimental:** está no npm, e pode mudar em qualquer versão'],
   ]}
 />
 </Framework>
@@ -35,7 +35,7 @@ Cada peça tem o próprio caminho, e a página dela mostra o import pronto.
     ['`@syntelnet/ui-react`', 'O `GenesiProvider`, os avisos rápidos, o tema e as peças que não pedem biblioteca a mais'],
     ['`@syntelnet/ui-react/inertia`', 'O adaptador do Inertia: navegação, lista com rolagem infinita, aviso do servidor'],
     ['`@syntelnet/ui-react/styles.css`', 'O tema, as fontes e o que o Tailwind 4 precisa ler'],
-    ['`@syntelnet/ui-react/experimental`', 'Escopo e partes. **Experimental:** ainda não está no npm'],
+    ['`@syntelnet/ui-react/experimental`', 'Escopo e partes. **Experimental:** está no npm, e pode mudar em qualquer versão'],
   ]}
 />
 </Framework>
@@ -87,7 +87,7 @@ A mesma ideia tem o mesmo nome em toda peça:
 <RefTable
   head={['Ideia', 'Nome', 'Observação']}
   rows={[
-    ['Esperando o servidor', '`loading`', 'Gira e impede o segundo clique'],
+    ['Esperando o servidor', '`loading`', 'Gira, guarda o foco e ignora o segundo clique. Não é `disabled`'],
     ['Texto de ajuda', '`description`', 'Abaixo do rótulo ou do título'],
     ['Erro', '`error` (texto) e `invalid` (só a marca)', '`BusinessHoursField` recebe `errors`, um por dia, do servidor'],
     ['Nível do título', '`headingLevel`', 'Número de 1 a 6'],
@@ -120,6 +120,10 @@ No <In vue="genesi" react="GenesiProvider" />, ao criar o app. O código está e
   ]}
 />
 </Unstyled>
+
+Idioma, fuso e textos valem para aquele app, e não para a página: dois apps lado a lado, ou dois pedidos no servidor, não se misturam. Nas suas telas, leia
+as datas com `useDates()`, que já traz o idioma e o fuso do app. Fora dos componentes, `createDates({ locale, timeZone })`, de `@syntelnet/core/date`.
+Três coisas ainda são da página inteira: o tema, os avisos rápidos e o que fica guardado no navegador.
 
 ## Compatibilidade
 
