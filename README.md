@@ -81,11 +81,11 @@ O destino e as fronteiras do projeto estão na [visão](VISION.md), e as fases, 
 
 | Pacote | No npm | O que tem |
 |---|---|---|
-| [`@syntelnet/ui-vue`](packages/ui-vue) | 0.6.0 | Componentes, padrões e extras para Vue 3, sobre o [reka-ui](https://reka-ui.com) |
-| [`@syntelnet/ui-react`](packages/ui-react) | 0.3.0 | Os mesmos componentes, padrões e extras para React 19, sobre o [Ark UI](https://ark-ui.com) |
-| [`@syntelnet/core`](packages/core) | 0.2.0 | As regras sem framework que o Vue e o React dividem: datas, máscaras, horário de funcionamento, linha do tempo e os textos fixos |
+| [`@syntelnet/ui-vue`](packages/ui-vue) | 0.7.0 | Componentes, padrões e extras para Vue 3, sobre o [reka-ui](https://reka-ui.com) |
+| [`@syntelnet/ui-react`](packages/ui-react) | 0.4.0 | Os mesmos componentes, padrões e extras para React 19, sobre o [Ark UI](https://ark-ui.com) |
+| [`@syntelnet/core`](packages/core) | 0.3.0 | As regras sem framework que o Vue e o React dividem: datas, máscaras, horário de funcionamento, linha do tempo e os textos fixos |
 | [`@syntelnet/tokens`](packages/tokens) | 0.5.0 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
-| [`@syntelnet/recipes`](packages/recipes) | 0.4.0 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
+| [`@syntelnet/recipes`](packages/recipes) | 0.5.0 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
 | [`@syntelnet/brand`](packages/brand) | 0.4.0 | Os logotipos de quem mantém o Genesi., com licença própria. Os componentes publicados o trazem por compatibilidade; não é preciso usá-lo |
 
 O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.
