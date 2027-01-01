@@ -6,7 +6,7 @@ import {
   CalendarHeader, CalendarNext, CalendarPrev, CalendarRoot,
 } from 'reka-ui'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-vue-next'
-import { TIME_ZONE } from '../../lib/date'
+import { useTimeZone } from '../../lib/dates.js'
 import { useMessages } from '../../lib/messages.js'
 const m = useMessages()
 
@@ -23,7 +23,8 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue'])
 
 const toDate = (iso) => (iso ? parseDate(iso) : undefined)
-const now = today(TIME_ZONE)
+// Hoje no fuso do app: o da biblioteca é o do navegador
+const now = today(useTimeZone())
 const minDate = computed(() => toDate(props.min))
 const maxDate = computed(() => toDate(props.max))
 
@@ -109,6 +110,7 @@ const select =
             <CalendarCellTrigger
               :day="day"
               :month="view.value"
+              :data-today="day.compare(now) === 0 ? '' : undefined"
               class="relative flex h-10 w-10 cursor-pointer select-none items-center justify-center text-sm tabular-nums text-foreground transition-colors duration-100 hover:bg-layer-hover focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-[outside-view]:text-placeholder data-[today]:font-semibold data-[today]:text-link data-[today]:after:absolute data-[today]:after:bottom-1.5 data-[today]:after:h-1 data-[today]:after:w-1 data-[today]:after:bg-current data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:focus-visible:-outline-offset-4 data-[selected]:focus-visible:outline-primary-foreground data-[selected]:data-[today]:text-primary-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40"
             />
           </CalendarCell>

@@ -75,7 +75,7 @@ watch(files, (list) => {
 })
 onBeforeUnmount(() => previews.forEach((url) => URL.revokeObjectURL(url)))
 
-const size = formatBytes
+const size = (bytes) => formatBytes(bytes, m.locale)
 // Pelo nome ou pelo endereço sem a assinatura (?X-Amz-…), que o armazenamento acrescenta ao link temporário
 const IMAGE = /\.(png|jpe?g|gif|webp|svg|avif)$/i
 const isImage = (item) => [item.name, item.url?.split('?')[0]].some((value) => value && IMAGE.test(value))

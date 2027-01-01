@@ -26,9 +26,9 @@ export function textLength(html) {
   return new DOMParser().parseFromString(html, 'text/html').body.textContent.length
 }
 
-// Tamanho de arquivo como a tela mostra: "240 KB", "1,5 MB"; vazio quando não se sabe
-export function formatBytes(bytes) {
+// Tamanho de arquivo como a tela mostra: "240 KB", "1,5 MB" (1.5 MB com locale 'en-US'); vazio quando não se sabe
+export function formatBytes(bytes, locale = 'pt-BR') {
   if (bytes == null) return ''
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`
-  return `${(bytes / 1024 / 1024).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB`
+  return `${(bytes / 1024 / 1024).toLocaleString(locale, { maximumFractionDigits: 1 })} MB`
 }

@@ -62,6 +62,9 @@ import Link from 'next/link'
 </GenesiProvider>
 ```
 
+Nas suas telas, `const { formatDate } = useDates()` escreve datas com o idioma e o fuso deste provedor. Dois provedores na mesma página, ou dois pedidos no
+servidor, não se misturam.
+
 Cada componente com estado sai com `'use client'`, pronto para o App Router do Next.js.
 
 ## Como as propriedades se traduzem do Vue

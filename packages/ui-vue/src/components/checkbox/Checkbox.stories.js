@@ -16,7 +16,7 @@ const guide = {
     root: 'A caixa: fundo, contorno e o anel de foco.',
     icon: 'O sinal de marcada e o traço de parcial.',
   },
-  limits: 'Um tamanho e uma forma. O estado parcial é o valor `indeterminate`, e não uma propriedade: quem o calcula é a tela. O rótulo não vem junto: use `FormField` com `inline`. Cor, canto e sinal mudam pela identidade, não por propriedade.',
+  limits: 'Um tamanho e uma forma. O estado parcial é o valor `indeterminate`, e não uma propriedade: quem o calcula é a tela. Com `name`, num formulário enviado pelo navegador, a parcial do React não vai; a do Vue ainda vai, como se marcada, até `:submit-partial="false"`. O rótulo não vem junto: use `FormField` com `inline`. Cor, canto e sinal mudam pela identidade, não por propriedade.',
 }
 
 export default {

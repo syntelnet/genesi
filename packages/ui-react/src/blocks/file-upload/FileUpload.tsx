@@ -85,13 +85,13 @@ export function FileUpload({ value, defaultValue = null, onValueChange, multiple
       key: file,
       src: preview(file)!,
       name: file.name,
-      details: [{ key: 'state', label: m.fileUpload.state, value: m.fileUpload.ready }, { key: 'size', label: m.fileUpload.size, value: formatBytes(file.size) }],
+      details: [{ key: 'state', label: m.fileUpload.state, value: m.fileUpload.ready }, { key: 'size', label: m.fileUpload.size, value: formatBytes(file.size, m.locale) }],
     })),
     ...(showCurrent ? currentFiles.filter(isImage) : []).map((item) => ({
       key: item.url,
       src: item.url,
       name: item.name,
-      details: [{ key: 'state', label: m.fileUpload.state, value: m.fileUpload.current }, ...(item.size ? [{ key: 'size', label: m.fileUpload.size, value: formatBytes(item.size) }] : [])],
+      details: [{ key: 'state', label: m.fileUpload.state, value: m.fileUpload.current }, ...(item.size ? [{ key: 'size', label: m.fileUpload.size, value: formatBytes(item.size, m.locale) }] : [])],
     })),
   ]
   const view = (key: File | string | undefined) => setViewing(gallery.findIndex((image) => image.key === key))
@@ -112,7 +112,7 @@ export function FileUpload({ value, defaultValue = null, onValueChange, multiple
     const refused = incoming.find((file) => !accepted(file))
     if (refused) return setProblem(m.fileUpload.refused(refused.name, acceptLabel))
     const big = incoming.find((file) => file.size > maxSize * 1024 * 1024)
-    if (big) return setProblem(m.fileUpload.tooBig(big.name, formatBytes(big.size), maxSize.toLocaleString(m.locale)))
+    if (big) return setProblem(m.fileUpload.tooBig(big.name, formatBytes(big.size, m.locale), maxSize.toLocaleString(m.locale)))
     if (!multiple) return setModel(incoming[0])
     const next = [...files, ...incoming]
     if (next.length > maxFiles) setProblem(m.fileUpload.tooMany(maxFiles))
@@ -227,7 +227,7 @@ export function FileUpload({ value, defaultValue = null, onValueChange, multiple
                 ) : null}
                 <span className={cn('min-w-0 flex-1', framed && 'pl-1')}>
                   <span className="block truncate text-sm">{file.name}</span>
-                  <span className="block text-xs text-muted-foreground">{formatBytes(file.size)}{!uploading && ' · pronto para enviar'}</span>
+                  <span className="block text-xs text-muted-foreground">{formatBytes(file.size, m.locale)}{!uploading && ' · pronto para enviar'}</span>
                   {uploading && (
                     <span className="mt-1.5 block h-1 w-full bg-layer-accent" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label={`Enviando ${file.name}`}>
                       <span className="block h-full bg-primary transition-[width] duration-200" style={{ width: `${progress}%` }} />
@@ -264,7 +264,7 @@ export function FileUpload({ value, defaultValue = null, onValueChange, multiple
                 ) : (
                   <a href={item.url} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-link underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">{item.name}</a>
                 )}
-                <span className="block text-xs text-muted-foreground">{m.fileUpload.current}{item.size ? ` · ${formatBytes(item.size)}` : null}</span>
+                <span className="block text-xs text-muted-foreground">{m.fileUpload.current}{item.size ? ` · ${formatBytes(item.size, m.locale)}` : null}</span>
               </span>
               {!multiple && <button type="button" className={linkButton} disabled={disabled} onClick={() => input.current?.click()}>Trocar</button>}
               {removable && !multiple && <button type="button" className={linkButton} disabled={disabled} onClick={onRemoveCurrent}>Remover</button>}

@@ -5,7 +5,9 @@ import {
   SelectPortal,
   SelectViewport,
   useForwardPropsEmits,
+  injectSelectRootContext,
 } from "reka-ui";
+import { useScopeHost } from '../../experimental/identity.js';
 import { cn } from '../../lib/utils';
 import { SelectScrollDownButton, SelectScrollUpButton } from ".";
 
@@ -47,10 +49,11 @@ const emits = defineEmits([
 const delegatedProps = reactiveOmit(props, "class");
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const host = useScopeHost(injectSelectRootContext().open);
 </script>
 
 <template>
-  <SelectPortal>
+  <SelectPortal :to="host">
     <SelectContent
       v-bind="{ ...forwarded, ...$attrs }"
       :class="

@@ -1,8 +1,8 @@
 'use client'
 import { useId, type HTMLAttributes, type ReactNode } from 'react'
 import { Menu as Ark } from '@ark-ui/react/menu'
-import { Portal } from '@ark-ui/react/portal'
 import { Check, ChevronRight, Circle } from 'lucide-react'
+import { ScopeArrival, ScopedPortal } from '../../experimental/identity'
 import { cn } from '../../lib/utils'
 import { positioning, slideIn, type PositionProps } from '../../lib/positioning'
 
@@ -46,11 +46,12 @@ const content =
 
 export function DropdownMenuContent({ className, ...rest }: Ark.ContentProps) {
   return (
-    <Portal>
+    <ScopedPortal>
       <Ark.Positioner>
+        <ScopeArrival />
         <Ark.Content className={cn(content, 'py-1 shadow-md', slideIn, className)} {...rest} />
       </Ark.Positioner>
-    </Portal>
+    </ScopedPortal>
   )
 }
 
@@ -128,10 +129,11 @@ export function DropdownMenuSubTrigger({ className, children, ...rest }: Ark.Tri
 
 export function DropdownMenuSubContent({ className, ...rest }: Ark.ContentProps) {
   return (
-    <Portal>
+    <ScopedPortal>
       <Ark.Positioner>
+        <ScopeArrival />
         <Ark.Content className={cn(content, 'border p-1 shadow-lg', slideIn, className)} {...rest} />
       </Ark.Positioner>
-    </Portal>
+    </ScopedPortal>
   )
 }

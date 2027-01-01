@@ -5,7 +5,7 @@ import { Button } from '../../components/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../components/dialog'
 import { InlineLoading } from '../../components/inline-loading'
 import { SearchInput } from '../../components/search-input'
-import { loadIcons } from '../../lib/icons'
+import { loadIcons, useIconSource } from '../../lib/icons'
 import { matcher } from '../../lib/search'
 import { useMessages } from '../../lib/messages.js'
 
@@ -16,6 +16,7 @@ import { useMessages } from '../../lib/messages.js'
  */
 defineOptions({ inheritAttrs: false })
 const m = useMessages()
+const source = useIconSource()
 const model = defineModel({ type: String, default: '' })
 const props = defineProps({
   clearable: { type: Boolean, default: false },
@@ -33,7 +34,7 @@ const icons = shallowRef({})
 watch(open, async (value) => {
   if (!value || catalog.value) return
   try {
-    const { list, icons: all } = await loadIcons()
+    const { list, icons: all } = await loadIcons(source)
     icons.value = all
     // O catálogo repete ícones (um por assunto): fica um só, com os nomes e termos de busca de todos
     const unique = new Map()
@@ -47,7 +48,7 @@ watch(open, async (value) => {
   }
 })
 // O ícone escolhido aparece no botão sem esperar a lista
-watch(model, async (name) => name && !icons.value[name] && (icons.value = (await loadIcons()).icons), { immediate: true })
+watch(model, async (name) => name && !icons.value[name] && (icons.value = (await loadIcons(source)).icons), { immediate: true })
 
 const found = computed(() => {
   const match = matcher(search.value)

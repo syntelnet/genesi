@@ -5,12 +5,13 @@ import { computed } from 'vue'
 const warned = new Set()
 const dev = import.meta.env ? import.meta.env.DEV !== false : true
 
-export function warnDeprecated(component, old, replacement) {
-  const key = `${component}.${old}`
+export function warnOnce(key, text) {
   if (!dev || warned.has(key)) return
   warned.add(key)
-  console.warn(`[Genesi] ${component}: "${old}" foi descontinuado. Use "${replacement}". O nome antigo vale até a versão que o CHANGELOG anunciar.`)
+  console.warn(`[Genesi] ${text}`)
 }
+export const warnDeprecated = (component, old, replacement) =>
+  warnOnce(`${component}.${old}`, `${component}: "${old}" foi descontinuado. Use "${replacement}". O nome antigo vale até a versão que o CHANGELOG anunciar.`)
 
 /**
  * Valor de uma propriedade que trocou de nome: o antigo, se ainda vier (com aviso), ou o novo.

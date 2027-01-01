@@ -111,7 +111,8 @@ function toast(props) {
   const dismiss = () =>
     dispatch({ type: actionTypes.DISMISS_TOAST, toastId: id });
 
-  dispatch({
+  // No servidor não faz nada: a lista é da página, e lá o processo atende a mais gente
+  if (typeof window !== 'undefined') dispatch({
     type: actionTypes.ADD_TOAST,
     toast: {
       ...props,

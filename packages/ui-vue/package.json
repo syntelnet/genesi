@@ -19,6 +19,9 @@
     "carbon",
     "genesi"
   ],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": "./src/index.js",
     "./explainer": "./src/explainer/index.js",

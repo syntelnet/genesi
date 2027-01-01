@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import Attachment from '../attachment/Attachment.vue'
 import { Avatar, AvatarFallback, AvatarImage, initials } from '../../components/avatar'
 import { Prose } from '../../components/prose'
-import { formatDate, formatTime } from '../../lib/date'
+import { useDates } from '../../lib/dates.js'
 import { statusColor } from '@syntelnet/recipes'
 import { message, useMessages } from '../../lib/messages.js'
 const m = useMessages()
@@ -50,7 +50,8 @@ const line = (index) => {
   if (last < 1) return null
   return { top: index === 0 ? CENTER : '0', bottom: index === last ? `calc(100% - ${CENTER})` : '0' }
 }
-const when = (date) => m.messageThread.at(formatDate(date, m.locale), formatTime(date, m.locale))
+const { formatDate, formatTime } = useDates()
+const when = (date) => m.messageThread.at(formatDate(date), formatTime(date))
 </script>
 
 <template>

@@ -27,7 +27,7 @@ export default {
       guide,
       description: {
         component:
-          'Mês com a escolha de um dia, com troca de mês e ano. O valor é `AAAA-MM-DD`, como no servidor; vazio é `\'\'`. `min` e `max` limitam os dias que podem ser escolhidos. "Hoje" segue o fuso do projeto (`configureDates`, horário de Brasília por padrão). Em formulário e filtro, use o `DatePicker`, que junta este calendário a um campo em que se digita a data.',
+          'Mês com a escolha de um dia, com troca de mês e ano. O valor é `AAAA-MM-DD`, como no servidor; vazio é `\'\'`. `min` e `max` limitam os dias que podem ser escolhidos. "Hoje" segue o fuso do app (`timeZone`, horário de Brasília por padrão). Em formulário e filtro, use o `DatePicker`, que junta este calendário a um campo em que se digita a data.',
       },
     },
   },

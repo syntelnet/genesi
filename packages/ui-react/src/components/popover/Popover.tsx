@@ -1,7 +1,7 @@
 'use client'
 import type { ReactNode } from 'react'
 import { Popover as Ark } from '@ark-ui/react/popover'
-import { Portal } from '@ark-ui/react/portal'
+import { ScopeArrival, ScopedPortal } from '../../experimental/identity'
 import { cn } from '../../lib/utils'
 import { positioning, slideIn, type PositionProps } from '../../lib/positioning'
 
@@ -47,8 +47,9 @@ export const PopoverClose = Ark.CloseTrigger
 
 export function PopoverContent({ className, children, ...rest }: Ark.ContentProps) {
   return (
-    <Portal>
+    <ScopedPortal>
       <Ark.Positioner>
+        <ScopeArrival />
         <Ark.Content
           className={cn(
             'z-[200] w-72 rounded-surface border bg-popover p-4 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
@@ -60,6 +61,6 @@ export function PopoverContent({ className, children, ...rest }: Ark.ContentProp
           {children}
         </Ark.Content>
       </Ark.Positioner>
-    </Portal>
+    </ScopedPortal>
   )
 }

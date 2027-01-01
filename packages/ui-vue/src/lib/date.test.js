@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { configureDates, dayPattern, dayPlaceholder, formatDate, formatDay, maskDay, parseDay } from './date.js'
+import { useDates } from './dates.js'
 import { genesi } from './genesi.js'
 import { configureMessages } from './messages.js'
 import { DatePicker } from '../components/date-picker'
@@ -51,10 +52,12 @@ describe('data pelo idioma', () => {
     expect(dayPlaceholder({ day: 'TT', month: 'MM', year: 'JJJJ' }, 'de-DE')).toBe('TT.MM.JJJJ')
   })
 
-  it('o locale dos textos do plugin vale para as datas', () => {
-    mount({ template: '<div />' }, { global: { plugins: [genesi({ messages: { locale: 'en-US' } })] } })
-    expect(formatDay('2027-03-05')).toBe('03/05/2027')
-    expect(formatDate('2027-03-05T15:00:00Z')).toBe('03/05/2027')
+  // Até a 0.6 o plugin mudava também as funções soltas, no processo inteiro: um pedido em inglês trocava a data de outro
+  it('o locale dos textos do plugin vale para as datas do app, por useDates, e não para as funções soltas', () => {
+    let dates
+    mount({ setup: () => { dates = useDates(); return () => null } }, { global: { plugins: [genesi({ messages: { locale: 'en-US' } })] } })
+    expect([dates.formatDay('2027-03-05'), dates.formatDate('2027-03-05T15:00:00Z')]).toEqual(['03/05/2027', '03/05/2027'])
+    expect([formatDay('2027-03-05'), formatDate('2027-03-05T15:00:00Z')]).toEqual(['05/03/2027', '05/03/2027'])
   })
 
   it('sem plugin, o locale de configureMessages vale para as datas e para o DatePicker', () => {

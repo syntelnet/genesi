@@ -1,8 +1,11 @@
 <script setup>
 import { computed } from 'vue'
 import { Check } from 'lucide-vue-next'
+import { useDarkClass } from '../../experimental/identity.js'
+import { cn } from '../../lib/utils'
 import { message, useMessages } from '../../lib/messages.js'
 const m = useMessages()
+const done = useDarkClass('dark:text-link', 'text-link')
 
 /**
  * Etapas de um fluxo (cadastro, importação), no modelo do Carbon: uma faixa por
@@ -42,7 +45,7 @@ const spoken = { done: m.stepper.done, current: m.stepper.current, next: m.stepp
           @click="current = index"
         >
           <span class="flex items-center gap-1.5 text-sm font-semibold" :class="[state(index) === 'next' ? 'text-muted-foreground' : 'text-foreground', compact && 'max-sm:sr-only']">
-            <Check v-if="state(index) === 'done'" class="h-4 w-4 shrink-0 text-primary dark:text-link" aria-hidden="true" />
+            <Check v-if="state(index) === 'done'" :class="cn('h-4 w-4 shrink-0 text-primary', done)" aria-hidden="true" />
             <span class="truncate group-enabled:group-hover:underline">{{ index + 1 }}. {{ item.label }}</span>
           </span>
           <span v-if="item.description" class="mt-0.5 hidden text-xs text-muted-foreground sm:block">{{ item.description }}</span>

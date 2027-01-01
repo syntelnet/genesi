@@ -2,12 +2,13 @@
 import { computed, provide } from 'vue'
 import { Primitive } from 'reka-ui'
 import { cn } from '../lib/utils.js'
+import { waiting } from '../lib/waiting.js'
 import { BUTTON } from './button.js'
 import { useRecipes } from './identity.js'
 
 /**
  * EXPERIMENTAL. O botão em partes, para escolher onde fica a espera. As propriedades são as do Button, que é montado com
- * estas mesmas partes; em espera, avisa e impede o segundo clique:
+ * estas mesmas partes; em espera, avisa, fica com o foco e impede a segunda ação. disabled é à parte e continua valendo:
  *   <ButtonRoot :loading="saving">Salvar <ButtonSpinner><Check /></ButtonSpinner></ButtonRoot>
  */
 const props = defineProps({
@@ -24,7 +25,7 @@ provide(BUTTON, { loading: computed(() => props.loading), recipes })
 </script>
 
 <template>
-  <Primitive :as="as" :as-child="asChild" :class="cn(recipes.root({ variant, size, iconOnly }), props.class)" v-bind="loading ? { disabled: true, 'aria-busy': true } : {}">
+  <Primitive :as="as" :as-child="asChild" :class="cn(recipes.root({ variant, size, iconOnly }), props.class)" v-bind="waiting(loading)">
     <slot />
   </Primitive>
 </template>

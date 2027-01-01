@@ -1,7 +1,7 @@
 'use client'
 import type { ReactNode } from 'react'
 import { Tooltip as Ark } from '@ark-ui/react/tooltip'
-import { Portal } from '@ark-ui/react/portal'
+import { ScopeArrival, ScopedPortal } from '../../experimental/identity'
 import { cn } from '../../lib/utils'
 import { positioning, slideIn, type PositionProps } from '../../lib/positioning'
 
@@ -45,8 +45,9 @@ export const TooltipTrigger = Ark.Trigger
 
 export function TooltipContent({ className, children, ...rest }: Ark.ContentProps) {
   return (
-    <Portal>
+    <ScopedPortal>
       <Ark.Positioner>
+        <ScopeArrival />
         <Ark.Content
           className={cn(
             'z-[200] overflow-hidden bg-foreground px-3 py-2 text-sm text-background animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
@@ -58,6 +59,6 @@ export function TooltipContent({ className, children, ...rest }: Ark.ContentProp
           {children}
         </Ark.Content>
       </Ark.Positioner>
-    </Portal>
+    </ScopedPortal>
   )
 }

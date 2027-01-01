@@ -18,8 +18,30 @@ test('as combinações têm número fixo, e nenhuma classe é montada aos pedaç
   const all = classesOf()
   const expected = Object.values(ANATOMY).flatMap(Object.values).reduce((total, { variants = {} }) => total + Object.values(variants).reduce((product, values) => product * values.length, 1), 0)
   assert.equal(all.length, expected)
-  assert.ok(expected <= 120, `são ${expected}: uma variante nova multiplica as outras; prefira uma receita da identidade`)
   for (const { piece, part, classes } of all) assert.doesNotMatch(classes, /undefined|null|\$\{|-(\s|$)/, `${piece}.${part}`)
+})
+
+// O Tailwind gera a folha a partir de todas as combinações, e cada variante nova multiplica as que já existem. O limite é por parte: assim a
+// peça nova não gasta a folga das outras, e a explosão aparece onde nasce. Doze cabe em três escolhas pequenas (3 × 2 × 2)
+const PART_LIMIT = 12
+/** Acima do limite, com o motivo. O número é o de hoje: crescer pede que alguém o mude aqui */
+const LARGER = { 'button.root': [54, 'Nove variantes com nome, três tamanhos e só o ícone. As três de fluxo (outline-success, -primary e -warning) estão na lista de candidatas a sair'] }
+/** As combinações de cada peça hoje. Peça nova entra aqui; número que muda também, e o CHANGELOG conta */
+const TODAY = { button: 55, input: 4, field: 14, surface: 12, checkbox: 2, radioGroup: 7, switch: 2, dialog: 13 }
+const sizes = (anatomy) => Object.entries(anatomy).flatMap(([piece, parts]) => Object.entries(parts).map(([part, { variants = {} }]) => [`${piece}.${part}`, Object.values(variants).reduce((total, values) => total * values.length, 1)]))
+const exploded = (anatomy) => sizes(anatomy).filter(([name, total]) => total > (LARGER[name]?.[0] ?? PART_LIMIT)).map(([name, total]) => `${name}: ${total}`)
+
+test('nenhuma parte multiplica variantes além do limite dela, e o crescimento é registrado', () => {
+  assert.deepEqual(exploded(ANATOMY), [], 'uma variante nova multiplica as outras; prefira uma receita da identidade')
+  const now = {}
+  for (const [name, total] of sizes(ANATOMY)) now[name.split('.')[0]] = (now[name.split('.')[0]] ?? 0) + total
+  assert.deepEqual(now, TODAY)
+  for (const [name, [total, why]] of Object.entries(LARGER)) assert.ok(why && sizes(ANATOMY).some(([part, size]) => part === name && size === total), `${name}: exceção sobrando`)
+  // O controle: uma variante a mais no botão, ou uma peça nova com quatro escolhas, e as outras continuam de fora
+  const more = (piece, part, variants) => ({ ...ANATOMY, [piece]: { ...ANATOMY[piece], [part]: { variants: { ...ANATOMY[piece]?.[part]?.variants, ...variants } } } })
+  assert.deepEqual(exploded(more('button', 'root', { loading: [false, true] })), ['button.root: 108'])
+  assert.deepEqual(exploded(more('surface', 'root', { elevation: ['flat', 'raised'] })), ['surface.root: 24'])
+  assert.deepEqual(exploded(more('tag', 'root', { tone: ['a', 'b', 'c', 'd'], size: ['sm', 'md'], bordered: [false, true] })), ['tag.root: 16'])
 })
 
 test('precedência: a identidade substitui só a parte que declara; sem identidade, a forma publicada', () => {

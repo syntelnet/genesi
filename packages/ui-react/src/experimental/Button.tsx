@@ -5,17 +5,18 @@ import { LoaderCircle } from 'lucide-react'
 import type { Recipes } from '@syntelnet/recipes/experimental'
 import type { ButtonProps } from '../components/button'
 import { cn } from '../lib/utils'
+import { waiting } from '../lib/waiting'
 import { useRecipes } from './identity'
 
 const ButtonContext = createContext<{ loading: boolean; recipes: Recipes['button'] } | null>(null)
 
 /**
  * EXPERIMENTAL. O botão em partes, para escolher onde fica a espera. As propriedades são as do Button, que é montado com
- * estas mesmas partes; em espera, avisa e impede o segundo clique:
+ * estas mesmas partes; em espera, avisa, fica com o foco e impede a segunda ação. disabled é à parte e continua valendo:
  *   <ButtonRoot loading={saving}>Salvar <ButtonSpinner><Check /></ButtonSpinner></ButtonRoot>
  */
 export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps>(function ButtonRoot(
-  { variant, size = 'md', iconOnly = false, asChild = false, loading = false, className, children, disabled, ...rest },
+  { variant, size = 'md', iconOnly = false, asChild = false, loading = false, className, children, ...rest },
   ref,
 ) {
   const recipes = useRecipes('button')
@@ -25,9 +26,8 @@ export const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps>(function Bu
         ref={ref}
         asChild={asChild}
         className={cn(recipes.root({ variant, size, iconOnly }), className)}
-        disabled={loading || disabled}
-        aria-busy={loading || undefined}
         {...rest}
+        {...waiting(loading)}
       >
         {children}
       </ark.button>

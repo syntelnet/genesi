@@ -10,7 +10,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   iconOnly?: boolean
   /** A forma do botão em outro elemento, como o link do roteador: <Button asChild><Link href="…" /></Button> */
   asChild?: boolean
-  /** Salvando, enviando: gira e impede o segundo clique. Não usar junto com asChild */
+  /** Salvando, enviando: gira, fica com o foco e impede a segunda ação. Com asChild, não gira */
   loading?: boolean
 }
 

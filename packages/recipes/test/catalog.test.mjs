@@ -47,4 +47,21 @@ test('concluída é a que lê receitas em Vue e React, e o contrato não tem pe�
   assert.deepEqual(inUse[0], inUse[1])
   assert.deepEqual(inUse[0].ids, rows.filter(({ situacao }) => situacao === 'concluída').map(({ id }) => id).sort())
   assert.deepEqual(inUse[0].pieces, Object.keys(ANATOMY).sort())
+  // Ler uma receita não prova que cada variante chega a ela: isso se mede desenhando a peça, no teste de cada adaptador
+  for (const file of ['ui-vue/test/propagation.test.js', 'ui-react/test/propagation.test.tsx']) assert.match(readFileSync(join(root, 'packages', file), 'utf8'), /describe\.each\(PIECES\)[\s\S]*it\.each\(VARIANTS\)/, file)
+})
+
+test('os números do CATALOG.md são os da tabela', () => {
+  const text = readFileSync(join(root, 'inventory/CATALOG.md'), 'utf8')
+  const count = (test) => rows.filter(test).length
+  const told = (label) => Number(text.match(new RegExp(`^\\| ${label} \\| (\\d+) \\|`, 'm'))?.[1])
+  const numbers = {
+    'Linhas da tabela': rows.length,
+    'Fora do framework': count(({ situacao }) => situacao === 'fora'),
+    'Kits opcionais, pendentes': count(({ situacao, destino }) => situacao === 'pendente' && destino === 'Kit opcional'),
+    'Framework, pendentes': count(({ situacao, destino }) => situacao === 'pendente' && destino === 'Framework'),
+    'Framework, concluídas': count(({ situacao }) => situacao === 'concluída'),
+  }
+  for (const [label, total] of Object.entries(numbers)) assert.equal(told(label), total, label)
+  assert.equal(Object.values(numbers).slice(1).reduce((sum, value) => sum + value), rows.length)
 })

@@ -51,6 +51,18 @@ describe('camadas', () => {
   })
 })
 
+describe('identidade em trecho da página', () => {
+  // O conteúdo de um portal vai para o fim da página, longe da identidade de onde foi aberto
+  it('todo portal devolve o escopo ao conteúdo', () => {
+    expect(offenders(tsx, /<ScopedPortal>/).length).toBeGreaterThan(5)
+    expect(offenders(tsx, /<Ark\.Positioner[^>]*>\s*(?!\s|<ScopeArrival \/>)/)).toEqual([])
+    expect(offenders(tsx, /@ark-ui\/react\/portal/)).toEqual(['experimental/identity.tsx'])
+  })
+  it('dark: lê a página, e não o escopo: só por useDarkClass, e na marca', () => {
+    expect(offenders(tsx, /className="[^"]*\bdark:|^\s*'[^']*\bdark:/m)).toEqual(['components/syntel-credit/SyntelCredit.tsx'])
+  })
+})
+
 // As definições, com exemplos do que passa e do que não passa, estão em recipes/test/rules.mjs
 describe('forma, para qualquer identidade', () => {
   it('canto por papel (rounded-control, -surface, -window), círculo (rounded-full) ou nenhum', () => {

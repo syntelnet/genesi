@@ -82,6 +82,7 @@ export function FieldError({ className, children }: Part & { children?: (error: 
 /** Contador "12/200", para texto com limite */
 export function FieldCount({ className }: Part) {
   const { count, limit, ids, recipes } = useField('FieldCount')
+  const { locale } = useMessages()
   if (!limit) return null
-  return <span id={ids.count} className={cn(recipes.count({ over: (count ?? 0) > limit }), className)}>{`${(count ?? 0).toLocaleString('pt-BR')}/${limit.toLocaleString('pt-BR')}`}<span className="sr-only"> caracteres</span></span>
+  return <span id={ids.count} className={cn(recipes.count({ over: (count ?? 0) > limit }), className)}>{`${(count ?? 0).toLocaleString(locale)}/${limit.toLocaleString(locale)}`}<span className="sr-only"> caracteres</span></span>
 }

@@ -4,6 +4,8 @@ import { EditorContent, Extension, useEditor } from '@tiptap/vue-3'
 import StarterKit from '@tiptap/starter-kit'
 import { Placeholder } from '@tiptap/extensions'
 import { Bold, Heading2, Heading3, Italic, Link as LinkIcon, List, ListOrdered, Quote, Redo, Strikethrough, Undo, Unlink } from 'lucide-vue-next'
+import { useDarkClass } from '../../experimental/identity.js'
+import { cn } from '../../lib/utils'
 import { useMessages } from '../../lib/messages.js'
 
 /**
@@ -21,6 +23,7 @@ import { useMessages } from '../../lib/messages.js'
  */
 defineOptions({ inheritAttrs: false })
 const m = useMessages()
+const dark = useDarkClass('dark:bg-layer-hover', 'bg-layer-hover')
 const model = defineModel({ type: String, default: '' })
 const props = defineProps({
   basic: { type: Boolean, default: false },
@@ -38,6 +41,8 @@ const fieldAttrs = computed(() => ({
   'aria-multiline': 'true',
   // Desabilitado (enviando, sem permissão): o leitor de tela diz, e o texto esmaecido não conta como contraste
   ...(props.disabled ? { 'aria-disabled': 'true' } : {}),
+  // Só esperando (aria-busy), não aceita texto mas fica com o foco
+  ...(props.disabled && !attrs['aria-busy'] ? {} : { tabindex: '0' }),
   ...Object.fromEntries(Object.entries(attrs).filter(([key, value]) => (key === 'id' || key.startsWith('aria-')) && value != null)),
 }))
 
@@ -65,7 +70,11 @@ watch(model, (value) => {
     editor.value.commands.setContent(value || '', false)
   }
 })
-watch(() => props.disabled, (disabled) => editor.value?.setEditable(!disabled))
+watch(() => props.disabled, (disabled) => {
+  editor.value?.setEditable(!disabled)
+  // Quem esperou aqui dentro volta a escrever de onde estava
+  if (!disabled && editor.value?.view.dom === document.activeElement) editor.value.view.focus()
+})
 onBeforeUnmount(() => editor.value?.destroy())
 defineExpose({ focus: () => editor.value?.commands.focus('end') })
 
@@ -117,8 +126,8 @@ const press = (tool) => (tool.onClick ? tool.onClick() : tool.run(command()).run
 
 <template>
   <div
-    class="rich-text overflow-hidden border-b border-border-strong bg-field dark:bg-layer-hover focus-within:outline focus-within:outline-ring"
-    :class="[attrs['aria-invalid'] === 'true' ? 'outline outline-2 -outline-offset-2 outline-error focus-within:outline-4 focus-within:-outline-offset-4' : 'focus-within:outline-2 focus-within:-outline-offset-2', disabled && 'opacity-60']"
+    class="rich-text overflow-hidden border-b border-border-strong focus-within:outline focus-within:outline-ring"
+    :class="[cn('bg-field', dark), attrs['aria-invalid'] === 'true' ? 'outline outline-2 -outline-offset-2 outline-error focus-within:outline-4 focus-within:-outline-offset-4' : 'focus-within:outline-2 focus-within:-outline-offset-2', disabled && 'opacity-60 focus-within:opacity-100']"
     :style="{ '--rich-text-min-height': minHeight }"
   >
     <div v-if="editor" role="toolbar" :aria-label="m.richText.toolbar" class="flex flex-wrap items-center border-b border-border">

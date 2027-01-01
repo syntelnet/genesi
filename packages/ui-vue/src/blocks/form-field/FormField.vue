@@ -53,7 +53,7 @@ const field = computed(() => ({
           {{ label }}<span v-if="optional" :class="recipes.optional()">{{ ' ' + m.common.optional }}</span>
         </label>
         <span v-if="limit" :id="`${fieldId}-count`" :class="recipes.count({ over: (count ?? 0) > limit })">
-          {{ (count ?? 0).toLocaleString('pt-BR') }}/{{ limit.toLocaleString('pt-BR') }}<span class="sr-only"> caracteres</span>
+          {{ (count ?? 0).toLocaleString(m.locale) }}/{{ limit.toLocaleString(m.locale) }}<span class="sr-only"> caracteres</span>
         </span>
       </div>
       <div :class="recipes.control({ inline })"><slot :field="field" /></div>

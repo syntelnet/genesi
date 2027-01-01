@@ -40,7 +40,7 @@ export function Lightbox({ images, index = null, onIndexChange, actions }: {
     setSize(null)
   }, [image?.src])
 
-  const dimensions = size ? `${size.width.toLocaleString('pt-BR')} × ${size.height.toLocaleString('pt-BR')} px` : 'Carregando…'
+  const dimensions = size ? `${size.width.toLocaleString(m.locale)} × ${size.height.toLocaleString(m.locale)} px` : 'Carregando…'
   const details: DetailItem[] = [...(image?.details ?? []), ...(state === 'error' ? [] : [{ key: 'dimensions', label: 'Dimensões', value: dimensions }])]
 
   // A janela vai para o fim da página (portal): as setas valem só com o foco nela

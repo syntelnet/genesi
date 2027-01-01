@@ -93,7 +93,7 @@ describe('botão em partes', () => {
     loading.value = true
     await nextTick()
     button.click()
-    expect([button.textContent, button.lastElementChild.tagName, button.disabled, button.getAttribute('aria-busy'), clicks]).toEqual(['Salvar', 'svg', true, 'true', 1])
+    expect([button.textContent, button.lastElementChild.tagName, button.disabled, button.getAttribute('aria-disabled'), button.getAttribute('aria-busy'), clicks]).toEqual(['Salvar', 'svg', false, 'true', 'true', 1])
   })
   it('tem a mesma forma e os mesmos atributos do Button', () => {
     for (const props of [{}, { variant: 'outline', size: 'lg', class: 'px-9' }, { iconOnly: true, 'aria-label': 'Fechar' }, { loading: true }, { as: 'a', href: '#x' }]) {

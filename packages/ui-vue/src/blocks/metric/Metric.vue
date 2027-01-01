@@ -31,8 +31,8 @@ const props = defineProps({
 })
 const help = renamed(props, 'hint', 'description', 'Metric')
 
-const number = new Intl.NumberFormat('pt-BR')
-const percent = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
+const number = new Intl.NumberFormat(m.locale)
+const percent = new Intl.NumberFormat(m.locale, { maximumFractionDigits: 1 })
 
 const shown = computed(() => {
   const { value, format } = props

@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react'
-import { CircleAlert, CircleCheck, LoaderCircle, Paperclip, Send, X } from 'lucide-react'
+import { CircleAlert, CircleCheck, Paperclip, Send, X } from 'lucide-react'
 import { Button } from '../../components/button'
+import { ButtonRoot, ButtonSpinner } from '../../experimental/Button'
 import { RichTextEditor } from '../../components/rich-text-editor'
 import { useControllable } from '../../lib/controllable'
 import { cn, formatBytes, textLength } from '../../lib/utils'
@@ -48,14 +49,15 @@ export function MessageComposer({ value, defaultValue = '', onValueChange, attac
   const editor = useRef<{ focus: () => void }>(null)
   const [problem, setProblem] = useState('')
   const [tried, setTried] = useState(false)
-  // Qual botão enviou: 'send' ou 'resolve', para o indicador de envio
+  // Qual botão enviou. Só ele espera, e fica com o foco; o outro é desligado
   const [sending, setSending] = useState<'send' | 'resolve' | null>(null)
+  const resolving = loading && sending === 'resolve'
   const types = acceptLabel ?? m.messageComposer.accept
 
   const length = textLength(message)
   const empty = typeof DOMParser === 'undefined' ? !message : !new DOMParser().parseFromString(message || '', 'text/html').body.textContent?.trim()
   const tooLong = length > maxLength
-  const shown = problem || error || (tried && empty ? 'Escreva a mensagem antes de enviar.' : '') || (tooLong ? `A mensagem passou de ${maxLength.toLocaleString('pt-BR')} caracteres.` : '')
+  const shown = problem || error || (tried && empty ? 'Escreva a mensagem antes de enviar.' : '') || (tooLong ? `A mensagem passou de ${maxLength.toLocaleString(m.locale)} caracteres.` : '')
 
   const accepted = (chosen: File) => {
     const name = chosen.name.toLowerCase()
@@ -69,7 +71,7 @@ export function MessageComposer({ value, defaultValue = '', onValueChange, attac
     setProblem('')
     if (!chosen) return
     if (!accepted(chosen)) setProblem(`"${chosen.name}" não é um tipo aceito. Envie ${types}.`)
-    else if (chosen.size > maxSize * 1024 * 1024) setProblem(`"${chosen.name}" tem ${formatBytes(chosen.size)}. O limite é ${maxSize} MB.`)
+    else if (chosen.size > maxSize * 1024 * 1024) setProblem(`"${chosen.name}" tem ${formatBytes(chosen.size, m.locale)}. O limite é ${maxSize} MB.`)
     else setFile(chosen)
   }
   const [refocus, setRefocus] = useState(false)
@@ -98,7 +100,7 @@ export function MessageComposer({ value, defaultValue = '', onValueChange, attac
     <form className="min-w-0" noValidate onSubmit={(event) => { event.preventDefault(); submit(false) }}>
       <div className="flex items-baseline justify-between gap-4">
         <span id={`${id}-label`} className="text-sm text-foreground" onClick={() => editor.current?.focus()}>{label ?? m.messageComposer.label}</span>
-        <span className={cn('text-xs tabular-nums text-muted-foreground', length > maxLength * 0.9 && 'text-foreground')}>{`${length.toLocaleString('pt-BR')}/${maxLength.toLocaleString('pt-BR')}`}</span>
+        <span className={cn('text-xs tabular-nums text-muted-foreground', length > maxLength * 0.9 && 'text-foreground')}>{`${length.toLocaleString(m.locale)}/${maxLength.toLocaleString(m.locale)}`}</span>
       </div>
       <div className="mt-2">
         <RichTextEditor
@@ -109,6 +111,7 @@ export function MessageComposer({ value, defaultValue = '', onValueChange, attac
           minHeight="6rem"
           placeholder={placeholder ?? m.messageComposer.placeholder}
           disabled={disabled || loading}
+          aria-busy={loading || undefined}
           aria-labelledby={`${id}-label`}
           aria-invalid={shown ? 'true' : undefined}
           aria-describedby={[shown && `${id}-error`, `${id}-hint`].filter(Boolean).join(' ')}
@@ -125,7 +128,7 @@ export function MessageComposer({ value, defaultValue = '', onValueChange, attac
         <div className="mt-3 flex max-w-full items-center gap-2 border border-border bg-layer py-1 pl-3 pr-1 text-sm sm:inline-flex">
           <Paperclip className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate">{file.name}</span>
-          <span className="shrink-0 text-xs text-muted-foreground">{formatBytes(file.size)}</span>
+          <span className="shrink-0 text-xs text-muted-foreground">{formatBytes(file.size, m.locale)}</span>
           <Button type="button" variant="ghost" iconOnly className="h-8 w-8" disabled={loading} aria-label={m.messageComposer.removeAttachment(file.name)} onClick={removeAttachment}>
             <X className="h-4 w-4" aria-hidden="true" />
           </Button>
@@ -151,15 +154,15 @@ export function MessageComposer({ value, defaultValue = '', onValueChange, attac
         </div>
         <div className="flex shrink-0 flex-col-reverse gap-3 sm:flex-row">
           {resolveLabel && (
-            <Button type="button" variant="outline-success" size="lg" disabled={disabled || loading} onClick={() => submit(true)}>
-              {loading && sending === 'resolve' ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <CircleCheck className="h-4 w-4" aria-hidden="true" />}
+            <ButtonRoot type="button" variant="outline-success" size="lg" disabled={disabled || (loading && !resolving)} loading={resolving} onClick={() => submit(true)}>
+              <ButtonSpinner><CircleCheck className="h-4 w-4" aria-hidden="true" /></ButtonSpinner>
               {resolveLabel}
-            </Button>
+            </ButtonRoot>
           )}
-          <Button type="submit" size="lg" disabled={disabled || loading}>
-            {loading && sending !== 'resolve' ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
-            {loading && sending !== 'resolve' ? m.messageComposer.sending : submitLabel ?? m.messageComposer.submit}
-          </Button>
+          <ButtonRoot type="submit" size="lg" disabled={disabled || resolving} loading={loading && !resolving}>
+            <ButtonSpinner><Send className="h-4 w-4" aria-hidden="true" /></ButtonSpinner>
+            {loading && !resolving ? m.messageComposer.sending : submitLabel ?? m.messageComposer.submit}
+          </ButtonRoot>
         </div>
       </div>
     </form>

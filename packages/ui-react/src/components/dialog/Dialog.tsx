@@ -1,13 +1,12 @@
 'use client'
 import { createContext, useContext, useLayoutEffect, useState, type HTMLAttributes, type ReactNode } from 'react'
 import { Dialog as Ark, useDialogContext } from '@ark-ui/react/dialog'
-import { Portal } from '@ark-ui/react/portal'
 import { X } from 'lucide-react'
 import { structure } from '@syntelnet/recipes/experimental'
 import { cn } from '../../lib/utils'
 import { useLayer } from '../../lib/layers'
 import { useMessages } from '../../lib/messages'
-import { ScopedPortal, useRecipes } from '../../experimental/identity'
+import { ScopeArrival, ScopedPortal, useRecipes } from '../../experimental/identity'
 
 export type DialogProps = {
   open?: boolean
@@ -67,6 +66,7 @@ export function DialogContent({ size = 'md', closable = true, className, style, 
     <ScopedPortal>
       <Ark.Backdrop style={{ zIndex }} className={cn(structure.dialog.overlay, recipes.overlay())} />
       <Ark.Positioner>
+        <ScopeArrival />
         <Ark.Content
           style={{ zIndex, ...style }}
           className={cn(structure.dialog.content({ body }), recipes.content({ size }), className)}
@@ -89,9 +89,10 @@ export function DialogContent({ size = 'md', closable = true, className, style, 
 export function DialogScrollContent({ className, children, ...rest }: Ark.ContentProps) {
   const m = useMessages()
   return (
-    <Portal>
+    <ScopedPortal>
       <Ark.Backdrop className="fixed inset-0 z-50 bg-overlay/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
       <Ark.Positioner className="fixed inset-0 z-50 grid place-items-center overflow-y-auto">
+        <ScopeArrival />
         <Ark.Content className={cn('relative z-50 grid w-full max-w-lg my-8 gap-4 border border-border bg-background p-6 shadow-lg duration-200 md:w-full', className)} {...rest}>
           {children}
           <Ark.CloseTrigger className={cn(closeButton, 'right-0 top-0 h-12 w-12')}>
@@ -100,7 +101,7 @@ export function DialogScrollContent({ className, children, ...rest }: Ark.Conten
           </Ark.CloseTrigger>
         </Ark.Content>
       </Ark.Positioner>
-    </Portal>
+    </ScopedPortal>
   )
 }
 
