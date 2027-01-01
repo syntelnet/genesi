@@ -1,7 +1,7 @@
 {
-  "name": "@syntelnet/tokens",
-  "version": "0.5.0",
-  "description": "Tokens do Genesi: paleta de referência e cores por papel dos temas claro e escuro, em CSS, JavaScript, tipos, preset do Tailwind 3 e tema do Tailwind 4",
+  "name": "@genesi/tokens",
+  "version": "0.0.0",
+  "description": "Papéis, temas e identidade em dados do Genesi., com CSS, tipos e os nomes para o Tailwind 3 e 4",
   "type": "module",
   "license": "MIT",
   "homepage": "https://syntelnet.github.io/genesi/",
@@ -13,33 +13,24 @@
     "design-tokens",
     "tailwind",
     "tailwindcss",
-    "carbon",
     "genesi"
   ],
   "exports": {
     ".": {
-      "types": "./dist/tokens.d.ts",
-      "default": "./dist/tokens.js"
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.js"
     },
-    "./css": "./dist/tokens.css",
-    "./theme.css": "./dist/theme.css",
-    "./fonts.css": "./fonts.css",
-    "./experimental": {
-      "types": "./dist/experimental.d.ts",
-      "default": "./experimental/index.js"
-    },
-    "./experimental.css": "./dist/experimental.css",
-    "./experimental/theme.css": "./dist/experimental-theme.css",
-    "./experimental/tailwind": "./experimental/tailwind.js",
-    "./tailwind": "./tailwind-preset.js",
-    "./src/*": "./src/*"
+    "./styles.css": "./styles.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./scope.css": "./dist/scope.css",
+    "./neutral.css": "./dist/neutral.css",
+    "./neutral.json": "./src/neutral.json",
+    "./tailwind": "./src/tailwind.js"
   },
   "files": [
     "dist",
     "src",
-    "experimental",
-    "tailwind-preset.js",
-    "fonts.css"
+    "styles.css"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -54,8 +45,6 @@
     }
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
-    "@fontsource-variable/inter": "^5.3.2",
     "@tailwindcss/forms": "^0.5.7",
     "@tailwindcss/typography": "^0.5.10",
     "tailwindcss-animate": "^1.0.7"
@@ -71,5 +60,8 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"
-  }
+  },
+  "sideEffects": [
+    "*.css"
+  ]
 }

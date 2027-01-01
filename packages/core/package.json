@@ -1,6 +1,6 @@
 {
-  "name": "@syntelnet/core",
-  "version": "0.3.0",
+  "name": "@genesi/core",
+  "version": "0.0.0",
   "description": "Regras do Genesi., sem framework, comuns ao Vue e ao React: datas, máscaras, horário de funcionamento, linha do tempo, paleta, busca e os textos fixos dos componentes",
   "type": "module",
   "license": "MIT",
@@ -23,9 +23,61 @@
       "types": "./types/index.d.ts",
       "default": "./src/index.js"
     },
-    "./*": {
-      "types": "./types/*.d.ts",
-      "default": "./src/*.js"
+    "./businessHours": {
+      "types": "./types/businessHours.d.ts",
+      "default": "./src/businessHours.js"
+    },
+    "./chart": {
+      "types": "./types/chart.d.ts",
+      "default": "./src/chart.js"
+    },
+    "./clipboard": {
+      "types": "./types/clipboard.d.ts",
+      "default": "./src/clipboard.js"
+    },
+    "./date": {
+      "types": "./types/date.d.ts",
+      "default": "./src/date.js"
+    },
+    "./explainer": {
+      "types": "./types/explainer.d.ts",
+      "default": "./src/explainer.js"
+    },
+    "./highlight": {
+      "types": "./types/highlight.d.ts",
+      "default": "./src/highlight.js"
+    },
+    "./mask": {
+      "types": "./types/mask.d.ts",
+      "default": "./src/mask.js"
+    },
+    "./messages": {
+      "types": "./types/messages.d.ts",
+      "default": "./src/messages.js"
+    },
+    "./motion": {
+      "types": "./types/motion.d.ts",
+      "default": "./src/motion.js"
+    },
+    "./palette": {
+      "types": "./types/palette.d.ts",
+      "default": "./src/palette.js"
+    },
+    "./search": {
+      "types": "./types/search.d.ts",
+      "default": "./src/search.js"
+    },
+    "./time": {
+      "types": "./types/time.d.ts",
+      "default": "./src/time.js"
+    },
+    "./timeline": {
+      "types": "./types/timeline.d.ts",
+      "default": "./src/timeline.js"
+    },
+    "./utils": {
+      "types": "./types/utils.d.ts",
+      "default": "./src/utils.js"
     }
   },
   "files": [
@@ -34,7 +86,7 @@
     "!src/**/*.test.js"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.types.json",
+    "build": "rm -rf types && tsc -p tsconfig.types.json",
     "test": "vitest run"
   },
   "peerDependencies": {

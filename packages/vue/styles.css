@@ -1,0 +1,8 @@
+/*
+ * Genesi. para o Tailwind 4: o tema, a identidade neutra e as pastas que o Tailwind precisa ler. No CSS do app, depois do Tailwind:
+ *   @import 'tailwindcss';
+ *   @import '@genesi/vue/styles.css';
+ */
+@import '@genesi/tokens/styles.css';
+@import '@genesi/recipes/source.css';
+@source './src';

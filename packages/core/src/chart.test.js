@@ -22,13 +22,13 @@ describe('nome comprido', () => {
 })
 
 describe('configuração', () => {
-  it('fora de um escopo, as séries são como sempre: só a cor, linha lisa e sem ponto', () => {
-    const [first, second] = config().data.datasets
-    expect([first.borderColor, second.borderColor, first.borderDash, second.pointStyle]).toEqual(['rgb(10 20 30 / 1)', 'rgb(40 50 60 / 1)', undefined, undefined])
-    expect(first.pointRadius({ dataIndex: 1 })).toBe(0)
+  it('uma série só: a cor, linha lisa e sem ponto', () => {
+    const [only] = config({ series: [{ name: 'X', data: [1, 2, 3] }] }).data.datasets
+    expect([only.borderColor, only.borderDash, only.pointStyle]).toEqual(['rgb(10 20 30 / 1)', undefined, undefined])
+    expect(only.pointRadius({ dataIndex: 1 })).toBe(0)
   })
-  it('marcadas, e sempre no papel, as séries têm traço e ponto próprios', () => {
-    for (const options of [{ marked: true }, { paper: true }]) {
+  it('com mais de uma, na tela e no papel, as séries têm traço e ponto próprios', () => {
+    for (const options of [{}, { paper: true }]) {
       const { data, options: { plugins } } = config(options)
       expect(new Set(data.datasets.map(({ borderDash, pointStyle }) => `${borderDash} ${pointStyle}`)).size).toBe(2)
       expect(plugins.legend.labels.usePointStyle).toBe(true)

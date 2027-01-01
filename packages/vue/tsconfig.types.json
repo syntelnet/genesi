@@ -1,0 +1,18 @@
+{
+  "//": "Tipos (.d.ts) de todas as entradas, gerados do próprio código: pnpm build. A pasta types/ não vai para o git.",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "types",
+    "rootDir": "src",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["src/**/*.js", "src/**/*.vue"],
+  "exclude": ["src/**/*.test.js", "src/**/*.stories.js", "src/**/examples.js"]
+}

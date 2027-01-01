@@ -3,8 +3,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { GROUPS, ROLES, identityCss, resolveIdentity, validateIdentity } from '../experimental/index.js'
-import { sheet } from '../experimental/sheet.js'
+import { GROUPS, ROLES, identityCss, resolveIdentity, validateIdentity } from '../src/index.js'
+import { sheet } from '../src/sheet.js'
 
 const read = (path) => JSON.parse(readFileSync(join(import.meta.dirname, path), 'utf8'))
 const farol = read('fixtures/farol.json')
@@ -20,8 +20,10 @@ test('identidade válida: sem erro, e o aviso só fala dos grupos que ela não d
 
 test('o CSS separa identidade, modo e densidade, e só fala do próprio escopo', () => {
   const css = identityCss(farol)
-  const blocks = Object.fromEntries([...css.matchAll(/(\[data-genesi-scope[^{]*) \{([^}]*)\}/g)].map(([, selector, body]) => [selector, body]))
-  assert.deepEqual(Object.keys(blocks), ["[data-genesi-scope='farol']", "[data-genesi-scope='farol'][data-genesi-mode='dark']", "[data-genesi-scope='farol'][data-genesi-density='compact']"])
+  const blocks = Object.fromEntries([...css.matchAll(/(?<=\n) *(\[data-genesi-scope[^{]*) \{([^}]*)\}/g)].map(([, selector, body]) => [selector.replace(/\s*\n\s*/g, ' '), body]))
+  // O trecho com os dois atributos; o que só tem nome, e segue a página; e o que só tem modo ou densidade, na identidade da página
+  const at = (attribute) => `[data-genesi-scope='farol']${attribute}, :root${attribute} [data-genesi-scope='farol']:not(${attribute.split('=')[0]}]), :root[data-genesi-scope='farol'] ${attribute}:not([data-genesi-scope])`
+  assert.deepEqual(Object.keys(blocks), ["[data-genesi-scope='farol'], :root[data-genesi-scope='farol'] [data-genesi-mode]:not([data-genesi-scope])", at("[data-genesi-mode='dark']"), at("[data-genesi-density='compact']")])
   const [light, dark, compact] = Object.values(blocks)
   // Tom da paleta vira valor; papel vira var(), resolvido no próprio trecho
   assert.match(light, /--primary: 11 85 99;/)
@@ -37,7 +39,8 @@ test('o CSS separa identidade, modo e densidade, e só fala do próprio escopo',
   assert.ok(names(dark).every((name) => ROLES[name].per === 'mode'))
   assert.deepEqual(names(compact), ['gutter', 'control-height'])
   assert.match(css, /@media screen \{\n {2}\[data-genesi-scope='farol'\]\[data-genesi-mode='dark'\]/)
-  assert.doesNotMatch(css, /:root|\.dark|url\(|@import|@font-face|!important/)
+  for (const selector of Object.keys(blocks)) for (const part of selector.split(', ')) assert.match(part, /\[data-genesi-scope='farol'\]/)
+  assert.doesNotMatch(css, /\.dark|url\(|@import|@font-face|!important/)
 })
 
 test('geração repetível: a ordem em que se escreve não muda uma letra, e a entrada não é alterada', () => {
@@ -61,7 +64,7 @@ test('valores finais, para quem não usa CSS', () => {
 test('só claro: vale, e pedir o escuro continua claro', () => {
   const only = withChange((copy) => delete copy.modes.dark)
   assert.deepEqual(validateIdentity(only).errors, [])
-  assert.match(identityCss(only), /\[data-genesi-mode='dark'\] \{\n {2}color-scheme: light;\n\}/)
+  assert.match(identityCss(only), /\[data-genesi-mode='dark'\]:not\(\[data-genesi-scope\]\) \{\n {2}color-scheme: light;\n\}/)
 })
 
 const INVALID = {
@@ -126,20 +129,20 @@ test('contraste e fonte sem família genérica são avisos: não impedem', () =>
   assert.ok(warnings.some((item) => item.startsWith('base.font-text: a lista não termina numa família genérica')))
 })
 
-test('a folha do escopo não deixa papel sem ponto de partida e não tem valor da Syntel', () => {
+test('a folha do escopo não deixa papel sem ponto de partida e não tem valor de cor', () => {
   const first = sheet.slice(0, sheet.indexOf('@media screen'))
   for (const [name, { fallback }] of Object.entries(ROLES)) {
     assert.match(first, new RegExp(`\\n {2}--${name}: ${fallback === undefined ? 'initial' : '[^;]+'};`), name)
   }
   assert.doesNotMatch(sheet, /Archivo|Inter\b|150 0 24|251 44 54/)
   // Papel com ponto de partida nunca pesa mais que a identidade: ali tudo é :where
-  assert.match(first, /:where\(\[data-genesi-scope\]\) \{/)
+  assert.match(first, /:where\(\[data-genesi-scope\], \[data-genesi-mode\]\) \{/)
   // Fora do escopo, nada
-  for (const [, selector] of sheet.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/^\s*([^@\s{}][^{}]*)\{/gm)) for (const part of selector.split(/,(?![^(]*\))/)) assert.match(part.trim(), /^(:where\()?\[data-genesi-scope\]/)
+  for (const [, selector] of sheet.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/^\s*([^@\s{}][^{}]*)\{/gm)) for (const part of selector.split(/,(?![^(]*\))/)) assert.match(part.trim(), /^(:where\(|:is\()?(:root)?\[data-genesi-(scope|mode)/)
 })
 
 test('o guia não envelhece: o exemplo mínimo é válido e as mensagens mostradas são as de verdade', () => {
-  const guide = readFileSync(join(import.meta.dirname, '../experimental/README.md'), 'utf8')
+  const guide = readFileSync(join(import.meta.dirname, '../README.md'), 'utf8')
   const example = JSON.parse(guide.match(/```json\n([\s\S]*?)```/)[1])
   assert.deepEqual(validateIdentity(example).errors, [])
   assert.deepEqual(Object.keys(example.modes.light).sort(), Object.keys(ROLES).filter((name) => ROLES[name].fallback === undefined && !ROLES[name].group).sort())

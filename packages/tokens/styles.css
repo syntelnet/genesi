@@ -1,0 +1,8 @@
+/*
+ * O tema completo para o Tailwind 4: os nomes, a folha dos escopos e a identidade neutra. Depois do Tailwind:
+ *   @import 'tailwindcss';
+ *   @import '@genesi/tokens/styles.css';
+ */
+@import './dist/tailwind.css';
+@import './dist/scope.css';
+@import './dist/neutral.css';

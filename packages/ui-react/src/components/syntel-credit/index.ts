@@ -1,1 +1,0 @@
-export { SyntelCredit } from './SyntelCredit'
