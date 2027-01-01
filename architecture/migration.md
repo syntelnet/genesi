@@ -93,7 +93,7 @@ peças. **Mudança intencional não atualiza a referência:** entra numa lista d
 | Preset do Tailwind 3 | Na fachada de `tokens` | Escolha E4 |
 | Tipos | A fachada reexporta os do framework e mantém os nomes atuais | Framework |
 | Logotipos, Brain-Red e crédito | `@syntelnet/brand` e fachadas, com a licença junto | Design System da Syntel |
-| Documentação das versões atuais | Endereço atual, até a separação | Página de migração no Genesi |
+| Documentação das versões atuais | Endereço atual, até a separação | Página de migração no Genesi. |
 
 As fachadas ficam neste repositório até a retirada, porque precisam ser testadas junto do framework que reexportam. O Design
 System da Syntel fica em outro Git desde o começo e **não** usa as fachadas: se precisasse delas, a separação não estaria
@@ -151,7 +151,7 @@ A licença de cada item vai junto, sem alteração.
 | Referência do crédito e do Brain-Red | Pasta `marca` da [referência congelada](../reference/README.md), fora do repositório | Própria |
 
 Lá, estes itens se apoiam nas entradas neutras: valores em dados (`identity`), receitas e o lugar `brand` da casca. A página sobre a
-origem do nome Genesi fica aqui. Antes de copiar, a mantenedora confirma quem publica `@syntelnet/brand` (E13).
+origem do nome Genesi. fica aqui. Antes de copiar, a mantenedora confirma quem publica `@syntelnet/brand` (E13).
 
 ## Retirar a marca do monorepo
 
@@ -162,8 +162,8 @@ cópia feita antes disso (06A) é só leitura: guarda a revisão de origem e os 
 |---|---|---|---|
 | 1. Separar o histórico: `git subtree split --prefix=packages/brand`, num clone | Design System da Syntel | Mesma árvore e mesmos autores e datas, com `LICENSE` e `CHANGELOG.md` | Descartar o clone |
 | 2. Decidir quem publica `@syntelnet/brand` (E13) e ligar lá o publicador confiável | npm, pela mantenedora | Uma versão publicada de lá, com o mesmo conteúdo menos `version` e `repository` | Religar aqui |
-| 3. Trocar aqui `workspace:*` pela versão exata do npm e apagar `packages/brand`, **no mesmo commit** | Genesi | Os outros cinco tarballs idênticos byte a byte; montagem de compatibilidade e paridade | Desfazer o commit |
-| 4. Tirar `SyntelCredit`, `BrainRed`, tema e fontes dos `@syntelnet/*` | Genesi | Os seis critérios | Não publicar; quem testou reinstala a versão anterior |
+| 3. Trocar aqui `workspace:*` pela versão exata do npm e apagar `packages/brand`, **no mesmo commit** | Genesi. | Os outros cinco tarballs idênticos byte a byte; montagem de compatibilidade e paridade | Desfazer o commit |
+| 4. Tirar `SyntelCredit`, `BrainRed`, tema e fontes dos `@syntelnet/*` | Genesi. | Os seis critérios | Não publicar; quem testou reinstala a versão anterior |
 
 Entre os passos 2 e 3 há duas pastas, e uma só fonte: a de lá. O passo 3 vem logo em seguida, para a janela ser curta. O nome do pacote, a numeração e a licença não
 mudam, e quem já instalou não percebe.

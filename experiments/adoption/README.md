@@ -1,6 +1,6 @@
 # Teste de adoção: só com a documentação
 
-Alguém que nunca usou o Genesi recebe a documentação e uma tarefa. O que essa pessoa, ou um agente, não consegue fazer é defeito da documentação.
+Alguém que nunca usou o Genesi. recebe a documentação e uma tarefa. O que essa pessoa, ou um agente, não consegue fazer é defeito da documentação.
 
 ## Como aplicar
 
@@ -36,7 +36,7 @@ Escrita antes da primeira aplicação. As duas últimas linhas entraram com a ta
 O `check.mjs` também foi testado com entregas estragadas de propósito: variante, tamanho e propriedade inventados, caixa no lugar da chave e foco perdido no erro. Reprovou
 todas.
 
-A tarefa 3 tem uma [resposta de referência](reference), escrita por quem conhece o Genesi: ela prova que a tarefa é possível só com entradas públicas e que a
+A tarefa 3 tem uma [resposta de referência](reference), escrita por quem conhece o Genesi., e ela prova que a tarefa é possível só com entradas públicas e que a
 conferência a aceita (19 de 19 no Vue, 20 de 20 no React). Com a aparência fora do escopo, com uma propriedade inventada ou com a resposta sem a ressalva, reprova.
 **Ninguém ainda fez a tarefa 3 às cegas**, nem pessoa nem agente.
 

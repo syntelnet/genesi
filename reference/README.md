@@ -1,6 +1,6 @@
 # Referência do comportamento publicado
 
-O que o Genesi publica hoje, escrito como teste. Serve para mudar a organização dos pacotes (fases 05B em diante) e
+O que o Genesi. publica hoje, escrito como teste. Serve para mudar a organização dos pacotes (fases 05B em diante) e
 provar que quem já usa não percebe, ou para nomear cada diferença.
 
 A base é a revisão `10c99db` (29/12/2026): brand e tokens 0.4.0, recipes 0.3.0, core 0.1.1, ui-vue 0.5.0 e ui-react

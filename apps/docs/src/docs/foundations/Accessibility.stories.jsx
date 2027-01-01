@@ -11,7 +11,7 @@ const rules = [
   ['Teclado', 'Tudo o que funciona com o mouse funciona com Tab, Enter, Espaço, Esc e setas. A ordem do Tab segue a leitura da tela.'],
   ['Foco visível', 'Contorno de 2 px na cor de foco (outline-ring) em todo elemento que recebe foco. Nunca outline-none sem substituto.'],
   ['Alvo de toque', '40 px de altura em botões, campos e linhas de menu; 48 px nas barras e listas do celular. Botão pequeno junto do texto (copiar, "i" de ajuda): no mínimo 24 px.'],
-  ['Contraste', 'Texto com 4,5:1 sobre o fundo; ícone e borda de campo com 3:1. As cores do Genesi já passam nos dois temas (Fundamentos › Cores).'],
+  ['Contraste', 'Texto com 4,5:1 sobre o fundo; ícone e borda de campo com 3:1. As cores do Genesi. já passam nos dois temas (Fundamentos › Cores).'],
   ['Cor não basta', 'Situação sempre com ícone e palavra: "Ativo", "Erro". Link dentro de frase com cor própria e sublinhado.'],
   ['Nome de cada controle', 'Campo com rótulo (FormField); botão só com ícone com aria-label e dica. Repetir o assunto quando há vários iguais: "Editar Projeto Acme".'],
   ['Mensagens', 'Erro ao lado do campo, ligado por aria-describedby. Avisos que mudam sozinhos em role="status" (ou aria-live), para o leitor de tela ouvir.'],

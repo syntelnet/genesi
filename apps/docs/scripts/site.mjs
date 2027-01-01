@@ -41,7 +41,7 @@ const watch = (page) => { const urls = []; page.on('request', (request) => urls.
   const urls = watch(page)
   await page.goto(`${server.url}/`)
   await page.frameLocator('#storybook-preview-iframe').locator('body.sb-show-main').waitFor({ state: 'attached', timeout: 20000 })
-  await page.waitForFunction(() => /Genesi$/.test(document.title), null, { timeout: 5000 }).catch(() => {})
+  await page.waitForFunction(() => /Genesi\.$/.test(document.title), null, { timeout: 5000 }).catch(() => {})
   const seen = await page.evaluate(async () => {
     const top = document.querySelector('.sidebar-header')
     const icons = await Promise.all([...document.querySelectorAll('link[rel~=icon]')].map(async (link) => ({ href: link.getAttribute('href'), text: await (await fetch(link.href)).text() })))

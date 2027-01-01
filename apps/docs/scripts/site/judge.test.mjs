@@ -7,7 +7,7 @@ import { SIGNATURE, drawings, judgeFiles, judgeFrame, judgeIndex, judgeIsolation
 const symbol = readFileSync(new URL('../../../../packages/brand/svg/syntel-symbol.svg', import.meta.url), 'utf8')
 const ours = readFileSync(new URL('../../public/favicon.svg', import.meta.url), 'utf8')
 const marks = drawings([symbol])
-const frame = { title: 'Introdução / Boas-vindas · Genesi', name: 'Genesi. Escolha a tecnologia React Vue', adapters: ['Escolha a tecnologia', 'React', 'Vue'], images: 0, icons: [{ href: './favicon.svg', text: ours }], description: 'Genesi: base em React e Vue' }
+const frame = { title: 'Introdução / Boas-vindas · Genesi.', name: 'Genesi. Escolha a tecnologia React Vue', adapters: ['Escolha a tecnologia', 'React', 'Vue'], images: 0, icons: [{ href: './favicon.svg', text: ours }], description: 'Genesi. Base em React e Vue' }
 
 test('a aba, o nome e o ícone', () => {
   assert.ok(marks.length)

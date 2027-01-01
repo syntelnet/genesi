@@ -1,7 +1,7 @@
 {
   "name": "@syntelnet/docs",
   "private": true,
-  "description": "Documentação do Genesi (Storybook), com as páginas e as histórias em Vue",
+  "description": "Documentação do Genesi. (Storybook), com as páginas e as histórias em Vue",
   "type": "module",
   "scripts": {
     "catalog": "node scripts/catalog.mjs",

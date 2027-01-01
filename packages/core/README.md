@@ -1,6 +1,6 @@
 # @syntelnet/core
 
-As regras do [Genesi](https://github.com/syntelnet/genesi), o design system da Syntel, que não dependem de framework:
+As regras do [Genesi.](https://github.com/syntelnet/genesi), o design system da Syntel, que não dependem de framework:
 o `@syntelnet/ui-vue` e o `@syntelnet/ui-react` partem delas, e por isso seguem as mesmas regras.
 
 ```sh

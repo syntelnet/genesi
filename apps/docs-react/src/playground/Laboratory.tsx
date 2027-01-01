@@ -50,8 +50,8 @@ export function Laboratory() {
         <div className={state.compare ? css.three : css.columns}>
           {lab.ids.map((id) => <IdentityColumn key={id} id={id} />)}
           {state.compare && (
-            <section className={css.column} aria-label="Padrão do Genesi">
-              <div className={css.head}><h2 className={css.title}>Padrão do Genesi</h2><p className={css.note}>Sem identidade própria: as peças do pacote, nas cores desta página.</p></div>
+            <section className={css.column} aria-label="Padrão do Genesi.">
+              <div className={css.head}><h2 className={css.title}>Padrão do Genesi<span className="genesi-dot">.</span></h2><p className={css.note}>Sem identidade própria: as peças do pacote, nas cores desta página.</p></div>
               <div className={css.scope} data-column="padrao"><Specimen /></div>
             </section>
           )}

@@ -1,6 +1,6 @@
 # @syntelnet/recipes
 
-Receitas do [Genesi](https://github.com/syntelnet/genesi), o design system da Syntel: a forma de cada componente com
+Receitas do [Genesi.](https://github.com/syntelnet/genesi), o design system da Syntel: a forma de cada componente com
 variação (variantes, tamanhos, tons) em funções que devolvem classes do Tailwind, feitas com
 [cva](https://cva.style). Não dependem de framework: o `@syntelnet/ui-vue` usa hoje, e um pacote React pode partir
 das mesmas.
@@ -98,7 +98,7 @@ arquivo do Tailwind**, nunca pelo JavaScript. Fora dali, `.minha-classe { paddin
 
 ### Onde o Tailwind procura
 
-- As classes do pacote vêm pelo caminho de instalação acima. O repositório do Genesi não precisa estar por perto.
+- As classes do pacote vêm pelo caminho de instalação acima. O repositório do Genesi. não precisa estar por perto.
 - O arquivo de receitas da identidade também precisa ser lido. No projeto, costuma já estar em `content`. Se ela vier de um pacote,
   acrescente `./node_modules/seu-pacote/**/*.js` (Tailwind 3) ou `@source '../node_modules/seu-pacote'` (Tailwind 4).
 - **Escreva cada classe inteira.** `botao--${variant}` não é encontrada; use uma tabela de nomes.

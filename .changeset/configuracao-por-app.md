@@ -6,7 +6,7 @@
 
 Idioma, fuso e lista de ícones ficam presos ao app, no plugin `genesi` e no `GenesiProvider`. Antes, o último app criado mudava a data dos outros: no servidor, um pedido em inglês trocava o formato do pedido seguinte.
 
-**O que fazer:** se o projeto passa `timeZone` ou `messages.locale` ao Genesi **e** usa `formatDate`, `formatTime`, `formatDay` ou `todayIso` direto, essas funções soltas voltam ao padrão (pt-BR, horário de Brasília). Dentro dos componentes, troque por `const { formatDate } = useDates()`. Num app só no navegador, também serve chamar `configureDates({ timeZone, locale })` uma vez, no início. Quem usa o padrão não precisa fazer nada.
+**O que fazer:** se o projeto passa `timeZone` ou `messages.locale` ao Genesi. **e** usa `formatDate`, `formatTime`, `formatDay` ou `todayIso` direto, essas funções soltas voltam ao padrão (pt-BR, horário de Brasília). Dentro dos componentes, troque por `const { formatDate } = useDates()`. Num app só no navegador, também serve chamar `configureDates({ timeZone, locale })` uma vez, no início. Quem usa o padrão não precisa fazer nada.
 
 - `useDates()`, novo, no Vue e no React: as mesmas funções de data, com o idioma e o fuso do app.
 - `createDates({ locale, timeZone })`, novo, em `@syntelnet/core/date`, para rotinas e servidores. `formatDate`, `formatTime` e `todayIso` aceitam o fuso como último parâmetro; `formatBytes`, o idioma.

@@ -21,7 +21,7 @@ export default {
       guide,
       description: {
         component:
-          'Abre a impressão do navegador e some no próprio papel. O que sai impresso segue as regras de impressão do Genesi (Fundamentos › Impressão): tema claro, sem a casca do app e sem botões. `before` roda antes de abrir a impressão, para abrir o que está recolhido ou carregar o resto da lista.',
+          'Abre a impressão do navegador e some no próprio papel. O que sai impresso segue as regras de impressão do Genesi. (Fundamentos › Impressão): tema claro, sem a casca do app e sem botões. `before` roda antes de abrir a impressão, para abrir o que está recolhido ou carregar o resto da lista.',
       },
     },
   },

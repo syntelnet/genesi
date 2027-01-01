@@ -17,7 +17,7 @@ export const pageUrl = (id, side = 'vue') => `${baseOf(side)}?path=/docs/${encod
 
 const propRows = (props, side) => props.map(({ name, type = '', values, required, default: value, description = '', deprecated, legacy }) => [
   code(side === 'vue' ? kebab(name) : name), values ? values.map((item) => code(item)).join(' ') : type && code(type), required ? 'obrigatória' : value === undefined || value === '' || value === null ? '' : code(value),
-  deprecated ? `**Descontinuada:** ${deprecated}` : legacy ? `**Legada:** é da marca de quem mantém o Genesi, e só continua para quem já a usa. ${description}`.trim() : description,
+  deprecated ? `**Descontinuada:** ${deprecated}` : legacy ? `**Legada:** é da marca de quem mantém o Genesi., e só continua para quem já a usa. ${description}`.trim() : description,
 ])
 
 /** O nome da página e, se for outro, o do componente */
@@ -66,7 +66,7 @@ export const legacyText = (pieces, sheet) => {
   const props = pieces.filter((piece) => !piece.legacy).flatMap((piece) => Object.entries(piece.vue.components).flatMap(([component, list]) => list.props.filter((prop) => prop.legacy).map((prop) => `- ${code(prop.name)}, de ${code(component)}`)))
   return `# Legado dos pacotes publicados
 
-Estas partes levam a marca de quem mantém o Genesi, a Syntel Soluções. Elas **continuam nos pacotes \`@syntelnet/*\`, com a mesma interface**, para quem já as usa. Não use em projeto novo: não fazem parte do framework, e a distribuição sem marca não as tem. A assinatura de um projeto entra pelo slot \`#brand\` (no React, a propriedade \`brand\`) do \`AppLayout\`.
+Estas partes levam a marca de quem mantém o Genesi., a Syntel Soluções. Elas **continuam nos pacotes \`@syntelnet/*\`, com a mesma interface**, para quem já as usa. Não use em projeto novo: não fazem parte do framework, e a distribuição sem marca não as tem. A assinatura de um projeto entra pelo slot \`#brand\` (no React, a propriedade \`brand\`) do \`AppLayout\`.
 
 ## Propriedades
 
@@ -110,7 +110,7 @@ const experimentalText = (experimental, recipes, total) => {
 export const indexText = ({ pieces, versions, pages, experimental = [], packages = {} }) => {
   const place = ({ section, group }) => (section === group ? section : `${section} · ${group}`)
   const list = ([name, items]) => `## ${name}\n\n${items.map((piece) => `- [${nameOf(piece)}](llms/${piece.slug}.md)${piece.status === 'stable' ? '' : ' (prévia)'}: ${piece.summary}`).join('\n')}`
-  return `# Genesi
+  return `# Genesi.
 
 > Base em Vue 3 e React 19 para construir um design system: componentes acessíveis, com as mesmas peças e propriedades nos dois. ${Object.entries(versions).map(([name, version]) => `${name} ${version}${packages[name]?.ahead ? ` (no npm, ${packages[name].published ?? 'ainda não'})` : ''}`).join(', ')}.
 

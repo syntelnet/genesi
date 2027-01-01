@@ -47,7 +47,7 @@ export const text = {
   sideBySide: 'Abra as duas janelas: mudam a ordem, as ações e o lugar da ajuda. Foco, Esc e a conferência do nome são os mesmos.',
   composition: 'As duas telas fazem a mesma tarefa com as mesmas peças. Muda a ordem e o lugar de cada parte. Troque as identidades para ver que a estrutura não depende delas.',
   recipes: 'Os mesmos componentes e os mesmos valores, com três receitas. A padrão vem do pacote; a que soma chama a padrão e acrescenta classes; a que substitui usa classes próprias. Nome, rótulo, foco e teclado são da peça, e não mudam.',
-  approval: 'O último quadro de cada coluna não existe no Genesi: é uma composição de fora, feita com as partes do campo e do botão. A ajuda vem antes, o rótulo depois, o erro tem o ícone à direita, e a espera toma o lugar do ícone.',
+  approval: 'O último quadro de cada coluna não existe no Genesi., e é uma composição de fora, feita com as partes do campo e do botão. A ajuda vem antes, o rótulo depois, o erro tem o ícone à direita, e a espera toma o lugar do ícone.',
   usage: 'Na linha Largo, px-10 e shadow-none vieram de quem usa a peça. Vencem nas três colunas.',
   themes: 'Cada quadro é um trecho independente da mesma página. Os valores são os do Laboratório: o que você mudar lá aparece aqui. Abra a lista de um quadro escuro: ela também sai escura. E aperte Guardar pelo teclado: o foco fica no botão durante a espera.',
   shell: 'A casca não traz marca nenhuma: logotipo, rodapé e assinatura são lugares que o projeto preenche. Vazio, o lugar não existe: sem faixa, sem link e sem margem guardada.',

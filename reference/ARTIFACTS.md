@@ -1,4 +1,4 @@
-# Referência do Genesi antes da extração
+# Referência do Genesi. antes da extração
 
 Retrato do que está publicado na revisão `10c99db`, para comparar qualquer versão futura com ele. **Não apague antes
 de a fase 06C terminar**: é daqui que o Design System da Syntel e os ensaios de migração partem.
@@ -11,7 +11,7 @@ de a fase 06C terminar**: é daqui que o Design System da Syntel e os ensaios de
 | `fotos/neutro/` | Histórias dos dois Storybooks, nos dois temas | `photos.mjs`, na mesma máquina |
 | `marca/` e `fotos/marca/` | Pacote da marca, inventário, crédito e fotos em que ela aparece | Ver abaixo |
 | `travas/`, `arvores/` | `package-lock.json` e pacotes instalados em cada consumidor | Não se refaz igual |
-| `bateria/` | Cópia dos programas e das cenas, para não depender do repositório | `reference/`, no Genesi |
+| `bateria/` | Cópia dos programas e das cenas, para não depender do repositório | `reference/`, no Genesi. |
 | `registros/` | Saída dos testes, builds e acessibilidade da base | Rodar de novo na revisão |
 | `checkout/`, `consumidores/`, `navegadores/`, `npm-cache/`, `tmp/` | Trabalho: podem ser refeitos | Ver Reproduzir |
 
@@ -33,7 +33,7 @@ node bateria/check.mjs                # tudo igual à referência
 node bateria/negative.mjs             # cada proteção quebrada é acusada
 ```
 
-Sem `navegadores/`: `npx playwright@1.66.1 install chromium`. As versões de fora do Genesi estão em
+Sem `navegadores/`: `npx playwright@1.66.1 install chromium`. As versões de fora do Genesi. estão em
 `bateria/versions.json` e nas travas.
 
 ## Comparar outra versão

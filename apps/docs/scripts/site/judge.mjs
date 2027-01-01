@@ -10,7 +10,7 @@ export const drawings = (svgs) => [...new Set(svgs.flatMap((svg) => [...svg.matc
 
 /** A aba e o topo do menu. adapters: o texto do seletor, com o rótulo. icons: [{ href, text }], com o conteúdo de cada ícone */
 export const judgeFrame = ({ title, name, adapters, images, icons, description }, marks) => [
-  ...(/(^| · )Genesi$/.test(title) ? [] : [`a aba diz "${title}"`]),
+  ...(/(^| · )Genesi\.$/.test(title) ? [] : [`a aba diz "${title}"`]),
   ...(adapters.length > 1 && name === ['Genesi.', ...adapters].join(' ') ? [] : [`o topo do menu diz "${name}", e devia dizer só "Genesi." e o seletor de tecnologia`]),
   ...(images ? ['há imagem ao lado do nome, no topo do menu'] : []),
   ...(icons.length ? [] : ['a aba não tem ícone']),

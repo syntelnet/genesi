@@ -1,6 +1,6 @@
-# Como contribuir com o Genesi
+# Como contribuir com o Genesi.
 
-O Genesi é uma base em React e Vue para construir design systems. Esta página diz onde cada coisa mora, como se chama e o que precisa estar
+O Genesi. é uma base em React e Vue para construir design systems. Esta página diz onde cada coisa mora, como se chama e o que precisa estar
 pronto antes de um pull request. A versão com exemplos está no Storybook, em Contribuir › Arquitetura.
 
 ## Pedir ou propor
@@ -44,7 +44,7 @@ Proposta, junto com a escala da visão, até a mantenedora confirmar.
 
 | Camada | Pasta | Parte do menu |
 |---|---|---|
-| Marca de quem mantém o Genesi | `packages/brand` e `apps/docs/src/brand` | Só no de compatibilidade: Marca |
+| Marca de quem mantém o Genesi. | `packages/brand` e `apps/docs/src/brand` | Só no de compatibilidade: Marca |
 | Tokens (paleta e papéis) | `packages/tokens/src` | Fundamentos |
 | Receitas (a forma de cada variação) | `packages/recipes/src` | — |
 | Componentes (uma peça, uma função) | `packages/ui-vue/src/components/<nome>` | Componentes, no grupo da função dela |
@@ -70,12 +70,36 @@ lugar vazio não deixa rastro.
 | O quê | Idioma |
 |---|---|
 | Pacote, pasta, arquivo, componente, propriedade, evento, slot, token, classe, função | Inglês |
-| Nomes próprios (`Genesi`, `Brain-Red`) | Como são |
+| Nomes próprios (Genesi., Brain-Red) | Como são; o do framework, [com o ponto](#o-nome-genesi) |
 | Documentação, nome das histórias, comentários, mensagens de commit | Português |
 | Textos da interface | Português, em `lib/messages.js`, traduzíveis pelo plugin |
 
 Nome de história com mais de uma palavra leva `name`, com acento e só a primeira maiúscula: `name: 'Lista vazia'`.
 Os exemplos não usam o vocabulário de um cliente: empresa, pessoa, pedido, projeto.
+
+## O nome Genesi.
+
+Escreve-se sempre **Genesi.**, com G maiúsculo e o ponto. O ponto faz parte do nome e do logotipo; não é pontuação.
+
+| Onde | Como |
+|---|---|
+| Logotipo, título, aba do navegador | Genesi. |
+| Meio da frase | "O Genesi. cuida do foco". A pontuação da frase vem depois: "no Genesi., a cor tem nome". Antes de dois-pontos, prefira mudar a frase |
+| Fim da frase | Um ponto só: "Conheça o Genesi." |
+| Com complemento | Genesi. Framework |
+| Código: pacote, endereço, pasta, componente, classe, prefixo `[Genesi]` no console | Sem o ponto: `genesi`, `GenesiProvider` |
+
+**Cor do ponto.** As letras têm a cor do texto em volta, e o ponto tem a cor `primary` do tema em uso:
+
+```html
+Genesi.<span class="text-primary">.</span>
+```
+
+- Sobre fundo escuro, vale o `primary` do tema escuro. Onde não há cor, como no GitHub, na aba ou numa impressão em preto, o ponto fica na cor do texto.
+- O ponto não se separa do nome, não muda de tamanho e não vira outro sinal. Não há símbolo: o ícone da aba é a inicial com o ponto.
+- Na documentação, escreva só `Genesi.`: as páginas `.mdx` pintam o ponto (`apps/docs/.storybook/wordmark.js`). Um teste reprova o nome sem ponto.
+- Licenças e históricos de versão já publicados ficam como foram escritos. Os README de `packages/tokens` e `packages/brand` mudam com a próxima versão deles:
+  a prova da entrega exige que o conteúdo de uma versão publicada não mude.
 
 ## Nomes de propriedade
 
@@ -89,7 +113,7 @@ Componente novo segue o glossário de Referência › API em comum: `loading`, `
   a receita e não guarda mapa de classes.
 - Cor só por papel (`bg-layer`, `text-muted-foreground`, `text-on-color`); nunca a paleta do Tailwind, `black`,
   `white` ou valor escrito (`bg-[#…]`).
-- Cantos retos no Genesi, sempre pelo papel: `rounded-control` (botão, campo), `rounded-surface` (cartão, lista que abre)
+- Cantos retos no Genesi., sempre pelo papel: `rounded-control` (botão, campo), `rounded-surface` (cartão, lista que abre)
   e `rounded-window` (janela). Valem zero; o tema de um projeto muda `--corner-control`, `--corner-surface` e
   `--corner-window`, com `--field-outline: 1px` nos campos. `rounded-full` só para círculo. Sombra só no que flutua (menu, janela, lista); no resto, linha fina.
 - Texto fixo da interface vem de `useMessages()` (ou `message('grupo.texto')` no default de uma propriedade).
@@ -97,7 +121,7 @@ Componente novo segue o glossário de Referência › API em comum: `loading`, `
 O teste `packages/ui-vue/test/design-rules.test.js` confere tudo isso.
 
 As definições dessas regras, cada uma com exemplos do que passa e do que não passa, ficam em `packages/recipes/test/rules.mjs`,
-com dono. `framework` vale para toda peça. `published` é gosto da identidade que o Genesi publica hoje, e vai com ela para a suíte
+com dono. `framework` vale para toda peça. `published` é gosto da identidade que o Genesi. publica hoje, e vai com ela para a suíte
 dela. Regra nova de gosto não entra como `framework`. A peça que passa a ler receitas entra em `PIECES` (`rules.test.mjs`): dali em
 diante, o componente não pode mais escrever cor, espaço nem tamanho.
 
@@ -149,7 +173,7 @@ As mesmas histórias saem em duas aparências:
 | Comando | `build-storybook` | `build-storybook:compat` |
 | Exemplos | Identidade neutra (`distribution/identity.json`), fonte do sistema | O tema publicado, com as fontes dele |
 | Marca e rota de transição | Não entram, nem como arquivo | Entram |
-| Para quê | Conhecer e usar o Genesi | Conferir que nada mudou para quem já instalou. Nunca se publica |
+| Para quê | Conhecer e usar o Genesi. | Conferir que nada mudou para quem já instalou. Nunca se publica |
 
 A moldura das páginas tem as próprias cores (`doc-*` no Tailwind, `--doc-*` no CSS) e não lê as dos exemplos. Num exemplo, use os papéis de sempre; numa página de
 texto, as peças de `apps/docs/src/docs/kit.jsx`.

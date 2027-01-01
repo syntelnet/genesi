@@ -5,7 +5,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 # Arquitetura
 
 O que se compartilha entre Vue, React e React Native não é o componente: é o que está embaixo dele. Por isso
-o Genesi é dividido em camadas, cada uma num pacote, e cada camada usa só as de baixo.
+o Genesi. é dividido em camadas, cada uma num pacote, e cada camada usa só as de baixo.
 
 ## Camadas
 
@@ -16,11 +16,11 @@ o Genesi é dividido em camadas, cada uma num pacote, e cada camada usa só as d
 | Funções | `@syntelnet/core` | Vue e React: datas, máscaras, horários, a animação explicativa |
 | Componentes | `@syntelnet/ui-vue`, `@syntelnet/ui-react` | Cada framework |
 
-Um sexto pacote, `@syntelnet/brand`, guarda os logotipos de quem mantém o Genesi e tem licença própria. Nenhuma camada precisa dele: os componentes publicados ainda o
+Um sexto pacote, `@syntelnet/brand`, guarda os logotipos de quem mantém o Genesi. e tem licença própria. Nenhuma camada precisa dele: os componentes publicados ainda o
 trazem por compatibilidade, e a [distribuição sem marca](?path=/docs/primeiros-passos-o-que-instalar-hoje--visão-geral) não.
 
-Regras de negócio (CNPJ, CEP, telefone, cidades do IBGE) não entram no Genesi: ficam em cada projeto.
-O Genesi traz a forma e o comportamento, como o campo que formata enquanto a pessoa digita, com o formato que o
+Regras de negócio (CNPJ, CEP, telefone, cidades do IBGE) não entram no Genesi., e ficam em cada projeto.
+O Genesi. traz a forma e o comportamento, como o campo que formata enquanto a pessoa digita, com o formato que o
 projeto passa.
 
 ### Tokens
@@ -44,13 +44,13 @@ textos e comportamento ficam no componente. Uma identidade pode somar classes à
 
 O comportamento das peças complexas (janela, menu, lista de escolha, calendário) vem de bibliotecas sem estilo:
 reka-ui no Vue e Ark UI no React. Elas cuidam do foco, do teclado, do ARIA e do posicionamento. Nenhum projeto
-importa essas bibliotecas diretamente: importa o componente do Genesi, com a interface dele. Assim, a
+importa essas bibliotecas diretamente: importa o componente do Genesi., com a interface dele. Assim, a
 biblioteca por baixo pode mudar sem quebrar quem usa.
 
 Os dois pacotes têm os mesmos componentes, com os mesmos nomes, propriedades e histórias, e comportamento
 equivalente. A cada mudança, a integração contínua fotografa as histórias do React e compara com as do Vue. A diferença sem explicação reprova, e as conhecidas
 ficam [escritas](https://github.com/syntelnet/genesi/blob/main/inventory/CATALOG.md#exceções). O que muda é o
-jeito de cada framework, como mostra a tabela abaixo. Quem usa o Genesi encontra só o lado dele em
+jeito de cada framework, como mostra a tabela abaixo. Quem usa o Genesi. encontra só o lado dele em
 [API em comum](?path=/docs/referência-api-em-comum--visão-geral), com o glossário de propriedades, que todo componente novo segue.
 
 | No Vue | No React |
@@ -97,7 +97,7 @@ aviso no console durante o desenvolvimento, e sai na seguinte.
 |---|---|---|
 | Tudo que o projeto importa ou escreve no código: pacote, pasta, arquivo, componente, propriedade, evento, slot, token, classe, função | Inglês | `SiteHeader`, `material="frosted"`, `update:open`, `--muted-foreground`, `configureDates` |
 | Chaves e valores fixos dos dados que um componente recebe e devolve | Inglês | `{ day: 'monday', opens: '08:00' }`, `type: 'guide'` |
-| Nomes próprios | Como são | `Genesi` |
+| Nomes próprios | Como são, com o ponto | Genesi. |
 | Tudo que uma pessoa lê: documentação, nome das histórias, comentários, mensagens de commit | Português | "Lista vazia", "Vidro fosco" |
 | Nome exportado de cada história, que forma o endereço dela | Português, como o nome | `export const ComErro = { name: 'Com erro' }` |
 | Textos que aparecem na interface | Português por padrão, traduzíveis | "Fechar", "Página anterior" |

@@ -1,6 +1,6 @@
 # Inventário de contratos e vínculos com a marca
 
-O que o Genesi expõe a quem o instala, o que nele é identidade da Syntel e para onde cada parte deveria ir. É o
+O que o Genesi. expõe a quem o instala, o que nele é identidade da Syntel e para onde cada parte deveria ir. É o
 resultado da fase 02 do [roteiro](../ROADMAP.md) e a entrada da 04, que decide a arquitetura.
 
 Retrato da revisão `10c99db`, feito por leitura do código. Nenhum teste do projeto foi executado e nada foi alterado.

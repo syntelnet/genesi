@@ -33,7 +33,7 @@ export const chosen = () => (technical || preference() === nav.current ? nav.cur
 export const brand = () => {
   const active = chosen()
   const link = ({ id, name }) => `<a class="genesi-adapter" data-genesi-adapter="${id}" href="${hrefOf(nav.adapters.find((adapter) => adapter.id === id).base, `/docs/${nav.start}`)}"${id === active ? ' aria-current="true"' : ''}>${name}</a>`
-  return `<a class="genesi-name" data-genesi-home href="${hrefOf('./', `/docs/${nav.home}`)}">Genesi.</a><nav class="genesi-adapters" aria-label="Tecnologia"><span class="genesi-adapters-label">${active ? `Documentação em ${nameOf(active)}` : 'Escolha a tecnologia'}</span><span class="genesi-adapters-list">${nav.adapters.map(link).join('')}</span></nav>`
+  return `<a class="genesi-name" data-genesi-home href="${hrefOf('./', `/docs/${nav.home}`)}">Genesi<span class="genesi-dot">.</span></a><nav class="genesi-adapters" aria-label="Tecnologia"><span class="genesi-adapters-label">${active ? `Documentação em ${nameOf(active)}` : 'Escolha a tecnologia'}</span><span class="genesi-adapters-list">${nav.adapters.map(link).join('')}</span></nav>`
 }
 
 export function connect(api, redraw) {

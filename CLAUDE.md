@@ -1,6 +1,6 @@
-# Genesi: orientações de trabalho
+# Genesi. Orientações de trabalho
 
-Monorepo pnpm do Genesi, a base em React e Vue para construir design systems. Os pacotes publicados se chamam `@syntelnet/*` e ainda trazem o tema e a marca da
+Monorepo pnpm do Genesi., a base em React e Vue para construir design systems. Os pacotes publicados se chamam `@syntelnet/*` e ainda trazem o tema e a marca da
 Syntel Soluções; a distribuição sem marca existe, mas não tem nome definitivo nem está no npm.
 
 | Leia | Para saber |
@@ -10,9 +10,10 @@ Syntel Soluções; a distribuição sem marca existe, mas não tem nome definiti
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Onde cada coisa mora, nomes, idioma, forma e cor, histórias, commits |
 | [README.md](README.md) | Instalação, temas e pacotes atuais |
 
-README, CONTRIBUTING e Storybook apresentam o Genesi como produto independente. Ao mexer neles:
+README, CONTRIBUTING e Storybook apresentam o Genesi. como produto independente. Ao mexer neles:
 
-- O nome público é **Genesi.**, em letra, sem símbolo. A única assinatura é o texto "Tecnologia Syntel Soluções" no rodapé; sem rodapé, sem crédito.
+- O nome público é **Genesi.**, em letra, sem símbolo e sempre com o ponto, que faz parte do logotipo e leva a cor `primary`. Vale no meio da frase; em código, não. A regra
+  está no [CONTRIBUTING](CONTRIBUTING.md#o-nome-genesi). A única assinatura é o texto "Tecnologia Syntel Soluções" no rodapé; sem rodapé, sem crédito.
 - Nome de pacote, link do repositório, autoria, histórico e licença ficam como são.
 - Diga sempre se algo está **publicado**, é **experimental**, é **candidato local** ou é **exemplo**. Os números saem de `inventory/catalog.csv`.
 - React e Vue têm o mesmo peso. Uma página de texto se escreve uma vez, em `apps/docs/src/docs`; o que muda por tecnologia vai em `<Framework>` ou `<In>`, e nada
