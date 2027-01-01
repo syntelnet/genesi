@@ -1,6 +1,7 @@
 <script setup>
 import { reactiveOmit } from "@vueuse/core";
-import { PopoverContent, PopoverPortal, useForwardPropsEmits } from "reka-ui";
+import { PopoverContent, PopoverPortal, useForwardPropsEmits, injectPopoverRootContext } from "reka-ui";
+import { useScopeHost } from '../../experimental/identity.js';
 import { cn } from '../../lib/utils';
 
 defineOptions({
@@ -43,10 +44,11 @@ const emits = defineEmits([
 const delegatedProps = reactiveOmit(props, "class");
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const host = useScopeHost(injectPopoverRootContext().open);
 </script>
 
 <template>
-  <PopoverPortal>
+  <PopoverPortal :to="host">
     <PopoverContent
       v-bind="{ ...forwarded, ...$attrs }"
       :class="

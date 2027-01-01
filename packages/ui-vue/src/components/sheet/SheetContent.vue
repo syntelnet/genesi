@@ -9,6 +9,7 @@ import {
   injectDialogRootContext,
   useForwardPropsEmits,
 } from "reka-ui";
+import { useScopeHost } from '../../experimental/identity.js';
 import { cn } from '../../lib/utils';
 import { useLayer } from '../../lib/layers';
 import { sheetVariants } from ".";
@@ -44,10 +45,11 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 // A janela que abre fica acima das que já estão abertas (lib/layers.js)
 const zIndex = useLayer(injectDialogRootContext().open);
+const host = useScopeHost(injectDialogRootContext().open);
 </script>
 
 <template>
-  <DialogPortal>
+  <DialogPortal :to="host">
     <DialogOverlay
       :style="{ zIndex }"
       class="fixed inset-0 z-50 bg-overlay/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"

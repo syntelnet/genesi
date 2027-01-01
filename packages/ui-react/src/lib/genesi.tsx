@@ -1,9 +1,9 @@
 'use client'
-import { useMemo, type ReactNode } from 'react'
-import { configureDates } from '@syntelnet/core/date'
+import { useContext, useMemo, type ReactNode } from 'react'
 import { defaultMessages, mergeMessages, MessagesContext, type Messages } from './messages'
+import { TimeZoneContext } from './dates'
 import { createNavigation, NavigationContext, type NavigationOptions } from './navigation'
-import { configureIcons, type IconEntry } from './icons'
+import { IconsContext, type IconEntry } from './icons'
 
 export type GenesiOptions = NavigationOptions & {
   /** Fuso dos dias e horas mostrados, como 'America/Sao_Paulo' */
@@ -22,21 +22,22 @@ export type GenesiOptions = NavigationOptions & {
  *     <App />
  *   </GenesiProvider>
  *
- * Navegação e textos ficam presos à árvore (contexto): dois apps na mesma página não se misturam. Fuso e lista de
- * ícones valem para a página inteira.
+ * Tudo fica preso à árvore (contexto): dois apps na mesma página, ou dois pedidos no servidor, não se misturam. Num provedor dentro de
+ * outro, o fuso e a lista de ícones que ele não disser são os de fora; textos e navegação recomeçam do padrão. As datas seguem o idioma dos
+ * textos (locale). No seu código, useDates() dá as mesmas datas; as funções soltas de @syntelnet/core/date não leem o provedor.
  */
 export function GenesiProvider({ link, visit, beforeLeave, timeZone, icons, messages, children }: GenesiOptions & { children?: ReactNode }) {
   const navigation = useMemo(() => createNavigation({ link, visit, beforeLeave }), [link, visit, beforeLeave])
-  const texts = useMemo(() => {
-    // As datas seguem o idioma dos textos: dd/mm/aaaa em pt-BR, mm/dd/yyyy em en-US. Antes de desenhar os filhos,
-    // para a primeira tela (e a do servidor) já sair no formato certo
-    configureDates({ timeZone, locale: messages?.locale })
-    return mergeMessages(defaultMessages, messages)
-  }, [messages, timeZone])
-  useMemo(() => icons && configureIcons({ list: icons }), [icons])
+  const texts = useMemo(() => mergeMessages(defaultMessages, messages), [messages])
+  const outerZone = useContext(TimeZoneContext)
+  const outerIcons = useContext(IconsContext)
   return (
     <NavigationContext.Provider value={navigation}>
-      <MessagesContext.Provider value={texts}>{children}</MessagesContext.Provider>
+      <MessagesContext.Provider value={texts}>
+        <TimeZoneContext.Provider value={timeZone ?? outerZone}>
+          <IconsContext.Provider value={icons ?? outerIcons}>{children}</IconsContext.Provider>
+        </TimeZoneContext.Provider>
+      </MessagesContext.Provider>
     </NavigationContext.Provider>
   )
 }

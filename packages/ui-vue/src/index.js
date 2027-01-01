@@ -8,6 +8,8 @@ export { default as BusinessHoursSummary } from './blocks/business-hours-summary
 export { default as MotionPlayer } from './explainer/MotionPlayer.vue'
 export { default as VideoPreview } from './blocks/video-preview/VideoPreview.vue'
 export * from './shell/index.js'
+// A caixa parcial que vai no envio do formulário: só na rota de transição
+export { Checkbox } from './components/checkbox/index.js'
 // Marca da Syntel: só aqui, na rota de transição
 export { ColorPicker } from './components/color-picker/index.js'
 export * from './components/brain-red/index.js'

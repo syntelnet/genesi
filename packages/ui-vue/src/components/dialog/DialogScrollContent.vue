@@ -7,7 +7,9 @@ import {
   DialogOverlay,
   DialogPortal,
   useForwardPropsEmits,
+  injectDialogRootContext,
 } from "reka-ui";
+import { useScopeHost } from '../../experimental/identity.js';
 import { cn } from '../../lib/utils';
 import { useMessages } from '../../lib/messages.js';
 const m = useMessages();
@@ -31,10 +33,11 @@ const emits = defineEmits([
 const delegatedProps = reactiveOmit(props, "class");
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const host = useScopeHost(injectDialogRootContext().open);
 </script>
 
 <template>
-  <DialogPortal>
+  <DialogPortal :to="host">
     <DialogOverlay
       class="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-overlay/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
     >

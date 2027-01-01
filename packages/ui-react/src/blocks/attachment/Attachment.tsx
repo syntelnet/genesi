@@ -28,7 +28,7 @@ export type AttachmentProps = {
 export function Attachment({ name, url, type = '', size = null, image = false, detail = '', thumbnailSize = 'sm', onPreview, className: extra }: AttachmentProps) {
   const m = useMessages()
   const Icon = ICONS[type] ?? Paperclip
-  const meta = [type, formatBytes(size)].filter(Boolean).join(' · ')
+  const meta = [type, formatBytes(size, m.locale)].filter(Boolean).join(' · ')
   const className = cn('group flex w-full min-w-0 items-center gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring', extra)
   const content = (
     <>

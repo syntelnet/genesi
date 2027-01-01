@@ -1,12 +1,12 @@
 'use client'
-import { useEffect, useState, type ComponentType, type HTMLAttributes } from 'react'
+import { useContext, useEffect, useState, type ComponentType, type HTMLAttributes } from 'react'
 import { ImageOff } from 'lucide-react'
 import { matcher } from '@syntelnet/core/search'
 import { Button } from '../../components/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../components/dialog'
 import { InlineLoading } from '../../components/inline-loading'
 import { SearchInput } from '../../components/search-input'
-import { loadIcons, type IconEntry } from '../../lib/icons'
+import { IconsContext, loadIcons, type IconEntry } from '../../lib/icons'
 import { useControllable } from '../../lib/controllable'
 import { useMessages } from '../../lib/messages'
 
@@ -25,6 +25,7 @@ export function IconPicker({ value, defaultValue = '', onValueChange, clearable 
   disabled?: boolean
 }) {
   const m = useMessages()
+  const source = useContext(IconsContext)
   const [model, setModel] = useControllable(value, defaultValue, onValueChange)
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
@@ -34,7 +35,7 @@ export function IconPicker({ value, defaultValue = '', onValueChange, clearable 
 
   useEffect(() => {
     if (!open || catalog) return
-    loadIcons().then(({ list, icons: all }) => {
+    loadIcons(source).then(({ list, icons: all }) => {
       setIcons(all)
       // O catálogo repete ícones (um por assunto): fica um só, com os nomes e termos de busca de todos
       const unique = new Map<string, IconEntry>()
@@ -44,11 +45,11 @@ export function IconPicker({ value, defaultValue = '', onValueChange, clearable 
       }
       setCatalog([...unique.values()])
     }, () => setFailed(true))
-  }, [open, catalog])
+  }, [open, catalog, source])
   // O ícone escolhido aparece no botão sem esperar a lista
   useEffect(() => {
-    if (model && !icons[model]) loadIcons().then(({ icons: all }) => setIcons(all), () => {})
-  }, [model, icons])
+    if (model && !icons[model]) loadIcons(source).then(({ icons: all }) => setIcons(all), () => {})
+  }, [model, icons, source])
 
   const match = matcher(search)
   const found = (catalog ?? []).filter((item) => match(`${item.icon} ${item.name} ${item.tags}`))

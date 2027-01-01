@@ -1,9 +1,9 @@
 'use client'
 import { useMemo, type HTMLAttributes, type ReactNode } from 'react'
 import { Select as Ark, createListCollection } from '@ark-ui/react/select'
-import { Portal } from '@ark-ui/react/portal'
 import { Check, ChevronDown } from 'lucide-react'
 import { fieldVariants } from '@syntelnet/recipes'
+import { ScopeArrival, ScopedPortal } from '../../experimental/identity'
 import { cn } from '../../lib/utils'
 import { findElements, textOf } from '../../lib/children'
 import { positioning, slideIn } from '../../lib/positioning'
@@ -90,8 +90,9 @@ export const SelectValue = ({ placeholder }: { placeholder?: string }) => <Ark.V
 
 export function SelectContent({ className, children, ...rest }: Ark.ContentProps) {
   return (
-    <Portal>
+    <ScopedPortal>
       <Ark.Positioner>
+        <ScopeArrival />
         <Ark.Content
           className={cn(
             'relative z-[200] max-h-96 min-w-32 rounded-surface overflow-y-auto bg-popover py-1 text-popover-foreground shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
@@ -103,7 +104,7 @@ export function SelectContent({ className, children, ...rest }: Ark.ContentProps
           {children}
         </Ark.Content>
       </Ark.Positioner>
-    </Portal>
+    </ScopedPortal>
   )
 }
 

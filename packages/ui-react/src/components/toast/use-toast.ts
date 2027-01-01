@@ -8,7 +8,8 @@ const LIMIT = 3
 // Tempo da animação de saída
 const REMOVE_DELAY = 300
 
-let toasts: ToastItem[] = []
+const NONE: ToastItem[] = []
+let toasts = NONE
 let count = 0
 const listeners = new Set<() => void>()
 const removing = new Map<string, ReturnType<typeof setTimeout>>()
@@ -29,11 +30,11 @@ function dismiss(id?: string) {
   set(toasts.map((item) => (id === undefined || item.id === id ? { ...item, open: false } : item)))
 }
 
-/** Aviso rápido no canto da tela. Precisa de um Toaster na página (o AppLayout já tem). */
+/** Aviso rápido no canto da tela. Precisa de um Toaster na página (o AppLayout já tem). No servidor não faz nada: a lista é da página, e lá o processo atende a mais gente. */
 export function toast(input: ToastInput) {
   count += 1
   const id = String(count)
-  set([{ ...input, id, open: true }, ...toasts].slice(0, LIMIT))
+  if (typeof window !== 'undefined') set([{ ...input, id, open: true }, ...toasts].slice(0, LIMIT))
   return {
     id,
     dismiss: () => dismiss(id),
@@ -45,7 +46,7 @@ export function useToast() {
   const list = useSyncExternalStore(
     (listener) => (listeners.add(listener), () => listeners.delete(listener)),
     () => toasts,
-    () => toasts,
+    () => NONE,
   )
   return { toasts: list, toast, dismiss }
 }

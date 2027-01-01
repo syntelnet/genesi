@@ -1,10 +1,10 @@
 import type { ComponentType } from 'react'
 import { statusColor } from '@syntelnet/recipes'
-import { formatDate, formatTime } from '@syntelnet/core/date'
 import { Attachment, type AttachmentProps } from '../attachment'
 import { Avatar, AvatarFallback, AvatarImage, initials } from '../../components/avatar'
 import { Prose } from '../../components/prose'
 import { cn } from '../../lib/utils'
+import { useDates } from '../../lib/dates'
 import { useMessages } from '../../lib/messages'
 
 export type ThreadMessage = {
@@ -50,13 +50,14 @@ export function MessageThread({ messages, events = [], label, team, onPreview }:
   onPreview?: (message: ThreadMessage) => void
 }) {
   const m = useMessages()
+  const { formatDate, formatTime } = useDates()
   // Na ordem em que aconteceram; no mesmo instante, a mensagem antes da ação (a resposta que resolveu vem antes do "resolvida")
   const items: Item[] = [...messages.map((message) => ({ ...message, kind: 'message' as const })), ...events.map((event) => ({ ...event, kind: 'event' as const }))]
     .map((item, index) => ({ item, index }))
     .sort((a, b) => new Date(a.item.created_at).getTime() - new Date(b.item.created_at).getTime() || (a.item.kind === b.item.kind ? a.index - b.index : a.item.kind === 'message' ? -1 : 1))
     .map(({ item }) => item)
   const last = items.length - 1
-  const when = (date: string) => m.messageThread.at(formatDate(date, m.locale), formatTime(date, m.locale))
+  const when = (date: string) => m.messageThread.at(formatDate(date), formatTime(date))
   return (
     <ol aria-label={label ?? m.messageThread.label} className="grid">
       {items.map((item, index) => (

@@ -1,10 +1,10 @@
 'use client'
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
 import { Calendar as CalendarIcon } from 'lucide-react'
-import { dayPlaceholder, formatDay as formatIso, maskDay, parseDay as parseText, todayIso } from '@syntelnet/core/date'
 import { Calendar } from '../calendar'
 import { Input, type InputProps } from '../input'
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '../popover'
+import { useDates } from '../../lib/dates'
 import { useMessages } from '../../lib/messages'
 
 export type DatePickerProps = Omit<InputProps, 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'type'> & {
@@ -23,9 +23,8 @@ export type DatePickerProps = Omit<InputProps, 'value' | 'defaultValue' | 'onCha
 export function DatePicker({ value = '', onValueChange, min = '', max = '', disabled = false, className, onBlur, onKeyDown, ...attrs }: DatePickerProps) {
   const m = useMessages()
   // Formato do idioma dos textos
-  const formatDay = (iso: string) => formatIso(iso, m.locale)
-  const parseDay = (text: string) => parseText(text, m.locale)
-  const placeholder = dayPlaceholder(m.datePicker.letters, m.locale)
+  const { dayPlaceholder, formatDay, maskDay, parseDay, todayIso } = useDates()
+  const placeholder = dayPlaceholder(m.datePicker.letters)
   const invalidMessage = () => (typeof m.datePicker.invalid === 'function' ? m.datePicker.invalid(placeholder) : m.datePicker.invalid)
 
   const [open, setOpen] = useState(false)
@@ -57,7 +56,7 @@ export function DatePicker({ value = '', onValueChange, min = '', max = '', disa
     const digitsBefore = input.value.slice(0, caret).replace(/\D/g, '').length
     const atEnd = caret === input.value.length
     const deleting = (event.nativeEvent as InputEvent).inputType?.startsWith('delete')
-    const next = maskDay(input.value, { deleting, locale: m.locale })
+    const next = maskDay(input.value, { deleting })
     // Antes do React desenhar de novo: com o mesmo texto no campo, ele não mexe no cursor
     input.value = next
     if (!atEnd) {
@@ -135,7 +134,7 @@ export function DatePicker({ value = '', onValueChange, min = '', max = '', disa
         <PopoverContent className="w-auto p-0" aria-label={m.datePicker.choose}>
           <div className="p-2"><Calendar value={value} min={min} max={max} initialFocus onValueChange={choose} /></div>
           <div className="flex border-t border-border">
-            <button type="button" className={footer} disabled={!!outOfRange(now)} onClick={() => choose(now)}>{m.datePicker.today}</button>
+            <button type="button" className={footer} disabled={!!outOfRange(now)} onClick={() => choose(todayIso())}>{m.datePicker.today}</button>
             <button type="button" className={`${footer} border-l border-border`} disabled={!text} onClick={() => choose('')}>{m.datePicker.clear}</button>
           </div>
         </PopoverContent>

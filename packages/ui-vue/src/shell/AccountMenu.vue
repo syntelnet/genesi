@@ -8,6 +8,7 @@ import { useTheme } from '../composables/useTheme'
 import { useMessages } from '../lib/messages.js'
 import { useNavigation } from '../lib/navigation.js'
 import { plain } from '../lib/search.js'
+import { waiting } from '../lib/waiting.js'
 
 /**
  * Menu da conta, no canto do cabeçalho: abre um painel com a pessoa, a organização em que está, os links da conta,
@@ -20,8 +21,8 @@ import { plain } from '../lib/search.js'
  *     :switch-to="[{ id: 2, name: 'Acme Norte', detail: 'Escritório' }]"
  *     @switch="(organizacao) => …" @logout="…" />
  *
- * Com mais de searchFrom organizações, aparece a busca (ignora acento e maiúscula). busy desliga a troca e o Sair
- * enquanto um deles está em andamento.
+ * Com mais de searchFrom organizações, aparece a busca (ignora acento e maiúscula). busy segura a troca e o Sair
+ * enquanto um deles está em andamento, sem tirar o foco de quem foi acionado.
  */
 const props = defineProps({
   user: { type: Object, required: true }, // { name, email, photo }
@@ -49,7 +50,7 @@ const focusPanel = (event) => {
   event.target.focus()
 }
 
-const row = 'flex min-h-[52px] w-full items-center gap-4 px-6 py-2 text-left text-foreground transition-colors duration-100 hover:bg-layer disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
+const row = 'flex min-h-[52px] w-full items-center gap-4 px-6 py-2 text-left text-foreground transition-colors duration-100 hover:bg-layer aria-busy:cursor-default aria-busy:opacity-50 aria-busy:focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
 const icon = 'h-5 w-5 shrink-0 text-muted-foreground'
 </script>
 
@@ -106,7 +107,7 @@ const icon = 'h-5 w-5 shrink-0 text-muted-foreground'
           </label>
           <ul>
             <li v-for="item in options" :key="item.id">
-              <button type="button" :class="[row, 'group']" :disabled="busy" @click="emit('switch', item)">
+              <button type="button" :class="[row, 'group']" v-bind="waiting(busy)" @click="emit('switch', item)">
                 <span class="min-w-0 flex-1">
                   <span class="block break-words">{{ item.name }}</span>
                   <span v-if="item.detail" class="block text-xs text-muted-foreground">{{ item.detail }}</span>
@@ -119,7 +120,7 @@ const icon = 'h-5 w-5 shrink-0 text-muted-foreground'
         </section>
       </div>
 
-      <button type="button" :class="[row, 'shrink-0 border-t border-border']" :disabled="busy" @click="emit('logout')">
+      <button type="button" :class="[row, 'shrink-0 border-t border-border']" v-bind="waiting(busy)" @click="emit('logout')">
         <LogOut :class="icon" :stroke-width="1.75" aria-hidden="true" /> {{ m.account.logout }}
       </button>
     </SheetContent>

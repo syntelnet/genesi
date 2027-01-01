@@ -34,7 +34,7 @@ const emit = defineEmits(['retry'])
 
 const id = useId()
 const expanded = ref(false)
-const number = new Intl.NumberFormat('pt-BR')
+const number = new Intl.NumberFormat(m.locale)
 
 const max = computed(() => Math.max(0, ...props.rows.map((row) => Number(row.value) || 0)))
 const cut = computed(() => props.limit > 0 && !expanded.value && props.rows.length > props.limit)

@@ -30,9 +30,9 @@ const guide = {
     ['Altura comum', { size: 'md' }],
     ['Alto, para o rodapé de uma janela', { size: 'lg' }],
     ['Só o ícone', { iconOnly: true }],
-    ['Em espera: gira e impede o segundo clique', { loading: true }],
+    ['Em espera: gira, guarda o foco e ignora o segundo clique', { loading: true }],
   ],
-  limits: 'Não há outra variante nem outro tamanho, e não se cria um pelo tipo: a cor vem da variante, e a classe de fora serve para posição e largura. Uma identidade muda a forma das variantes que existem, sem acrescentar nenhuma. `loading` não funciona com a forma em outro elemento (`as-child` ou `asChild`).',
+  limits: 'Não há outra variante nem outro tamanho, e não se cria um pelo tipo: a cor vem da variante, e a classe de fora serve para posição e largura. Uma identidade muda a forma das variantes que existem, sem acrescentar nenhuma. `loading` não funciona com a forma em outro elemento (`as-child` ou `asChild`). Em espera, o botão continua no Tab e não fica `disabled`; se ele sair da tela ao terminar, quem usa leva o foco a um lugar que faça sentido, como o título do resultado.',
 }
 
 export default {

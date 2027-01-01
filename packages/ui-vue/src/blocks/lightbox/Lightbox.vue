@@ -48,7 +48,7 @@ const loaded = (event) => {
 
 // Dimensões só da imagem que carregou: a que falhou não tem o que medir
 const dimensions = computed(() =>
-  size.value ? `${size.value.width.toLocaleString('pt-BR')} × ${size.value.height.toLocaleString('pt-BR')} px` : 'Carregando…',
+  size.value ? `${size.value.width.toLocaleString(m.locale)} × ${size.value.height.toLocaleString(m.locale)} px` : 'Carregando…',
 )
 const details = computed(() => [
   ...(image.value?.details ?? []),

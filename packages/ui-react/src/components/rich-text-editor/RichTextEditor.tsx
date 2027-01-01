@@ -5,6 +5,7 @@ import type { ChainedCommands } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { Placeholder } from '@tiptap/extensions'
 import { Bold, Heading2, Heading3, Italic, Link as LinkIcon, List, ListOrdered, Quote, Redo, Strikethrough, Undo, Unlink, type LucideIcon } from 'lucide-react'
+import { useDarkClass } from '../../experimental/identity'
 import { cn } from '../../lib/utils'
 import { useMessages } from '../../lib/messages'
 
@@ -65,6 +66,8 @@ export type RichTextEditorProps = {
   'aria-labelledby'?: string
   'aria-describedby'?: string
   'aria-invalid'?: boolean | 'true' | 'false'
+  /** Com disabled: está só esperando. Não aceita texto, mas quem estava escrevendo não perde o foco */
+  'aria-busy'?: boolean
 }
 
 /**
@@ -89,6 +92,8 @@ export const RichTextEditor = forwardRef<{ focus: () => void }, RichTextEditorPr
     'aria-multiline': 'true',
     // Desabilitado (enviando, sem permissão): o leitor de tela diz, e o texto esmaecido não conta como contraste
     ...(disabled ? { 'aria-disabled': 'true' } : {}),
+    // Só esperando (aria-busy), não aceita texto mas fica com o foco
+    ...(disabled && !attrs['aria-busy'] ? {} : { tabindex: '0' }),
     ...Object.fromEntries(Object.entries(attrs).filter(([, item]) => item != null).map(([key, item]) => [key, String(item)])),
   }
   // As funções mais recentes, para o editor criado uma vez só
@@ -128,7 +133,10 @@ export const RichTextEditor = forwardRef<{ focus: () => void }, RichTextEditorPr
   }, [editor, value])
   useEffect(() => {
     // Sem avisar mudança: trocar o modo não muda o texto (e, ao montar, marcaria o formulário como alterado)
-    if (editor && editor.isEditable === disabled) editor.setEditable(!disabled, false)
+    if (!editor || editor.isEditable !== disabled) return
+    editor.setEditable(!disabled, false)
+    // Quem esperou aqui dentro volta a escrever de onde estava
+    if (!disabled && editor.view.dom === document.activeElement) editor.view.focus()
   }, [editor, disabled])
   useImperativeHandle(ref, () => ({ focus: () => editor?.commands.focus('end') }), [editor])
 
@@ -149,13 +157,15 @@ export const RichTextEditor = forwardRef<{ focus: () => void }, RichTextEditorPr
   const isActive = (tool: Tool) => !!tool.active && !!editor?.isActive(...([tool.active].flat() as [string, Record<string, unknown>?]))
   const press = (tool: Tool) => (tool.link ? setLink() : editor && tool.run?.(command(editor)).run())
   const groups = basic ? BASIC_GROUPS : ALL_GROUPS
+  const dark = useDarkClass('dark:bg-layer-hover', 'bg-layer-hover')
 
   return (
     <div
       className={cn(
-        'rich-text overflow-hidden border-b border-border-strong bg-field dark:bg-layer-hover focus-within:outline focus-within:outline-ring',
+        'rich-text overflow-hidden border-b border-border-strong bg-field focus-within:outline focus-within:outline-ring',
+        dark,
         String(attrs['aria-invalid']) === 'true' ? 'outline outline-2 -outline-offset-2 outline-error focus-within:outline-4 focus-within:-outline-offset-4' : 'focus-within:outline-2 focus-within:-outline-offset-2',
-        disabled && 'opacity-60',
+        disabled && 'opacity-60 focus-within:opacity-100',
         className,
       )}
       style={{ '--rich-text-min-height': minHeight } as CSSProperties}

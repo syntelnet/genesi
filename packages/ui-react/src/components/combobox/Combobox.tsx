@@ -212,7 +212,7 @@ export function Combobox<T extends ComboboxValue>(props: ComboboxProps<T>) {
         </div>
         {loading && !shown.length ? <p className="px-3 py-6 text-center text-sm text-muted-foreground">{m.combobox.searching}</p>
           : !shown.length ? <p className="px-3 py-6 text-center text-sm text-muted-foreground" role="status">{term.trim() ? `Nada encontrado para “${term.trim()}”.` : 'Nenhuma opção.'}</p>
-          : matches.length > shown.length ? <p className="px-3 py-2 text-xs text-muted-foreground" role="status">{`Mostrando ${shown.length} de ${matches.length.toLocaleString('pt-BR')}. Digite para encontrar as outras.`}</p>
+          : matches.length > shown.length ? <p className="px-3 py-2 text-xs text-muted-foreground" role="status">{`Mostrando ${shown.length} de ${matches.length.toLocaleString(m.locale)}. Digite para encontrar as outras.`}</p>
           : null}
         {(clearable && selected.length) || multiple ? (
           <div className="flex items-center justify-between gap-2 border-t border-border px-1 py-1">

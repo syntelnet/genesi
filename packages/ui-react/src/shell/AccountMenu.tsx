@@ -9,13 +9,14 @@ import { useTheme } from '../hooks/useTheme'
 import { cn } from '../lib/utils'
 import { useMessages } from '../lib/messages'
 import { useNavigation } from '../lib/navigation'
+import { waiting } from '../lib/waiting'
 
 export type AccountUser = { name: string; email: string; photo?: string }
 export type AccountContext = { name: string; detail?: string }
 export type AccountLink = { label: string; href: string; icon?: ComponentType<{ className?: string; strokeWidth?: number; 'aria-hidden'?: boolean | 'true' }> }
 export type AccountOption = { id: string | number; name: string; detail?: string }
 
-const row = 'flex min-h-[52px] w-full items-center gap-4 px-6 py-2 text-left text-foreground transition-colors duration-100 hover:bg-layer disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
+const row = 'flex min-h-[52px] w-full items-center gap-4 px-6 py-2 text-left text-foreground transition-colors duration-100 hover:bg-layer aria-busy:cursor-default aria-busy:opacity-50 aria-busy:focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
 const icon = 'h-5 w-5 shrink-0 text-muted-foreground'
 
 /**
@@ -113,7 +114,7 @@ export function AccountMenu({ user, context = null, links = [], switchTo = [], s
               <ul>
                 {options.map((item) => (
                   <li key={item.id}>
-                    <button type="button" className={cn(row, 'group')} disabled={busy} onClick={() => onSwitch?.(item)}>
+                    <button type="button" className={cn(row, 'group')} onClick={() => onSwitch?.(item)} {...waiting(busy)}>
                       <span className="min-w-0 flex-1">
                         <span className="block break-words">{item.name}</span>
                         {item.detail && <span className="block text-xs text-muted-foreground">{item.detail}</span>}
@@ -128,7 +129,7 @@ export function AccountMenu({ user, context = null, links = [], switchTo = [], s
           )}
         </div>
 
-        <button type="button" className={cn(row, 'shrink-0 border-t border-border')} disabled={busy} onClick={onLogout}>
+        <button type="button" className={cn(row, 'shrink-0 border-t border-border')} onClick={onLogout} {...waiting(busy)}>
           <LogOut className={icon} strokeWidth={1.75} aria-hidden="true" /> {m.account.logout}
         </button>
       </SheetContent>

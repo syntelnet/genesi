@@ -3,7 +3,7 @@ import { computed, shallowRef, watch } from 'vue'
 import { Shapes } from 'lucide-vue-next'
 import { iconTileVariants } from '@syntelnet/recipes'
 import { cn } from '../../lib/utils'
-import { loadIcons } from '../../lib/icons'
+import { loadIcons, useIconSource } from '../../lib/icons'
 import { paletteColor } from '../../lib/palette'
 
 /**
@@ -21,10 +21,11 @@ const props = defineProps({
   class: { type: null, default: undefined },
 })
 
+const source = useIconSource()
 const loaded = shallowRef(null)
 watch(
   () => props.icon,
-  async (name) => (loaded.value = typeof name === 'string' && name ? (await loadIcons()).icons[name] ?? null : null),
+  async (name) => (loaded.value = typeof name === 'string' && name ? (await loadIcons(source)).icons[name] ?? null : null),
   { immediate: true },
 )
 const glyph = computed(() => (props.icon && typeof props.icon !== 'string' ? props.icon : loaded.value) ?? Shapes)

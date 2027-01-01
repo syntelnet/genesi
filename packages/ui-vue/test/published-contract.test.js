@@ -31,10 +31,10 @@ describe('superfície publicada', () => {
 })
 
 describe('Button', () => {
-  it('em espera, avisa, desliga e não repete o clique', async () => {
+  it('em espera, avisa, não repete o clique e continua no alcance do foco (até a 0.6.0, era desligado)', async () => {
     let clicks = 0
     const button = keep(Button, { props: { loading: true, onClick: () => clicks++ }, slots: { default: 'Salvar' } })
-    expect([button.attributes('aria-busy'), button.attributes('disabled')]).toEqual(['true', ''])
+    expect([button.attributes('aria-busy'), button.attributes('aria-disabled'), button.attributes('disabled')]).toEqual(['true', 'true', undefined])
     button.element.click()
     expect(clicks).toBe(0)
   })

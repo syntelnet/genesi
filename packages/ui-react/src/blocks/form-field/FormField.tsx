@@ -48,7 +48,7 @@ export function FormField({ label, description = '', error = '', optional = fals
           </label>
           {limit ? (
             <span id={`${fieldId}-count`} className={recipes.count({ over: (count ?? 0) > limit })}>
-              {`${(count ?? 0).toLocaleString('pt-BR')}/${limit.toLocaleString('pt-BR')}`}<span className="sr-only"> caracteres</span>
+              {`${(count ?? 0).toLocaleString(m.locale)}/${limit.toLocaleString(m.locale)}`}<span className="sr-only"> caracteres</span>
             </span>
           ) : null}
         </div>

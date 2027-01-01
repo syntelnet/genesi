@@ -15,7 +15,7 @@ const props = defineProps({
   class: { type: null, required: false },
   asChild: { type: Boolean, required: false },
   as: { type: null, required: false, default: "button" },
-  // Salvando, enviando: gira e impede o segundo clique. Não usar junto com asChild.
+  // Salvando, enviando: gira, fica com o foco e impede a segunda ação. Com asChild, não gira.
   loading: { type: Boolean, default: false },
 });
 

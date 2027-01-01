@@ -1,9 +1,9 @@
 'use client'
 import { cn } from '../../lib/utils'
 import { useControllable } from '../../lib/controllable'
+import { useMessages } from '../../lib/messages'
 
 export type CountOption<T = string | number> = { value: T; label: string; count?: number | null }
-const number = new Intl.NumberFormat('pt-BR')
 
 /**
  * Faixa de números que filtram, no alto de uma tela de lista (entre o título e a ListToolbar). Cada número diz
@@ -22,6 +22,7 @@ export function CountFilter<T extends string | number>({ options, label, unit = 
   defaultValue?: T | null
   onValueChange?: (value: T) => void
 }) {
+  const number = new Intl.NumberFormat(useMessages().locale)
   const [model, setModel] = useControllable<T | null>(value, defaultValue, onValueChange as (value: T | null) => void)
   return (
     <div role="group" aria-label={label} className="relative flex shrink-0 overflow-x-auto pl-[calc(var(--gutter)-1rem)]">

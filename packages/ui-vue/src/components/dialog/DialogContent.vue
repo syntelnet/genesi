@@ -14,7 +14,7 @@ import { cn } from '../../lib/utils';
 import { useLayer } from '../../lib/layers';
 import { DIALOG_LAYOUT } from './layout';
 import { structure } from '@syntelnet/recipes/experimental';
-import { ScopeBoundary, useRecipes } from '../../experimental/identity.js';
+import { useScopeHost, useRecipes } from '../../experimental/identity.js';
 import { useMessages } from '../../lib/messages.js';
 const m = useMessages();
 const recipes = useRecipes('dialog');
@@ -49,24 +49,23 @@ const zIndex = useLayer(injectDialogRootContext().open);
 // Cabeçalho, corpo e rodapé: com um DialogBody, só ele rola; sem, a janela inteira rola, como antes
 const layout = reactive({ body: false });
 provide(DIALOG_LAYOUT, layout);
+const host = useScopeHost(injectDialogRootContext().open);
 </script>
 
 <template>
-  <DialogPortal>
-    <ScopeBoundary>
-      <DialogOverlay :style="{ zIndex }" :class="cn(structure.dialog.overlay, recipes.overlay())" />
-      <DialogContent
-        :style="{ zIndex }"
-        v-bind="forwarded"
-        :class="cn(structure.dialog.content({ body: layout.body }), recipes.content({ size }), props.class)"
-      >
-        <slot />
+  <DialogPortal :to="host">
+    <DialogOverlay :style="{ zIndex }" :class="cn(structure.dialog.overlay, recipes.overlay())" />
+    <DialogContent
+      :style="{ zIndex }"
+      v-bind="forwarded"
+      :class="cn(structure.dialog.content({ body: layout.body }), recipes.content({ size }), props.class)"
+    >
+      <slot />
 
-        <DialogClose v-if="closable" :class="recipes.close()">
-          <X class="h-5 w-5" aria-hidden="true" />
-          <span class="sr-only">{{ m.dialog.close }}</span>
-        </DialogClose>
-      </DialogContent>
-    </ScopeBoundary>
+      <DialogClose v-if="closable" :class="recipes.close()">
+        <X class="h-5 w-5" aria-hidden="true" />
+        <span class="sr-only">{{ m.dialog.close }}</span>
+      </DialogClose>
+    </DialogContent>
   </DialogPortal>
 </template>

@@ -1,6 +1,7 @@
 <script setup>
 import { reactiveOmit } from "@vueuse/core";
-import { TooltipContent, TooltipPortal, useForwardPropsEmits } from "reka-ui";
+import { TooltipContent, TooltipPortal, useForwardPropsEmits, injectTooltipRootContext } from "reka-ui";
+import { useScopeHost } from '../../experimental/identity.js';
 import { cn } from '../../lib/utils';
 
 defineOptions({
@@ -32,10 +33,11 @@ const emits = defineEmits(["escapeKeyDown", "pointerDownOutside"]);
 const delegatedProps = reactiveOmit(props, "class");
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const host = useScopeHost(injectTooltipRootContext().open);
 </script>
 
 <template>
-  <TooltipPortal>
+  <TooltipPortal :to="host">
     <TooltipContent
       v-bind="{ ...forwarded, ...$attrs }"
       :class="

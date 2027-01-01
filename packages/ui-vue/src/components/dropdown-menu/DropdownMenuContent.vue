@@ -4,7 +4,9 @@ import {
   DropdownMenuContent,
   DropdownMenuPortal,
   useForwardPropsEmits,
+  injectDropdownMenuRootContext,
 } from "reka-ui";
+import { useScopeHost } from '../../experimental/identity.js';
 import { cn } from '../../lib/utils';
 
 const props = defineProps({
@@ -42,10 +44,11 @@ const emits = defineEmits([
 const delegatedProps = reactiveOmit(props, "class");
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const host = useScopeHost(injectDropdownMenuRootContext().open);
 </script>
 
 <template>
-  <DropdownMenuPortal>
+  <DropdownMenuPortal :to="host">
     <DropdownMenuContent
       v-bind="forwarded"
       :class="

@@ -77,6 +77,19 @@ describe('entrada neutra', () => {
   })
 })
 
+describe('identidade em trecho da página', () => {
+  // O conteúdo de um portal vai para o fim da página, longe da identidade de onde foi aberto
+  it('todo portal devolve o escopo ao conteúdo', () => {
+    const portal = /<\w+Portal\b[^>]*>/
+    const bare = vue.filter((f) => portal.test(f.text) && !/<\w+Portal\b[^>]*:to="(props\.to \?\? )?host"/.test(f.text)).map((f) => f.name)
+    expect(vue.filter((f) => portal.test(f.text)).length).toBeGreaterThan(7)
+    expect(bare).toEqual([])
+  })
+  it('dark: lê a página, e não o escopo: só por useDarkClass, e na marca', () => {
+    expect(vue.filter((f) => /class="[^"]*\bdark:/.test(f.text)).map((f) => f.name)).toEqual(['components/syntel-credit/SyntelCredit.vue'])
+  })
+})
+
 describe('receitas', () => {
   // Variação (variant, size, tone, status) mora na receita, para o Vue e o React partirem da mesma: o .vue não
   // guarda um mapa de classes por opção

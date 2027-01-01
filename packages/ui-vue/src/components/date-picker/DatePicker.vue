@@ -1,12 +1,11 @@
 <script setup>
 import { computed, nextTick, ref, useAttrs, watch } from 'vue'
 import { PopoverAnchor } from 'reka-ui'
-import { today } from '@internationalized/date'
 import { Calendar as CalendarIcon } from 'lucide-vue-next'
 import { Calendar } from '../calendar'
 import { Input } from '../input'
 import { Popover, PopoverContent, PopoverTrigger } from '../popover'
-import { TIME_ZONE, dayPlaceholder, formatDay as formatIso, maskDay, parseDay as parseText } from '../../lib/date'
+import { useDates } from '../../lib/dates.js'
 import { useMessages } from '../../lib/messages.js'
 
 /**
@@ -27,10 +26,9 @@ const props = defineProps({
 const emit = defineEmits(['update:modelValue'])
 
 // Formato do idioma dos textos
-const formatDay = (iso) => formatIso(iso, m.locale)
-const parseDay = (value) => parseText(value, m.locale)
-const placeholder = computed(() => dayPlaceholder(m.datePicker.letters, m.locale))
-const invalidMessage = () => (typeof m.datePicker.invalid === 'function' ? m.datePicker.invalid(placeholder.value) : m.datePicker.invalid)
+const { dayPlaceholder, formatDay, maskDay, parseDay, todayIso } = useDates()
+const placeholder = dayPlaceholder(m.datePicker.letters)
+const invalidMessage = () => (typeof m.datePicker.invalid === 'function' ? m.datePicker.invalid(placeholder) : m.datePicker.invalid)
 
 const attrs = useAttrs()
 const open = ref(false)
@@ -62,7 +60,7 @@ const type = async (event) => {
   const input = event.target
   const digitsBefore = input.value.slice(0, input.selectionStart).replace(/\D/g, '').length
   const atEnd = input.selectionStart === input.value.length
-  text.value = maskDay(input.value, { deleting: event.inputType?.startsWith('delete'), locale: m.locale })
+  text.value = maskDay(input.value, { deleting: event.inputType?.startsWith('delete') })
   problem.value = ''
   await nextTick()
   input.value = text.value
@@ -93,8 +91,8 @@ const choose = (iso) => {
   open.value = false
 }
 
-const now = today(TIME_ZONE).toString()
-const canToday = computed(() => !outOfRange(now))
+// Lido ao abrir e ao escolher: uma tela pode passar da meia-noite aberta
+const canToday = computed(() => open.value && !outOfRange(todayIso()))
 const invalid = computed(() => (problem.value ? 'true' : attrs['aria-invalid']))
 const footer =
   'h-10 flex-1 text-sm text-link transition-colors duration-100 hover:bg-layer-hover disabled:pointer-events-none disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring'
@@ -133,7 +131,7 @@ const footer =
       <PopoverContent align="start" :side-offset="1" class="w-auto p-0" :aria-label="m.datePicker.choose" @open-auto-focus.prevent>
         <div class="p-2"><Calendar :model-value="modelValue" :min="min" :max="max" initial-focus @update:model-value="choose" /></div>
         <div class="flex border-t border-border">
-          <button type="button" :class="footer" :disabled="!canToday" @click="choose(now)">{{ m.datePicker.today }}</button>
+          <button type="button" :class="footer" :disabled="!canToday" @click="choose(todayIso())">{{ m.datePicker.today }}</button>
           <button type="button" :class="[footer, 'border-l border-border']" :disabled="!text" @click="choose('')">{{ m.datePicker.clear }}</button>
         </div>
       </PopoverContent>

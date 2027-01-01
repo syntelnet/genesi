@@ -7,8 +7,6 @@ import { useNavigation } from '../../lib/navigation'
 
 export type RankingRow = { key?: string | number; position?: number | null; name: string; code?: string; value?: number | null; current?: boolean; href?: string }
 
-const number = new Intl.NumberFormat('pt-BR')
-
 /**
  * Ranking pronto para mostrar: equipes, regiões, pessoas. Só desenha; quem decide a posição é o servidor, com a
  * regra única coberta por teste. A tela não ordena nem numera: usa position de cada linha.
@@ -35,6 +33,7 @@ export function RankingList({ title, description = '', rows = [], unit = '', cur
   onRetry?: () => void
 }) {
   const m = useMessages()
+  const number = new Intl.NumberFormat(m.locale)
   const { link: Link } = useNavigation()
   const id = useId()
   const [expanded, setExpanded] = useState(false)

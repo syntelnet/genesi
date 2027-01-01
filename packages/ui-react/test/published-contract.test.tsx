@@ -23,11 +23,11 @@ describe('superfície publicada', () => {
 })
 
 describe('Button', () => {
-  it('em espera, avisa, desliga e não repete o clique', () => {
+  it('em espera, avisa, não repete o clique e continua no alcance do foco (até a 0.3.0, era desligado)', () => {
     const onClick = vi.fn()
     render(<Button loading onClick={onClick}>Salvar</Button>)
     const button = screen.getByRole('button')
-    expect([button.getAttribute('aria-busy'), button.getAttribute('disabled')]).toEqual(['true', ''])
+    expect([button.getAttribute('aria-busy'), button.getAttribute('aria-disabled'), button.getAttribute('disabled')]).toEqual(['true', 'true', null])
     button.click()
     expect(onClick).not.toHaveBeenCalled()
   })

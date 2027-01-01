@@ -30,7 +30,7 @@ const emit = defineEmits(['preview'])
 
 const ICONS = { PDF: FileText, DOC: FileText, DOCX: FileText, ZIP: FileArchive, RAR: FileArchive }
 const icon = computed(() => ICONS[props.type] ?? Paperclip)
-const meta = computed(() => [props.type, formatBytes(props.size)].filter(Boolean).join(' · '))
+const meta = computed(() => [props.type, formatBytes(props.size, m.locale)].filter(Boolean).join(' · '))
 const thumbnail = renamed(props, 'large', 'thumbnailSize', 'Attachment', (large) => (large ? 'lg' : 'sm'))
 </script>
 

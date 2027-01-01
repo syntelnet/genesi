@@ -1,10 +1,10 @@
 'use client'
-import { useEffect, useState, type ComponentType } from 'react'
+import { useContext, useEffect, useState, type ComponentType } from 'react'
 import { Shapes } from 'lucide-react'
 import { iconTileVariants } from '@syntelnet/recipes'
 import { paletteColor } from '@syntelnet/core/palette'
 import { cn } from '../../lib/utils'
-import { loadIcons } from '../../lib/icons'
+import { IconsContext, loadIcons } from '../../lib/icons'
 
 type Icon = ComponentType<{ strokeWidth?: number; className?: string }>
 
@@ -18,14 +18,15 @@ type Icon = ComponentType<{ strokeWidth?: number; className?: string }>
  */
 export function IconTile({ icon = '', color = 'gray', size = 'md', className }: { icon?: string | Icon; color?: string; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   const [loaded, setLoaded] = useState<{ icon: Icon | null } | null>(null)
+  const source = useContext(IconsContext)
   useEffect(() => {
     let current = true
-    if (typeof icon === 'string' && icon) loadIcons().then(({ icons }) => current && setLoaded({ icon: icons[icon] ?? null }))
+    if (typeof icon === 'string' && icon) loadIcons(source).then(({ icons }) => current && setLoaded({ icon: icons[icon] ?? null }))
     else setLoaded(null)
     return () => {
       current = false
     }
-  }, [icon])
+  }, [icon, source])
   const Glyph = (icon && typeof icon !== 'string' ? icon : loaded?.icon) ?? Shapes
   return (
     <span className={cn(iconTileVariants({ size }), className)} style={{ backgroundColor: paletteColor(color).hex }} aria-hidden="true">

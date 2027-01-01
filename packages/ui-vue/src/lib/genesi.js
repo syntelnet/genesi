@@ -1,8 +1,8 @@
-import { markRaw } from 'vue'
+import { computed, isRef, markRaw } from 'vue'
 import { NAVIGATION, createNavigation } from './navigation.js'
 import { MESSAGES, defaultMessages, mergeMessages } from './messages.js'
-import { configureDates } from './date.js'
-import { configureIcons } from './icons.js'
+import { ZONE } from './dates.js'
+import { ICONS } from './icons.js'
 
 /**
  * Configuração do Genesi num lugar só, ao criar o app:
@@ -15,17 +15,20 @@ import { configureIcons } from './icons.js'
  *     messages: { dialog: { close: 'Fechar' } },          // textos fixos (lib/messages.js)
  *   }))
  *
- * Navegação e textos ficam presos ao app (provide): dois apps na mesma página não se misturam. Fuso e lista de
- * ícones valem para a página inteira. configureNavigation, configureDates, configureIcons e configureMessages
- * continuam valendo, para quem já os usa.
+ * Tudo fica preso ao app (provide): dois apps na mesma página, ou dois pedidos no servidor, não se misturam. As datas seguem o idioma dos
+ * textos (locale). No seu código, useDates() dá as mesmas datas; as funções soltas de lib/date não leem o plugin.
+ * configureNavigation, configureDates, configureIcons e configureMessages continuam valendo para quem não usa o plugin.
+ *
+ * Trocar de idioma sem recarregar: messages (e timeZone) aceita um ref, e a raiz leva :key="idioma". Cada componente lê os textos ao ser
+ * montado; sem a key, os que já estão na tela ficariam no idioma anterior.
  *
  * @param {{
  *   link?: string | import('vue').Component,
  *   visit?: (href: string) => void,
  *   beforeLeave?: ((allow: () => boolean) => () => void) | null,
- *   timeZone?: string,
+ *   timeZone?: string | import('vue').Ref<string | undefined>,
  *   icons?: string | Array<{ icon: string, name: string, tags?: string }>,
- *   messages?: import('./messages.js').Messages,
+ *   messages?: import('./messages.js').Messages | import('vue').Ref<import('./messages.js').Messages | undefined>,
  * }} [options]
  * @returns {import('vue').Plugin}
  */
@@ -33,10 +36,9 @@ export function genesi({ link, visit, beforeLeave, timeZone, icons, messages } =
   return {
     install(app) {
       app.provide(NAVIGATION, createNavigation({ link, visit, beforeLeave }))
-      app.provide(MESSAGES, markRaw(mergeMessages(defaultMessages, messages)))
-      // As datas seguem o idioma dos textos: dd/mm/aaaa em pt-BR, mm/dd/yyyy em en-US
-      configureDates({ timeZone, locale: messages?.locale })
-      if (icons) configureIcons({ list: icons })
+      app.provide(MESSAGES, isRef(messages) ? computed(() => markRaw(mergeMessages(defaultMessages, messages.value))) : markRaw(mergeMessages(defaultMessages, messages)))
+      if (timeZone) app.provide(ZONE, timeZone)
+      if (icons) app.provide(ICONS, icons)
     },
   }
 }

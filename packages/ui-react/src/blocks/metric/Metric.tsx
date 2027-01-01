@@ -3,9 +3,6 @@ import { cn } from '../../lib/utils'
 import { useMessages } from '../../lib/messages'
 import { useNavigation } from '../../lib/navigation'
 
-const number = new Intl.NumberFormat('pt-BR')
-const percent = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
-
 /**
  * Um número da tela: rótulo, valor e, se houver, a variação. Altura fixa, também carregando, para nada pular quando
  * o número chega. Use dentro de MetricGroup.
@@ -25,6 +22,8 @@ export function Metric({ label, value = null, format = 'number', delta = null, d
   href?: string
 }) {
   const m = useMessages()
+  const number = new Intl.NumberFormat(m.locale)
+  const percent = new Intl.NumberFormat(m.locale, { maximumFractionDigits: 1 })
   const { link: Link } = useNavigation()
   const shown = value === null || value === undefined || value === '' ? null : format === 'text' || typeof value === 'string' ? String(value) : format === 'percent' ? `${percent.format(value)}%` : number.format(value)
   const trend = delta === null || delta === undefined ? null : {

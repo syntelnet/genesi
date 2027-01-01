@@ -168,7 +168,7 @@ onBeforeUnmount(() => clearTimeout(timer))
           {{ term.trim() ? `Nada encontrado para “${term.trim()}”.` : 'Nenhuma opção.' }}
         </p>
         <p v-else-if="matches.length > shown.length" class="px-3 py-2 text-xs text-muted-foreground" role="status">
-          Mostrando {{ shown.length }} de {{ matches.length.toLocaleString('pt-BR') }}. Digite para encontrar as outras.
+          Mostrando {{ shown.length }} de {{ matches.length.toLocaleString(m.locale) }}. Digite para encontrar as outras.
         </p>
       </ListboxRoot>
 

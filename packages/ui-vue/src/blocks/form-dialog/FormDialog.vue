@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { Button } from '../../components/button'
+import ButtonRoot from '../../experimental/ButtonRoot.vue'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../components/dialog'
 import { SheetContent } from '../../components/sheet'
 import { renamed } from '../../lib/deprecate.js'
@@ -69,9 +70,9 @@ const close = (value) => {
         <div class="grid gap-5" :class="panel && 'min-h-0 flex-1 content-start overflow-y-auto px-6 py-6'"><slot /></div>
         <DialogFooter :class="panel && 'shrink-0 gap-2 border-t border-border px-6 py-4'">
           <Button type="button" variant="outline" size="lg" :disabled="busy" @click="close(false)">{{ cancelLabel }}</Button>
-          <Button type="submit" :variant="destructive ? 'destructive' : 'default'" size="lg" :disabled="busy">
+          <ButtonRoot type="submit" :variant="destructive ? 'destructive' : 'default'" size="lg" :loading="busy">
             {{ busy ? 'Enviando…' : submitLabel }}
-          </Button>
+          </ButtonRoot>
         </DialogFooter>
       </form>
     </component>

@@ -2,9 +2,9 @@
 // (dd/mm/aaaa em pt-BR, mm/dd/yyyy em en-US, TT.MM.JJJJ em de-DE, aaaa/mm/dd em ja-JP).
 // Nada aqui passa por Date com fuso, que faria o dia virar o anterior.
 
-// Idioma das datas. Padrão: pt-BR. Vem do locale dos textos, pelo plugin genesi({ messages: { locale } }) ou por
-// configureMessages({ locale }); o DatePicker lê o locale dos textos. Para as funções daqui fora dos componentes:
-//   configureDates({ locale: 'en-US' })
+// Cada função recebe o idioma e o fuso. Sem eles, vale o padrão do módulo: pt-BR e horário de Brasília, ou o que configureDates disse, e
+// nada mais o muda. Os componentes não usam esse padrão quando o app diz o seu (plugin genesi, GenesiProvider): ele fica preso à árvore.
+// Dentro dela, use useDates(); num servidor ou numa rotina, createDates({ locale, timeZone }).
 export let LOCALE = 'pt-BR'
 
 const patterns = new Map()
@@ -87,10 +87,14 @@ export const parseDay = (text, locale = LOCALE) => {
 }
 
 // Data e hora vindas do servidor (ISO em UTC) aparecem no fuso do projeto, o mesmo dos filtros, gráficos e
-// planilhas, de onde quer que se acesse. Padrão: horário de Brasília. Outro fuso, uma vez, no início do app:
-//   configureDates({ timeZone: 'America/Manaus' })
+// planilhas, de onde quer que se acesse.
 export let TIME_ZONE = 'America/Sao_Paulo'
-/** @param {{ timeZone?: string, locale?: string }} [options] */
+/**
+ * O padrão do processo inteiro, para quem chama estas funções sem dizer o idioma nem o fuso. Uma vez, no início de um app só no navegador:
+ *   configureDates({ timeZone: 'America/Manaus', locale: 'en-US' })
+ * Nunca durante um pedido no servidor, que responde a mais gente: lá, createDates ou o contexto.
+ * @param {{ timeZone?: string, locale?: string }} [options]
+ */
 export const configureDates = ({ timeZone, locale } = {}) => {
   if (timeZone) TIME_ZONE = timeZone
   if (locale) LOCALE = locale
@@ -102,14 +106,38 @@ const toDate = (value) => {
   return Number.isNaN(date.getTime()) ? null : date
 }
 
-/** 21/12/2026 (no idioma das datas, ou no que vier em locale) */
-export const formatDate = (value, locale = LOCALE) => toDate(value)?.toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TIME_ZONE }) ?? ''
+/** 21/12/2026 (no idioma e no fuso do módulo, ou nos que vierem) */
+export const formatDate = (value, locale = LOCALE, timeZone = TIME_ZONE) => toDate(value)?.toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone }) ?? ''
 
-/** 22:53 (no idioma das datas, ou no que vier em locale) */
-export const formatTime = (value, locale = LOCALE) => toDate(value)?.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone: TIME_ZONE }) ?? ''
+/** 22:53 (no idioma e no fuso do módulo, ou nos que vierem) */
+export const formatTime = (value, locale = LOCALE, timeZone = TIME_ZONE) => toDate(value)?.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', timeZone }) ?? ''
 
-// Hoje em Brasília, em AAAA-MM-DD (para max de filtro e atalhos de período)
-export const todayIso = () => new Date().toLocaleDateString('en-CA', { timeZone: TIME_ZONE })
+/** Hoje no fuso do módulo, ou no que vier, em AAAA-MM-DD (para max de filtro e atalhos de período) */
+export const todayIso = (timeZone = TIME_ZONE) => new Date().toLocaleDateString('en-CA', { timeZone })
+
+/**
+ * As funções daqui com o idioma e o fuso já ditos, sem tocar no padrão do módulo nem depender dele depois:
+ *   const dates = createDates({ locale: 'en-US', timeZone: 'UTC' })
+ *   dates.formatDate('2026-12-31T02:00:00Z') // 12/31/2026
+ * @param {{ locale?: string, timeZone?: string }} [options]
+ */
+export const createDates = ({ locale = LOCALE, timeZone = TIME_ZONE } = {}) => ({
+  locale,
+  timeZone,
+  /** @param {string | Date | null | undefined} value */
+  formatDate: (value) => formatDate(value, locale, timeZone),
+  /** @param {string | Date | null | undefined} value */
+  formatTime: (value) => formatTime(value, locale, timeZone),
+  /** @param {string | null | undefined} iso */
+  formatDay: (iso) => formatDay(iso, locale),
+  /** @param {string | null | undefined} text */
+  parseDay: (text) => parseDay(text, locale),
+  /** @param {string} value @param {{ deleting?: boolean }} [options] */
+  maskDay: (value, { deleting = false } = {}) => maskDay(value, { deleting, locale }),
+  /** @param {{ day: string, month: string, year: string }} letters */
+  dayPlaceholder: (letters) => dayPlaceholder(letters, locale),
+  todayIso: () => todayIso(timeZone),
+})
 
 // Soma dias a uma data AAAA-MM-DD, sem passar pelo fuso: addDays('2027-01-31', 1) → '2027-02-01'
 export const addDays = (iso, days) => {

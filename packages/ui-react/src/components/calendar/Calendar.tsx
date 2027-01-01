@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
-import { addDays, todayIso } from '@syntelnet/core/date'
+import { addDays } from '@syntelnet/core/date'
+import { useDates } from '../../lib/dates'
 import { useMessages } from '../../lib/messages'
 
 // Datas em AAAA-MM-DD, sem fuso: as contas usam meio-dia em UTC, como addDays
@@ -27,7 +28,7 @@ export function Calendar({ value = '', onValueChange, min = '', max = '', initia
   initialFocus?: boolean
 }) {
   const m = useMessages()
-  const today = todayIso()
+  const today = useDates().todayIso()
   const clamp = (iso: string) => (min && iso < min ? min : max && iso > max ? max : iso)
   // Dia com o foco do teclado; o mês à vista é o dele
   const [focused, setFocused] = useState(() => clamp(value || today))

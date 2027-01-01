@@ -1,4 +1,6 @@
 <script setup>
+import { useMessages } from '../../lib/messages.js'
+
 /**
  * Faixa de números que filtram, no alto de uma tela de lista (entre o título e a ListToolbar).
  * Cada número diz quantos itens a lista mostraria escolhendo aquela opção; clicar escolhe.
@@ -17,7 +19,7 @@ defineProps({
 })
 const model = defineModel({ type: [String, Number], default: null })
 
-const number = new Intl.NumberFormat('pt-BR')
+const number = new Intl.NumberFormat(useMessages().locale)
 </script>
 
 <template>

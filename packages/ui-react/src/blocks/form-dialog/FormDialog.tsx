@@ -1,6 +1,7 @@
 'use client'
 import type { ReactNode } from 'react'
 import { Button } from '../../components/button'
+import { ButtonRoot } from '../../experimental/Button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '../../components/dialog'
 import { SheetContent } from '../../components/sheet'
 import { cn } from '../../lib/utils'
@@ -68,7 +69,7 @@ export function FormDialog({ open, onOpenChange, title, description = '', submit
       <div className={cn('grid gap-5', panel && 'min-h-0 flex-1 content-start overflow-y-auto px-6 py-6')}>{children}</div>
       <DialogFooter className={cn(panel && 'shrink-0 gap-2 border-t border-border px-6 py-4')}>
         <Button type="button" variant="outline" size="lg" disabled={busy} onClick={() => close(false)}>{cancelLabel ?? m.common.cancel}</Button>
-        <Button type="submit" variant={destructive ? 'destructive' : 'default'} size="lg" disabled={busy}>{busy ? 'Enviando…' : submitLabel ?? m.common.save}</Button>
+        <ButtonRoot type="submit" variant={destructive ? 'destructive' : 'default'} size="lg" loading={busy}>{busy ? 'Enviando…' : submitLabel ?? m.common.save}</ButtonRoot>
       </DialogFooter>
     </form>
   )
