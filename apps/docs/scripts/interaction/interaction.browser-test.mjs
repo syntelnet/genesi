@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { PNG } from 'pngjs'
 import { indicator, unexplained } from './judge.mjs'
-import { EXCEPTIONS } from './exceptions.mjs'
+import { DRAWINGS, EXCEPTIONS } from './exceptions.mjs'
 
 const AREA = { x: 0, y: 0, width: 40, height: 40 }
 const photo = (draw = () => null) => {
@@ -45,7 +45,7 @@ test('exceção vale para uma história e uma regra, e sobrando reprova', () => 
 })
 
 test('toda exceção diz por quê e quando rever', () => {
-  for (const { story, rule, why, review } of EXCEPTIONS) assert.ok(story && rule && why?.length > 30 && review, `${story}: exceção sem explicação`)
+  for (const { story, rule, selector, text, why, review } of [...EXCEPTIONS, ...DRAWINGS]) assert.ok(story && (rule || (selector && text)) && why?.length > 30 && review, `${story}: exceção sem explicação`)
 })
 
 const STORIES = {
@@ -96,4 +96,24 @@ test('erro só no console também reprova', async () => {
   const { code, stdout } = await run(dir)
   assert.equal(code, 1)
   assert.match(stdout, /erro no console, quebrou/)
+})
+
+test('só o texto do desenho pode ficar cortado e o desenho precisa existir', async () => {
+  const { story, text } = DRAWINGS.find(({ story }) => story.endsWith('--em-pe'))
+  const dir = await mkdtemp(join(tmpdir(), 'desenho-'))
+  await writeFile(join(dir, 'index.json'), JSON.stringify({ entries: { [story]: { id: story, type: 'story' } } }))
+  const line = (words) => `<p style="margin:0;height:24px;overflow:hidden;font-size:1rem">${words}</p>`
+  const check = async (body) => {
+    await writeFile(join(dir, 'iframe.html'), HTML + body + '<button>Abrir</button>')
+    return run(dir)
+  }
+  const image = `<div aria-hidden="true" inert>${line(text)}</div>`
+  const ok = await check(image)
+  assert.equal(ok.code, 0, ok.stdout)
+  const cut = await check(image + line(text) + `<div aria-hidden="true" inert>${line('Outro')}</div>`)
+  assert.equal(cut.code, 1)
+  assert.match(cut.stdout, /texto cortado.*"Dados do perfil", "Outro"/)
+  const gone = await check('')
+  assert.equal(gone.code, 1)
+  assert.match(gone.stdout, /exceção sobrando/)
 })
