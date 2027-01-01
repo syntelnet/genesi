@@ -230,7 +230,8 @@ const parseItems = (lines) => {
   return items
 }
 
-// CHANGELOG.md: "## versão", "### tipo" e os itens de cada tipo
+// CHANGELOG.md: "## versão", "### tipo" e os itens de cada tipo. Os cinco pacotes têm o mesmo número: o aviso de que um pede a versão nova
+// do outro não diz nada a quem lê
 const releasedChanges = Object.values(changelogs)
   .map((raw) => {
     const name = raw.match(/^#\s+(.+)$/m)?.[1].trim() ?? ''
@@ -238,10 +239,10 @@ const releasedChanges = Object.values(changelogs)
       const [version, ...lines] = block.split('\n')
       const groups = block.split(/^### /m).slice(1).map((group) => {
         const [kind, ...items] = group.split('\n')
-        return { kind: KIND[kind.trim()] ?? kind.trim(), items: parseItems(items) }
+        return { kind: KIND[kind.trim()] ?? kind.trim(), items: parseItems(items).filter(({ text }) => !text.startsWith('Updated dependencies')) }
       })
-      return { version: version.trim(), groups: groups.length ? groups : [{ kind: '', items: parseItems(lines) }] }
-    })
+      return { version: version.trim(), groups: (groups.length ? groups : [{ kind: '', items: parseItems(lines) }]).filter(({ items }) => items.length) }
+    }).filter(({ groups }) => groups.length)
     return { name, versions }
   })
   // Os pacotes comuns e o desta tecnologia
@@ -269,7 +270,6 @@ const ItemList = ({ items }) => (
 // Publicado: um bloco por pacote, com as versões da mais nova para a mais antiga
 export const ReleasedChanges = () => (
   <div className="sb-unstyled my-6 grid gap-10">
-    {!releasedChanges.length && <p className="text-doc-muted">Nenhuma versão saiu ainda. A primeira é a 0.1.0.</p>}
     {releasedChanges.map((item) => (
       <section key={item.name}>
         <h3 id={`publicado-${shortName(item.name)}`} className="text-xl font-semibold text-doc-text">{item.name}</h3>
