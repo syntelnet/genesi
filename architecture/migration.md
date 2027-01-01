@@ -218,7 +218,7 @@ Nenhum se resolve neste ciclo. "Janela" é o primeiro momento em que a mudança 
 
 ### Decisões separadas da próxima versão
 
-Nenhuma entra na [próxima versão](../distribution/RELEASE.md#minuta-da-próxima-versão). Cada linha é uma decisão da mantenedora, numa versão menor própria:
+Nenhuma tem versão marcada. Cada linha é uma decisão da mantenedora, numa versão menor própria:
 
 | Proposta | Conflitos | Versão | Só depois de |
 |---|---|---|---|

@@ -1,4 +1,4 @@
-# Versão e publicação dos pacotes @syntelnet, quando pedido, e só a partir da main (Actions → Pacotes → Run workflow).
+# Versão e publicação dos pacotes @syntelnet e @genesi, quando pedido, e só a partir da main (Actions → Pacotes → Run workflow).
 # 1. Conferência, sem permissão de escrita: junta os changesets, confere a árvore já versionada e empacota uma vez. Os exemplos, o peso, o
 #    consumo de fora e a atualização usam esses tarballs.
 # 2. Entrega: grava a mesma árvore na main e manda ao npm os mesmos arquivos, pelo resumo (distribution/publish.mjs). Cada pacote termina
@@ -6,7 +6,8 @@
 # 3. Registro: releases.json e o README passam a dizer o que o npm tem, a troca nova entra em upgrades.json, e a documentação sai de novo.
 # Se algo falhar no meio: "Re-run failed jobs", e não uma execução nova. Ela usa os arquivos já conferidos e continua de onde parou.
 # Trusted publishing do npm (OIDC): nenhum token guardado, e cada versão sai com a prova de origem. Cada pacote, no npmjs.com, tem este
-# repositório e este workflow como publicador confiável; um pacote novo sai a primeira vez à mão.
+# repositório e este workflow como publicador confiável; um pacote novo sai a primeira vez à mão, com o arquivo que
+# esta execução conferiu (artefato "entrega"): distribution/RELEASE.md, "A primeira vez de um pacote".
 # As ações estão fixadas pelo commit: um número de versão pode ser trocado na origem.
 name: Pacotes
 
@@ -58,7 +59,8 @@ jobs:
   publish:
     needs: verify
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # O npm pode levar minutos para mostrar cada versão, e cada pacote espera pelo anterior
+    timeout-minutes: 40
     permissions:
       contents: write
       id-token: write

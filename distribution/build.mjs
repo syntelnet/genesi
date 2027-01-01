@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path'
 import { identityCss } from '../packages/tokens/experimental/index.js'
 import { json, option, run, save } from '../reference/lib.mjs'
 import { reach } from './graph.mjs'
-import { NAMES, PACKAGES, VERSION, rename, repository } from './neutral.mjs'
+import { DOCS, NAMES, PACKAGES, rename, repository, versionOf } from './neutral.mjs'
 
 const NOTE = '/* Montado por distribution/build.mjs. Não editar à mão. */\n'
 const SHEETS = {
@@ -29,18 +29,71 @@ const SHEETS = {
   }),
 }
 
+const USE = {
+  vue: `\`\`\`js
+// main.js
+import { createApp } from 'vue'
+import { genesi } from '${NAMES.vue}'
+import App from './App.vue'
+import './app.css'
+
+createApp(App).use(genesi({ timeZone: 'America/Sao_Paulo' })).mount('#app')
+\`\`\`
+
+\`\`\`vue
+<script setup>
+import { Button } from '${NAMES.vue}/button'
+</script>
+
+<template>
+  <Button>Salvar</Button>
+</template>
+\`\`\`
+
+Os componentes vão em código-fonte (\`.vue\`), compilados pelo empacotador do projeto, e ainda não têm tipos do TypeScript. No Nuxt, acrescente
+\`build: { transpile: ['${NAMES.vue}'] }\`: sem isso, o servidor responde 500.`,
+  react: `\`\`\`tsx
+import { createRoot } from 'react-dom/client'
+import { GenesiProvider } from '${NAMES.react}'
+import { Button } from '${NAMES.react}/button'
+import './app.css'
+
+createRoot(document.getElementById('root')!).render(
+  <GenesiProvider timeZone="America/Sao_Paulo">
+    <Button>Salvar</Button>
+  </GenesiProvider>,
+)
+\`\`\``,
+}
+/** A página do pacote no npm. Não diz número de versão: o npm já mostra, e o texto vai dentro do arquivo */
 const readme = (kind) => `# ${NAMES[kind]}
 
-${PACKAGES[kind].description}. **Versão provisória: ainda não está no npm.**
+${PACKAGES[kind].description}. Parte do [Genesi.](${DOCS}), um framework para escrever design systems.
 
-A instalação não traz logotipo, fonte, crédito nem cor de nenhuma marca. O tema de partida é cinza e azul, com a fonte do
-sistema, e vale onde estiver o atributo: \`<html data-genesi-scope="neutral" data-genesi-mode="light">\`.
+${kind === 'base' ? `Quem usa Vue ou React instala o adaptador, \`${NAMES.vue}\` ou \`${NAMES.react}\`, que traz este pacote. Peça-o direto só para escrever um design
+system sobre ele: papéis de cor e de forma, receitas, textos e regras.` : `\`\`\`sh
+npm install ${NAMES[kind]}
+\`\`\`
 
-${kind === 'base' ? 'Quem usa Vue ou React instala o adaptador, que traz este pacote.' : `\`\`\`css
-/* app.css, no Tailwind 4 */
+Com o Tailwind 4:
+
+\`\`\`css
+/* app.css */
 @import 'tailwindcss';
 @import '${NAMES[kind]}/styles.css';
-\`\`\``}
+\`\`\`
+
+\`\`\`html
+<html data-genesi-scope="neutral" data-genesi-mode="light">
+\`\`\`
+
+${USE[kind]}`}
+
+A instalação não traz logotipo, fonte, crédito nem cor de nenhuma empresa. O tema de partida é cinza e azul, com a fonte do sistema. O seu entra em
+dados (valores) e em receitas (forma).
+
+**Série 0.x:** uma mudança que quebra sobe o número do meio. As entradas \`experimental\` podem mudar em qualquer versão. Os pacotes do Genesi. andam
+com o mesmo número: atualize todos juntos.
 
 Licença [MIT](LICENSE).
 `
@@ -48,6 +101,7 @@ Licença [MIT](LICENSE).
 /** Monta em `out/<base|vue|react>` e devolve as pastas. `change` mexe na montagem antes da conferência (controle negativo) */
 export function assemble(out) {
   const folders = {}
+  const version = versionOf()
   for (const [kind, { from, manifests, exports, description }] of Object.entries(PACKAGES)) {
     const work = mkdtempSync(join(tmpdir(), 'genesi-neutro-'))
     for (const [source, target] of from) {
@@ -78,13 +132,14 @@ export function assemble(out) {
     const required = Object.keys(peers).filter((name) => !optional[name]?.optional && !wanted.includes(name))
     const range = (list, from_) => Object.fromEntries(list.filter((name) => from_[name] && !name.startsWith('@syntelnet/')).map((name) => [name, from_[name]]))
     save(join(dir, 'package.json'), {
-      name: NAMES[kind], version: VERSION, private: true, description, license: 'MIT', type: 'module',
+      name: NAMES[kind], version, description, license: 'MIT', type: 'module', homepage: DOCS,
       repository: declared[0].repository && { ...declared[0].repository, directory: 'distribution' },
       // Sem a lista, quem empacota obedece ao .gitignore de onde a pasta estiver, e o dist/ do React não vai
       sideEffects: ['*.css'], files: [...new Set([...files].map((file) => file.split('/')[0]))].sort(), exports,
-      dependencies: { ...(wanted.includes(NAMES.base) ? { [NAMES.base]: VERSION } : {}), ...range(wanted, direct) },
+      dependencies: { ...(wanted.includes(NAMES.base) ? { [NAMES.base]: version } : {}), ...range(wanted, direct) },
       peerDependencies: range([...wanted, ...required].sort(), peers),
       peerDependenciesMeta: Object.fromEntries(wanted.filter((name) => optional[name]).map((name) => [name, optional[name]])),
+      publishConfig: { access: 'public' },
     })
     cpSync(join(repository, 'LICENSE'), join(dir, 'LICENSE'))
     writeFileSync(join(dir, 'README.md'), readme(kind))

@@ -21,6 +21,12 @@ test('versão: a tabela segue o npm, e não a pasta', () => {
   assert.match(checkReadme(README.replace('0.6.0', '0.5'), releases)[0], /está na 0\.6\.0 no npm, e a tabela diz 0\.5/)
   assert.match(checkReadme('', releases)[0], /não está na tabela/)
   assert.equal(readmeWith(README.replace('0.6.0', '0.5'), releases), README)
+  // Pacote que ainda não foi ao npm: a tabela diz isso, e a primeira publicação a troca
+  const row = (version) => `${README}| [\`@genesi/vue\`](distribution) | ${version} | Sem marca |\n`
+  assert.deepEqual(checkReadme(row('não publicado'), releases), [])
+  assert.match(checkReadme(row('0.1.0'), releases)[0], /@genesi\/vue não está no npm, e a tabela diz 0\.1\.0/)
+  const next = { packages: { ...releases.packages, '@genesi/vue': { latest: '0.1.0' } } }
+  assert.equal(readmeWith(row('não publicado'), next), row('0.1.0'))
 })
 test('a versão seguinte, preparada e depois publicada: nada a corrigir à mão', () => {
   // Preparada: a pasta já diz 0.7.0, e o npm ainda entrega a 0.6.0

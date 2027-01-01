@@ -8,10 +8,10 @@ O mesmo código sai de duas formas:
 | Pacotes | `@genesi/base`, `@genesi/vue`, `@genesi/react` | `@syntelnet/*`, como estão no npm |
 | Marca, fontes e crédito | Nada: nem na instalação, nem na tela, nem em pedido de rede | Continuam, com o mesmo contrato |
 | Tema de partida | Cinza e azul, fonte do sistema ([identity.json](identity.json)) | O atual |
-| Situação | Montada e conferida aqui, e entregue como [candidato](RELEASE.md). **Ainda não publicada** | Publicada |
+| Situação | Montada e conferida aqui. A 0.1.0 está pronta, e [a primeira publicação é à mão](RELEASE.md#a-primeira-vez-de-um-pacote) | Publicada |
 
-O escopo `@genesi` é só do framework (E6 da [arquitetura](../architecture/README.md#escolhas-humanas-antes-de-congelar-a-api)), e os nomes ficam num só lugar, [neutral.mjs](neutral.mjs). Os três pacotes ainda são
-`private`: o npm recusa publicá-los.
+O escopo `@genesi` é só do framework (E6 da [arquitetura](../architecture/README.md#escolhas-humanas-antes-de-congelar-a-api)), e os nomes ficam num só lugar, [neutral.mjs](neutral.mjs). A versão dos
+três fica em [packages/](packages), e sobe pelos changesets, como as outras.
 
 Para levar o framework a outra máquina, gerar os tarballs com resumo e saber o que falta para publicar: [RELEASE.md](RELEASE.md).
 
@@ -78,7 +78,7 @@ A mesma conferência lê os dois, e foi ela que achou o carmim nas sugestões do
 | Ligação | Condição para sair |
 |---|---|
 | `@syntelnet/ui-*` pedem `@syntelnet/brand`; `@syntelnet/tokens` pede as fontes | O Design System da Syntel publicado, com `SyntelCredit`, `BrainRed`, fontes e tema, e os seis critérios do [roteiro](../ROADMAP.md#critérios-para-retirar-contratos-antigos) |
-| A neutra é montada a partir das pastas dos `@syntelnet/*` | Nome escolhido (E6) e a inversão descrita na [migração](../architecture/migration.md#a-ordem-mudou-na-05e) |
+| A neutra é montada a partir das pastas dos `@syntelnet/*` | A inversão descrita na [migração](../architecture/migration.md#a-ordem-mudou-na-05e) |
 | Nomes antigos dentro das peças (`processing`, tamanhos `default` e `icon`) e variantes de fluxo do botão vão junto | Passagem de cada família, na 05F |
 | O vídeo pede a miniatura ao YouTube | Só quando o projeto passa um código de vídeo. Decidir na 05F se continua no kit |
 | Cartão, janela e campos usam a forma atual como padrão | É ponto de partida, e a identidade troca. Variantes próprias, na 05F |

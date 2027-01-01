@@ -15,7 +15,7 @@ import { contents } from './contents.mjs'
 import { contentOf } from './publish.mjs'
 import { readReleases } from './releases.mjs'
 import { plan, prepare } from './upgrade.mjs'
-import { IDENTITY, NAMES, PACKAGES, rename, repository } from './neutral.mjs'
+import { IDENTITY, NAMES, PACKAGES, rename, repository, versionOf } from './neutral.mjs'
 
 const own = join(import.meta.dirname, 'candidate')
 const must = async (command, args, options) => { const { code, output } = await run(command, args, options); if (code) throw new Error(`${command} ${args.join(' ')}\n${output.trim().split('\n').slice(-15).join('\n')}`); return output.trim() }
@@ -91,17 +91,11 @@ async function main() {
 
 // ——— No clone
 
-/** A versão sai do conteúdo: dois candidatos diferentes nunca têm o mesmo número, e o mesmo conteúdo dá o mesmo */
-function stamp(folders) {
+/** O conteúdo dos neutros num resumo curto: dois candidatos podem ter a mesma versão, e é por ele que se distinguem */
+function digestOf(folders) {
   const hash = createHash('sha256')
   for (const [kind, dir] of Object.entries(folders)) for (const file of walk(dir)) hash.update(`${kind}/${file}\0`).update(readFileSync(join(dir, file)))
-  const version = `0.0.0-candidate-${hash.digest('hex').slice(0, 8)}`
-  for (const dir of Object.values(folders)) {
-    const manifest = json(join(dir, 'package.json'))
-    if (manifest.dependencies[NAMES.base]) manifest.dependencies[NAMES.base] = version
-    save(join(dir, 'package.json'), { ...manifest, version })
-  }
-  return version
+  return hash.digest('hex').slice(0, 8)
 }
 
 /** Sempre pelo pnpm do projeto: é ele que troca workspace:* pela versão */
@@ -194,11 +188,12 @@ async function example(side, packages, out) {
 async function stage() {
   const out = resolve(option('out'))
   const source = json(option('stage'))
-  const folders = assemble(join(repository, 'candidato'))
-  const version = stamp(folders)
-  // Os publicados saem com a versão que os changesets pendentes pedem: com a de hoje, o mesmo número teria outro conteúdo no npm
+  // Todos saem com a versão que os changesets pendentes pedem: com a de hoje, o mesmo número teria outro conteúdo no npm
   const pending = readdirSync(join(repository, '.changeset')).filter((file) => file.endsWith('.md') && file !== 'README.md')
   if (pending.length) await must('corepack', ['pnpm', 'changeset', 'version'], { cwd: repository })
+  const version = versionOf()
+  const folders = assemble(join(repository, 'candidato'))
+  const content = digestOf(folders)
   const [neutral, published, surface, pnpm, npm] = await Promise.all([
     Promise.all(Object.values(folders).map(async (dir) => describe(await pack(dir, join(out, 'pacotes')), 'neutro', out))),
     Promise.all(PUBLISHED.map(async (name) => describe(await pack(join(repository, 'packages', name), join(out, 'publicados')), 'publicado', out))),
@@ -210,13 +205,14 @@ async function stage() {
   const upgrades = await prepare({ out, repository, releases, packages: published, rows: plan(json(join(repository, 'distribution/upgrades.json')), releases, published), npm: (args, cwd) => must('npm', args, { cwd, env: ENV }) })
   // O tarball não leva o CHANGELOG, e quem atualiza precisa dele antes
   for (const name of PUBLISHED) cpSync(join(repository, 'packages', name, 'CHANGELOG.md'), join(out, 'publicados/notas', `${name}.md`))
+  for (const kind of Object.keys(NAMES)) cpSync(join(repository, 'distribution/packages', kind, 'CHANGELOG.md'), join(out, 'pacotes/notas', `${kind}.md`))
   cpSync(join(own, 'verify.mjs'), join(out, 'conferir.mjs'))
   const row = ({ name, version: number, file, sha256: sum }) => `| \`${name}\` | ${number} | \`${file}\` | \`${sum.slice(0, 12)}\` |`
   writeFileSync(join(out, 'LEIA.md'), readFileSync(join(own, 'README.md'), 'utf8')
-    .replaceAll('{{versao}}', version).replace('{{pacotes}}', [...neutral, ...published].map(row).join('\n')).replace('{{origem}}', `\`${source.commit}\`${source.diff ? `, mais \`${source.diff.file}\` (${source.diff.paths.map((path) => `\`${path}\``).join(', ')})` : ', sem nenhuma mudança por cima'}`)
+    .replaceAll('{{versao}}', version).replace('{{conteudo}}', content).replace('{{pacotes}}', [...neutral, ...published].map(row).join('\n')).replace('{{origem}}', `\`${source.commit}\`${source.diff ? `, mais \`${source.diff.file}\` (${source.diff.paths.map((path) => `\`${path}\``).join(', ')})` : ', sem nenhuma mudança por cima'}`)
     .replace('{{referencia}}', source.reference ? `Pasta \`${source.reference.folder}\`, congelada na revisão \`${source.reference.commit.slice(0, 7)}\`. O \`manifesto.json\` dela tem o SHA-256 \`${source.reference.manifest_sha256}\`.` : 'Não foi informada ao montar este candidato.'))
   save(join(out, 'manifesto.json'), {
-    id: 'genesi-candidato', version, status: 'experimento: não publicado',
+    id: 'genesi-candidato', version, content, status: 'candidato: o que está no npm é o que distribution/releases.json diz',
     source: { repository: json(join(repository, 'packages/core/package.json')).repository.url, ...source },
     environment: { node: process.version, npm, pnpm, system: `${process.platform} ${process.arch}`, lockfile_sha256: sha256(join(repository, 'pnpm-lock.yaml')) },
     packages: [...neutral, ...published], api: { ...surface, file: 'api/entradas.json' },
@@ -224,7 +220,7 @@ async function stage() {
     files: Object.fromEntries(walk(out).map((file) => [file, sha256(join(out, file))])),
   })
   console.log([...neutral, ...published].map((item) => `${item.name}@${item.version}  ${item.files} arquivos  ${item.sha256.slice(0, 12)}`).join('\n'))
-  console.log(`\nCandidato ${version} em ${out}`)
+  console.log(`\nCandidato ${version}, conteúdo ${content}, em ${out}`)
 }
 
 await (option('stage') ? stage() : main())

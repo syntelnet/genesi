@@ -7,7 +7,11 @@ const json = (path) => JSON.parse(readFileSync(join(repository, path), 'utf8'))
 
 /** Os nomes no npm (E6): o escopo é só do framework, sem o nome de quem o mantém. Depois da primeira publicação não mudam */
 export const NAMES = { base: '@genesi/base', vue: '@genesi/vue', react: '@genesi/react' }
-export const VERSION = '0.0.0'
+/** Onde a documentação está: o único endereço que os pacotes citam, na página do npm */
+export const DOCS = 'https://syntelnet.github.io/genesi/'
+/** A versão é uma só para os três, e quem a sobe são os changesets (.changeset/config.json, `fixed`). Lida na hora: a entrega a muda no meio do caminho */
+export const manifestOf = (kind) => json(`distribution/packages/${kind}/package.json`)
+export const versionOf = () => manifestOf('base').version
 
 /** Entradas dos adaptadores que ficam na rota antiga: a marca. Curingas e caminhos ./blocks/*.vue também não vão */
 export const IDENTITY = ['brain-red', 'syntel-credit']

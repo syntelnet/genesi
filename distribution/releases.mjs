@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { PACKAGES, json, run, save, walk } from '../reference/lib.mjs'
+import { NAMES } from './neutral.mjs'
 import { namesOf } from './surface.mjs'
 
 const repository = resolve(import.meta.dirname, '..')
@@ -59,7 +60,7 @@ async function surface({ tarball, integrity }, get) {
 }
 
 /** O registro lido agora. `known` evita baixar de novo a versão que já está no arquivo com o mesmo resumo */
-export async function collect({ names = PACKAGES.map((name) => `@syntelnet/${name}`), known, get = fetch, registry } = {}) {
+export async function collect({ names = [...PACKAGES.map((name) => `@syntelnet/${name}`), ...Object.values(NAMES)], known, get = fetch, registry } = {}) {
   const packages = {}
   for (const name of names) {
     const data = await fetchPackage(name, { get, registry })
@@ -117,14 +118,15 @@ export function checkReleases(releases, versions) {
   })
 }
 
-const ROW = /^(\| \[`(@syntelnet\/[\w-]+)`\]\([^)]+\) \| )([^|]+)( \|)/gm
+const NONE = 'não publicado'
+const ROW = /^(\| \[`(@(?:syntelnet|genesi)\/[\w-]+)`\]\([^)]+\) \| )([^|]+)( \|)/gm
 /** A tabela de pacotes do README, com as versões do arquivo */
-export const readmeWith = (text, releases) => text.replace(ROW, (_, before, name, __, after) => `${before}${releases.packages[name]?.latest ?? 'não publicado'}${after}`)
+export const readmeWith = (text, releases) => text.replace(ROW, (_, before, name, __, after) => `${before}${releases.packages[name]?.latest ?? NONE}${after}`)
 export const checkReadme = (text, releases) => {
   const rows = [...text.matchAll(ROW)]
   const told = new Set(rows.map(([, , name]) => name))
   return [
-    ...rows.filter(([, , name, version]) => version !== releases.packages[name]?.latest).map(([, , name, version]) => `README.md: ${name} está na ${releases.packages[name]?.latest ?? 'lista de não publicados'} no npm, e a tabela diz ${version}`),
+    ...rows.filter(([, , name, version]) => version !== (releases.packages[name]?.latest ?? NONE)).map(([, , name, version]) => `README.md: ${name} ${releases.packages[name] ? `está na ${releases.packages[name].latest}` : 'não está'} no npm, e a tabela diz ${version}`),
     ...Object.keys(releases.packages).filter((name) => !told.has(name)).map((name) => `README.md: ${name} não está na tabela de pacotes`),
   ]
 }

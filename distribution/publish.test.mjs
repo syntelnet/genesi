@@ -11,7 +11,7 @@ import { ORDER, checkFiles, contentOf, deliver, noteOf, planDelivery } from './p
 import { fetchPackage } from './releases.mjs'
 
 const sum = (text) => `sha512-${createHash('sha512').update(text).digest('base64')}`
-/** O candidato: brand não mudou, e os outros cinco têm versão nova */
+/** O candidato: brand não mudou, e os outros têm versão nova */
 const packages = ORDER.map((name) => ({ name, version: name.endsWith('brand') ? '0.4.0' : '0.9.0', file: `publicados/${name.slice(1).replace('/', '-')}.tgz`, integrity: sum(`${name} novo`) }))
 const releases = { packages: Object.fromEntries(ORDER.map((name) => [name, { latest: name.endsWith('brand') ? '0.4.0' : '0.8.0', versions: { [name.endsWith('brand') ? '0.4.0' : '0.8.0']: { integrity: sum(`${name} velho`) } } }])) }
 
@@ -22,7 +22,7 @@ function world() {
   return {
     store, tags, notes: { all: notes, exists: async (tag) => notes.has(tag), create: async (row, tag) => { calls.push(`nota ${tag}`); notes.add(tag) } }, calls, down,
     registry: {
-      read: async (name) => { if (down.read) throw Object.assign(new Error('sem resposta'), { code: 'REGISTRY_UNAVAILABLE' }); return { versions: Object.fromEntries(Object.entries(store[name]).map(([version, integrity]) => [version, { dist: { integrity, tarball: `https://npm/${name}/${version}`, attestations: {} } }])) } },
+      read: async (name) => { if (down.read) throw Object.assign(new Error('sem resposta'), { code: 'REGISTRY_UNAVAILABLE' }); if (!store[name]) return null; return { versions: Object.fromEntries(Object.entries(store[name]).map(([version, integrity]) => [version, { dist: { integrity, tarball: `https://npm/${name}/${version}`, attestations: {} } }])) } },
       publish: async (row) => { if (down.publish === row.name) throw new Error(`o envio de ${row.name} caiu`); calls.push(`envio ${row.name}`); store[row.name][row.version] = down.bytes === row.name ? sum('trocado no caminho') : row.integrity },
     },
     git: { revision: 'revisao-nova', find: async (tag) => tags.get(tag) ?? null, tag: async (tag) => { if (tags.has(tag)) throw new Error('a marca já existe'); calls.push(`marca ${tag}`); tags.set(tag, 'revisao-nova') } },
@@ -34,7 +34,7 @@ test('caminho feliz: na ordem das dependências, cada um inteiro antes do seguin
   const at = world()
   const { ok, report } = await go(at)
   assert.equal(ok, true)
-  assert.deepEqual(report.map(({ action }) => action), ['keep', 'publish', 'publish', 'publish', 'publish', 'publish'])
+  assert.deepEqual(report.map(({ action }) => action), ['keep', ...Array(8).fill('publish')])
   assert.deepEqual(at.calls.slice(0, 6), ['envio @syntelnet/tokens', 'marca @syntelnet/tokens@0.9.0', 'nota @syntelnet/tokens@0.9.0', 'envio @syntelnet/recipes', 'marca @syntelnet/recipes@0.9.0', 'nota @syntelnet/recipes@0.9.0'])
   assert.ok(report.slice(1).every((row) => row.done && row.provenance && row.tag === 'revisao-nova' && row.tarball))
   assert.equal(at.tags.get('@syntelnet/brand@0.4.0'), 'antiga')
@@ -51,8 +51,8 @@ test('falha no meio, e a retomada: nada sai duas vezes, e ninguém fica sem marc
   at.calls.length = 0
   const second = await go(at)
   assert.equal(second.ok, true)
-  assert.deepEqual(second.report.map(({ action }) => action), ['keep', 'resume', 'resume', 'publish', 'publish', 'publish'])
-  assert.deepEqual(at.calls.filter((call) => call.startsWith('envio')), ['envio @syntelnet/core', 'envio @syntelnet/ui-vue', 'envio @syntelnet/ui-react'])
+  assert.deepEqual(second.report.map(({ action }) => action), ['keep', 'resume', 'resume', ...Array(6).fill('publish')])
+  assert.deepEqual(at.calls.filter((call) => call.startsWith('envio')), ['core', 'ui-vue', 'ui-react'].map((name) => `envio @syntelnet/${name}`).concat(['base', 'vue', 'react'].map((name) => `envio @genesi/${name}`)))
 })
 test('caiu entre o envio e a marca: a retomada cria só o que falta, e não move a marca que existe', async () => {
   const at = world()
@@ -62,7 +62,7 @@ test('caiu entre o envio e a marca: a retomada cria só o que falta, e não move
   const { ok, report } = await go(at)
   assert.equal(ok, true)
   assert.ok(!at.calls.some((call) => call.startsWith('envio') || call.includes('core@')))
-  assert.equal(at.calls.length, 8, 'marca e nota dos outros quatro')
+  assert.equal(at.calls.length, 14, 'marca e nota dos outros sete')
   assert.equal(at.tags.get('@syntelnet/core@0.9.0'), 'outra-revisao')
   assert.match(report.find(({ name }) => name.endsWith('core')).warning, /ficou onde estava/)
 })
@@ -80,6 +80,36 @@ test('versão antiga que mudou ou sumiu do npm também para', async () => {
   assert.match((await go(at)).error, /outro resumo para uma versão já registrada/)
   delete at.store['@syntelnet/brand']['0.4.0']
   assert.match((await go(at)).error, /não está no npm/)
+  assert.deepEqual(at.calls, [])
+})
+test('pacote que nunca existiu no npm: fica para a mão, avisa e não segura os outros; depois do envio à mão, a retomada marca', async () => {
+  const at = world()
+  const neutral = ['@genesi/base', '@genesi/vue', '@genesi/react']
+  const before = { packages: Object.fromEntries(Object.entries(releases.packages).filter(([name]) => !neutral.includes(name))) }
+  const again = async () => deliver({ ...at, rows: await planDelivery({ packages, releases: before, registry: at.registry }) })
+  for (const name of neutral) delete at.store[name]
+  const first = await again()
+  assert.equal(first.ok, true)
+  assert.deepEqual(first.report.map(({ action }) => action), ['keep', ...Array(5).fill('publish'), ...Array(3).fill('first')])
+  assert.ok(first.report.slice(6).every(({ done, warning }) => !done && /a primeira vez é à mão/.test(warning)))
+  assert.ok(!at.calls.some((call) => call.includes('@genesi/')))
+  // A pessoa enviou a base com os mesmos bytes, e os outros dois ainda não
+  at.store['@genesi/base'] = { '0.9.0': packages.find(({ name }) => name === '@genesi/base').integrity }
+  at.calls.length = 0
+  const second = await again()
+  assert.equal(second.ok, true)
+  assert.deepEqual(second.report.slice(6).map(({ action }) => action), ['resume', 'first', 'first'])
+  assert.deepEqual(at.calls, ['marca @genesi/base@0.9.0', 'nota @genesi/base@0.9.0'])
+  // Com outros bytes, para tudo
+  at.store['@genesi/vue'] = { '0.9.0': sum('montado em outra máquina') }
+  assert.match((await again()).error, /@genesi\/vue@0\.9\.0: o npm já tem esta versão com outros bytes/)
+})
+test('pacote registrado que sumiu inteiro do npm para, e não vira primeira vez', async () => {
+  const at = world()
+  delete at.store['@syntelnet/core']
+  const { ok, error } = await go(at)
+  assert.equal(ok, false)
+  assert.match(error, /core@0\.9\.0: o pacote está em releases\.json e não está no npm/)
   assert.deepEqual(at.calls, [])
 })
 test('o npm devolve bytes diferentes dos enviados', async () => {

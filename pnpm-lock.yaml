@@ -161,6 +161,12 @@ importers:
         specifier: ^7.1.5
         version: 7.3.8(jiti@1.21.7)(lightningcss@1.33.0)(yaml@2.9.1)
 
+  distribution/packages/base: {}
+
+  distribution/packages/react: {}
+
+  distribution/packages/vue: {}
+
   packages/brand:
     devDependencies:
       svgo:

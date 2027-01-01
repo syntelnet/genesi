@@ -160,12 +160,14 @@ async function upgrades() {
 
 /** À parte da troca: o que alguém instala hoje pelo npm é a versão que o arquivo de publicações diz, com aqueles bytes */
 async function current(side) {
-  const [dir, root, releases] = [join(out, `corrente-${side}`), `@syntelnet/ui-${side}`, readReleases()]
+  const [dir, releases] = [join(out, `corrente-${side}`), readReleases()]
+  // O neutro entra quando existir no npm
+  const roots = [`@syntelnet/ui-${side}`, NAMES[side]].filter((name) => releases.packages[name])
   mkdirSync(dir)
-  save(join(dir, 'package.json'), { name: `corrente-${side}`, private: true, dependencies: { [root]: 'latest' } })
+  save(join(dir, 'package.json'), { name: `corrente-${side}`, private: true, dependencies: Object.fromEntries(roots.map((name) => [name, 'latest'])) })
   if (!await step(`${side}: a versão corrente do npm instala`, 'npm', ['install', '--ignore-scripts'], dir)) return
-  const found = Object.entries(json(join(dir, 'package-lock.json')).packages).filter(([path]) => /node_modules\/@syntelnet\/[\w-]+$/.test(path)).map(([path, item]) => [path.split('node_modules/').pop(), item])
-  report(`${side}: e é a ${releases.packages[root].latest}, com os resumos de releases.json`, found.filter(([name, { version, integrity }]) => version !== releases.packages[name]?.latest || integrity !== releases.packages[name].versions[version].integrity).map(([name, { version }]) => `${name}@${version} não é o que releases.json diz: rode node distribution/releases.mjs --sync`))
+  const found = Object.entries(json(join(dir, 'package-lock.json')).packages).filter(([path]) => /node_modules\/@(?:syntelnet|genesi)\/[\w-]+$/.test(path)).map(([path, item]) => [path.split('node_modules/').pop(), item])
+  report(`${side}: e é ${roots.map((name) => `${name}@${releases.packages[name].latest}`).join(' e ')}, com os resumos de releases.json`, found.filter(([name, { version, integrity }]) => version !== releases.packages[name]?.latest || integrity !== releases.packages[name].versions[version].integrity).map(([name, { version }]) => `${name}@${version} não é o que releases.json diz: rode node distribution/releases.mjs --sync`))
   // Mesmo número com outro conteúdo: falta um changeset, e quem já instalou não receberia a mudança. Compara os arquivos, e não o tarball,
   // que muda com a versão do compactador
   const changed = (await Promise.all(found.map(async ([name, { version }]) => {
@@ -220,7 +222,7 @@ async function controls() {
 }
 
 await step(`a pasta chegou inteira: ${Object.keys(manifest.files).length} arquivos`, 'node', ['conferir.mjs'], delivered)
-report('cada pacote publicado traz a nota da versão que está na pasta', manifest.packages.filter(({ kind }) => kind === 'publicado').map(({ name, version }) => [`publicados/notas/${name.split('/')[1]}.md`, version]).filter(([file, version]) => !existsSync(join(delivered, file)) || !readFileSync(join(delivered, file), 'utf8').includes(`\n## ${version}\n`)).map(([file, version]) => `${file} não fala da ${version}`))
+report('cada pacote traz a nota da versão que está na pasta', manifest.packages.map(({ name, version, kind }) => [`${kind === 'neutro' ? 'pacotes' : 'publicados'}/notas/${name.split('/')[1]}.md`, version]).filter(([file, version]) => !existsSync(join(delivered, file)) || !readFileSync(join(delivered, file), 'utf8').includes(`\n## ${version}\n`)).map(([file, version]) => `${file} não fala da ${version}`))
 // Dois grupos, cada um com o que não depende do outro: tudo de uma vez disputaria a máquina, e o navegador perderia o prazo
 await Promise.all([example('vue'), example('react'), controls(), current('vue'), current('react')])
 await Promise.all([upgrades(), packaged('vue'), packaged('react')])

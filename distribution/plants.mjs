@@ -30,7 +30,7 @@ export const STATIC = [
   ['import sem declarar', 'import', ({ react }) => appendFileSync(join(react, 'dist/neutral/index.js'), "import '@exemplo/marca/fonte.css'\n")],
   ['cor da marca de hoje', 'identidade', ({ base }) => appendFileSync(join(base, 'css/neutral.css'), ':root { --x: 150 0 24 }\n')],
   ['base que depende do Vue', 'dependência', ({ base }) => manifest(base, (data) => { data.dependencies.vue = '^3.5.0' })],
-  ['ciclo', 'direção', ({ base }) => manifest(base, (data) => { data.dependencies[NAMES.vue] = '0.0.0' })],
+  ['ciclo', 'direção', ({ base }) => manifest(base, (data) => { data.dependencies[NAMES.vue] = data.version })],
   ['script de instalação', 'instalação', ({ vue }) => manifest(vue, (data) => { data.scripts = { postinstall: 'node x.js' } })],
 ]
 

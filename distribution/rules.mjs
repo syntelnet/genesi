@@ -3,15 +3,15 @@ import { existsSync, readFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import { json, walk } from '../reference/lib.mjs'
 import { imports, locate, packageOf, withoutComments } from './graph.mjs'
-import { ADDRESSES, DRAWINGS, LIBRARIES, NAMES, repository } from './neutral.mjs'
+import { ADDRESSES, DOCS, DRAWINGS, LIBRARIES, NAMES, repository } from './neutral.mjs'
 
 /** Os tons da identidade de hoje, lidos de onde são definidos, em hexadecimal e em canais (150 0 24) */
 const palette = json(join(repository, 'packages/tokens/src/palette.json')).palette
 const channels = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16))
 const COLORS = ['carmine', 'brain-red'].flatMap((name) => { const { $value: hex } = palette[name]; const [r, g, b] = channels(hex); return [hex, `${r} ${g} ${b}`, `${r}, ${g}, ${b}`, `${r},${g},${b}`] })
 const IDENTITY = /@syntelnet\/|syntel|brain-?red|brand-symbol|carmi[mn]|archivo|fontsource|inter variable|["']inter["']/i
-/** Autoria e endereço do repositório continuam valendo: ficam na licença e nos campos do manifesto */
-const signed = (file, text) => (file === 'LICENSE' ? '' : file === 'package.json' ? JSON.stringify({ ...JSON.parse(text), repository: undefined }) : text)
+/** Autoria, repositório e documentação continuam valendo: ficam na licença, nos campos do manifesto e no link do README */
+const signed = (file, text) => (file === 'LICENSE' ? '' : file === 'package.json' ? JSON.stringify({ ...JSON.parse(text), repository: undefined, homepage: undefined }) : file === 'README.md' ? text.replaceAll(DOCS, '') : text)
 const CODE = /(?:\.(?:js|vue|css|md)|\.d\.ts|^package\.json|^LICENSE)$/
 const ASSET = /\.(?:woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|avif|ico|mp[34]|webm)$/i
 

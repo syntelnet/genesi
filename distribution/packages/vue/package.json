@@ -1,0 +1,7 @@
+{
+  "name": "@genesi/vue",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Só o nome e a versão. O pacote que vai para o npm é montado por distribution/build.mjs",
+  "license": "MIT"
+}

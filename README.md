@@ -48,7 +48,7 @@
 |---|---|
 | **97 peças** em Vue e em React, com cores, cantos e fontes configuráveis | **Publicado** no npm, na série 0.x, como `@syntelnet/ui-vue` e `@syntelnet/ui-react` |
 | Identidade em dados, e receitas que trocam a forma e a composição de **8 peças** | **Experimental**: está no npm, nas entradas com `experimental` no nome, e pode mudar em qualquer versão |
-| Pacotes sem nenhuma marca, para ser a base do seu design system | **Candidato local**: [gere e experimente](distribution/RELEASE.md). Serão os `@genesi/*`, que ainda não estão no npm |
+| Pacotes sem nenhuma marca, para ser a base do seu design system | **Candidato local**: [gere e experimente](distribution/RELEASE.md). São os `@genesi/*`, cuja primeira versão, a 0.1.0, ainda não está no npm |
 
 Os pacotes publicados vêm com um tema próprio, com botão preto, links em carmim e as fontes Inter e Archivo. A documentação usa outra aparência, neutra. Para ter as
 cores dela, ou as suas, veja [O que instalar hoje](https://syntelnet.github.io/genesi/?path=/docs/primeiros-passos-o-que-instalar-hoje--vis%C3%A3o-geral).
@@ -86,6 +86,9 @@ O destino e as fronteiras do projeto estão na [visão](VISION.md), e as fases, 
 | [`@syntelnet/core`](packages/core) | 0.3.0 | As regras sem framework que o Vue e o React dividem: datas, máscaras, horário de funcionamento, linha do tempo e os textos fixos |
 | [`@syntelnet/tokens`](packages/tokens) | 0.5.0 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
 | [`@syntelnet/recipes`](packages/recipes) | 0.5.0 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
+| [`@genesi/vue`](distribution) | não publicado | Os componentes em Vue, sem a marca de ninguém: a base de um design system seu |
+| [`@genesi/react`](distribution) | não publicado | Os mesmos, em React |
+| [`@genesi/base`](distribution) | não publicado | Papéis, receitas, textos e regras. Vem com os dois acima |
 | [`@syntelnet/brand`](packages/brand) | 0.4.0 | Os logotipos de quem mantém o Genesi., com licença própria. Os componentes publicados o trazem por compatibilidade; não é preciso usá-lo |
 
 O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.

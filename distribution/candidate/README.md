@@ -1,6 +1,8 @@
 # Candidato do Genesi. Framework
 
-Esta pasta basta para instalar o framework numa máquina que nunca viu o repositório dele. **É um experimento: os pacotes `@genesi/*` ainda não estão no npm.**
+Esta pasta basta para instalar o framework numa máquina que nunca viu o repositório dele. Versão {{versao}}, conteúdo `{{conteudo}}`.
+
+O que já está no npm é o que [releases.json](https://github.com/syntelnet/genesi/blob/main/distribution/releases.json) diz. O que estiver lá, instale de lá: esta pasta é para ensaiar antes.
 
 Origem: revisão {{origem}}.
 
@@ -18,7 +20,7 @@ O npm busca as bibliotecas de fora. Os pacotes daqui vêm só de `pacotes/`.
 
 | Pasta | O que tem |
 |---|---|
-| `pacotes/` | O framework, sem marca, fonte nem crédito. É o que um design system novo instala |
+| `pacotes/` | O framework, sem marca, fonte nem crédito. É o que um design system novo instala. `pacotes/notas/` diz o que mudou |
 | `publicados/` | Os `@syntelnet/*` com a versão que os changesets pendentes pedem. Servem para ensaiar a migração de quem já usa, e trazem a marca, com a licença dela |
 | `api/` | O que cada entrada exporta, e a ficha de cada peça em Vue e em React |
 | `exemplos/` | Um projeto pequeno em cada framework, com uma identidade fictícia, trava e teste de uso |
@@ -96,9 +98,8 @@ arquivo. Assim há uma cópia só da base. Em Vue, troque `react` por `vue`. Con
 | **Pronto para experimento** | Criar um design system sobre `pacotes/`, em Vue ou em React, com Tailwind 4 e Vite | Os dois exemplos, instalados do zero sem acesso ao repositório de origem |
 | **Pronto para experimento** | Desenhar no servidor com Next.js ou Nuxt | Instalado, compilado e usado nos dois |
 | **Pronto para integração** | Atualizar um projeto que usa `@syntelnet/*` para `publicados/`, e voltar | Ensaiado com a tela do tutorial, em Vue e em React. Leia antes o que muda, em `publicados/notas/` |
-| **Bloqueado para publicação** | Pôr `pacotes/` no npm | Falta o nome definitivo, e com ele o versionamento e quem publica |
 
-Não use `pacotes/` num produto: a identidade e as receitas são entradas experimentais e podem mudar de nome.
+Antes de usar `pacotes/` num produto, saiba que é a série 0.x: a identidade e as receitas são entradas experimentais e podem mudar de nome.
 
 ## Cenários de migração
 
@@ -116,7 +117,8 @@ A lista do que é da marca e passa para o design system da Syntel está em
 
 ## Atualizar e voltar
 
-Cada candidato tem uma versão tirada do próprio conteúdo. Dois números iguais são os mesmos arquivos.
+Dois candidatos podem ter a mesma versão. Quem os distingue é o `content` do `manifesto.json`, um resumo do conteúdo dos três pacotes neutros. Com o mesmo número e outro
+conteúdo, a trava do projeto recusa o arquivo trocado, e precisa ser refeita.
 
 1. Rode `node conferir.mjs` na pasta nova.
 2. Guarde `package.json` e a trava do projeto num commit.
