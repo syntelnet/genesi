@@ -1,20 +1,18 @@
-// A entrega dos @syntelnet/*: os tarballs que a prova usou são os que vão para o npm, sem empacotar de novo. Só o workflow Pacotes publica.
-//   node distribution/publish.mjs --from ~/candidato --plan       diz o que faria: lê o npm, e não escreve nada
-//   node distribution/publish.mjs --from ~/candidato --deliver    publica, marca e registra. Recusa fora do GitHub Actions
+// A entrega dos pacotes: os tarballs que a prova usou são os que vão para o npm, sem empacotar de novo. Só o workflow Pacotes publica.
+//   node distribution/publish.mjs --from ~/pacotes --plan       diz o que faria: lê o npm, e não escreve nada
+//   node distribution/publish.mjs --from ~/pacotes --deliver    publica, marca e registra. Recusa fora do GitHub Actions
 //   … --report entrega.json    grava o que aconteceu com cada pacote
 // Retomar é rodar de novo: o que já saiu com os mesmos bytes é aceito, e a marca ou a nota que faltar é criada. Com outros bytes, para antes de
 // publicar qualquer coisa. Sai com 2 quando o npm não responde: silêncio nunca vale como "não publicado".
-import { existsSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { gunzipSync } from 'node:zlib'
-import { integrity, json, option, run, save, sha256 } from '../reference/lib.mjs'
+import { integrity, json, option, repository, run, save, sha256 } from '../tools/lib.mjs'
 import { REGISTRY, fetchPackage, readReleases } from './releases.mjs'
 
 /** Quem é pedido vem antes de quem pede */
-export const ORDER = ['brand', 'tokens', 'recipes', 'core', 'ui-vue', 'ui-react'].map((name) => `@syntelnet/${name}`)
-/** O conteúdo sem a compressão: o mesmo pacote, feito em outro sistema, tem outro resumo de arquivo e este igual */
-export const contentOf = (file) => createHash('sha256').update(gunzipSync(readFileSync(file))).digest('hex')
+export const ORDER = ['tokens', 'recipes', 'core', 'vue', 'react'].map((name) => `@genesi/${name}`)
 
 /** A versão que o npm tem: null se não há, { integrity, provenance } se há. Falha de consulta sobe como erro */
 export const published = async (name, version, registry) => {
@@ -33,18 +31,24 @@ export function checkFiles(from, packages) {
 
 /**
  * O que fazer com cada pacote, decidido antes de publicar o primeiro. `releases` é o que estava no npm antes desta entrega: versão que já
- * estava lá não faz parte dela, e quem compara o conteúdo é a prova do candidato
+ * estava lá não faz parte dela
  */
 export async function planDelivery({ packages, releases, registry }) {
   const rows = []
   for (const name of ORDER) {
     const item = packages.find((one) => one.name === name)
-    if (!item) { rows.push({ name, action: 'stop', reason: 'não está no candidato' }); continue }
+    if (!item) { rows.push({ name, action: 'stop', reason: 'não está na pasta' }); continue }
     const row = { name, version: item.version, file: item.file, integrity: item.integrity }
     const before = releases.packages[name]?.versions[item.version]
     const now = await published(name, item.version, registry)
-    if (before) rows.push(now?.integrity === before.integrity ? { ...row, integrity: before.integrity, action: 'keep' } : { ...row, action: 'stop', reason: now ? 'o npm tem outro resumo para uma versão já registrada' : 'está em releases.json e não está no npm' })
-    else if (!now) rows.push({ ...row, action: 'publish' })
+    if (before) {
+      if (now?.integrity !== before.integrity) rows.push({ ...row, action: 'stop', reason: now ? 'o npm tem outro resumo para uma versão já registrada' : 'está em releases.json e não está no npm' })
+      // Mesmo número com outro conteúdo: quem já instalou não receberia a mudança. Sem a compressão, que muda com o sistema
+      else if (await registry.content(now.tarball) !== item.content_sha256) rows.push({ ...row, action: 'stop', reason: 'mudou, e o número é o que o npm já tem: falta um changeset' })
+      else rows.push({ ...row, integrity: before.integrity, action: 'keep' })
+      continue
+    }
+    if (!now) rows.push({ ...row, action: 'publish' })
     else if (now.integrity === item.integrity) rows.push({ ...row, action: 'resume' })
     else rows.push({ ...row, action: 'stop', reason: 'o npm já tem esta versão com outros bytes: retome com os arquivos da execução que a publicou, ou suba o número' })
   }
@@ -105,9 +109,9 @@ export const noteOf = (changelog, version) => changelog.split(/^(?=## )/m).find(
 const must = async (command, args, options) => { const { code, output } = await run(command, args, options); if (code) throw new Error(`${command} ${args.slice(0, 3).join(' ')}: ${output.trim().split('\n').slice(-6).join('\n')}`); return output.trim() }
 const npm = (from) => ({
   read: (name) => fetchPackage(name),
+  content: async (tarball) => { const answer = await fetch(tarball); if (!answer.ok) throw Object.assign(new Error(`${tarball}: o registro respondeu ${answer.status}`), { code: 'REGISTRY_UNAVAILABLE' }); return createHash('sha256').update(gunzipSync(Buffer.from(await answer.arrayBuffer()))).digest('hex') },
   publish: (row) => must('npm', ['publish', resolve(from, row.file), '--access', 'public', '--provenance', '--registry', REGISTRY]),
 })
-const repository = resolve(import.meta.dirname, '..')
 const git = async () => {
   const revision = await must('git', ['rev-parse', 'HEAD'], { cwd: repository })
   return {
@@ -125,10 +129,10 @@ const github = {
 if (import.meta.filename === process.argv[1]) {
   const from = option('from') && resolve(option('from'))
   const write = process.argv.includes('--deliver')
-  if (!from || (!write && !process.argv.includes('--plan'))) throw new Error('Diga o candidato e o que fazer: --from /candidato --plan (ou --deliver, só no workflow)')
+  if (!from || (!write && !process.argv.includes('--plan'))) throw new Error('Diga a pasta dos pacotes e o que fazer: --from /pacotes --plan (ou --deliver, só no workflow)')
   if (write && process.env.GITHUB_ACTIONS !== 'true') throw new Error('--deliver só roda no workflow Pacotes: é ele que tem a permissão, e a prova de origem aponta para ele')
   const manifest = json(join(from, 'manifesto.json'))
-  const packages = manifest.packages.filter(({ kind }) => kind === 'publicado')
+  const { packages } = manifest
   try {
     const broken = checkFiles(from, packages)
     if (broken.length) throw new Error(broken.join('\n'))
@@ -138,7 +142,7 @@ if (import.meta.filename === process.argv[1]) {
     console.log(rows.map(({ name, version, action, reason }) => `${name}@${version}  ${SAY[action]}${reason ? `: ${reason}` : ''}`).join('\n'))
     const result = write ? await deliver({ rows, registry, git: await git(), notes: github, wait: (at) => new Promise((done) => setTimeout(done, Math.min(5000 * (at + 1), 20_000))), log: console.log }) : { ok: rows.every(({ action }) => action !== 'stop'), report: rows }
     if (option('report')) save(resolve(option('report')), {
-      candidate: manifest.version, source: manifest.source, registry: REGISTRY, ok: result.ok, delivered: write,
+      source: manifest.source, registry: REGISTRY, ok: result.ok, delivered: write,
       run: process.env.GITHUB_RUN_ID ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}/attempts/${process.env.GITHUB_RUN_ATTEMPT}` : null,
       packages: result.report.map((row) => ({ ...row, ...(({ sha256: sum, content_sha256: content }) => ({ sha256: sum, content_sha256: content }))(packages.find((item) => item.name === row.name) ?? {}) })),
     })

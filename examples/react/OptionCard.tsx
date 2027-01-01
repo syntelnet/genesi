@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { FieldGroup } from '@syntelnet/ui-react/field-group'
-import { RadioGroup, RadioGroupItem } from '@syntelnet/ui-react/radio-group'
-import { GenesiScope } from '@syntelnet/ui-react/experimental'
+import { FieldGroup } from '@genesi/react/field-group'
+import { RadioGroup, RadioGroupItem } from '@genesi/react/radio-group'
+import { GenesiScope } from '@genesi/react/scope'
 
 // A decisão, uma parte por linha: a opção inteira vira cartão, e a escolhida ganha contorno forte e fundo
 const identity = {
-  name: 'cartoes',
   recipes: {
     radioGroup: {
       root: () => 'grid gap-2',

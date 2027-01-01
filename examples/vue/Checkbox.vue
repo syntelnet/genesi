@@ -1,8 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { Checkbox } from '@syntelnet/ui-vue/checkbox'
-import { FieldGroup } from '@syntelnet/ui-vue/field-group'
-import { FormField } from '@syntelnet/ui-vue/form-field'
+import { Checkbox } from '@genesi/vue/checkbox'
+import { FieldGroup } from '@genesi/vue/field-group'
+import { FormField } from '@genesi/vue/form-field'
 
 const reports = ref([
   { name: 'Resumo da semana', on: true },

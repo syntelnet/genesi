@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+@import '@genesi/vue/styles.css';
+@import './identities.css';
+/* A forma das identidades, no arquivo do Tailwind: a camada components dele vale nela */
+@import './norte.css';
+@import './sul.css';

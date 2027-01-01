@@ -1,32 +1,28 @@
 /**
  * Quanto pesa cada peça no projeto de quem instala, e o que vem junto sem ninguém pedir. Projeto de fora, pacotes deste
  * checkout, build de produção de verdade.
- *   node quality/size.mjs --out ~/peso [--packages ~/ensaio/pacotes] [--no-install] [--only vue]     compara com size.json
+ *   node quality/size.mjs --out ~/peso [--packages ~/genesi-pacotes] [--no-install] [--only vue]     compara com size.json
  *   … --record    grava size.json: diga no pull request o que cresceu e por quê
- * --packages reaproveita os pacotes de examples/check.mjs; sem ele, empacota aqui (antes: corepack pnpm build).
+ * --packages usa os tarballs de distribution/pack.mjs; sem ele, empacota aqui (antes: corepack pnpm build).
  *
  * Reprova: JS ou CSS acima do limite; biblioteca que não vinha com aquela peça; fonte ou outro arquivo que o navegador
- * passou a baixar. O limite é o medido mais 5%, ou 1 KB nas peças pequenas (com as versões fixas de reference/versions.json,
+ * passou a baixar. O limite é o medido mais 5%, ou 1 KB nas peças pequenas (com as versões fixas de tools/versions.json,
  * duas medidas dão o mesmo número: a folga é para o código crescer um pouco, não para a medida variar).
  */
-import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { dirname, join, relative, resolve } from 'node:path'
-import { NPM, PACKAGES, json, option, run, save } from '../reference/lib.mjs'
-import { serve } from '../reference/contract.mjs'
+import { join, relative } from 'node:path'
+import { tarballs } from '../distribution/pack.mjs'
+import { json, npmEnv, option, output, packagesFor, repository, run, save } from '../tools/lib.mjs'
+import { serve } from '../tools/serve.mjs'
 import { compare } from './size-rules.mjs'
 
-const repository = join(import.meta.dirname, '..')
 const need = createRequire(join(repository, 'apps/docs/package.json'))
-const versions = json(join(repository, 'reference/versions.json'))
+const versions = json(join(repository, 'tools/versions.json'))
 const baseline = join(import.meta.dirname, 'size.json')
-const out = resolve(option('out') ?? '')
-if (!option('out')) throw new Error('Diga a pasta do ensaio: --out /caminho')
-for (let at = out; at !== dirname(at); at = dirname(at)) if (existsSync(join(at, 'pnpm-workspace.yaml'))) throw new Error(`${out} está dentro do workspace ${at}`)
-mkdirSync(out, { recursive: true })
+const out = output()
 
-const SHEET = (side) => `@import 'tailwindcss';\n@import '@syntelnet/ui-${side}/styles.css';\n`
-const NEUTRAL = (side) => `@import 'tailwindcss';\n@import '@syntelnet/tokens/experimental/theme.css';\n@import '@syntelnet/tokens/experimental.css';\n@import '@syntelnet/recipes/source.css';\n@source '../node_modules/@syntelnet/ui-${side}/${side === 'vue' ? 'src' : 'dist'}';\n`
+const SHEET = (side) => `@import 'tailwindcss';\n@import '@genesi/${side}/styles.css';\n`
 const PLAIN = () => "@import 'tailwindcss';\n"
 const CHART = { categories: ['jan', 'fev'], series: [{ name: 'Pedidos', data: [3, 5] }] }
 const TABLE = { caption: 'Projetos', rowKey: 'id', columns: [{ id: 'name', label: 'Nome' }], rows: [{ id: 1, name: 'Manual' }] }
@@ -38,15 +34,16 @@ const CASES = {
   'button, pela entrada geral': { from: '', name: 'Button' },
   'data-table': { from: 'data-table', name: 'DataTable', props: TABLE, shows: 'table td' },
   'chart-panel': { from: 'chart-panel', name: 'ChartPanel', props: { title: 'Pedidos', ...CHART }, shows: 'canvas' },
-  'neutro, com escopo': { sheet: NEUTRAL, from: 'button', name: 'Button', scope: true },
+  'motion-player': { from: 'explainer', name: 'MotionPlayer', props: { duration: 3, label: 'Cena' } },
+  'button, com GenesiScope': { from: 'button', name: 'Button', scope: true },
 }
 const slug = (name) => name.replace(/\W+/g, '-')
 
 function source(side, { from, name, props = {}, scope }) {
   const values = JSON.stringify(props)
-  const lines = [name && `import { ${name} } from '@syntelnet/ui-${side}${from ? `/${from}` : ''}'`, scope && `import { GenesiScope } from '@syntelnet/ui-${side}/experimental'`]
+  const lines = [name && `import { ${name} } from '@genesi/${side}${from ? `/${from}` : ''}'`, scope && `import { GenesiScope } from '@genesi/${side}/scope'`]
   const piece = name ? `h(${name}, ${values}${name === 'Button' ? `, ${side === 'vue' ? "() => 'Salvar'" : "'Salvar'"}` : ''})` : "h('h1', null, 'Projetos')"
-  const root = scope ? (side === 'vue' ? `h(GenesiScope, { identity: { name: 'neutra' } }, () => ${piece})` : `h(GenesiScope, { identity: { name: 'neutra' } }, ${piece})`) : piece
+  const root = scope ? (side === 'vue' ? `h(GenesiScope, { mode: 'dark' }, () => ${piece})` : `h(GenesiScope, { mode: 'dark' }, ${piece})`) : piece
   return [...(side === 'vue' ? ["import { createApp, h } from 'vue'"] : ["import { createElement as h } from 'react'", "import { createRoot } from 'react-dom/client'"]), ...lines,
     side === 'vue' ? `createApp({ render: () => ${root} }).mount('#app')` : `createRoot(document.getElementById('app')).render(${root})`].filter(Boolean).join('\n')
 }
@@ -76,32 +73,21 @@ for (const name of ${JSON.stringify(Object.keys(CASES).map(slug))}) {
 console.log('RESULTADO' + JSON.stringify(found))
 `
 
-async function install(side, dir, folder) {
+async function install(side, dir, packages) {
   mkdirSync(join(dir, 'src'), { recursive: true })
-  const tarballs = Object.fromEntries(PACKAGES.filter((name) => name !== `ui-${side === 'vue' ? 'react' : 'vue'}`).map((name) => {
-    const [file] = globSync(`syntelnet-${name}-[0-9]*.tgz`, { cwd: folder })
-    if (!file) throw new Error(`falta o pacote ${name} em ${folder}`)
-    return [`@syntelnet/${name}`, `file:${relative(dir, join(folder, file))}`]
-  }))
-  writeFileSync(join(dir, '.npmrc'), '@syntelnet:registry=http://127.0.0.1:9/\n')
+  const files = Object.fromEntries(packagesFor(side).map((name) => [name, `file:${relative(dir, packages[name])}`]))
+  writeFileSync(join(dir, '.npmrc'), '@genesi:registry=http://127.0.0.1:9/\n')
   // Sem isto o Tailwind procura classes no compilado do caso anterior, e o CSS cresce com a ordem e com a quantidade de vezes que se mede
   writeFileSync(join(dir, '.gitignore'), 'node_modules\ndist\n')
   const { playwright: _, typescript: __, ...common } = versions.common
-  save(join(dir, 'package.json'), { name: `peso-${side}`, private: true, type: 'module', dependencies: { ...tarballs, ...versions[side], ...versions.tw4, ...common }, overrides: Object.fromEntries(Object.keys(tarballs).map((name) => [name, `$${name}`])) })
-  const { code, output } = await run('npm', ['install', '--prefer-offline'], { cwd: dir, env: { ...NPM, npm_config_cache: option('cache', join(out, 'npm-cache')) } })
+  save(join(dir, 'package.json'), { name: `peso-${side}`, private: true, type: 'module', dependencies: { ...files, ...versions[side], ...versions.tw4, ...common }, overrides: { ...versions[`${side}-transitive`], ...versions.transitive } })
+  const { code, output } = await run('npm', ['install', '--prefer-offline'], { cwd: dir, env: npmEnv(out) })
   if (code) throw new Error(`${side}: não instala\n${output.slice(0, 1200)}`)
 }
 
-async function pack() {
-  const folder = join(out, 'pacotes')
-  mkdirSync(folder, { recursive: true })
-  await Promise.all(PACKAGES.map(async (name) => { const { code, output } = await run('corepack', ['pnpm', 'pack', '--pack-destination', folder], { cwd: join(repository, 'packages', name) }); if (code) throw new Error(output) }))
-  return folder
-}
-
-async function measure(side, folder, chrome) {
+async function measure(side, packages, chrome) {
   const dir = join(out, side)
-  if (!process.argv.includes('--no-install')) await install(side, dir, folder)
+  if (!process.argv.includes('--no-install')) await install(side, dir, packages)
   for (const [name, item] of Object.entries(CASES)) {
     const file = slug(name)
     writeFileSync(join(dir, `src/${file}.css`), (item.sheet ?? SHEET)(side))
@@ -133,9 +119,9 @@ async function measure(side, folder, chrome) {
 }
 
 const sides = option('only') ? [option('only')] : ['vue', 'react']
-const folder = process.argv.includes('--no-install') ? '' : option('packages') ? resolve(option('packages')) : await pack()
+const packages = process.argv.includes('--no-install') ? {} : await tarballs(out)
 const chrome = await need('playwright').chromium.launch()
-const found = Object.fromEntries(await Promise.all(sides.map(async (side) => [side, await measure(side, folder, chrome)])))
+const found = Object.fromEntries(await Promise.all(sides.map(async (side) => [side, await measure(side, packages, chrome)])))
 await chrome.close()
 
 const kb = ({ gzip }) => `${(gzip / 1000).toFixed(1)}`.padStart(6)

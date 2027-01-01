@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Button } from '@syntelnet/ui-react/button'
-import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@syntelnet/ui-react/dialog'
+import { Button } from '@genesi/react/button'
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@genesi/react/dialog'
 
 const topics = ['Prazos', 'Orçamento', 'Equipe', 'Riscos', 'Próximos passos']
 

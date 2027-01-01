@@ -1,12 +1,11 @@
 <script setup>
 import { ref } from 'vue'
-import { FieldGroup } from '@syntelnet/ui-vue/field-group'
-import { RadioGroup, RadioGroupItem } from '@syntelnet/ui-vue/radio-group'
-import { GenesiScope } from '@syntelnet/ui-vue/experimental'
+import { FieldGroup } from '@genesi/vue/field-group'
+import { RadioGroup, RadioGroupItem } from '@genesi/vue/radio-group'
+import { GenesiScope } from '@genesi/vue/scope'
 
 // A decisão, uma parte por linha: a opção inteira vira cartão, e a escolhida ganha contorno forte e fundo
 const identity = {
-  name: 'cartoes',
   recipes: {
     radioGroup: {
       root: () => 'grid gap-2',

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Checkbox } from '@syntelnet/ui-react/checkbox'
-import { FieldGroup } from '@syntelnet/ui-react/field-group'
-import { FormField } from '@syntelnet/ui-react/form-field'
+import { Checkbox } from '@genesi/react/checkbox'
+import { FieldGroup } from '@genesi/react/field-group'
+import { FormField } from '@genesi/react/form-field'
 
 export default function CheckboxExample() {
   const [reports, setReports] = useState([

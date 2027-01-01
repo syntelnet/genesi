@@ -1,8 +1,8 @@
 <script setup>
 import { ref } from 'vue'
-import { Mail } from 'lucide-vue-next'
-import { FormField } from '@syntelnet/ui-vue/form-field'
-import { Input } from '@syntelnet/ui-vue/input'
+import { Mail } from '@lucide/vue'
+import { FormField } from '@genesi/vue/form-field'
+import { Input } from '@genesi/vue/input'
 
 const email = ref('')
 const nickname = ref('')

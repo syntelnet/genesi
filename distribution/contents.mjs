@@ -1,10 +1,10 @@
-// O que nunca pode ir num pacote, de marca ou neutro. Lê o tarball já aberto, porque o que conta é o que foi, e não a pasta.
+// O que nunca pode ir num pacote. Lê o tarball já aberto, porque o que conta é o que foi, e não a pasta.
 import { existsSync, readFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
-import { json, walk } from '../reference/lib.mjs'
+import { json, walk } from '../tools/lib.mjs'
 
-/** Só estes tipos de arquivo, além de LICENSE. O desenho da marca é o único que não é código */
-const KINDS = ['.js', '.ts', '.vue', '.css', '.json', '.md', '.svg']
+/** Só estes tipos de arquivo, além de LICENSE */
+const KINDS = ['.js', '.ts', '.vue', '.css', '.json', '.md']
 const INTERNAL = /(?:^|\/)(?:node_modules|test|tests|scripts|source|\.git|\.storybook)\/|\.(?:test|spec|stories)\.|(?:^|\/)(?:examples\.|tsconfig|vitest\.|\.env|\.npmrc|pnpm-|\.DS_Store)|\.map$/
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:npm_[A-Za-z0-9]{36}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_\w{20}|AKIA[0-9A-Z]{16}|xox[abpr]-[\w-]{10}|sk-[A-Za-z0-9_-]{20})|_authToken/
 const PERSONAL = /(?:\/Users\/|\/home\/|[A-Z]:\\Users\\)[\w.-]+/

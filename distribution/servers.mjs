@@ -1,26 +1,23 @@
-// O candidato num projeto com servidor de verdade: Next.js e Nuxt, da instalação ao uso pelo teclado. Roda à mão: baixa os dois.
-//   node distribution/servers.mjs --from ~/candidato --out ~/servidores [--cache ~/npm-cache]
-import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
+// Os pacotes num projeto com servidor de verdade: Next.js e Nuxt, da instalação ao uso pelo teclado. Roda à mão: baixa os dois.
+//   corepack pnpm build && node distribution/servers.mjs --out ~/servidores [--packages ~/genesi-pacotes] [--cache ~/npm-cache]
+import { cpSync, rmSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { createServer } from 'node:net'
-import { join, resolve } from 'node:path'
-import { json, option, run, save } from '../reference/lib.mjs'
-import { NAMES, repository } from './neutral.mjs'
+import { join } from 'node:path'
+import { json, npmEnv, output, packagesFor, repository, run, save } from '../tools/lib.mjs'
+import { tarballs } from './pack.mjs'
 
-if (!option('from') || !option('out')) throw new Error('Diga o candidato e a pasta do ensaio: --from /candidato --out /ensaio')
-const [from, out] = [resolve(option('from')), resolve(option('out'))]
-if (existsSync(out) && readdirSync(out).length) throw new Error(`${out} não está vazia: use uma pasta nova`)
-mkdirSync(out, { recursive: true })
-const { packages } = json(join(from, 'manifesto.json'))
-const versions = json(join(repository, 'reference/versions.json'))
+const out = output()
+const packages = await tarballs(out)
+const versions = json(join(repository, 'tools/versions.json'))
 const { chromium } = createRequire(join(repository, 'apps/docs/package.json'))('playwright')
-const env = { npm_config_userconfig: '/dev/null', npm_config_cache: resolve(option('cache', join(out, 'npm-cache'))), npm_config_audit: 'false', npm_config_fund: 'false', NEXT_TELEMETRY_DISABLED: '1', NUXT_TELEMETRY_DISABLED: '1' }
+const env = { ...npmEnv(out), NEXT_TELEMETRY_DISABLED: '1', NUXT_TELEMETRY_DISABLED: '1' }
 const { react, 'react-dom': dom, '@types/react': types } = versions.react
 const { tailwindcss, '@tailwindcss/vite': tailwind } = versions.tw4
 const SIDES = {
-  next: { adapter: NAMES.react, others: { next: '16.5.3', react, 'react-dom': dom, '@types/react': types, '@types/node': '24', typescript: versions.common.typescript, tailwindcss, '@tailwindcss/postcss': tailwind }, build: ['next', 'build'], start: (port) => ['node_modules/next/dist/bin/next', 'start', '-p', port] },
-  nuxt: { adapter: NAMES.vue, others: { nuxt: '4.2.0', vue: versions.vue.vue, tailwindcss, '@tailwindcss/vite': tailwind }, build: ['nuxt', 'build'], start: () => ['.output/server/index.mjs'] },
+  next: { adapter: 'react', others: { next: '16.5.3', react, 'react-dom': dom, '@types/react': types, '@types/node': '24', typescript: versions.common.typescript, tailwindcss, '@tailwindcss/postcss': tailwind }, build: ['next', 'build'], start: (port) => ['node_modules/next/dist/bin/next', 'start', '-p', port] },
+  nuxt: { adapter: 'vue', others: { nuxt: '4.2.0', vue: versions.vue.vue, tailwindcss, '@tailwindcss/vite': tailwind }, build: ['nuxt', 'build'], start: () => ['.output/server/index.mjs'] },
 }
 let failures = 0
 const report = (title, problems) => { failures += problems.length ? 1 : 0; console.log(problems.length ? `✗ ${title}\n    ${problems.join('\n    ')}` : `✓ ${title}`) }
@@ -66,8 +63,9 @@ async function use(url) {
 await Promise.all(Object.entries(SIDES).map(async ([name, { adapter, others, build, start }]) => {
   const dir = join(out, name)
   try {
+    rmSync(dir, { recursive: true, force: true })
     cpSync(join(import.meta.dirname, 'servers', name), dir, { recursive: true })
-    const files = Object.fromEntries(packages.filter((item) => [NAMES.base, adapter].includes(item.name)).map((item) => [item.name, `file:${join(from, item.file)}`]))
+    const files = Object.fromEntries(packagesFor(adapter).map((id) => [id, `file:${packages[id]}`]))
     save(join(dir, 'package.json'), { name: `servidor-${name}`, private: true, type: 'module', dependencies: { ...files, ...others } })
     await must('npm', ['install', '--prefer-offline'], dir)
     if (name === 'nuxt') {

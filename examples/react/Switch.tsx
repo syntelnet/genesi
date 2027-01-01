@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { FormField } from '@syntelnet/ui-react/form-field'
-import { Switch } from '@syntelnet/ui-react/switch'
+import { FormField } from '@genesi/react/form-field'
+import { Switch } from '@genesi/react/switch'
 
 export default function SwitchExample() {
   const [open, setOpen] = useState(true)

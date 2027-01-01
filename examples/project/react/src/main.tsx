@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { GenesiProvider } from '@syntelnet/ui-react'
+import { GenesiProvider } from '@genesi/react'
 import FirstScreen from './FirstScreen'
 import './app.css'
 

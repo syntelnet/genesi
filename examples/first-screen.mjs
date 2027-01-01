@@ -1,4 +1,4 @@
-// A primeira tela do tutorial, usada de verdade: serve aos exemplos e ao ensaio de atualização entre versões
+// A primeira tela do tutorial, usada de verdade: no projeto do tutorial e no que instala um design system próprio
 export const until = async (job) => { for (let left = 40; left; left--) { if (await job()) return true; await new Promise((done) => setTimeout(done, 25)) } return false }
 
 /** Cada passo do tutorial, só com o teclado, e o que ele promete na tela */
@@ -48,7 +48,7 @@ export const FIRST = {
   },
 }
 
-/** A primeira tela compilada em `dist`, do envio vazio à criação, e a largura de um celular. Devolve o que falhou e o HTML de chegada */
+/** A primeira tela compilada em `dist`, do envio vazio à criação, e a largura de um celular. Devolve o que falhou */
 export async function useFirstScreen(browser, url) {
   const problems = []
   const open = async (width) => {
@@ -61,8 +61,6 @@ export async function useFirstScreen(browser, url) {
     return page
   }
   const page = await open(1024)
-  // O nome dos arquivos muda com o conteúdo, e deles quem cuida é a comparação do compilado
-  const html = await page.evaluate(() => document.body.innerHTML.replace(/\/assets\/[\w.-]+/g, '/assets/…'))
   for (const [name, job] of Object.entries(FIRST)) {
     const found = await job(page).catch((error) => error.message.split('\n')[0])
     if (found !== true) problems.push(`${name}: ${found || 'não foi o que o tutorial promete'}`)
@@ -72,5 +70,5 @@ export async function useFirstScreen(browser, url) {
   const over = await narrow.evaluate(() => [...document.querySelectorAll('body *')].filter((node) => node.getBoundingClientRect().right > window.innerWidth + 0.5 && getComputedStyle(node).position !== 'absolute').map((node) => node.tagName.toLowerCase()).slice(0, 3))
   if (over.length || await narrow.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) problems.push(`em 375 px, passa da tela: ${over.join(', ') || 'a página'}`)
   await narrow.close()
-  return { problems, html }
+  return { problems }
 }

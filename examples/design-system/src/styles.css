@@ -1,0 +1,9 @@
+/*
+ * No CSS do projeto, por último:
+ *   @import 'tailwindcss';
+ *   @import '@genesi/vue/styles.css';   (ou @genesi/react)
+ *   @import '@exemplo/design-system/styles.css';
+ */
+@import '../dist/identity.css';
+/* O Tailwind não procura classes dentro de node_modules */
+@source './index.js';

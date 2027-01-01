@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import { genesi } from '@syntelnet/ui-vue'
+import { genesi } from '@genesi/vue'
 import FirstScreen from './FirstScreen.vue'
 import './app.css'
 

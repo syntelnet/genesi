@@ -1,158 +1,154 @@
 {
   "schema": 1,
   "origin": "checkout",
-  "revision": "28a33472e8d9b77461c12f57741282605ed87ec1",
+  "revision": "6d801dfd72ef14a22bfe6d663dcf30d74eff2e64",
   "changes": true,
-  "date": "2027-01-01T05:06:18.865Z",
-  "command": "node examples/check.mjs --packages <candidato>/publicados",
+  "date": "2027-01-01T19:18:00.935Z",
+  "command": "node examples/check.mjs --packages <pacotes>",
   "environment": {
     "node": "v24.20.0",
     "system": "darwin arm64",
     "chromium": "161.0.8219.4"
   },
   "packages": {
-    "@syntelnet/brand": {
-      "version": "0.4.0",
-      "integrity": "sha512-J+Xu/2yWJBrSuMHNots7GEoP3A87kspApknwJ4FIOppMIuTLb5GKmUdAbhHUPcC7j1g3E8C9/ccaVpkpvOVWPg=="
+    "@genesi/tokens": {
+      "version": "0.0.0",
+      "integrity": "sha512-yeg/lBKO9NVgq/GJJDbXDD9I5Eqzmrl/qKQXUWzpPBLcVkG3CjGfa0ZVoIkycDXiqOWt+coZFhoJhPphpP9FGQ=="
     },
-    "@syntelnet/tokens": {
-      "version": "0.5.0",
-      "integrity": "sha512-OnxLbqYk3i/sb6JVqQnp9uIyp8HxV9E0F6iDRIJO8prWa3kPhBL6mEkoEfOqlHlG3uGrqFurBcjQV1plEgxPiQ=="
+    "@genesi/recipes": {
+      "version": "0.0.0",
+      "integrity": "sha512-XEhxIWmNRAY+/8s1M2mUGHab3eMaU0TGzQm9qugY7nak2MIecBqDUQHyrgr39O0zRCHwkQQjN3PuGrR3dCaiaA=="
     },
-    "@syntelnet/recipes": {
-      "version": "0.5.0",
-      "integrity": "sha512-5DyG0Kgw38rIcC5Zh0swH85PnZLOgwjN8ofMDupcglvZW3DBdHH3NV3bUsVW24w8Z9lJ7vxumV2G1/lmg5ZdAQ=="
+    "@genesi/core": {
+      "version": "0.0.0",
+      "integrity": "sha512-o9RuccW5y2lk+BG+LKvlhC/JARuzcHmaH5n8uILeOuzXzsq7hg4LaA+jXpByNSuTljM1CgbuYJZf7cYbzU+nTw=="
     },
-    "@syntelnet/core": {
-      "version": "0.3.0",
-      "integrity": "sha512-U9Vwra+vYPOj5cNLHFdV78Upna2rpP5RVUnfZyTj2lP0UnjsTQRGfoH1GWnMtY2ZsK8eP0oSK7KdpFCGrBqFjg=="
+    "@genesi/vue": {
+      "version": "0.0.0",
+      "integrity": "sha512-WqZS+4ZnkWLr1ECeJEOM8u66rSc2rVGmJPL9WNwweXRlKn0JzJBCgh1Lb7hv4Za0fqG27eO1wRORRMSpJKh+yA=="
     },
-    "@syntelnet/ui-vue": {
-      "version": "0.7.0",
-      "integrity": "sha512-2QuhXJIC6X32bAZMa+mQEs4Pi8XfqTyKjwj037NfUNppIVYL6b1Y0g1BPxkKpIeBoX1uMZ2NuWeivKLdpAJ82Q=="
-    },
-    "@syntelnet/ui-react": {
-      "version": "0.4.0",
-      "integrity": "sha512-g3oaKhY2sZ8ZLFcdTObnIn75NcsrNOVM17/Ov5lGtfPWZZ6bk/DQLsS5wwsUjg/lnr6JFl0qw/i4CPFL3mm/Tg=="
+    "@genesi/react": {
+      "version": "0.0.0",
+      "integrity": "sha512-C9ME5nXAC6htr+K5JWYPGYaD4eYiwpL9zWFtkB1zxJKUrScFQ2JkQoGQOYAxJCQQNCX3g6f1yJA2wbCfmMJy2Q=="
     }
   },
   "examples": {
     "FirstScreen": {
       "vue": {
-        "source": "9984699b42e3d802cfac254834ea6ea693b9970520efde8fb517349841407014",
+        "source": "59c45445a084d9624d1964ec5797dbc329be9aaec02d806dfe3e0d93c9e759aa",
         "checks": 6,
         "passed": true
       },
       "react": {
-        "source": "39791020f24d59a03faab5284a167d63726c793bbfc387b8b55f4fa045175f4f",
+        "source": "86a847ce0faa959198e5c1ecc8a4705dbd27e360c56c905773d42aefc9ae4ea6",
         "checks": 6,
         "passed": true
       }
     },
     "Button": {
       "vue": {
-        "source": "853eb87888ca699ac6109b7f5d156a538ca087bb6e3af3d92348209dcdc82835",
+        "source": "5f3b2ca186ccd8dbc717451943772fc3906c46657492501c0396ee372a01bb75",
         "checks": 3,
         "passed": true
       },
       "react": {
-        "source": "99585b0e32ec9faa860209a667367d88f018a23dbc5371f8eb4a3b6cec12f166",
+        "source": "112f55b2c0f3f4305984ef6d8a0833fdd1f1516bedbb96a384004fc07dfb5d79",
         "checks": 3,
         "passed": true
       }
     },
     "Checkbox": {
       "vue": {
-        "source": "06ceb505931a96829e0a2b75027574e4c4a586cba0afefcb6edf7e63f47b1e86",
+        "source": "1c3d2a82df0af375cd033a84d13ca2a5d5398cba98db8312b42ec2315dd022c5",
         "checks": 3,
         "passed": true
       },
       "react": {
-        "source": "77e5e54116bfccb3f8370d87a0da27c7a85a10842b02782168a8ce31659e70bc",
+        "source": "9b51dfffa81ca639b2a3e8fa6c4ff6442503a61f1af5e5ffeadcb998c4d89922",
         "checks": 3,
         "passed": true
       }
     },
     "Dialog": {
       "vue": {
-        "source": "4306b4f77e9c6dc8330afc56fb66905c1e4c0aab37d2c67f29cd9901ecdfdf54",
+        "source": "d3904b3ff8f69c8a20c0450e73eee48112e64c05da953492d12489f29a21f37a",
         "checks": 3,
         "passed": true
       },
       "react": {
-        "source": "98ab177d93fc102d7dc5a52d6daba14883e9dc4c4934ebef68391c670a078620",
+        "source": "06463d31331de1dfe2ae9e9a2bbdd178275ade347b0a20bad5a34c4b691238e2",
         "checks": 3,
         "passed": true
       }
     },
     "FormField": {
       "vue": {
-        "source": "165b0b8edac665ce49663bb3bee5e73d1c0cc6f1759c6b19c33a7ce3c2c53c77",
+        "source": "7dddb448174177cf8c83c25bd54beb8ae1a518a5316ee7d637f7eb4d0acdfe0e",
         "checks": 3,
         "passed": true
       },
       "react": {
-        "source": "a08283ab75691e48a7be73ad8c2e43428a87fdf9594d1892332879eecc30fe7f",
+        "source": "1261f57dc914b951e5da1ac59fcbf84c1c05456edb568721a6eea12c932217fa",
         "checks": 3,
         "passed": true
       }
     },
     "Input": {
       "vue": {
-        "source": "86a79c499fe52939945db7739148fb8183f2c0784addbc777ae03c723db5760d",
+        "source": "353876ebeda5a2220f89a339efdc5bddcf46a8545079c352e92d9b79dad02931",
         "checks": 3,
         "passed": true
       },
       "react": {
-        "source": "f88858e32304d13d99067dbf278919e85a210960419dece45f5bf0ca4a39e9c0",
+        "source": "afb4d1477fb652f50de517c089e39dd965d3c41cd45f2c905de1b41ac6f41767",
         "checks": 3,
         "passed": true
       }
     },
     "OptionCard": {
       "vue": {
-        "source": "7d681ba72fe9da0dac43e576fe686fb3ce61a92bb8291b8cde90c811c99368d7",
+        "source": "e9a7b4b73d1ade9b35aaa76f9fcbbb404e79bd7fcd336f297aed1fcac87f4299",
         "checks": 3,
         "passed": true
       },
       "react": {
-        "source": "ce7a3a319acf846816776db77fa8987fbf7e1eff4220669193d5994fbd750113",
+        "source": "e4d60b6194b6f6c0b88a0b95dea0b3bb4921af13a063e228805fa7c2185d03b9",
         "checks": 3,
         "passed": true
       }
     },
     "RadioGroup": {
       "vue": {
-        "source": "43f67b078eba506f8b8020fc59d1205e69aad95d7af40f6d9ffec9d4b2f127d7",
+        "source": "f3fe61752bd2a004b5783d24df974b893411e406eb9632e3ab3c421b4ed34663",
         "checks": 3,
         "passed": true
       },
       "react": {
-        "source": "113320eacee1496919868d8104cd51e6f5a62e1510b81dab8d15e34904176132",
+        "source": "cf4fe861d81b399effc4fc3d25bc0765a0701785941e19bc624969fc54a88a81",
         "checks": 3,
         "passed": true
       }
     },
     "Surface": {
       "vue": {
-        "source": "f33c404d4e7c90da6ecbb2f1624011c155fd67a829cae84f298c0bb6f89a308e",
+        "source": "f080605689daf518f15ec48f65f8cc7fd7d6bacb95b5c711309c6cbb368a700d",
         "checks": 3,
         "passed": true
       },
       "react": {
-        "source": "5f71abcb18772f558198da5abf3bd57b4c239d2831f289f9ed47b00e7734b944",
+        "source": "b29856a06919df23b2405a869adbea3a299965d6e9250ae1a6d867dfdf1f2ad7",
         "checks": 3,
         "passed": true
       }
     },
     "Switch": {
       "vue": {
-        "source": "dda67f2ee155cf752a0ee18a2a84cd37df5ea915f0cb2d5f54a49fda57398d25",
+        "source": "027b7e8153ef6fe21de0403c160b5ed9f538465bbab79367ce90c49c833c8ca9",
         "checks": 3,
         "passed": true
       },
       "react": {
-        "source": "2af8d72d3e5d0b612c1d774a1be4da96f42ca71d6ff40b7455b4c013fcfe20d7",
+        "source": "ff2f0c5718b651246b660f21180819f61915e6f6337257dd943cab8d756914b7",
         "checks": 3,
         "passed": true
       }

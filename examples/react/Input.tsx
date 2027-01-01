@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Mail } from 'lucide-react'
-import { FormField } from '@syntelnet/ui-react/form-field'
-import { Input } from '@syntelnet/ui-react/input'
+import { FormField } from '@genesi/react/form-field'
+import { Input } from '@genesi/react/input'
 
 export default function InputExample() {
   const [email, setEmail] = useState('')

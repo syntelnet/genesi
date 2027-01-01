@@ -1,74 +1,51 @@
-// Duas instalações, fora do repositório: a neutra, que precisa funcionar sem nada de marca, e a de hoje, que precisa manter a
-// dela. A mesma conferência lê as duas, e uma terceira, com uma marca fictícia plantada, prova que ela enxerga.
-//   corepack pnpm build && node distribution/check.mjs --out ~/ensaio
+// A instalação de um pacote só, fora do repositório: funciona sem marca, fonte nem imagem de ninguém, em Vue e em React, no Tailwind 3 e
+// no 4. A mesma conferência lê também uma instalação com uma marca fictícia plantada, e precisa enxergá-la.
+//   corepack pnpm build && node distribution/check.mjs --out ~/ensaio [--packages ~/genesi-pacotes]
 //   … --again         só lê de novo o que já está montado, sem empacotar nem instalar
-//   … --serve vue-tw4    só abre um dos projetos já montados (legado-vue, legado-react e os quatro neutros)
+//   … --serve vue-tw4    só abre um dos projetos já montados
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
-import { output as folder } from '../experiments/identity/install.mjs'
-import { serve } from '../reference/contract.mjs'
-import { NPM, PACKAGES as PUBLISHED, json, option, run, save } from '../reference/lib.mjs'
-import { assemble, pack } from './build.mjs'
-import { NAMES, repository } from './neutral.mjs'
+import { serve } from '../tools/serve.mjs'
+import { KINDS, PACKAGES, json, npmEnv, option, output as folder, packagesFor, repository, run, save } from '../tools/lib.mjs'
+import { open, tarballs } from './pack.mjs'
 import { STATIC, VISIBLE, brand, contaminate } from './plants.mjs'
 import * as rules from './rules.mjs'
 
 const out = folder()
-const versions = json(join(repository, 'reference/versions.json'))
-const consumers = join(import.meta.dirname, 'consumers')
-const env = { ...NPM, npm_config_cache: option('cache', join(out, 'npm-cache')) }
+const versions = json(join(repository, 'tools/versions.json'))
+const projects = join(import.meta.dirname, 'projects')
+const env = npmEnv(out)
 let failures = 0
 const report = (title, problems) => { failures += problems.length ? 1 : 0; console.log(problems.length ? `✗ ${title}\n    ${problems.slice(0, 12).join('\n    ')}` : `✓ ${title}`) }
 const pool = async (size, jobs) => { const queue = [...jobs]; await Promise.all(Array.from({ length: size }, async () => { for (let job = queue.shift(); job; job = queue.shift()) await job() })) }
 
-/** Os seis projetos, mais dois contaminados. `root` é o único pacote que o projeto pede */
+/** Os quatro projetos, mais dois contaminados */
 const PROJECTS = {
-  ...Object.fromEntries(['vue-tw3', 'vue-tw4', 'react-tw3', 'react-tw4'].map((name) => [name, { source: 'neutral', adapter: name.split('-')[0], tailwind: name.split('-')[1] }])),
-  'legado-vue': { source: 'legacy', adapter: 'vue', tailwind: 'tw4' },
-  'legado-react': { source: 'legacy', adapter: 'react', tailwind: 'tw4' },
+  ...Object.fromEntries(KINDS.map((name) => [name, { source: 'clean', adapter: name.split('-')[0], tailwind: name.split('-')[1] }])),
   'plantado-vue': { source: 'planted', adapter: 'vue', tailwind: 'tw4' },
   'plantado-react': { source: 'planted', adapter: 'react', tailwind: 'tw4' },
 }
-const rootOf = ({ source, adapter }) => (source === 'legacy' ? `@syntelnet/ui-${adapter}` : NAMES[adapter])
-
-async function legacy(to) {
-  mkdirSync(to, { recursive: true })
-  return Object.fromEntries(await Promise.all(PUBLISHED.map(async (name) => {
-    const cwd = join(repository, 'packages', name)
-    const { code, output } = await run('corepack', ['pnpm', 'pack', '--pack-destination', to], { cwd })
-    if (code) throw new Error(output)
-    return [`@syntelnet/${name}`, join(to, `syntelnet-${name}-${json(join(cwd, 'package.json')).version}.tgz`)]
-  })))
-}
-async function open(files, to) {
-  return Object.fromEntries(await Promise.all(Object.entries(NAMES).map(async ([kind, name]) => {
-    const dir = join(to, kind)
-    rmSync(dir, { recursive: true, force: true })
-    mkdirSync(dir, { recursive: true })
-    const { code, output } = await run('tar', ['-xzf', files[name], '-C', dir, '--strip-components', '1'])
-    if (code) throw new Error(output)
-    return [kind, dir]
-  })))
-}
+/** O único pacote que o projeto pede: o resto vem porque ele pede */
+const rootOf = ({ adapter }) => `@genesi/${adapter}`
+const each = async (job) => Object.fromEntries(await Promise.all(PACKAGES.map(async (name) => [name, await job(name)])))
 
 async function install(name, files) {
   const project = PROJECTS[name]
-  const { adapter, tailwind, source } = project
+  const { adapter, tailwind } = project
   const [dir, root] = [join(out, name), rootOf(project)]
   rmSync(dir, { recursive: true, force: true })
-  cpSync(join(consumers, source === 'legacy' ? `legacy-${adapter}` : adapter), dir, { recursive: true })
-  cpSync(join(consumers, 'shared/data.js'), join(dir, 'src/data.js'))
-  cpSync(join(consumers, `shared/tailwind-${tailwind}.js`), join(dir, 'tailwind.js'))
-  writeFileSync(join(dir, 'src/app.css'), readFileSync(join(consumers, `shared/app-${tailwind}.css`), 'utf8').replaceAll('@framework/vue', root))
+  cpSync(join(projects, adapter), dir, { recursive: true })
+  cpSync(join(projects, 'shared/data.js'), join(dir, 'src/data.js'))
+  cpSync(join(projects, `shared/tailwind-${tailwind}.js`), join(dir, 'tailwind.js'))
+  writeFileSync(join(dir, 'src/app.css'), readFileSync(join(projects, `shared/app-${tailwind}.css`), 'utf8').replaceAll('@genesi/vue', root))
   // Os escopos internos apontam para uma porta fechada: um pacote deles que falte no tarball derruba a instalação
-  writeFileSync(join(dir, '.npmrc'), ['@syntelnet', '@framework', '@exemplo'].map((scope) => `${scope}:registry=http://127.0.0.1:9/\n`).join(''))
+  writeFileSync(join(dir, '.npmrc'), ['@genesi', '@exemplo'].map((scope) => `${scope}:registry=http://127.0.0.1:9/\n`).join(''))
   const file = (id) => `file:${relative(dir, files[id])}`
-  const others = Object.keys(files).filter((id) => id !== root && !(id.includes('vue') || id.includes('react')))
+  const others = Object.keys(files).filter((id) => id !== root && (packagesFor(adapter).includes(id) || id === '@exemplo/marca'))
   save(join(dir, 'package.json'), {
-    name: `consumidor-${name}`, private: true, type: 'module',
-    // O projeto pede um pacote só. O resto vem porque ele pede
+    name: `instalacao-${name}`, private: true, type: 'module',
     dependencies: { [root]: file(root), ...versions[adapter], ...versions[tailwind], ...versions.common },
     overrides: { ...Object.fromEntries(others.map((id) => [id, file(id)])), ...versions[`${adapter}-transitive`], ...versions.transitive },
   })
@@ -142,8 +119,8 @@ const violations = async (page) => {
 const collapse = (page) => page.locator('aside > button').click()
 const seen = (page, selector) => page.locator(selector).filter({ visible: true }).count()
 
-/** O que a instalação neutra precisa fazer, cena por cena */
-const NEUTRAL = {
+/** O que a instalação precisa fazer, cena por cena */
+const SCENES = {
   'casca sem nada': ['cena=casca', async (page) => [
     ...(await look(page)), ...(await violations(page)),
     ...equal('o título começa na margem', (await box(page, 'h1')).x, 32),
@@ -176,6 +153,8 @@ const NEUTRAL = {
     for (const address of [page.url(), page.url().replace('&cheia', '')]) {
       await page.goto(address)
       await page.emulateMedia({ media: 'print' })
+      // O estilo do papel entra no quadro seguinte
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
       problems.push(...(await look(page)), ...equal('no papel, sem menu, rodapé, logotipo nem assinatura', [await seen(page, 'aside'), await seen(page, 'footer'), await seen(page, '[data-logo]'), await seen(page, '[data-brand]')], [0, 0, 0, 0]))
       paper.push(await box(page, 'h1'), await box(page, '[data-content]'), await page.locator('main').evaluate((element) => getComputedStyle(element).padding))
       await page.emulateMedia({ media: 'screen' })
@@ -209,35 +188,37 @@ if (option('serve')) {
   const again = process.argv.includes('--again')
   const ready = again ? Object.keys(PROJECTS) : []
   if (!again) {
-  // 1. Montar e empacotar. A montagem plantada parte da mesma
-  rmSync(join(out, 'pacotes'), { recursive: true, force: true })
-  const folders = assemble(join(out, 'pacotes/neutros'))
-  const planted = Object.fromEntries(Object.entries(folders).map(([kind, dir]) => { const copy = join(out, 'pacotes/plantados', kind); cpSync(dir, copy, { recursive: true }); return [kind, copy] }))
-  contaminate(planted)
-  brand(join(out, 'pacotes/plantados/marca'))
-  const marca = async () => { const to = join(out, 'pacotes/plantado'); const { code, output } = await run('npm', ['pack', '--pack-destination', to, '--silent'], { cwd: join(out, 'pacotes/plantados/marca'), env }); if (code) throw new Error(output); return { '@exemplo/marca': join(to, output.trim()) } }
-  const [neutral, published, dirty] = await Promise.all([pack(folders, join(out, 'pacotes/neutro')), legacy(join(out, 'pacotes/legado')), pack(planted, join(out, 'pacotes/plantado'))])
-  Object.assign(dirty, await marca())
+    // 1. O que há dentro dos tarballs. Os plantados partem dos mesmos
+    const clean = await tarballs(out)
+    const work = join(out, 'abertos')
+    rmSync(work, { recursive: true, force: true })
+    const folders = await each((name) => open(clean[`@genesi/${name}`], join(work, 'limpos', name)))
+    report('tarballs: manifestos, arquivos, imports e endereços', rules.packages(folders))
+    for (const [title, rule, plant] of STATIC) {
+      const copy = mkdtempSync(join(tmpdir(), 'genesi-plantio-'))
+      const target = await each((name) => { cpSync(folders[name], join(copy, name), { recursive: true }); return join(copy, name) })
+      plant(target)
+      report(`plantado: ${title}`, has(rules.packages(target), [`${rule}: `]))
+      rmSync(copy, { recursive: true, force: true })
+    }
+    const planted = await each((name) => { const copy = join(work, 'plantados', name); cpSync(folders[name], copy, { recursive: true }); return copy })
+    contaminate(planted)
+    report('tarballs plantados: acusados', has(rules.packages(planted), ['dependência: @genesi/vue: @exemplo/marca', 'dependência: @genesi/react: @exemplo/marca', 'endereço: @genesi/vue']))
+    brand(join(work, 'plantados/marca'))
+    const dirty = Object.fromEntries(await Promise.all(Object.entries({ ...planted, marca: join(work, 'plantados/marca') }).map(async ([name, cwd]) => {
+      const { code, output } = await run('npm', ['pack', '--pack-destination', work, '--silent'], { cwd, env })
+      if (code) throw new Error(output)
+      return [name === 'marca' ? '@exemplo/marca' : `@genesi/${name}`, join(work, output.trim().split('\n').pop())]
+    })))
 
-  // 2. O que há dentro dos tarballs
-  report('tarballs neutros: manifestos, arquivos, imports e endereços', rules.packages(await open(neutral, join(out, 'pacotes/abertos'))))
-  report('tarballs plantados: acusados', has(rules.packages(await open(dirty, join(out, 'pacotes/abertos-plantados'))), ['dependência: @framework/vue: @exemplo/marca', 'dependência: @framework/react: @exemplo/marca', 'endereço: @framework/vue']))
-  for (const [title, rule, plant] of STATIC) {
-    const copy = mkdtempSync(join(tmpdir(), 'genesi-plantio-'))
-    const target = Object.fromEntries(Object.entries(folders).map(([kind, dir]) => { cpSync(dir, join(copy, kind), { recursive: true }); return [kind, join(copy, kind)] }))
-    plant(target)
-    report(`plantado: ${title}`, has(rules.packages(target), [`${rule}: `]))
-    rmSync(copy, { recursive: true, force: true })
+    // 2. As instalações
+    const files = { clean, planted: dirty }
+    await pool(4, Object.keys(PROJECTS).map((name) => async () => {
+      try { await install(name, files[PROJECTS[name].source]); ready.push(name) } catch (error) { report(`${name}: instalado e compilado`, [error.message]) }
+    }))
   }
 
-  // 3. As instalações
-  const files = { neutral, legacy: published, planted: dirty }
-  await pool(4, Object.keys(PROJECTS).map((name) => async () => {
-    try { await install(name, files[PROJECTS[name].source]); ready.push(name) } catch (error) { report(`${name}: instalado e compilado`, [error.message]) }
-  }))
-  }
-
-  // 4. A árvore, o compilado, a tela e a rede de cada uma
+  // 3. A árvore, o compilado, a tela e a rede de cada uma
   await Promise.all(ready.map(async (name) => {
     const { source, adapter } = PROJECTS[name]
     const app = join(out, name)
@@ -245,11 +226,11 @@ if (option('serve')) {
     const built = rules.output(join(app, 'dist'))
     const server = await serve(join(app, 'dist'))
     try {
-      if (source === 'neutral') {
+      if (source === 'clean') {
         report(`${name}: árvore de ${total} pacotes sem marca, fonte nem imagem`, found)
         report(`${name}: compilado sem marca, fonte nem imagem`, built)
         const requests = []
-        await Promise.all(Object.entries(NEUTRAL).map(async ([title, [address, check, options]]) => {
+        await Promise.all(Object.entries(SCENES).map(async ([title, [address, check, options]]) => {
           const { problems, asked } = await visit(name, `${server.url}/?${address}`, check, options).catch((error) => ({ problems: [error.message.split('\n').slice(0, 3).join(' ')], asked: [] }))
           requests.push(...asked)
           report(`${name}: ${title}`, problems)
@@ -259,22 +240,6 @@ if (option('serve')) {
           const { problems } = await visit(name, `${server.url}/?cena=${scene}`, async (page) => { await page.evaluate(plant); return look(page) })
           report(`${name}, plantado na tela: ${title}`, problems.length ? [] : ['a leitura da tela não viu'])
         }
-      } else if (source === 'legacy') {
-        // Controle positivo: o contrato de hoje continua, e a mesma conferência enxerga a marca nele
-        report(`${name}: a árvore traz a marca e as fontes, como hoje`, has(found, ['@syntelnet/brand foi instalado', '@fontsource-variable/inter foi instalado', '@fontsource-variable/archivo foi instalado']))
-        report(`${name}: o compilado traz as fontes, o símbolo e o carmim`, has(built, ['inter-latin', 'archivo-latin', 'syntel-symbol.svg', 'o css carrega uma fonte', 'o css cita', 'o css tem a cor 150 0 24']))
-        const credit = await visit(name, `${server.url}/?cena=casca&cheia`, async (page) => {
-          const link = page.locator('footer a')
-          return [
-            ...equal('o crédito', await link.evaluate((element) => [element.href, element.target, element.textContent.trim()]), ['https://syntel.net.br/?utm_source=exemplo&utm_medium=referral&utm_campaign=rodape', '_blank', 'Tecnologia Syntel (abre em nova aba)']),
-            ...has(await look(page), ['link para syntel.net.br', '<img>', 'fontes declaradas']),
-          ]
-        })
-        report(`${name}: o crédito aparece no rodapé`, [...credit.problems, ...has(credit.asked, ['syntel-symbol.svg', 'rede: font em'])])
-        const empty = await visit(name, `${server.url}/?cena=casca`, async (page) => [...equal('o lugar do logotipo e do rodapé', [(await box(page, 'header > a')).width, await page.locator('main').evaluate((element) => getComputedStyle(element).paddingBottom)], [256, '40px'])])
-        report(`${name}: a casca guarda os lugares de antes`, empty.problems)
-        const entry = await visit(name, `${server.url}/?cena=entrada`, async (page) => [...equal('BrainRed e SyntelCredit', [await seen(page, 'main svg') > 0, await page.locator('footer a').getAttribute('href')], [true, 'https://syntel.net.br/?utm_source=exemplo&utm_medium=referral&utm_campaign=entrada'])])
-        report(`${name}: BrainRed e SyntelCredit vêm da raiz`, entry.problems)
       } else {
         const { problems, asked } = await visit(name, `${server.url}/?cena=casca`, look)
         report(`${name}: marca fictícia acusada na árvore, no compilado, na tela e na rede`, [

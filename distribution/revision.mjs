@@ -4,7 +4,7 @@
 // Retomada: se a main já tem essa árvore, usa o commit que lá está. Se a main andou antes da entrega, para: o que foi conferido não é o que sairia.
 import { existsSync, mkdirSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { json, option, run, save } from '../reference/lib.mjs'
+import { json, option, run, save } from '../tools/lib.mjs'
 
 const AUTHOR = ['-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com']
 const gitIn = (cwd) => async (...args) => { const { code, output } = await run('git', args, { cwd }); if (code) throw new Error(`git ${args[0]}: ${output.trim()}`); return output.trim() }

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { FieldGroup } from '@syntelnet/ui-react/field-group'
-import { RadioGroup, RadioGroupItem } from '@syntelnet/ui-react/radio-group'
+import { FieldGroup } from '@genesi/react/field-group'
+import { RadioGroup, RadioGroupItem } from '@genesi/react/radio-group'
 
 export default function RadioGroupExample() {
   const [access, setAccess] = useState('team')
