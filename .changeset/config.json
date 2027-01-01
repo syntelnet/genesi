@@ -2,8 +2,19 @@
   "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "baseBranch": "main",
   "access": "public",
-  "ignore": ["@syntelnet/docs", "@syntelnet/docs-react"],
-  "fixed": [],
+  "ignore": [
+    "@genesi/docs",
+    "@genesi/docs-react"
+  ],
+  "fixed": [
+    [
+      "@genesi/tokens",
+      "@genesi/core",
+      "@genesi/recipes",
+      "@genesi/vue",
+      "@genesi/react"
+    ]
+  ],
   "linked": [],
   "format": "auto",
   "updateInternalDependencies": "patch",

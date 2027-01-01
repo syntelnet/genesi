@@ -28,11 +28,11 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       # O que o site diz dos pacotes, contra a API e contra o npm de agora
-      - run: pnpm --filter @syntelnet/docs catalog --check
+      - run: pnpm --filter @genesi/docs catalog --check
       - run: node distribution/releases.mjs --verify
-      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      - run: pnpm --filter @genesi/docs exec playwright install --with-deps chromium
       - run: pnpm build-storybook
-      - run: pnpm --filter @syntelnet/docs site && pnpm --filter @syntelnet/docs site --dir storybook-static/react
+      - run: pnpm --filter @genesi/docs site && pnpm --filter @genesi/docs site --dir storybook-static/react
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: apps/docs/storybook-static

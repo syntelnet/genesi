@@ -1,9 +1,9 @@
 # Confere cada mudança antes de chegar à main: testes, build dos pacotes e dos dois Storybooks (Vue e React),
 # servidor e hidratação, exemplos e peso num projeto de fora, acessibilidade de todas as histórias nos dois temas
-# (axe), uso só com o teclado, o Framework Playground, a navegação entre as tecnologias, a paridade do React com o Vue, o site sem marca, o que os pacotes
-# publicados têm e o site não mostra (compat) e, num pull request, a comparação visual com a main. Diferença visual reprova, a não ser que o pull request tenha o rótulo "mudança
-# visual": quem revisa confere as imagens e põe o rótulo. Diferença entre o React e o Vue reprova sempre: a que tem
-# explicação fica, caso a caso, em apps/docs/scripts/visual/exceptions.mjs.
+# (axe), uso só com o teclado, o Framework Playground, a navegação entre as tecnologias, a paridade do React com o Vue, a
+# apresentação do site e, num pull request, a comparação visual com a main. Diferença visual reprova, a não ser que o pull
+# request tenha o rótulo "mudança visual": quem revisa confere as imagens e põe o rótulo. Diferença entre o React e o Vue
+# reprova sempre: a que tem explicação fica, caso a caso, em apps/docs/scripts/visual/exceptions.mjs.
 # O que cada passo protege, e o que nenhum deles vê: quality/README.md. O que é mais caro roda à mão, no workflow Qualidade.
 # As histórias se dividem em trabalhos ao mesmo tempo, para o resultado sair em poucos minutos; cada um tem um teto.
 name: Conferência
@@ -32,16 +32,17 @@ jobs:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      - run: pnpm --filter @genesi/docs exec playwright install --with-deps chromium
       - run: pnpm test
-      - run: node --test quality/*.test.mjs architecture/*.test.mjs distribution/*.test.mjs
-      - run: pnpm --filter @syntelnet/docs test:browser
+      - run: node --test quality/*.test.mjs distribution/*.test.mjs
+      - run: pnpm --filter @genesi/docs test:browser
       - run: pnpm build
+      - run: pnpm --filter @genesi/react typecheck
       # A documentação contra a API: nomes, propriedades, links e bibliotecas opcionais. Lê os tipos do build
-      - run: pnpm --filter @syntelnet/docs catalog --check
+      - run: pnpm --filter @genesi/docs catalog --check
       # Cada história desenhada no Node, sem DOM, e assumida pelo navegador
-      - run: pnpm --filter @syntelnet/docs server --side vue
-      - run: pnpm --filter @syntelnet/docs server --side react
+      - run: pnpm --filter @genesi/docs server --side vue
+      - run: pnpm --filter @genesi/docs server --side react
       - run: pnpm build-storybook
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -49,7 +50,7 @@ jobs:
           path: apps/docs/storybook-static
           retention-days: 3
       # Por último, porque muda a pasta: a documentação com a próxima versão já aplicada, como vai estar no dia de publicar
-      - run: pnpm changeset version && pnpm --filter @syntelnet/docs catalog --check
+      - run: pnpm changeset version && pnpm --filter @genesi/docs catalog --check
 
   stories:
     needs: check
@@ -61,30 +62,33 @@ jobs:
         include:
           # Reprova com violação grave ou crítica; o relatório completo fica nos artefatos
           - name: acessibilidade-vue
-            run: pnpm --filter @syntelnet/docs a11y --report resultado.json && pnpm --filter @syntelnet/docs playground
+            run: pnpm --filter @genesi/docs a11y --report resultado.json && pnpm --filter @genesi/docs playground
           - name: acessibilidade-react
-            run: pnpm --filter @syntelnet/docs a11y --dir storybook-static/react --report resultado.json && pnpm --filter @syntelnet/docs playground --dir storybook-static/react
-          # O site se apresenta como o Genesi: aba, ícone, menu, arquivos e texto, sem marca. E a moldura não passa para os exemplos
+            run: pnpm --filter @genesi/docs a11y --dir storybook-static/react --report resultado.json && pnpm --filter @genesi/docs playground --dir storybook-static/react
+          # O site se apresenta como o Genesi: aba, ícone, menu, arquivos e texto. E a moldura não passa para os exemplos
           - name: site-publico
-            run: pnpm --filter @syntelnet/docs site && pnpm --filter @syntelnet/docs site --dir storybook-static/react
+            run: pnpm --filter @genesi/docs site && pnpm --filter @genesi/docs site --dir storybook-static/react
           # Entrar, escolher a tecnologia, buscar, trocar no meio da leitura e voltar, numa subpasta como a do site
           - name: navegacao
-            run: pnpm --filter @syntelnet/docs navigation
+            run: pnpm --filter @genesi/docs navigation
           # Cada história usada só com o teclado e numa tela de 320 px
           - name: uso-vue
-            run: pnpm --filter @syntelnet/docs interaction --side vue --report resultado.json
+            run: pnpm --filter @genesi/docs interaction --side vue --report resultado.json
           - name: uso-react
-            run: pnpm --filter @syntelnet/docs interaction --side react --dir storybook-static/react --report resultado.json
-          # Cada história React ao lado da mesma do Vue. Reprova diferença sem explicação, história sem par e comparação vazia
+            run: pnpm --filter @genesi/docs interaction --side react --dir storybook-static/react --report resultado.json
+          # Cada história React ao lado da mesma do Vue. Reprova diferença sem explicação, história sem par e comparação vazia.
+          # As fotos do Vue servem também à comparação com a main
           - name: paridade
             run: |
-              pnpm --filter @syntelnet/docs --silent visual parity --vue storybook-static --react storybook-static/react --out shots/paridade >> "$GITHUB_STEP_SUMMARY"
+              pnpm --filter @genesi/docs visual shoot --dir storybook-static --out shots/head
+              pnpm --filter @genesi/docs --silent visual parity --vue storybook-static --react storybook-static/react --photos shots/head --out shots/paridade >> "$GITHUB_STEP_SUMMARY"
           # Os tutoriais e os exemplos, num projeto de fora; com os mesmos pacotes, o peso contra quality/size.json
           - name: exemplos-e-peso
             run: |
               pnpm build
-              node examples/check.mjs --out "$RUNNER_TEMP/exemplos"
-              node quality/size.mjs --out "$RUNNER_TEMP/peso" --packages "$RUNNER_TEMP/exemplos/pacotes"
+              node distribution/pack.mjs --out "$RUNNER_TEMP/pacotes"
+              node examples/check.mjs --out "$RUNNER_TEMP/exemplos" --packages "$RUNNER_TEMP/pacotes"
+              node quality/size.mjs --out "$RUNNER_TEMP/peso" --packages "$RUNNER_TEMP/pacotes"
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -93,7 +97,7 @@ jobs:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      - run: pnpm --filter @genesi/docs exec playwright install --with-deps chromium
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: storybook
@@ -107,57 +111,16 @@ jobs:
             apps/docs/resultado.json
             apps/docs/shots/paridade
           if-no-files-found: ignore
-
-  compat:
-    # O que os pacotes publicados têm e o site não mostra: o tema, as fontes, as peças da marca e a rota de transição. As mesmas
-    # histórias, com a aparência de quem já instalou. Nunca vai para o site
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: compat-acessibilidade-vue
-            run: pnpm --filter @syntelnet/docs a11y --dir compat-static
-          - name: compat-acessibilidade-react
-            run: pnpm --filter @syntelnet/docs a11y --dir compat-static/react
-          # O uso das demais já roda no site: aqui, só as que não estão lá. As fotos servem à comparação com a main
-          - name: compat-uso-e-fotos
-            run: |
-              pnpm --filter @syntelnet/docs compat && pnpm --filter @syntelnet/docs compat --dir compat-static/react
-              pnpm --filter @syntelnet/docs interaction --side vue --dir compat-static --only extras-brainred,extras-syntelcredit,compatibilidade
-              pnpm --filter @syntelnet/docs interaction --side react --dir compat-static/react --only extras-brainred,extras-syntelcredit,compatibilidade
-              pnpm --filter @syntelnet/docs visual shoot --dir compat-static --out shots/head
-              pnpm --filter @syntelnet/docs --silent visual parity --vue compat-static --react compat-static/react --photos shots/head --out shots/paridade-compat >> "$GITHUB_STEP_SUMMARY"
-    name: ${{ matrix.name }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version-file: .nvmrc
-      - run: corepack enable
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
-      - run: pnpm build
-      - run: pnpm build-storybook:compat
-      - run: ${{ matrix.run }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always() && matrix.name == 'compat-uso-e-fotos'
-        with:
-          name: paridade-compat
-          path: apps/docs/shots/paridade-compat
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: github.event_name == 'pull_request' && matrix.name == 'compat-uso-e-fotos'
+        if: github.event_name == 'pull_request' && matrix.name == 'paridade'
         with:
           name: storybook-head
           path: apps/docs/shots/head
 
   visual:
-    # A mesma foto da main, e a diferença, com o tema publicado: é a aparência de quem já usa os pacotes. Reprova se alguma história
-    # mudou sem o rótulo "mudança visual"
+    # A mesma foto da main, e a diferença. Reprova se alguma história mudou sem o rótulo "mudança visual"
     if: github.event_name == 'pull_request'
-    needs: [stories, compat]
+    needs: stories
     timeout-minutes: 12
     runs-on: ubuntu-latest
     steps:
@@ -170,22 +133,20 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      # Uma main sem o Storybook de compatibilidade ainda mostra o tema publicado no de sempre
-      - run: |
-          if grep -q '"build-storybook:compat"' package.json; then pnpm build-storybook:compat && mv apps/docs/compat-static apps/docs/storybook-static; else pnpm build-storybook; fi
+      - run: pnpm build-storybook
       # Os scripts de conferência vêm da mudança: a main pode ainda não os ter
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: head
-      - run: cp -r head/apps/docs/scripts apps/docs/ && pnpm --filter @syntelnet/docs add -D playwright pixelmatch pngjs
-      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
-      - run: pnpm --filter @syntelnet/docs exec node scripts/visual.mjs shoot --out shots/base
+      - run: cp -r head/apps/docs/scripts apps/docs/ && pnpm -C apps/docs add -D playwright pixelmatch pngjs
+      - run: pnpm -C apps/docs exec playwright install --with-deps chromium
+      - run: pnpm -C apps/docs exec node scripts/visual.mjs shoot --out shots/base
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: storybook-head
           path: apps/docs/shots/head
       - name: Comparação
-        run: pnpm --filter @syntelnet/docs exec node scripts/visual.mjs compare --base shots/base --head shots/head --out shots/diff ${{ !contains(github.event.pull_request.labels.*.name, 'mudança visual') && '--fail' || '' }} >> "$GITHUB_STEP_SUMMARY"
+        run: pnpm -C apps/docs exec node scripts/visual.mjs compare --base shots/base --head shots/head --out shots/diff ${{ !contains(github.event.pull_request.labels.*.name, 'mudança visual') && '--fail' || '' }} >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
