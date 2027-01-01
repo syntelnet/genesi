@@ -5,25 +5,26 @@
  * O CSS próprio desta página é zero: cada classe abaixo é um utilitário do preset.
  */
 import { reactive, ref } from 'vue'
-import { ArrowRight, GitBranch, Mail, MapPin, MessageCircle, Quote } from 'lucide-vue-next'
-import { Button } from '@syntelnet/ui-vue/button'
-import { Card, CardDescription, CardHeader, CardTitle } from '@syntelnet/ui-vue/card'
-import { Container } from '@syntelnet/ui-vue/container'
-import { Input } from '@syntelnet/ui-vue/input'
-import { Textarea } from '@syntelnet/ui-vue/textarea'
-import { Separator } from '@syntelnet/ui-vue/separator'
-import { TextLink } from '@syntelnet/ui-vue/text-link'
-import { Avatar, AvatarFallback } from '@syntelnet/ui-vue/avatar'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@syntelnet/ui-vue/sheet'
-import { Toaster, toast } from '@syntelnet/ui-vue/toast'
-import { SiteHeader } from '@syntelnet/ui-vue/site-header'
-import { Hero } from '@syntelnet/ui-vue/hero'
-import { ContentSection } from '@syntelnet/ui-vue/content-section'
-import { Carousel } from '@syntelnet/ui-vue/carousel'
-import { Metric } from '@syntelnet/ui-vue/metric'
-import { MetricGroup } from '@syntelnet/ui-vue/metric-group'
-import { FormField } from '@syntelnet/ui-vue/form-field'
-import { Tag } from '@syntelnet/ui-vue/tag'
+import { ArrowRight, GitBranch, Mail, MapPin, MessageCircle, Quote } from '@lucide/vue'
+import { Button } from '@genesi/vue/button'
+import { Card } from '@genesi/vue/card'
+import { Container } from '@genesi/vue/container'
+import { Input } from '@genesi/vue/input'
+import { Textarea } from '@genesi/vue/textarea'
+import { Separator } from '@genesi/vue/separator'
+import { TextLink } from '@genesi/vue/text-link'
+import { Avatar, AvatarFallback } from '@genesi/vue/avatar'
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@genesi/vue/sheet'
+import { Toaster, toast } from '@genesi/vue/toast'
+import { GenesiScope } from '@genesi/vue/scope'
+import { SiteHeader } from '@genesi/vue/site-header'
+import { Hero } from '@genesi/vue/hero'
+import { ContentSection } from '@genesi/vue/content-section'
+import { Carousel } from '@genesi/vue/carousel'
+import { Metric } from '@genesi/vue/metric'
+import { MetricGroup } from '@genesi/vue/metric-group'
+import { FormField } from '@genesi/vue/form-field'
+import { Tag } from '@genesi/vue/tag'
 import * as page from './content.js'
 
 // "Falar com a equipe": painel lateral com o formulário
@@ -200,8 +201,8 @@ const year = 2026
         </ul>
       </ContentSection>
 
+      <GenesiScope mode="dark">
       <ContentSection
-        class="dark"
         align="center"
         eyebrow="Próximo passo"
         title="Vamos conversar sobre o seu próximo projeto?"
@@ -212,6 +213,7 @@ const year = 2026
           <Button as="a" href="#portfolio" size="lg" variant="outline">Conhecer a gestão de portfólio</Button>
         </template>
       </ContentSection>
+      </GenesiScope>
     </main>
 
     <footer class="border-t border-border bg-background">

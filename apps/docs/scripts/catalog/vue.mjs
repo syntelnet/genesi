@@ -9,7 +9,7 @@ import { figures } from '../../.storybook/identity/config.js'
 import { examplePackages } from '../../src/playground/vite.js'
 import { ROOT, resolveExport } from './packages.mjs'
 
-const UI = join(ROOT, 'packages/ui-vue')
+const UI = join(ROOT, 'packages/vue')
 // Uma pasta com várias peças: cada história mostra só a sua
 const SHARED = ['shell', 'inertia', 'explainer']
 
@@ -55,22 +55,9 @@ const describe = (component) => {
   }
 }
 
-/** Propriedade que a entrada publicada tem e a neutra não: é da marca de quem mantém o Genesi, e fica para quem já usa */
-export const markLegacy = (published, neutral) => {
-  for (const [name, { props }] of Object.entries(published)) for (const prop of props) if (neutral?.[name] && !neutral[name].props.some((item) => item.name === prop.name)) prop.legacy = true
-  return published
-}
-
-/** Uma rota de transição que só embrulha a peça neutra recebe, calada, tudo o que ela aceita: o que não declara passa direto */
-export const passThrough = (outer, inner, component) => {
-  if (!inner || component.inheritAttrs === false) return outer
-  const merge = (key, name = (item) => item) => [...outer[key], ...inner[key].filter((item) => !outer[key].some((own) => name(own) === name(item)))]
-  return { ...outer, props: merge('props', (item) => item.name), events: merge('events') }
-}
-
 /**
  * As peças do catálogo, com os textos das histórias, e o que cada caminho de `specs` exporta de verdade
- * @param {string[]} [specs] caminhos como @syntelnet/ui-vue/lib/date
+ * @param {string[]} [specs] caminhos como @genesi/vue/lib/date
  * @param {string[]} [tables] histórias das páginas de texto: o que elas mostram em lista (parameters.text) vai junto
  */
 export async function loadVue(specs = [], tables = []) {
@@ -82,31 +69,26 @@ export async function loadVue(specs = [], tables = []) {
     const pieces = []
     for (const file of globSync('src/**/*.stories.js', { cwd: UI }).sort()) {
       const { default: meta, __namedExportsOrder, ...stories } = await vite.ssrLoadModule(join(UI, file))
-      // Toda peça diz a situação dela; tela de exemplo e rota de transição, não
+      // Toda peça diz a situação dela; tela de exemplo, não
       const status = ['stable', 'preview', 'deprecated'].find((tag) => meta.tags?.includes(tag))
       if (!status) continue
       const places = meta.title.split('/')
       const folder = file.split('/')[1]
       const shared = SHARED.includes(folder)
       const path = shared ? folder : file.split('/')[2]
-      const entry = resolveExport('ui-vue', `./${path}`)
+      const entry = resolveExport('vue', `./${path}`)
       const exported = entry ? await vite.ssrLoadModule(entry) : {}
-      // As histórias mostram a peça sem marca; o caminho público exporta, com o mesmo nome, a da rota de transição. O índice lê a pública
-      const own = join(UI, 'src/neutral', `${path}.js`)
-      const neutral = existsSync(own) ? await vite.ssrLoadModule(own) : {}
-      const main = Object.keys(exported).find((key) => exported[key] === meta.component || neutral[key] === meta.component)
+      const main = Object.keys(exported).find((key) => exported[key] === meta.component)
       const components = Object.entries(exported).filter(([key, value]) => /^[A-Z][a-zA-Z]+$/.test(key) && value && typeof value === 'object' && (value.setup || value.render) && (!shared || key === main))
-      const inner = Object.fromEntries(Object.entries(neutral).filter(([, value]) => value && typeof value === 'object').map(([key, value]) => [key, describe(value)]))
-      const described = markLegacy(Object.fromEntries(components.map(([key, value]) => [key, neutral[key] === value ? inner[key] : passThrough(describe(value), inner[key], value)])), inner)
       pieces.push({
-        id: meta.id ?? pageId(meta.title), title: meta.title, section: places[0], group: places.at(-2), label: places.at(-1), source: join('packages/ui-vue', file), name: main ?? meta.component?.__name, path, exported: main !== undefined, file: `packages/ui-vue/${file}`, argTypes: meta.argTypes ?? {},
+        id: meta.id ?? pageId(meta.title), title: meta.title, section: places[0], group: places.at(-2), label: places.at(-1), source: join('packages/vue', file), name: main ?? meta.component?.__name, path, exported: main !== undefined, file: `packages/vue/${file}`, argTypes: meta.argTypes ?? {},
         status, docs: meta.parameters?.docs ?? {},
         stories: Object.entries(stories).map(([key, story]) => story.name ?? key.replace(/([a-z])([A-Z])/g, '$1 $2')),
         sample: Object.values(stories).map((story) => { try { return (story.render ?? meta.render)?.({ ...meta.args, ...story.args }, {})?.template } catch { return undefined } }).find(Boolean),
-        vue: { exports: shared ? [main] : Object.keys(exported), components: described, entry: entry && relative(ROOT, entry) },
+        vue: { exports: shared ? [main] : Object.keys(exported), components: Object.fromEntries(components.map(([key, value]) => [key, describe(value)])), entry: entry && relative(ROOT, entry) },
       })
     }
-    const { ANATOMY } = await vite.ssrLoadModule(join(ROOT, 'packages/recipes/src/experimental-check.js'))
+    const { ANATOMY } = await vite.ssrLoadModule(join(ROOT, 'packages/recipes/src/check.js'))
     const symbols = {}
     for (const spec of specs) {
       const [, owner, ...rest] = spec.split('/')

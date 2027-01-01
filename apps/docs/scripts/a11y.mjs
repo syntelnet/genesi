@@ -1,7 +1,7 @@
 // Acessibilidade de todas as histórias, nos dois temas, com o axe-core (as regras automáticas da WCAG 2.2 A e AA).
 // Reprova com violação grave ou crítica; as moderadas e leves só aparecem no relatório. Também reprova se não houver o que conferir.
 // O axe acha uma parte dos problemas: passar aqui não é conformidade. O que falta está em quality/README.md.
-//   pnpm --filter @syntelnet/docs build-storybook && pnpm --filter @syntelnet/docs a11y
+//   pnpm --filter @genesi/docs build-storybook && pnpm --filter @genesi/docs a11y
 //   --dir storybook-static   --only button (só as histórias com esse trecho no id)   --report a11y.json
 import { createRequire } from 'node:module'
 import { writeFile } from 'node:fs/promises'

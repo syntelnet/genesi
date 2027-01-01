@@ -1,7 +1,7 @@
 // O estado do Framework Playground, sem framework: o painel em Vue e o em React só desenham o que sai daqui.
 // Os controles nascem do contrato (ROLES): papel novo aparece sozinho, e lab.test.mjs pede a seção dele.
-import { classesOf, validateRecipes } from '@syntelnet/recipes/experimental-check'
-import { GROUPS, ROLES, fromDtcg, identityCss, resolveIdentity, toDtcg, validateIdentity } from '@syntelnet/tokens/experimental'
+import { classesOf, validateRecipes } from '@genesi/recipes/check'
+import { GROUPS, ROLES, fromDtcg, identityCss, resolveIdentity, toDtcg, validateIdentity } from '@genesi/tokens'
 
 export const SECTIONS = [
   { label: 'Superfícies', roles: ['background', 'layer', 'layer-hover', 'layer-accent', 'page', 'card', 'popover', 'field', 'field-on-layer', 'field-on-page', 'field-on-card', 'overlay'] },
@@ -22,7 +22,7 @@ const placed = new Set(SECTIONS.flatMap((section) => section.roles))
 /** Papéis do contrato que ainda não têm seção: aparecem no fim do painel */
 export const unplaced = Object.keys(ROLES).filter((name) => !placed.has(name))
 
-const FONTS = [['Inter', ['Inter Variable', 'sans-serif']], ['Archivo', ['Archivo Variable', 'sans-serif']], ['Arial', ['Arial', 'Helvetica', 'sans-serif']], ['Verdana', ['Verdana', 'sans-serif']], ['Georgia', ['Georgia', 'serif']], ['Do sistema', ['system-ui', 'sans-serif']], ['Monoespaçada', ['ui-monospace', 'Menlo', 'monospace']]]
+const FONTS = [['Arial', ['Arial', 'Helvetica', 'sans-serif']], ['Verdana', ['Verdana', 'sans-serif']], ['Georgia', ['Georgia', 'serif']], ['Do sistema', ['system-ui', 'sans-serif']], ['Monoespaçada', ['ui-monospace', 'Menlo', 'monospace']]]
 const CURVES = [['Linear', [0, 0, 1, 1]], ['Suave', [0.2, 0, 0.38, 0.9]], ['Chega devagar', [0, 0, 0.2, 1]], ['Parte devagar', [0.4, 0, 1, 1]], ['Passa do ponto', [0.3, 0, 0.3, 1.6]]]
 const PRESETS = { fontFamily: FONTS, curve: CURVES }
 
@@ -68,7 +68,7 @@ const HEX = /^#[0-9a-f]{6}$/i
 export const checkForm = (name, recipes) => { const { errors, warnings } = validateRecipes({ name, recipes }); return { total: classesOf({ name, recipes }).length, problems: [...errors, ...warnings] } }
 
 /** Nomes que um arquivo importa dos pacotes do Genesi, para comparar composições pelo código de verdade */
-export const primitivesOf = (code) => [...code.matchAll(/import\s*\{([^}]+)\}\s*from\s*'@syntelnet\/ui-(?:vue|react)(?:\/experimental)?'/g)].flatMap((match) => match[1].split(',').map((name) => name.trim())).filter(Boolean)
+export const primitivesOf = (code) => [...code.matchAll(/import\s*\{([^}]+)\}\s*from\s*'@genesi\/(?:vue|react)(?:\/(?:scope|parts))?'/g)].flatMap((match) => match[1].split(',').map((name) => name.trim())).filter(Boolean)
 
 /**
  * slots: { norte: { label, source }, sul: … }. forms: { padrao: { label, recipes }, … }. examples: identidade de onde vêm os
@@ -77,7 +77,7 @@ export const primitivesOf = (code) => [...code.matchAll(/import\s*\{([^}]+)\}\s*
 export function createLab({ slots, forms, examples }) {
   const ids = Object.keys(slots)
   const listeners = new Set()
-  const page = () => (typeof document !== 'undefined' && document.documentElement.classList.contains('dark') ? 'dark' : 'light')
+  const page = () => (typeof document !== 'undefined' && document.documentElement.dataset.genesiMode === 'dark' ? 'dark' : 'light')
 
   // Com erro, vale o último CSS bom: a tela nunca fica sem identidade no meio de uma digitação
   function evaluate(id, slot) {
@@ -97,7 +97,7 @@ export function createLab({ slots, forms, examples }) {
   const emit = (next) => { state = next; for (const listener of listeners) listener() }
   const patch = (id, change) => emit({ ...state, slots: { ...state.slots, [id]: evaluate(id, { ...state.slots[id], ...change }) } })
   const edit = (id, change) => { const source = structuredClone(state.slots[id].source); change(source); patch(id, { source }) }
-  if (typeof document !== 'undefined') new MutationObserver(() => page() !== state.page && emit({ ...state, page: page() })).observe(document.documentElement, { attributeFilter: ['class'] })
+  if (typeof document !== 'undefined') new MutationObserver(() => page() !== state.page && emit({ ...state, page: page() })).observe(document.documentElement, { attributeFilter: ['data-genesi-mode'] })
 
   const modeOf = (id) => { const slot = state.slots[id]; const mode = slot.mode === 'page' ? state.page : slot.mode; return slot.source.modes?.[mode] ? mode : 'light' }
   /** Onde um papel se escreve agora: no modo à vista, na densidade escolhida ou na base */

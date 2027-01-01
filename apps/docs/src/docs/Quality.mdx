@@ -1,5 +1,5 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
-import { PageIntro, Checks, Stats, Credits, inventory } from './kit.jsx'
+import { PageIntro, Checks, Stats, Credits, totals } from './kit.jsx'
 
 <Meta title="Contribuir/Qualidade" />
 
@@ -23,15 +23,14 @@ import { PageIntro, Checks, Stats, Credits, inventory } from './kit.jsx'
   ['Leitor de tela', 'Foco, teclado e ARIA dos componentes complexos vêm de bibliotecas feitas para isso: o reka-ui no Vue e o Ark UI no React. A escuta com leitor de tela, por uma pessoa, ainda não faz parte da conferência: está nas pendências do relatório.', 'review'],
   ['Contraste e estrutura', 'O verificador axe percorre todos os exemplos, nos dois temas, a cada pull request, com as regras A e AA da WCAG 2.2, e reprova o que for grave: contraste, nome acessível, estrutura, tamanho do alvo. Ele não prova conformidade. Cada exemplo também tem o painel de acessibilidade, para a revisão.', 'test'],
   ['Camadas, forma e cores respeitadas', 'Uma regra automática reprova o componente que importa um padrão, o canto arredondado, a sombra fora do que flutua, a cor fora dos tokens e o mapa de classes escrito no componente (.vue ou .tsx) em vez da receita.', 'test'],
-  ['A mesma navegação em cada tecnologia', 'Um percurso no navegador entra, escolhe React ou Vue, busca, troca de tecnologia no meio da leitura, volta e abre endereços antigos. Reprova o código do outro lado, o endereço que não abre e a peça com duas páginas.', 'test'],
+  ['A mesma navegação em cada tecnologia', 'Um percurso no navegador entra, escolhe React ou Vue, busca, troca de tecnologia no meio da leitura e volta. Reprova o código do outro lado, o endereço que não abre e a peça com duas páginas.', 'test'],
   ['Vue e React iguais', 'A cada pull request, cada exemplo em React é fotografado e comparado com o mesmo exemplo em Vue, e a verificação de acessibilidade percorre os dois. Qualquer diferença reprova, a não ser as explicadas uma a uma.', 'test'],
-  ['Desenho no servidor', 'Cada exemplo é desenhado no Node, sem navegador, em dois idiomas ao mesmo tempo, e depois assumido pelo navegador sem diferença. O uso com Nuxt e Next.js foi provado num projeto de cada, e ainda é experimental.', 'test'],
-  ['Peso conhecido', 'O botão, a tabela e o gráfico são instalados num projeto de fora e pesados. Reprova o que cresce além do limite e a biblioteca, a fonte ou a marca que vem sem ninguém pedir.', 'test'],
-  ['Nomes trocados sem quebrar', 'O nome antigo de uma propriedade continua valendo, com aviso no console, até a saída ser anunciada; um teste confere que o nome antigo e o novo desenham a mesma coisa.', 'test'],
+  ['Desenho no servidor', 'Cada exemplo é desenhado no Node, sem navegador, em dois idiomas ao mesmo tempo, e depois assumido pelo navegador sem diferença. Antes de cada versão, um projeto em Nuxt e um em Next.js instalam os pacotes e são usados pelo teclado.', 'test'],
+  ['Peso conhecido', 'O botão, a tabela e o gráfico são instalados num projeto de fora e pesados. Reprova o que cresce além do limite e a biblioteca, a fonte ou a imagem que vem sem ninguém pedir.', 'test'],
   ['Catálogo completo', 'Todo componente, padrão e extra tem página, diz a situação (estável, prévia ou descontinuado), traz o guia de uso (quando usar, quando não, teclado e textos) e fica fora do vocabulário de qualquer cliente; um teste confere.', 'test'],
   ['Documentação igual à API', 'Uma conferência lê os exports, os tipos e as histórias, e reprova a página que cita componente que não existe, propriedade inventada ou descontinuada, caminho que o pacote não exporta e link quebrado.', 'test'],
-  ['Exemplos que compilam', 'O tutorial e os exemplos das oito peças que leem receitas são instalados num projeto de fora, em Vue e em React, compilados e usados só com o teclado a cada pull request. As demais peças têm só as histórias.', 'test'],
-  ['Quem já usa continua atendido', 'O tema, as fontes e as peças de marca dos pacotes publicados não aparecem nesta documentação. Uma segunda montagem, que não vai para o site, abre todos eles e confere o contraste, o uso e a aparência a cada pull request.', 'test'],
+  ['Nada de ninguém vem junto', 'Os cinco pacotes são abertos e instalados num projeto de fora. Reprova logotipo, fonte, imagem, arquivo a mais, caminho que não abre e pedido à rede.', 'test'],
+  ['Exemplos que compilam', 'O tutorial, os exemplos das oito peças que leem receitas e o modelo de design system são instalados num projeto de fora, em Vue e em React, compilados e usados só com o teclado a cada pull request. As demais peças têm só as histórias.', 'test'],
   ['Sem mudança visual por acaso', 'A cada pull request, as capturas de todos os exemplos são comparadas com as da versão principal. Qualquer diferença reprova, até alguém conferir as imagens e aprovar com o rótulo “mudança visual”.', 'test'],
 ]} />
 </Unstyled>
@@ -43,10 +42,10 @@ import { PageIntro, Checks, Stats, Credits, inventory } from './kit.jsx'
 
 <Unstyled>
 <Stats items={[
-  ['Peças', inventory.pieces, 'com página, guia e API'],
-  ['Grupos', inventory.groups, 'no menu, por função'],
-  ['Com receita', inventory.recipes, 'aceitam trocar a forma'],
-  ['Exemplos ao vivo', inventory.states, 'no tema claro e no escuro'],
+  ['Peças', totals.pieces, 'com página, guia e API'],
+  ['Grupos', totals.groups, 'no menu, por função'],
+  ['Com receita', totals.recipes, 'aceitam trocar a forma'],
+  ['Exemplos ao vivo', totals.states, 'no tema claro e no escuro'],
 ]} />
 <Credits />
 </Unstyled>

@@ -1,9 +1,9 @@
 <script setup>
 import { ref } from 'vue'
-import { Button, Checkbox, FieldGroup, FormField, Input, ProgressBar, RadioGroup, RadioGroupItem, Surface, Switch, Tag, TextLink } from '@syntelnet/ui-vue'
-import Icon from '../../../../experiments/identity/vue/src/Icon.vue'
-import NorteEdit from '../../../../experiments/identity/vue/src/NorteEdit.vue'
-import SulEdit from '../../../../experiments/identity/vue/src/SulEdit.vue'
+import { Button, Checkbox, FieldGroup, FormField, Input, ProgressBar, RadioGroup, RadioGroupItem, Surface, Switch, Tag, TextLink } from '@genesi/vue'
+import Icon from '../../../../consumers/identity/vue/src/Icon.vue'
+import NorteEdit from '../../../../consumers/identity/vue/src/NorteEdit.vue'
+import SulEdit from '../../../../consumers/identity/vue/src/SulEdit.vue'
 import { css, text } from './ui.js'
 
 /** Os mesmos componentes em toda coluna. structure: qual das duas telas de edição; status: a identidade declara as situações */

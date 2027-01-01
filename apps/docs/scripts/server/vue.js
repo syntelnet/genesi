@@ -1,8 +1,8 @@
 // Uma história do Vue, igual no Node e no navegador: quem chama desenha (server.mjs) ou hidrata (client.js)
 import { createSSRApp, h } from 'vue'
-import { genesi } from '@syntelnet/ui-vue/lib/genesi'
+import { genesi } from '@genesi/vue'
 
-export const files = import.meta.glob(['../../src/**/*.stories.{js,jsx}', '../../../../packages/ui-vue/src/**/*.stories.js'])
+export const files = import.meta.glob(['../../src/**/*.stories.{js,jsx}', '../../../../packages/vue/src/**/*.stories.js'])
 
 const wrap = (decorator, story, context) => {
   const made = decorator(() => story, context)

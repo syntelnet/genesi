@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Button, FormField, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@syntelnet/ui-react'
-import { GenesiScope } from '@syntelnet/ui-react/experimental'
-import { Nested } from '../../../../experiments/identity/react/src/Nested'
+import { Button, FormField, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@genesi/react'
+import { GenesiScope } from '@genesi/react/scope'
+import { Nested } from '../../../../consumers/identity/react/src/Nested'
 import { css, modeName, text, transports } from '../../../docs/src/playground/ui.js'
 import { usePlayground } from './usePlayground'
 

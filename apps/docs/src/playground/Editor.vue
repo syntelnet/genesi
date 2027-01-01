@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { Button, CodeSnippet, ContentSwitcher, Notice } from '@syntelnet/ui-vue'
+import { Button, CodeSnippet, ContentSwitcher, Notice } from '@genesi/vue'
 import { pretty } from './lab.js'
 import RoleField from './RoleField.vue'
 import { TABS, css, modeName, text } from './ui.js'

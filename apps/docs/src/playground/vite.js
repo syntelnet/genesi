@@ -1,9 +1,9 @@
-// Os exemplos (experiments/identity, planning e formats, e examples/, da documentação) rodam fora do workspace, e install.mjs copia shared/ para dentro de cada consumidor.
+// Os exemplos (consumers/identity, planning e formats, e examples/, da documentação) rodam fora do workspace, e install.mjs copia shared/ para dentro de cada consumidor.
 // Aqui são lidos no lugar: os pacotes são os deste app, e o que uma tela pede da própria pasta e não está nela vem de shared/
 import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-const HOMES = ['/experiments/identity/', '/experiments/planning/', '/experiments/formats/', '/examples/vue/', '/examples/react/']
+const HOMES = ['/consumers/identity/', '/consumers/planning/', '/consumers/formats/', '/examples/vue/', '/examples/react/']
 
 export const examplePackages = (app) => ({
   name: 'genesi-playground',

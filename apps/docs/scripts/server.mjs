@@ -42,10 +42,10 @@ async function config(client) {
     plugins: [noStyles, stories, ...own.plugins],
     // As histórias do Vue trazem o template em texto: no navegador, o Vue com o compilador. No Node, ele já é o padrão
     resolve: { ...own.resolve, dedupe: ['react', 'react-dom', 'vue'], alias: [...(own.resolve?.alias ?? []), ...(client && side === 'vue' ? [{ find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' }] : [])] },
-    ssr: { noExternal: [/^@syntelnet\//] },
+    ssr: { noExternal: [/^@genesi\//] },
     server: { middlewareMode: true, hmr: false, ws: false, watch: null, fs: { strict: false } },
     // Uma dependência descoberta no meio do caminho recarregaria a página
-    optimizeDeps: client ? { include: side === 'react' ? ['react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'] : [], entries: [entry, join(here, 'server/client.js'), ...(side === 'vue' ? ['src/**/*.stories.{js,jsx}', '../../packages/ui-vue/src/**/*.stories.js'] : ['src/**/*.stories.tsx', '../docs/src/docs/**/*.stories.jsx', '../../packages/ui-react/src/**/*.stories.tsx'])] } : { noDiscovery: true, include: [] },
+    optimizeDeps: client ? { include: side === 'react' ? ['react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'] : [], entries: [entry, join(here, 'server/client.js'), ...(side === 'vue' ? ['src/**/*.stories.{js,jsx}', '../../packages/vue/src/**/*.stories.js'] : ['src/**/*.stories.tsx', '../docs/src/docs/**/*.stories.jsx', '../../packages/react/src/**/*.stories.tsx'])] } : { noDiscovery: true, include: [] },
   }
 }
 

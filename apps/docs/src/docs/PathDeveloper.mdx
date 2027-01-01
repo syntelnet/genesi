@@ -17,7 +17,9 @@ Você precisa do Node 22 ou mais novo.
 
 <Example name="project/install" />
 
-**Saída esperada:** `npm ls` mostra o <In vue="@syntelnet/ui-vue" react="@syntelnet/ui-react" /> e nenhum `UNMET DEPENDENCY` obrigatório. As bibliotecas opcionais ficam de fora:
+Enquanto os pacotes não estão no npm, o nome `@genesi/…` não se instala: no lugar dele, use os quatro arquivos de [Enquanto não está no npm](?path=/docs/primeiros-passos-comece-aqui--visão-geral#enquanto-não-está-no-npm).
+
+**Saída esperada:** `npm ls` mostra o <In vue="@genesi/vue" react="@genesi/react" /> e nenhum `UNMET DEPENDENCY` obrigatório. As bibliotecas opcionais ficam de fora:
 cada uma só entra com a peça que a usa.
 
 O `.gitignore` não é só para o Git: o Tailwind pula o que está nele. Sem isso, ele lê também o `dist` do build anterior e gera CSS a mais.
@@ -85,7 +87,7 @@ O build para com uma mensagem que não diz o que fazer:
 <Framework name="Vue">
 
 ```text
-"useTable" is not exported by "__vite-optional-peer-dep:@tanstack/vue-table:@syntelnet/ui-vue:false"
+"useTable" is not exported by "__vite-optional-peer-dep:@tanstack/vue-table:@genesi/vue:false"
 ```
 
 A peça usa uma biblioteca que o projeto não instalou. O nome dela está no meio da mensagem: aqui, `@tanstack/vue-table`, que a tabela
@@ -95,13 +97,13 @@ pede. Instale e rode de novo:
 npm install @tanstack/vue-table
 ```
 
-Isso acontece também com `@syntelnet/ui-vue/inertia`, que traz a lista.
+Isso acontece também com `@genesi/vue/inertia`, que traz a lista.
 
 </Framework>
 <Framework name="React">
 
 ```text
-"useReactTable" is not exported by "__vite-optional-peer-dep:@tanstack/react-table:@syntelnet/ui-react:false"
+"useReactTable" is not exported by "__vite-optional-peer-dep:@tanstack/react-table:@genesi/react:false"
 ```
 
 A peça usa uma biblioteca que o projeto não instalou. O nome dela está no meio da mensagem: aqui, `@tanstack/react-table`, que a tabela
@@ -111,7 +113,7 @@ pede. Instale e rode de novo:
 npm install @tanstack/react-table@8
 ```
 
-Isso acontece também com `@syntelnet/ui-react/inertia`, que traz a lista.
+Isso acontece também com `@genesi/react/inertia`, que traz a lista.
 
 </Framework>
 </Frameworks>
@@ -121,9 +123,9 @@ A página de cada peça diz o que ela pede, em **Importação**.
 ## E agora
 
 - **Outra peça.** Procure a tarefa em [Qual controle usar](?path=/docs/componentes-qual-controle-usar--visão-geral) e copie o exemplo da página dela.
-  Os que têm ícone pedem também o <In vue="lucide-vue-next" react="lucide-react" />.
+  Os que têm ícone pedem também o <In vue="@lucide/vue" react="lucide-react" />.
 - **Uma variante que não existe.** Veja **Limites** na página da peça. Uma propriedade inventada não funciona:
-  <Framework name="Vue">ela vai parar no HTML, sem efeito e sem aviso.</Framework><Framework name="React">os tipos a acusam.</Framework>
+  <Framework name="Vue">ela vai parar no HTML, sem efeito. Os tipos acusam o valor errado, e não o nome.</Framework><Framework name="React">os tipos a acusam.</Framework>
 - **Um agente escrevendo o código.** Veja [Para agentes](?path=/docs/referência-para-agentes--visão-geral): as mesmas informações, em texto.
 
 <Unstyled>

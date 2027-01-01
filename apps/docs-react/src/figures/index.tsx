@@ -1,21 +1,22 @@
 // As figuras das páginas de texto que usam peças do Genesi, em React. As mesmas, em Vue, com os mesmos dados: apps/docs/src/figures
 import { useState, type ComponentType, type ReactNode } from 'react'
-import { Button } from '@syntelnet/ui-react/button'
-import { ConfirmDialog } from '@syntelnet/ui-react/confirm-dialog'
-import { ContentSwitcher } from '@syntelnet/ui-react/content-switcher'
-import { useHighlight } from '@syntelnet/ui-react/hooks/useHighlight'
-import { InlineLoading } from '@syntelnet/ui-react/inline-loading'
-import { Input } from '@syntelnet/ui-react/input'
-import { Metric } from '@syntelnet/ui-react/metric'
-import { MetricGroup } from '@syntelnet/ui-react/metric-group'
-import { Notice } from '@syntelnet/ui-react/notice'
-import { PrintButton } from '@syntelnet/ui-react/print-button'
-import { SiteHeader } from '@syntelnet/ui-react/site-header'
-import { SortableList } from '@syntelnet/ui-react/sortable-list'
-import { Surface } from '@syntelnet/ui-react/surface'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@syntelnet/ui-react/table'
-import { Tag } from '@syntelnet/ui-react/tag'
-import { TextLink } from '@syntelnet/ui-react/text-link'
+import { Button } from '@genesi/react/button'
+import { ConfirmDialog } from '@genesi/react/confirm-dialog'
+import { ContentSwitcher } from '@genesi/react/content-switcher'
+import { useHighlight } from '@genesi/react'
+import { InlineLoading } from '@genesi/react/inline-loading'
+import { GenesiScope } from '@genesi/react/scope'
+import { Input } from '@genesi/react/input'
+import { Metric } from '@genesi/react/metric'
+import { MetricGroup } from '@genesi/react/metric-group'
+import { Notice } from '@genesi/react/notice'
+import { PrintButton } from '@genesi/react/print-button'
+import { SiteHeader } from '@genesi/react/site-header'
+import { SortableList } from '@genesi/react/sortable-list'
+import { Surface } from '@genesi/react/surface'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@genesi/react/table'
+import { Tag } from '@genesi/react/tag'
+import { TextLink } from '@genesi/react/text-link'
 import FirstScreen from '../../../../examples/react/FirstScreen'
 import OptionCard from '../../../../examples/react/OptionCard'
 import { covers, filters, metrics, questions, regions, siteItems, speeds, symbol, symbolWhite } from '../../../docs/src/figures/data.js'
@@ -165,8 +166,8 @@ const backgrounds: [string, ReactNode][] = [
   ['Cor da marca', <div className="absolute inset-0 bg-brand" />],
   ['Misturado: foto e texto', <><img src="./exemplos/mesa.svg" alt="" className="absolute inset-0 h-1/2 w-full object-cover" /><p className="absolute inset-x-0 bottom-0 h-1/2 overflow-hidden bg-background p-3 text-3xl font-semibold leading-tight text-foreground">Texto grande de fundo, com letras que cruzam a superfície</p></>],
 ]
-const Grid = ({ theme }: { theme: string }) => (
-  <div className={`${theme} grid gap-4 bg-background p-4 sm:grid-cols-2 xl:grid-cols-4`}>
+const Grid = () => (
+  <div className="grid gap-4 bg-background p-4 sm:grid-cols-2 xl:grid-cols-4">
     {backgrounds.map(([name, layer]) => (
       <div key={name} className="relative isolate flex min-h-56 items-center overflow-hidden p-4"><div className="absolute inset-0 -z-10" aria-hidden="true">{layer}</div><GlassCard title={name} /></div>
     ))}
@@ -175,9 +176,9 @@ const Grid = ({ theme }: { theme: string }) => (
 export const glassBackgrounds = () => (
   <div>
     <p className="px-4 pt-4 text-sm font-semibold">Tema da página (troque no alto do Storybook)</p>
-    <Grid theme="" />
-    <p className="px-4 pt-4 text-sm font-semibold">Trecho com a classe dark, escuro em qualquer tema</p>
-    <Grid theme="dark" />
+    <Grid />
+    <p className="px-4 pt-4 text-sm font-semibold">Trecho num GenesiScope escuro, em qualquer tema</p>
+    <GenesiScope mode="dark"><Grid /></GenesiScope>
   </div>
 )
 

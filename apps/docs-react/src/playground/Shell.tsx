@@ -1,9 +1,8 @@
 import { useState } from 'react'
-import { ContentSwitcher, Panel, SwitchField } from '@syntelnet/ui-react'
-import { GenesiScope } from '@syntelnet/ui-react/experimental'
-// O que a distribuição neutra entrega em ./shell. Ainda sem nome público: por isso o caminho do código
-import { AppLayout } from '../../../../packages/ui-react/src/neutral/shell'
-import { menu } from '../../../../packages/ui-react/src/shell/examples'
+import { ContentSwitcher, Panel, SwitchField } from '@genesi/react'
+import { GenesiScope } from '@genesi/react/scope'
+import { AppLayout } from '@genesi/react/shell'
+import { menu } from '../../../../packages/react/src/shell/examples'
 import { places, text } from '../../../docs/src/playground/ui.js'
 import { usePlayground } from './usePlayground'
 

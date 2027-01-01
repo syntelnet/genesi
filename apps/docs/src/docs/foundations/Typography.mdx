@@ -18,19 +18,13 @@ import * as S from './Typography.stories.jsx'
 
 Os dois podem ser a mesma fonte. É o caso desta documentação, que usa a do sistema e não baixa nenhum arquivo.
 
-### As fontes dos pacotes publicados
+Quem escolhe é a identidade, em dois papéis do arquivo de dados:
 
-O tema deles traz **Archivo** estreita nos títulos e **Inter** no texto. A Archivo é condensada: cabe mais em telas pequenas e pede um pouco mais de espaço entre as
-palavras. As duas são variáveis, um arquivo só para todos os pesos, e vêm instaladas no projeto, sem depender de serviço externo.
-
-Para usar outras com o Tailwind 4, redefina os papéis no CSS do app, depois dos imports:
-
-```css
-@theme {
-  --font-sans: 'Minha Fonte', system-ui, sans-serif;
-  --font-heading: 'Minha Fonte', system-ui, sans-serif;
-}
+```json
+{ "base": { "font-heading": ["Minha Fonte", "system-ui", "sans-serif"], "font-text": ["Minha Fonte", "system-ui", "sans-serif"] } }
 ```
+
+Ela diz só a família. O arquivo da fonte é do projeto: instale-o e importe-o no CSS do app, sem depender de um serviço externo.
 
 ## Escala
 

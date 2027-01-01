@@ -1,11 +1,11 @@
-// As identidades fictícias, as mesmas do exemplo de fora (experiments/identity). Só entradas públicas. O CSS da forma delas
+// As identidades fictícias, as mesmas do exemplo de fora (consumers/identity). Só entradas públicas. O CSS da forma delas
 // entra em .storybook/frame.css, junto do Tailwind: é o que deixa a classe do uso vencer
-import '@syntelnet/tokens/experimental.css'
-import neutral from '../../../../distribution/identity.json'
-import norteData from '../../../../experiments/identity/shared/norte.json'
-import sulData from '../../../../experiments/identity/shared/sul.json'
-import { norte } from '../../../../experiments/identity/shared/norte.js'
-import { sul } from '../../../../experiments/identity/shared/sul.js'
+import '@genesi/tokens/scope.css'
+import neutral from '../../../../packages/tokens/src/neutral.json'
+import norteData from '../../../../consumers/identity/shared/norte.json'
+import sulData from '../../../../consumers/identity/shared/sul.json'
+import { norte } from '../../../../consumers/identity/shared/norte.js'
+import { sul } from '../../../../consumers/identity/shared/sul.js'
 import { createLab } from './lab.js'
 
 /** Um só para todas as histórias: o que muda no Laboratório aparece também nas outras páginas */

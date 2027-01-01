@@ -1,7 +1,7 @@
 // Página de cada componente (autodocs), em português e com a camada acima do nome
 import React from 'react'
 import { Controls, DocsContainer, Heading, Markdown, Primary, Source, Stories, Subheading, Subtitle, Title, useOf } from '@storybook/addon-docs/blocks'
-import { ANATOMY } from '@syntelnet/recipes/experimental-check'
+import { ANATOMY } from '@genesi/recipes/check'
 import { exampleOf } from '../src/docs/examples.js'
 import { stateList, writeProps } from '../src/docs/guide.js'
 import { pieces, STATUS, tech, useTheme } from '../src/docs/kit.jsx'
@@ -124,11 +124,10 @@ const Api = ({ api }) => (
     {Object.entries(api.components).map(([name, { props, events = [], slots = [], inherits }]) => {
       const models = side === 'vue' ? events.filter((event) => event.startsWith('update:')).map((event) => (event === 'update:modelValue' ? 'v-model' : `v-model:${kebab(event.slice(7))}`)) : []
       const heard = events.filter((event) => !event.startsWith('update:')).map((event) => `@${kebab(event)}`)
-      const current = props.filter((prop) => !prop.legacy)
       return (
         <React.Fragment key={name}>
           <Subheading>{name}</Subheading>
-          {current.length > 0 && <Table head={['Propriedade', 'Valores ou tipo', 'Padrão', 'O que faz']} rows={current.map((prop) => [
+          {props.length > 0 && <Table head={['Propriedade', 'Valores ou tipo', 'Padrão', 'O que faz']} rows={props.map((prop) => [
             <code>{side === 'vue' ? kebab(prop.name) : prop.name}</code>,
             prop.values ? names(prop.values.map(String)) : prop.type && <code>{prop.type}</code>,
             prop.required ? 'obrigatória' : prop.default === undefined || prop.default === '' || prop.default === null ? '' : <code>{String(prop.default)}</code>,
@@ -138,7 +137,7 @@ const Api = ({ api }) => (
           {heard.length > 0 && <p>Eventos: {names(heard)}.</p>}
           {slots.length > 0 && <p>Slots: {names(slots.map((slot) => `#${slot}`))}.</p>}
           {inherits && <p>Aceita também os atributos do elemento ou da peça de comportamento por baixo.</p>}
-          {!current.length && !models.length && !heard.length && !slots.length && !inherits && <p>Sem propriedade própria.</p>}
+          {!props.length && !models.length && !heard.length && !slots.length && !inherits && <p>Sem propriedade própria.</p>}
         </React.Fragment>
       )
     })}
@@ -154,8 +153,7 @@ export const DocsPage = () => {
   const piece = pieces.find(({ id }) => id === preparedMeta.id)
   const guide = docs.guide ?? (piece && guideOf(piece))
   const example = exampleOf(name)?.[tech]
-  // O pacote do React diz, no resumo, que o guia está na página do Vue. Não está mais: aqui ele vem junto
-  const description = docs.description?.component?.replace(/ A forma de usar e o guia ficam na página do componente em Vue; aqui, a versão React\.$/, '')
+  const description = docs.description?.component
   return (
     <>
       <p className="sb-unstyled mb-1 flex flex-wrap items-center gap-2 text-sm font-medium">
@@ -168,14 +166,14 @@ export const DocsPage = () => {
       {status && status !== 'stable' && <p><strong>{STATUS[status].label}.</strong> {STATUS[status].hint}</p>}
       {piece && <Import api={piece[side]} />}
       {guide && <Guide guide={guide} />}
-      {piece?.customization === 'theme+recipes' && <p>Cores, cantos e fontes mudam pelo tema. A forma de cada parte muda por receita, um recurso <strong>experimental</strong>: está no npm, e pode mudar em qualquer versão.</p>}
+      {piece?.customization === 'theme+recipes' && <p>Cores, cantos, medidas e fontes vêm da identidade. A forma de cada parte também se troca, por receita.</p>}
       {preparedMeta.component && <Heading>Experimente</Heading>}
       <Primary />
       {preparedMeta.component && <Controls />}
       {example && (
         <>
           <Heading>Exemplo completo</Heading>
-          <p>{piece?.testedOutside ? `Para copiar. Este código foi compilado e usado pelo teclado num projeto de fora, com a versão ${piece.evidence.versions[side]}.${piece[side].availability.version === piece.evidence.versions[side] ? '' : ` No npm está a ${piece[side].availability.version}.`}` : 'Para copiar. Este código ainda não tem execução registrada num projeto de fora.'}</p>
+          <p>{piece?.testedOutside ? 'Para copiar. Este código foi compilado e usado pelo teclado num projeto de fora.' : 'Para copiar. Este código ainda não tem execução registrada num projeto de fora.'}</p>
           <Source code={example.code} language={example.language} />
         </>
       )}

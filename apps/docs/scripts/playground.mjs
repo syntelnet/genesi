@@ -1,5 +1,5 @@
 // O Framework Playground funcionando: cada controle muda só a identidade certa. O roteiro é o mesmo para Vue e React.
-//   pnpm --filter @syntelnet/docs build-storybook && pnpm --filter @syntelnet/docs playground
+//   pnpm --filter @genesi/docs build-storybook && pnpm --filter @genesi/docs playground
 //   --dir ../docs-react/storybook-static (o de React)   --url http://localhost:6006 (um servidor já aberto)
 import assert from 'node:assert/strict'
 import { browser, option, serve } from './storybook.mjs'
@@ -85,7 +85,7 @@ await scene('caixa, opção e chave: outra forma, o mesmo comportamento', 'labor
 
 await scene('tema da página e tema da coluna', 'laboratório', async (page) => {
   await inColumn(page, 'Sul').getByText('Claro', { exact: true }).click()
-  await page.evaluate(() => document.documentElement.classList.add('dark'))
+  await page.evaluate(() => { document.documentElement.dataset.genesiMode = 'dark' })
   await assertStyle(page, 'norte', 'backgroundColor', 'rgb(120, 200, 230)')
   await assertStyle(page, 'sul', 'backgroundColor', 'rgb(150, 60, 24)')
   await inColumn(page, 'Sul').getByText('Escuro', { exact: true }).click()

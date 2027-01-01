@@ -4,14 +4,13 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { ROOT, resolveExport } from './packages.mjs'
 
-const UI = join(ROOT, 'packages/ui-react')
+const UI = join(ROOT, 'packages/react')
 const ts = createRequire(join(UI, 'package.json'))('typescript')
 
-/** neutral: nomes de src/neutral, para comparar com a entrada publicada de mesmo nome (neutral/shell) */
-export function loadReact(paths, neutral = []) {
+export function loadReact(paths) {
   const { config } = ts.readConfigFile(join(UI, 'tsconfig.json'), ts.sys.readFile)
   const { options } = ts.parseJsonConfigFileContent({ ...config, include: [] , files: ['src/index.ts'] }, ts.sys, UI)
-  const entries = Object.fromEntries([...paths.map((path) => [path, resolveExport('ui-react', path === '.' ? '.' : `./${path}`)]), ...neutral.map((name) => [`neutral/${name}`, join(UI, 'src/neutral', `${name}.ts`)])].filter(([, file]) => file))
+  const entries = Object.fromEntries(paths.map((path) => [path, resolveExport('react', path === '.' ? '.' : `./${path}`)]).filter(([, file]) => file))
   const program = ts.createProgram(Object.values(entries), { ...options, noEmit: true, types: [] })
   const checker = program.getTypeChecker()
   const docOf = (symbol) => ts.displayPartsToString(symbol.getDocumentationComment(checker)).replace(/\s+/g, ' ').trim()

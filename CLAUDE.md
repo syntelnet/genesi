@@ -1,81 +1,61 @@
 # Genesi. Orientações de trabalho
 
-Monorepo pnpm do Genesi., a base em React e Vue para construir design systems. Os pacotes publicados se chamam `@syntelnet/*` e ainda trazem o tema e a marca da
-Syntel Soluções; a distribuição sem marca existe, mas não tem nome definitivo nem está no npm.
+Monorepo pnpm do Genesi., o framework em React e Vue para construir design systems. Os pacotes se chamam `@genesi/*`.
 
 | Leia | Para saber |
 |---|---|
-| [VISION.md](VISION.md) | Destino, fronteiras entre framework, design system e produto, questões abertas |
-| [ROADMAP.md](ROADMAP.md) | Fases, dependências, evidências e critérios para retirar contratos antigos |
+| [README.md](README.md) | Os pacotes, a instalação e as pastas |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Onde cada coisa mora, nomes, idioma, forma e cor, histórias, commits |
-| [README.md](README.md) | Instalação, temas e pacotes atuais |
+| [VISION.md](VISION.md) | O que é do framework, do design system e do produto; quando recusar |
+| [architecture/README.md](architecture/README.md) | Por que é assim: papéis, receitas, partes e escopo |
+| [ROADMAP.md](ROADMAP.md) | O que falta e os defeitos conhecidos |
+| [quality/README.md](quality/README.md) | O que cada conferência protege, e o que nenhuma vê |
 
-README, CONTRIBUTING e Storybook apresentam o Genesi. como produto independente. Ao mexer neles:
+## Regras que não se negociam
 
-- O nome público é **Genesi.**, em letra, sem símbolo e sempre com o ponto, que faz parte do logotipo e leva a cor `primary`. Vale no meio da frase; em código, não. A regra
-  está no [CONTRIBUTING](CONTRIBUTING.md#o-nome-genesi). A única assinatura é o texto "Tecnologia Syntel Soluções" no rodapé; sem rodapé, sem crédito.
-- Nome de pacote, link do repositório, autoria, histórico e licença ficam como são.
-- Diga sempre se algo está **publicado**, é **experimental**, é **candidato local** ou é **exemplo**. Os números saem de `inventory/catalog.csv`.
-- React e Vue têm o mesmo peso. Uma página de texto se escreve uma vez, em `apps/docs/src/docs`; o que muda por tecnologia vai em `<Framework>` ou `<In>`, e nada
-  do outro lado aparece. O menu, as tecnologias e os endereços que mudaram ficam em `apps/docs/.storybook/navigation.js`.
-- A aparência da documentação (`--doc-*`, em `apps/docs/.storybook`) não chega aos exemplos, e a dos exemplos (`apps/docs/.storybook/identity`) não chega a ela.
-- O que é da marca (`apps/docs/src/brand`, `src/legacy`, `BrainRed`, `SyntelCredit`) sai só no Storybook de compatibilidade. Não o apague: quem já instalou
-  depende dele.
+- **O Genesi. é só o framework.** Marca, cor, fonte, logotipo ou preferência de uma organização não entra em pacote, exemplo, teste nem documento. Vai para o design system
+  dela, num repositório à parte. O modelo está em [examples/design-system](examples/design-system).
+- **Nada sobra.** O que não serve a um projeto novo sai: nome antigo, caminho de transição, relatório de etapa, captura de tela. O histórico fica no Git.
+- **React e Vue são equivalentes,** cada um com exemplos idiomáticos. O que muda em um muda no outro, no mesmo pull request.
+- **Privacidade.** Nenhum nome, dado, tela ou material de quem usa o framework em código, exemplo, teste, documento ou commit. Exemplos usam empresas fictícias. `/docs/` é
+  anotação local, ignorada pelo Git: não a cite em arquivo público.
+- **O nome é Genesi., com o ponto,** também no meio da frase; em código, não ([a grafia](CONTRIBUTING.md#o-nome-genesi)). A única assinatura é o texto "Tecnologia Syntel
+  Soluções", no rodapé da documentação.
 
 ## Antes de mudar
 
-- Identifique a tarefa pedida e o critério de aceite. Leia a ficha fornecida e só a parte pertinente do roteiro. Se a
-  ficha não foi fornecida, peça: ela não está no repositório.
-- Execute só o incremento pedido. Não avance para outra fase por conta própria.
 - Confira `git status` e preserve as mudanças que já estavam lá.
-- Confirme convenções e comandos nos arquivos. Uma questão aberta na visão não se resolve por conveniência no código.
-
-## O que preservar
-
-- APIs públicas, compatibilidade documentada, licenças e autoria. Nome trocado continua valendo, com aviso, como diz o
-  CONTRIBUTING. `packages/brand` tem licença própria, fora da MIT.
-- A separação entre framework e identidades: preferência visual de uma organização não vira regra do framework, e o
-  framework não depende do design system de ninguém. Não crie vínculos novos com `@syntelnet/brand`.
-- A privacidade dos consumidores: nenhum nome, dado, tela ou material privado em código, exemplo, teste, documento ou
-  commit. `/docs/` é anotação local, ignorada pelo Git: não a cite em arquivo público.
+- Confirme convenções e comandos nos arquivos. Questão aberta não se resolve por conveniência no código.
 
 ## Ao mudar
 
-- Mantenha React e Vue equivalentes, cada um com exemplos idiomáticos.
-- Conforme o risco, avalie comportamento, CSS distribuído, tipos, teclado, foco, temas, localização e consumo fora do
-  monorepo. O que funciona pelo workspace pode falhar no pacote instalado.
-- Justifique dependência ou abstração nova. Decisão de impacto duradouro registra alternativas e consequências.
-- Capacidade nova do framework que se possa ver entra também no Framework Playground, só pela entrada pública.
+- Conforme o risco, avalie comportamento, CSS distribuído, tipos, teclado, foco, temas, localização e consumo fora do monorepo. O que funciona pelo workspace pode falhar
+  no pacote instalado.
+- Justifique dependência ou abstração nova.
+- Uma página de texto se escreve uma vez, em `apps/docs/src/docs`; o que muda por tecnologia vai em `<Framework>` ou `<In>`. O menu fica em
+  `apps/docs/.storybook/navigation.js`.
+- A aparência da documentação (`--doc-*`) não chega aos exemplos, e a dos exemplos não chega a ela.
+- Capacidade nova que se possa ver entra também no Framework Playground, só pela entrada pública.
 - Atualize testes, histórias e documentação junto. Mudança que alguém de fora nota leva um changeset.
-- Testes visuais, testes automáticos de acessibilidade e revisão humana se complementam: nenhum substitui o outro.
-  Investigue a diferença antes de atualizar uma referência ou aprovar uma mudança visual.
+- Testes visuais, testes automáticos de acessibilidade e revisão humana se complementam. Investigue a diferença antes de atualizar uma referência.
 
 ## Comandos
 
-Definidos no `package.json` da raiz e dos pacotes, no CONTRIBUTING e em `.github/workflows/ci.yml`. Node em `.nvmrc`.
-
-| Comando | Finalidade |
+| Comando | Para quê |
 |---|---|
-| `corepack pnpm install` | Instala as dependências do workspace |
-| `corepack pnpm test` | Testes de todos os pacotes que os têm |
-| `corepack pnpm build` | Tokens, logotipos, tipos e o pacote React |
-| `corepack pnpm --filter @syntelnet/ui-react typecheck` | Tipos do pacote React, sem gerar arquivos |
-| `corepack pnpm storybook` | Documentação Vue, na porta 6006 |
-| `corepack pnpm storybook:react` | Documentação React, na porta 6007 |
-| `corepack pnpm build-storybook` | Os dois Storybooks do site, estáticos |
-| `corepack pnpm --filter @syntelnet/docs site` | O site sem marca, e a moldura separada dos exemplos; exige o Storybook estático. Para React, `--dir storybook-static/react` |
-| `corepack pnpm --filter @syntelnet/docs navigation` | A navegação: escolher a tecnologia, buscar, trocar, voltar, endereços antigos. Exige o Storybook estático dos dois lados |
-| `corepack pnpm build-storybook:compat` | Os mesmos, com o tema publicado e o que é da marca, em `apps/docs/compat-static`. Não vai para o site |
-| `corepack pnpm --filter @syntelnet/docs compat` | O tema, as fontes e as peças da marca, para quem já usa; exige o de compatibilidade. Para React, `--dir compat-static/react` |
-| `corepack pnpm --filter @syntelnet/docs a11y` | Acessibilidade das histórias Vue; exige o Storybook estático |
-| `corepack pnpm --filter @syntelnet/docs a11y --dir storybook-static/react` | O mesmo, nas histórias React |
-| `corepack pnpm --filter @syntelnet/docs playground` | O roteiro do Framework Playground; exige o Storybook estático. Para React, `--dir storybook-static/react`; com um servidor aberto, `--url` |
-| `node --test quality/*.test.mjs architecture/*.test.mjs` | As regras de peso, e o registro das depreciações contra o código |
+| `corepack pnpm install` | Instala o workspace. Node em `.nvmrc` |
+| `corepack pnpm test` | Testes de todos os pacotes |
+| `corepack pnpm build` | CSS dos tokens, tipos e o pacote React |
+| `corepack pnpm --filter @genesi/react typecheck` | Tipos do React, sem gerar arquivos |
+| `corepack pnpm storybook`, `storybook:react` | A documentação, nas portas 6006 e 6007 |
+| `corepack pnpm build-storybook` | Os dois Storybooks do site, estáticos. As conferências abaixo os leem; para o React, `--dir storybook-static/react` |
+| `corepack pnpm --filter @genesi/docs <conferência>` | `a11y`, `interaction`, `server`, `site`, `navigation`, `playground`, `visual parity`, `catalog --check` |
+| `node distribution/pack.mjs --out <pasta>` | Os cinco pacotes em arquivos, para instalar num projeto ou conferir |
+| `node distribution/check.mjs`, `node examples/check.mjs`, `node quality/size.mjs` | As provas num projeto de fora, com `--out <pasta>` |
 | `corepack pnpm changeset` | Registra uma mudança a publicar |
 
 Nunca diga que um comando passou sem tê-lo executado nesta tarefa. Commit, push, versão e publicação, só quando pedidos.
 
 ## Ao encerrar
 
-Relate o que mudou, as verificações executadas e o resultado de cada uma, limitações, pendências e a próxima ação.
-Separe o que está concluído do que é proposta. Atualize a situação no roteiro só com a evidência da fase em mãos.
+Relate o que mudou, as verificações executadas com o resultado de cada uma, as limitações e a próxima ação. Separe o que está concluído do que é proposta.

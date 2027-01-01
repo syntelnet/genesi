@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Button, Checkbox, FieldGroup, FormField, Input, ProgressBar, RadioGroup, RadioGroupItem, Surface, Switch, Tag, TextLink, type CheckedState } from '@syntelnet/ui-react'
-import { SearchIcon } from '../../../../experiments/identity/react/src/Icon'
-import { NorteEdit } from '../../../../experiments/identity/react/src/NorteEdit'
-import { SulEdit } from '../../../../experiments/identity/react/src/SulEdit'
+import { Button, Checkbox, FieldGroup, FormField, Input, ProgressBar, RadioGroup, RadioGroupItem, Surface, Switch, Tag, TextLink, type CheckedState } from '@genesi/react'
+import { SearchIcon } from '../../../../consumers/identity/react/src/Icon'
+import { NorteEdit } from '../../../../consumers/identity/react/src/NorteEdit'
+import { SulEdit } from '../../../../consumers/identity/react/src/SulEdit'
 import { css, text } from '../../../docs/src/playground/ui.js'
 
 /** Os mesmos componentes em toda coluna. structure: qual das duas telas de edição; status: a identidade declara as situações */

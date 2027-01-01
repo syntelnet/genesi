@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { DOT, split, wordmark } from '../../.storybook/wordmark.js'
@@ -25,10 +25,10 @@ test('a página pinta o ponto, também dentro de negrito, e não mexe em código
   assert.equal(tree.children[1], code)
 })
 
-// Ficam como foram escritos: históricos publicados, respostas guardadas de um teste, e os dois pacotes cuja versão daqui já está no npm
+// Ficam como foram escritos os históricos publicados
 test('nenhum texto do repositório escreve o nome sem o ponto', () => {
   const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '*.md', '*.mdx'], { cwd: repository, encoding: 'utf8' }).trim().split('\n')
-  const wrong = files.filter((file) => !/CHANGELOG\.md$|^experiments\/adoption\/results\/|^packages\/(tokens|brand)\//.test(file)).flatMap((file) =>
+  const wrong = files.filter((file) => !/CHANGELOG\.md$/.test(file) && existsSync(`${repository}/${file}`)).flatMap((file) =>
     readFileSync(`${repository}/${file}`, 'utf8').split('\n').flatMap((line, index) => (/(?<![\w/@`-])Genesi(?![\w.`\]])/.test(line) ? [`${file}:${index + 1}`] : [])))
   assert.deepEqual(wrong, [])
 })

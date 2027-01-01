@@ -11,13 +11,10 @@ o Genesi. é dividido em camadas, cada uma num pacote, e cada camada usa só as 
 
 | Camada | Pacote | Serve para |
 |---|---|---|
-| Tokens | `@syntelnet/tokens` | Vue, React, React Native, Blade e HTML puro |
-| Receitas | `@syntelnet/recipes` | Vue e React na web |
-| Funções | `@syntelnet/core` | Vue e React: datas, máscaras, horários, a animação explicativa |
-| Componentes | `@syntelnet/ui-vue`, `@syntelnet/ui-react` | Cada framework |
-
-Um sexto pacote, `@syntelnet/brand`, guarda os logotipos de quem mantém o Genesi. e tem licença própria. Nenhuma camada precisa dele: os componentes publicados ainda o
-trazem por compatibilidade, e a [distribuição sem marca](?path=/docs/primeiros-passos-o-que-instalar-hoje--visão-geral) não.
+| Tokens | `@genesi/tokens` | Vue, React, React Native, Blade e HTML puro |
+| Receitas | `@genesi/recipes` | Vue e React na web |
+| Funções | `@genesi/core` | Vue e React: datas, máscaras, horários, a animação explicativa |
+| Componentes | `@genesi/vue`, `@genesi/react` | Cada framework |
 
 Regras de negócio (CNPJ, CEP, telefone, cidades do IBGE) não entram no Genesi., e ficam em cada projeto.
 O Genesi. traz a forma e o comportamento, como o campo que formata enquanto a pessoa digita, com o formato que o
@@ -25,20 +22,19 @@ projeto passa.
 
 ### Tokens
 
-A fonte é um arquivo JSON no formato do W3C (Design Tokens), em dois níveis, como no Carbon: a paleta
-(`palette.json`, os tons do Carbon: `gray-10` a `gray-100`, `red-10` a `red-100`) e os papéis (`light.json` e
-`dark.json`: `background`, `layer`, `foreground`, `link`), que apontam para um tom. A partir dele saem as variáveis
-CSS, o preset do Tailwind 3, o `theme.css` do Tailwind 4 e um objeto JavaScript com tipos, para o React Native.
-Um tema troca os valores dos papéis: cores, cantos e fontes. A forma das partes de uma peça se troca por receita, e isso ainda é experimental, em oito peças. Os nomes oficiais dos papéis são os do Carbon;
-`muted`, `secondary`, `input`, `card` e `popover`, vindos do shadcn, são apelidos.
+Um tema é uma **identidade em dados**: um arquivo com os tons (`palette`) e os papéis (`background`, `layer`, `primary`), em cada modo e densidade. Os papéis são o
+contrato entre a identidade e as peças, e estão em `ROLES`. O pacote confere o arquivo, mede o contraste e gera o CSS: um bloco de variáveis por identidade, preso ao
+atributo `data-genesi-scope`. Traz também os nomes para o Tailwind 3 e 4, e os valores finais num objeto, para quem não usa CSS.
+
+Uma peça nunca conhece um valor, só o papel. Por isso a mesma página pode ter duas identidades, e uma identidade nova não pede mudança em peça nenhuma.
 
 ### Receitas
 
 A forma de cada componente com variação (variantes, tamanhos, tons, situações) fica escrita uma vez, em funções que
 devolvem classes, como `buttonVariants({ variant, size, iconOnly })` ou `fieldVariants({ size })`. Em Vue e em React,
 o componente é uma casca fina sobre a receita: o `.vue` não guarda mapa de classes por opção (o teste confere). Ícones,
-textos e comportamento ficam no componente. Uma identidade pode somar classes à receita de cada parte ou pôr outra no lugar, como mostra o
-[Playground](./?path=/story/framework-playground-receitas--playground). O Tailwind do projeto precisa ler as receitas (`@syntelnet/recipes/src`).
+textos e comportamento ficam no componente. Em oito peças, uma identidade pode somar classes à receita de cada parte ou pôr outra no lugar, como mostra o
+[Playground](./?path=/story/framework-playground-receitas--playground). O Tailwind do projeto precisa ler as receitas (`@genesi/recipes/src`).
 
 ### Componentes
 
@@ -49,7 +45,7 @@ biblioteca por baixo pode mudar sem quebrar quem usa.
 
 Os dois pacotes têm os mesmos componentes, com os mesmos nomes, propriedades e histórias, e comportamento
 equivalente. A cada mudança, a integração contínua fotografa as histórias do React e compara com as do Vue. A diferença sem explicação reprova, e as conhecidas
-ficam [escritas](https://github.com/syntelnet/genesi/blob/main/inventory/CATALOG.md#exceções). O que muda é o
+ficam [escritas uma a uma](https://github.com/syntelnet/genesi/blob/main/apps/docs/scripts/visual/exceptions.mjs). O que muda é o
 jeito de cada framework, como mostra a tabela abaixo. Quem usa o Genesi. encontra só o lado dele em
 [API em comum](?path=/docs/referência-api-em-comum--visão-geral), com o glossário de propriedades, que todo componente novo segue.
 
@@ -74,10 +70,11 @@ outro, na mesma página. Nenhum precisa do outro para mostrar o próprio conteú
 | Exemplo completo | `examples/vue` e `examples/react` | Um por tecnologia, compilado fora do repositório |
 | História | Ao lado do componente, em cada pacote | Uma por tecnologia, com o mesmo `title`, o mesmo `id` e o mesmo nome |
 | Propriedades, eventos e slots | Em lugar nenhum: saem do código | — |
-| Menu, endereços que mudaram e tecnologias | `apps/docs/.storybook/navigation.js` | Uma |
+| Menu, nomes permanentes e tecnologias | `apps/docs/.storybook/navigation.js` | Uma |
 
 **O título põe a peça no menu, por função** (`Componentes/Formulários/Input`), e o `id` guarda o endereço dela (`componentes-input`). Mudar a peça de grupo é mudar o
-`title`; o `id` não muda, e os links de fora continuam abrindo. Uma página de texto que muda de lugar entra em `MOVED`.
+`title`; o `id` não muda, e os links de fora continuam abrindo. Uma página de texto tem um nome permanente em
+`DOCUMENTS`, que a abre em qualquer idioma: `?page=getting-started`.
 
 **Uma tecnologia nova** entra com um Storybook próprio, que carrega as mesmas páginas, e uma linha em `ADAPTERS`. O texto que não fala de tecnologia não muda.
 
@@ -88,8 +85,7 @@ a animação explicativa: o teste confere.
 
 Cada componente diz a situação na própria história (`tags`): `stable` (pode usar; muda só com aviso), `preview`
 (pode usar, a interface ainda pode mudar entre versões menores) ou `deprecated` (vai sair; a documentação diz o que
-usar no lugar). A situação aparece no menu e no catálogo. Um nome trocado continua aceito por uma versão, com um
-aviso no console durante o desenvolvimento, e sai na seguinte.
+usar no lugar). A situação aparece no menu e no catálogo.
 
 ## Idioma
 
@@ -112,16 +108,10 @@ as regras de uso e, com o NativeWind, o mesmo preset do Tailwind. Os componentes
 
 ## Publicação
 
-Os pacotes são públicos, no npm. Um app Vue instala só o `@syntelnet/ui-vue`, e um app React só o
-`@syntelnet/ui-react`: cada um traz os outros. Um projeto sem componentes (Blade, HTML puro) instala só os tokens:
+Um app Vue instala só o `@genesi/vue`, e um app React, só o `@genesi/react`: cada um traz os outros. Um projeto sem componentes (Blade, HTML puro) instala só o
+`@genesi/tokens`.
 
-```bash
-npm install @syntelnet/ui-vue      # app Vue
-npm install @syntelnet/ui-react    # app React
-npm install @syntelnet/tokens      # qualquer outro
-```
-
-As versões vêm do Changesets: cada mudança que alguém de fora vai notar ganha um arquivo em `.changeset`, junto com
-o código. Na hora de publicar, os arquivos viram o `CHANGELOG.md` de cada pacote (a página Novidades mostra os dois),
-e o fluxo "Pacotes" publica, só com os testes passando, pelo trusted publishing do npm: sem token guardado, e cada
-versão com a prova de origem (provenance) que liga o pacote a este repositório. Antes da 1.0, mudança que quebra sobe a versão menor.
+As versões vêm do Changesets: cada mudança que alguém de fora vai notar ganha um arquivo em `.changeset`, junto com o código. Na hora de publicar, os arquivos viram o
+`CHANGELOG.md` de cada pacote, que a página [Novidades](?path=/docs/referência-novidades--visão-geral) mostra. O envio sai do GitHub, só com os testes passando, sem senha
+guardada e com a prova de origem que liga o pacote a este repositório. Antes da 1.0, mudança que quebra sobe a versão menor. O passo a passo está em
+[Publicar e atualizar](https://github.com/syntelnet/genesi/blob/main/distribution/RELEASE.md).

@@ -1,11 +1,11 @@
 import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
-import { PageIntro, CardGrid, Card, Credits, Framework, Frameworks, docsHref } from './kit.jsx'
+import { PageIntro, CardGrid, Card, Credits, Framework, Frameworks, In, docsHref } from './kit.jsx'
 
 <Meta title="Primeiros passos/Comece aqui" />
 
 <Unstyled>
 <PageIntro eyebrow="Primeiros passos" title="Comece aqui">
-  Do projeto vazio à primeira tela em cinco passos. O código desta página, e de todas as outras, é o da tecnologia escolhida no alto do menu. Para
+  Da instalação à primeira tela em cinco passos. O código desta página, e de todas as outras, é o da tecnologia escolhida no alto do menu. Para
   mudar de tecnologia, troque ali: você continua na mesma página.
 </PageIntro>
 </Unstyled>
@@ -15,14 +15,14 @@ import { PageIntro, CardGrid, Card, Credits, Framework, Frameworks, docsHref } f
 <Frameworks>
 <Framework name="Vue">
 
-Você precisa do Node 22 ou mais novo e de um projeto em **Vue 3.5** com o **Tailwind** 3.4 ou 4. Não há folha de estilo pronta para copiar: o
-Tailwind do projeto gera só as classes usadas. Os componentes ainda não trazem tipos para o TypeScript.
+Você precisa do Node 22 ou mais novo e de um projeto em **Vue 3.5** com o **Tailwind** 4.0.12 ou mais novo, ou o 3.4. Não há folha de estilo pronta para
+copiar: o Tailwind do projeto gera só as classes usadas. Os tipos para o TypeScript vêm no pacote.
 
 </Framework>
 <Framework name="React">
 
-Você precisa do Node 22 ou mais novo e de um projeto em **React 19** com o **Tailwind** 3.4 ou 4. Não há folha de estilo pronta para copiar: o
-Tailwind do projeto gera só as classes usadas. Os tipos para o TypeScript vêm no pacote.
+Você precisa do Node 22 ou mais novo e de um projeto em **React 19** com o **Tailwind** 4.0.12 ou mais novo, ou o 3.4. Não há folha de estilo pronta para
+copiar: o Tailwind do projeto gera só as classes usadas. Os tipos para o TypeScript vêm no pacote.
 
 </Framework>
 </Frameworks>
@@ -35,26 +35,54 @@ Ainda não tem projeto? [Primeira tela](?path=/docs/primeiros-passos-primeira-te
 <Framework name="Vue">
 
 ```sh
-npm install @syntelnet/ui-vue
+npm install @genesi/vue
 ```
 
 </Framework>
 <Framework name="React">
 
 ```sh
-npm install @syntelnet/ui-react
+npm install @genesi/react
 ```
 
 </Framework>
 </Frameworks>
 
-O pacote traz junto os tokens, as receitas, as fontes e as bibliotecas de base. Algumas peças (tabela,
-calendário, editor, gráfico) pedem uma biblioteca a mais, só quando usadas: a página de cada uma diz qual, em **Importação**.
+O pacote traz junto os valores, as receitas e as bibliotecas de base. Algumas peças (tabela, calendário, editor, gráfico) pedem uma biblioteca a mais,
+só quando usadas: a página de cada uma diz qual, em **Importação**.
 
-Ele vem com um tema próprio, diferente do que você vê nesta documentação, e com um pacote de marca que não aparece sem você pedir. Para usar as cores e as fontes
-daqui, ou as suas, veja [O que instalar hoje](?path=/docs/primeiros-passos-o-que-instalar-hoje--visão-geral).
+### Enquanto não está no npm
 
-## 2. Importe os estilos
+Gere os pacotes no repositório do Genesi., com o Node 24:
+
+```sh
+git clone https://github.com/syntelnet/genesi.git
+cd genesi
+corepack pnpm install
+corepack pnpm build
+node distribution/pack.mjs --out ~/genesi-pacotes
+```
+
+E instale os quatro juntos no seu projeto, para o npm não procurar nenhum deles na internet:
+
+<Frameworks>
+<Framework name="Vue">
+
+```sh
+npm install ~/genesi-pacotes/genesi-{tokens,recipes,core,vue}-*.tgz
+```
+
+</Framework>
+<Framework name="React">
+
+```sh
+npm install ~/genesi-pacotes/genesi-{tokens,recipes,core,react}-*.tgz
+```
+
+</Framework>
+</Frameworks>
+
+## 2. Ligue o tema
 
 <Frameworks>
 <Framework name="Vue">
@@ -62,7 +90,7 @@ daqui, ou as suas, veja [O que instalar hoje](?path=/docs/primeiros-passos-o-que
 ```css
 /* app.css */
 @import 'tailwindcss';
-@import '@syntelnet/ui-vue/styles.css';
+@import '@genesi/vue/styles.css';
 ```
 
 </Framework>
@@ -71,16 +99,80 @@ daqui, ou as suas, veja [O que instalar hoje](?path=/docs/primeiros-passos-o-que
 ```css
 /* app.css */
 @import 'tailwindcss';
-@import '@syntelnet/ui-react/styles.css';
+@import '@genesi/react/styles.css';
 ```
 
 </Framework>
 </Frameworks>
 
-Essa linha traz o tema claro e escuro, as fontes, os plugins do Tailwind e as pastas que ele precisa ler. Com o
-Tailwind 3, use o preset `@syntelnet/tokens/tailwind`, inclua as pastas do pacote de componentes e das receitas em `content` e
-importe `@syntelnet/tokens/fonts.css` no app. O tema escuro vale com a classe `dark` no `<html>`; o `useTheme` guarda
-a escolha da pessoa.
+No `<html>`, diga qual identidade vale e em qual modo:
+
+```html
+<html lang="pt-BR" data-genesi-scope="neutral" data-genesi-mode="light">
+```
+
+`neutral` é a identidade que vem pronta, cinza e azul, a mesma desta documentação. Sem esses atributos, as peças ficam sem cor. Para pôr a sua no lugar, veja
+[Identidade e receitas](?path=/docs/criar-seu-design-system-identidade-e-receitas--visão-geral).
+
+- **Tema escuro:** `data-genesi-mode="dark"`. O `useTheme`, de <In vue="@genesi/vue" react="@genesi/react" />, troca o atributo e guarda a escolha da pessoa. A
+  classe `dark:` do Tailwind acompanha.
+- **Fontes:** nenhuma vem junto. A neutra usa a do sistema; a da sua identidade, o projeto importa.
+
+### Com o Tailwind 3
+
+O preset traz os nomes, e o Tailwind precisa saber onde ler as classes:
+
+<Frameworks>
+<Framework name="Vue">
+
+```js
+// tailwind.config.js
+import genesi from '@genesi/tokens/tailwind'
+
+export default {
+  presets: [genesi],
+  content: [
+    './src/**/*.{vue,js,ts}',
+    './node_modules/@genesi/vue/src/**/*.{vue,js}',
+    './node_modules/@genesi/recipes/src/**/*.js',
+  ],
+}
+```
+
+</Framework>
+<Framework name="React">
+
+```js
+// tailwind.config.js
+import genesi from '@genesi/tokens/tailwind'
+
+export default {
+  presets: [genesi],
+  content: [
+    './src/**/*.{ts,tsx}',
+    './node_modules/@genesi/react/dist/**/*.js',
+    './node_modules/@genesi/recipes/src/**/*.js',
+  ],
+}
+```
+
+</Framework>
+</Frameworks>
+
+Na entrada do app, depois do CSS do Tailwind, os valores:
+
+```js
+import '@genesi/tokens/scope.css'
+import '@genesi/tokens/neutral.css'
+```
+
+<Frameworks>
+<Framework name="React">
+
+Para o `Prose` e o editor de texto, importe também `@genesi/react/rich-text.css`.
+
+</Framework>
+</Frameworks>
 
 ## 3. Configure o app
 
@@ -92,7 +184,7 @@ os textos.
 
 ```js
 // app.js
-import { genesi } from '@syntelnet/ui-vue'
+import { genesi } from '@genesi/vue'
 
 app.use(genesi({
   link: Link,                         // o link do Inertia ou do Vue Router
@@ -106,7 +198,7 @@ app.use(genesi({
 
 ```tsx
 // app.tsx
-import { GenesiProvider } from '@syntelnet/ui-react'
+import { GenesiProvider } from '@genesi/react'
 
 <GenesiProvider
   link={Link}                         // o link do Inertia ou do React Router
@@ -131,8 +223,8 @@ Com o Inertia, o link, a visita e a guarda de saída vêm prontos:
 <Framework name="Vue">
 
 ```js
-import { genesi } from '@syntelnet/ui-vue'
-import { inertiaNavigation } from '@syntelnet/ui-vue/inertia'
+import { genesi } from '@genesi/vue'
+import { inertiaNavigation } from '@genesi/vue/inertia'
 
 app.use(genesi({ ...inertiaNavigation() }))
 ```
@@ -141,8 +233,8 @@ app.use(genesi({ ...inertiaNavigation() }))
 <Framework name="React">
 
 ```tsx
-import { GenesiProvider } from '@syntelnet/ui-react'
-import { inertiaNavigation } from '@syntelnet/ui-react/inertia'
+import { GenesiProvider } from '@genesi/react'
+import { inertiaNavigation } from '@genesi/react/inertia'
 
 const navigation = inertiaNavigation() // uma vez, fora do componente
 
@@ -166,9 +258,9 @@ Cada componente tem o próprio caminho; importe só o que a tela usa.
 ```vue
 <script setup>
 import { ref } from 'vue'
-import { Button } from '@syntelnet/ui-vue/button'
-import { Input } from '@syntelnet/ui-vue/input'
-import { FormField } from '@syntelnet/ui-vue/form-field'
+import { Button } from '@genesi/vue/button'
+import { Input } from '@genesi/vue/input'
+import { FormField } from '@genesi/vue/form-field'
 
 const name = ref('')
 </script>
@@ -186,9 +278,9 @@ const name = ref('')
 
 ```tsx
 import { useState } from 'react'
-import { Button } from '@syntelnet/ui-react/button'
-import { Input } from '@syntelnet/ui-react/input'
-import { FormField } from '@syntelnet/ui-react/form-field'
+import { Button } from '@genesi/react/button'
+import { Input } from '@genesi/react/input'
+import { FormField } from '@genesi/react/form-field'
 
 export function NovoProjeto() {
   const [name, setName] = useState('')
@@ -252,7 +344,7 @@ dados de exemplo pelos do projeto.
   <Card title="Primeira tela" href={docsHref('Primeiros passos/Primeira tela')}>O mesmo começo, arquivo por arquivo, até um formulário com janela funcionando.</Card>
   <Card title="Qual controle usar" href={docsHref('Componentes/Qual controle usar')}>Entre Select e Combobox, Checkbox e Switch, aviso e janela: qual serve a cada tarefa.</Card>
   <Card title="Escrita" href={docsHref('Fundamentos/Escrita')}>Como escrever botões, erros, avisos e listas vazias.</Card>
-  <Card title="Catálogo" href={docsHref('Componentes/Catálogo')}>Todos os componentes e padrões, com a situação de cada um.</Card>
+  <Card title="Identidade e receitas" href={docsHref('Criar seu design system/Identidade e receitas')}>Pôr as cores, as medidas e a forma da sua organização.</Card>
 </CardGrid>
 <Credits />
 </Unstyled>

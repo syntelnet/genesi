@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { ROOT } from './packages.mjs'
 
-const ts = createRequire(join(ROOT, 'packages/ui-react/package.json'))('typescript')
+const ts = createRequire(join(ROOT, 'packages/react/package.json'))('typescript')
 
 export function sampleOf(source, wanted = () => true) {
   const file = ts.createSourceFile('historia.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
