@@ -19,15 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm build-storybook
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: storybook
           path: apps/docs/storybook-static
@@ -46,19 +46,19 @@ jobs:
           - { browser: firefox, theme: light }
           - { browser: webkit, theme: light }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps ${{ matrix.mode.browser }}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: storybook
           path: apps/docs/storybook-static
       - run: pnpm --filter @syntelnet/docs interaction --side ${{ matrix.side }} --dir ${{ matrix.side == 'react' && 'storybook-static/react' || 'storybook-static' }} --browser ${{ matrix.mode.browser }} --theme ${{ matrix.mode.theme }} --report uso.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: uso-${{ matrix.side }}-${{ matrix.mode.browser }}-${{ matrix.mode.theme }}
@@ -69,13 +69,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium firefox webkit
       - run: pnpm build
       # Cada passo roda mesmo que o anterior reprove: são perguntas diferentes
       - run: node distribution/check.mjs --out "$RUNNER_TEMP/distribuicao"
@@ -87,3 +87,5 @@ jobs:
         run: node experiments/planning/check.mjs --out "$RUNNER_TEMP/ensaio"
       - if: always()
         run: node experiments/formats/check.mjs --out "$RUNNER_TEMP/ensaio"
+      - if: always()
+        run: for browser in chromium firefox webkit; do node experiments/behavior/check.mjs --out "$RUNNER_TEMP/ensaio" --browser $browser || failed=1; done; exit ${failed:-0}

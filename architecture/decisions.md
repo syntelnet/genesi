@@ -7,20 +7,20 @@ dependem também de uma [hipótese aberta](README.md#hipóteses-abertas). "M1" a
 
 | # | Decisão | Situação | Confirmada em |
 |---|---|---|---|
-| [D01](#d01--abordagem) | Receitas substituíveis, partes para a anatomia, geração só do esqueleto | Sustentada pela 05B; falta o aceite da mantenedora | 05B |
+| [D01](#d01--abordagem) | Receitas substituíveis, partes para a anatomia, geração só do esqueleto | Sustentada pela 05B e pela 06B; falta o aceite da mantenedora | 05B |
 | [D02](#d02--pacotes-e-direção-das-dependências) | Três pacotes neutros; os atuais viram fachada | Sustentada na separação, com a fachada adiada; nomes em aberto | 05E e 05K; fachada depois do nome (E6) |
 | [D03](#d03--tokens-e-modos) | Papéis em variáveis CSS, completos em cada modo | Sustentada pela 05C, com dois ajustes | 05C |
-| [D04](#d04--escopo-e-herança) | Escopo por atributo, com os atributos repetidos em cada portal | Sustentada na janela, com um ajuste | 05B; demais portais na 05F |
+| [D04](#d04--escopo-e-herança) | Escopo por atributo, com os atributos repetidos em cada portal | Sustentada em todas as camadas: janela, painel, menu, submenu, popover, lista e dica | 05B e 05L |
 | [D05](#d05--anatomia-e-slots) | Partes com nome, só onde um caso pede | Sustentada no campo e no botão; papéis de ícone não testados | 05B, 05D |
 | [D06](#d06--estilos-e-precedência) | A receita da identidade substitui a padrão; a classe do uso vence | Sustentada, com um ajuste para CSS comum | 05B, 05D |
-| [D07](#d07--comportamento) | Contrato do Genesi sobre reka-ui e Ark UI | Sustentada, com exceções [listadas](../inventory/CATALOG.md#exceções); estados em comum em sete peças | 05B, 05D, 05F |
+| [D07](#d07--comportamento) | Contrato do Genesi sobre reka-ui e Ark UI | Sustentada, com exceções [listadas](../inventory/CATALOG.md#exceções); estados em comum em sete peças; a espera guarda o foco | 05B, 05D, 05F, 05L |
 | [D08](#d08--tipos) | Tipos próprios, gerados também para o Vue | Em parte: tipos da receita e do React. Variantes próprias e Vue não começaram | 05D; o resto na 05F |
 | [D09](#d09--react-e-vue) | O mesmo contrato, cada framework no seu jeito, com SSR testado | Paridade sustentada; servidor provado no catálogo e em projetos com Next.js e Nuxt | 05D, 05J e 05K |
-| [D10](#d10--configuração-do-app-e-estado-global) | Configuração por contexto, sem estado de módulo | Em parte: identidade, modo e densidade. Idioma e fuso não começaram | 05D |
+| [D10](#d10--configuração-do-app-e-estado-global) | Configuração por contexto, sem estado de módulo | Sustentada em idioma, fuso, textos, ícones e identidade. Tema, avisos e preferências guardadas ainda são da página | 05D e 05L |
 | [D11](#d11--impressão) | Papel claro garantido; página e margem opcionais | Sustentada no Chromium, com PDF conferido em duas identidades | 05G |
 | [D12](#d12--motion) | Tempos e curvas viram papéis; espera funcional não | Sustentada em botão, campo, janela e cena explicativa | 05C e 05G; demais peças na 05F |
-| [D13](#d13--coexistência) | Fachadas compatíveis e retirada só na 05L | Contrato mantido, sem fachada ainda | 05E; troca e volta na 06C |
-| [D14](#d14--marca-na-documentação) | Moldura com marca, exemplos neutros | Sustentada nos exemplos para copiar; histórias da casca ainda com o crédito | 05E e 05I; o resto na 06C |
+| [D13](#d13--coexistência) | Fachadas compatíveis e retirada só na 05L | Contrato mantido, sem fachada ainda; migração e volta ensaiadas em projetos sintéticos | 05E e 06C |
+| [D14](#d14--marca-na-documentação) | Documentação com a identidade do Genesi; a mantenedora só no crédito do rodapé | Sustentada no site público. Substitui a de antes da 05K | 05K |
 
 ## D01 · Abordagem
 
@@ -45,6 +45,7 @@ sem copiar código do framework.
 quatro peças precisar de cópia, ou se a versão por partes exigir que a identidade escreva `aria-*` ou controle o foco.
 **Resultado (05B).** Nenhum arquivo copiado, nenhum import interno, nenhum `aria-*` escrito pela identidade, em Vue e React.
 Uma identidade resolveu tudo com receitas; a outra precisou de partes só no campo.
+**Resultado (06B).** A identidade de um design system de fora, no lugar de uma fictícia, também não copiou arquivo nem importou nada interno.
 **Reversão.** Receitas e partes são entradas acrescentadas em preview. Retirá-las não toca os componentes atuais.
 
 ## D02 · Pacotes e direção das dependências
@@ -154,6 +155,10 @@ saem do escopo sem a identidade.
 **Resultado (05C).** O escopo ganhou um terceiro atributo, `data-genesi-density`, herdado como o modo. As regras do campo dentro
 de uma camada seguem o modo do escopo, e não o `.dark` da página. Continuam olhando a página o `Stepper`, o `RichTextEditor` e o
 `ChartPanel`.
+**Resultado (05L).** Sustentada em todas as camadas: janela, janela com rolagem, painel, menu, submenu, popover, lista e dica, também uma dentro da
+outra. O elemento com os atributos deixou de ser fixo em volta do conteúdo: ficando na página, ele era escondido do leitor de tela quando outra janela abria, e a
+lista aberta dentro dela sumia junto. Agora ele é o destino do portal, entra com o conteúdo e sai quando fica vazio. `Stepper`, `RichTextEditor` e
+`ChartPanel` leem o modo do próprio escopo. Dentro do escopo ou fora dele, a fila de camadas continua uma só.
 **Reversão.** O escopo é opcional. Se falhar, o suporte recua para uma identidade por página, sem mudar API existente.
 
 ## D05 · Anatomia e slots
@@ -273,6 +278,9 @@ no Vue e no React e fica para a 05F.
 **Resultado (05F, lote 1).** Caixa, opção e chave mostram os estados pelos mesmos atributos nos dois. O adaptador do Vue acrescenta
 `data-invalid` e `data-focus-visible`, e a opção inteira ganha `data-state`. O mesmo roteiro de teclado, ponteiro e nome passa nos dois,
 com uma exceção: num grupo ainda sem escolha, o Tab para em cada opção no React ([E01](../inventory/CATALOG.md#exceções)).
+**Resultado (05L).** Corrigida a falha da 05B: o botão em espera continua com o foco e no Tab, diz `aria-disabled` e `aria-busy`, e ignora clique, Enter e
+Espaço. `disabled` continua sendo de quem usa, e tira o foco. Vale em botão, formulário em janela, mensagem, editor e menu da conta, conferido no Chromium e no
+WebKit ([prova](../experiments/behavior/README.md)). Fica em aberto o controle que se desativa por chegar ao limite, como a seta da última página: ele ainda perde o foco.
 **Reversão.** O contrato é uma camada fina sobre o que existe; sem ela, os componentes continuam iguais.
 
 ## D08 · Tipos
@@ -303,6 +311,7 @@ catálogo.
 **Resultado (05D).** Peça, parte e variante inexistentes na receita reprovam no `tsc` de um projeto externo, e a conferência em
 JavaScript diz o mesmo a quem não usa TypeScript. `withVariants` não foi feito: nenhuma das duas identidades precisou de variante nova.
 As declarações do Vue também não.
+**Situação (05L).** Não mudou. Os dois continuam pendentes, e a API em texto é o que existe hoje para quem usa Vue com TypeScript.
 **Reversão.** Retirar as declarações geradas devolve o estado de hoje.
 
 ## D09 · React e Vue
@@ -355,8 +364,11 @@ assunto:* mais componentes em volta do app, sem ganho.
 **Hipótese falsificável.** Dois apps, ou dois pedidos simultâneos, com idiomas diferentes nunca misturam formatos.
 **Teste.** Duas renderizações intercaladas no servidor e dois apps na mesma página.
 **Resultado (05J).** Em parte. A mesma história desenhada ao mesmo tempo em dois idiomas não mistura mais formatos: o `MessageThread` usava o idioma
-do módulo. O fuso continua do módulo, e dois pedidos em fusos diferentes ainda se misturariam.
-**Reversão.** `configureDates` e as demais funções globais continuam como padrão quando o contexto não informa.
+do módulo. O fuso continuava do módulo, e dois pedidos em fusos diferentes ainda se misturariam.
+**Resultado (05L).** Sustentada em idioma, fuso, textos, números e lista de ícones, em três desenhos seguidos no servidor e em dois apps na mesma página. As
+funções de data recebem idioma e fuso; `useDates()` entrega as do app. Criar um app não muda mais nada no módulo. Continuam da página inteira, de propósito ou por
+falta de caso: o tema (é a classe do `<html>`), a fila de avisos rápidos, a de camadas e as chaves guardadas no navegador, que seguem sem prefixo.
+**Reversão.** `configureDates` e as demais funções globais continuam valendo para quem as chama, como padrão quando o contexto não informa.
 
 ## D11 · Impressão
 
@@ -426,13 +438,19 @@ mudança que ainda não tem destino.
 consegue voltar.
 **Resultado (05E).** Nada saiu: as entradas, os nomes, os tipos e o CSS são os de antes, e as cenas da referência deram iguais nas oito
 instalações externas. A troca pela fachada e a volta ficam para a 06C, porque a fachada ainda não existe.
+**Resultado (06C).** Ensaiada pela mantenedora num repositório à parte, com projetos sintéticos: das versões publicadas antes para o design system dela, montado
+sobre os pacotes neutros, e de volta, em Vue e React. Na volta, os arquivos montados foram iguais aos do começo. Não é a fachada, que continua sem existir, nem um
+produto em uso. O quadro está na [migração](migration.md#o-retorno-da-06a-à-06c).
 **Teste.** Atualização e volta em projetos externos (06C), com a referência da 05A.
 **Reversão.** Os pacotes publicados não mudam: reinstalar a versão anterior desfaz a troca.
 
 ## D14 · Marca na documentação
 
-**Decisão.** A moldura da documentação pode ter a marca da mantenedora. Os exemplos usam a base neutra. Páginas de
-logotipo e paleta vão para o Design System da Syntel; a origem do nome Genesi fica.
+**Decisão vigente, desde a 05K.** A documentação se apresenta como o Genesi: nome, ícone, cores e exemplos são dele. Quem o mantém aparece numa
+linha de crédito, em texto, no rodapé das páginas. A licença, a autoria, o nome dos pacotes e o histórico continuam citando a mantenedora.
+
+**Decisão anterior, substituída.** A moldura da documentação podia ter a marca da mantenedora, com exemplos na base neutra. Páginas de
+logotipo e paleta iriam para o Design System da Syntel; a origem do nome Genesi ficava.
 
 **Por quê.** A documentação não é distribuída, e a licença da marca acompanha os arquivos (`DOC-05`). O problema está em o
 exemplo ensinar uma identidade como se fosse o padrão (`DOC-01`).
@@ -451,4 +469,6 @@ rota antiga.
 **Resultado (05I).** Sustentada no que se copia: os [exemplos](../examples/README.md), os tutoriais e os guias não citam a marca, e a conferência da
 documentação reprova o exemplo que a cite. As histórias da casca publicada continuam com o crédito, porque é o que ela faz por padrão hoje. Mudam quando a
 marca sair do pacote, na 06C, junto com as fotos.
-**Reversão.** A identidade dos exemplos é uma opção da documentação, e trocar de volta não toca pacotes.
+**Resultado (05K).** Sustentada no site inteiro. As páginas e as histórias da marca saíram dele e só abrem na conferência de compatibilidade, que não se publica. A
+conferência `site` reprova logotipo, fonte ou nome da mantenedora fora do crédito.
+**Reversão.** A identidade do site é uma opção da documentação, e trocar de volta não toca pacotes.

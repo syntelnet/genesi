@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { output as folder } from '../experiments/identity/install.mjs'
 import { serve } from '../reference/contract.mjs'
-import { PACKAGES as PUBLISHED, json, option, run, save } from '../reference/lib.mjs'
+import { NPM, PACKAGES as PUBLISHED, json, option, run, save } from '../reference/lib.mjs'
 import { assemble, pack } from './build.mjs'
 import { NAMES, repository } from './neutral.mjs'
 import { STATIC, VISIBLE, brand, contaminate } from './plants.mjs'
@@ -18,7 +18,7 @@ import * as rules from './rules.mjs'
 const out = folder()
 const versions = json(join(repository, 'reference/versions.json'))
 const consumers = join(import.meta.dirname, 'consumers')
-const env = { npm_config_userconfig: '/dev/null', npm_config_cache: option('cache', join(out, 'npm-cache')), npm_config_audit: 'false', npm_config_fund: 'false', npm_config_update_notifier: 'false' }
+const env = { ...NPM, npm_config_cache: option('cache', join(out, 'npm-cache')) }
 let failures = 0
 const report = (title, problems) => { failures += problems.length ? 1 : 0; console.log(problems.length ? `✗ ${title}\n    ${problems.slice(0, 12).join('\n    ')}` : `✓ ${title}`) }
 const pool = async (size, jobs) => { const queue = [...jobs]; await Promise.all(Array.from({ length: size }, async () => { for (let job = queue.shift(); job; job = queue.shift()) await job() })) }

@@ -1,19 +1,20 @@
-# Versão e publicação dos pacotes @syntelnet, quando pedido (Actions → Pacotes → Run workflow).
-# Com os testes passando: junta os changesets pendentes (changeset version) e grava a versão na main; publica no npm
-# o que ainda não está no registro; cria uma tag e uma release por pacote publicado, com o texto do CHANGELOG; e
-# publica a documentação de novo, com as novidades.
-# Publica pelo trusted publishing do npm (OIDC): nenhum token guardado, e cada versão sai com a prova de origem
-# (provenance). Cada pacote, no npmjs.com, tem este repositório e este workflow como publicador confiável; um pacote
-# novo sai a primeira vez à mão (o npm só deixa ligar o publicador a um pacote que já existe).
+# Versão e publicação dos pacotes @syntelnet, quando pedido, e só a partir da main (Actions → Pacotes → Run workflow).
+# 1. Conferência, sem permissão de escrita: junta os changesets, confere a árvore já versionada e empacota uma vez. Os exemplos, o peso, o
+#    consumo de fora e a atualização usam esses tarballs.
+# 2. Entrega: grava a mesma árvore na main e manda ao npm os mesmos arquivos, pelo resumo (distribution/publish.mjs). Cada pacote termina
+#    antes do seguinte: envio, conferência com o npm, tag e release.
+# 3. Registro: releases.json e o README passam a dizer o que o npm tem, a troca nova entra em upgrades.json, e a documentação sai de novo.
+# Se algo falhar no meio: "Re-run failed jobs", e não uma execução nova. Ela usa os arquivos já conferidos e continua de onde parou.
+# Trusted publishing do npm (OIDC): nenhum token guardado, e cada versão sai com a prova de origem. Cada pacote, no npmjs.com, tem este
+# repositório e este workflow como publicador confiável; um pacote novo sai a primeira vez à mão.
+# As ações estão fixadas pelo commit: um número de versão pode ser trocado na origem.
 name: Pacotes
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  actions: write
-  id-token: write
+  contents: read
 
 # Uma publicação por vez, sem cancelar a que já começou
 concurrency:
@@ -21,59 +22,101 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  verify:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
-          registry-url: https://registry.npmjs.org
       - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      # Daqui em diante, tudo olha a versão que vai sair. O commit é só desta máquina
+      - run: node distribution/revision.mjs --save "$RUNNER_TEMP/entrega/revisao"
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
+      - run: node --test quality/*.test.mjs architecture/*.test.mjs distribution/*.test.mjs
+      - run: pnpm --filter @syntelnet/docs catalog --check
+      - run: node distribution/candidate.mjs --out "$RUNNER_TEMP/entrega/candidato"
+      # O que já dá para saber sem publicar: versão repetida com outros bytes para aqui
+      - run: node distribution/publish.mjs --from "$RUNNER_TEMP/entrega/candidato" --plan
+      - run: node distribution/candidate-check.mjs --from "$RUNNER_TEMP/entrega/candidato" --out "$RUNNER_TEMP/prova"
+      - run: node examples/check.mjs --out "$RUNNER_TEMP/exemplos" --packages "$RUNNER_TEMP/entrega/candidato/publicados"
+      - run: node quality/size.mjs --out "$RUNNER_TEMP/peso" --packages "$RUNNER_TEMP/entrega/candidato/publicados"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: entrega
+          path: ${{ runner.temp }}/entrega
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30
 
-      - name: Versão
-        run: |
-          if ls .changeset/*.md | grep -qv '/README.md$'; then
-            pnpm changeset version
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -A
-            git commit -m 'chore: versão dos pacotes'
-            git push
-          else
-            echo 'Nenhum changeset pendente: publica só o que ainda não está no registro.'
-          fi
-
-      # O pnpm empacota (troca workspace:* pela versão) e o npm publica: é ele que faz o trusted publishing
-      - name: Publicação
-        run: |
-          mkdir -p "$RUNNER_TEMP/pacotes"
-          for dir in packages/brand packages/tokens packages/core packages/recipes packages/ui-vue packages/ui-react; do
-            name=$(node -p "require('./$dir/package.json').name")
-            version=$(node -p "require('./$dir/package.json').version")
-            if npm view "$name@$version" version > /dev/null 2>&1; then echo "$name@$version já está no npm"; continue; fi
-            file=$(cd "$dir" && pnpm pack --pack-destination "$RUNNER_TEMP/pacotes" | tail -1)
-            npm publish "$file" --access public --provenance
-            git tag "$name@$version"
-          done
-
-      - name: Tags e releases
-        run: |
-          git push origin --tags
-          for tag in $(git tag --points-at HEAD); do
-            gh release view "$tag" > /dev/null 2>&1 && continue
-            name=${tag%@*}; version=${tag##*@}
-            notes=$(awk -v head="## $version" '$0 == head { on = 1; next } /^## / { on = 0 } on' "packages/${name#@syntelnet/}/CHANGELOG.md")
-            gh release create "$tag" --title "$tag" --notes "$notes"
-          done
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      # Sem instalar nada: neste trabalho, que pode escrever e publicar, não roda código de terceiros
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: entrega
+          path: ${{ runner.temp }}/entrega
+      - run: node distribution/revision.mjs --apply "$RUNNER_TEMP/entrega/revisao"
+      - run: node distribution/publish.mjs --from "$RUNNER_TEMP/entrega/candidato" --deliver --report "$RUNNER_TEMP/entrega.json"
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+      # De onde veio, para onde foi, versão, resumos, execução e prova de origem de cada pacote, também quando falha
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: registro-da-entrega-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/entrega.json
+          if-no-files-found: ignore
+          retention-days: 90
 
-      # O envio feito pelo token do repositório não dispara outros workflows: a documentação vai a pedido
-      - name: Documentação
-        run: gh workflow run docs.yml --ref main
+  record:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+      - run: node distribution/releases.mjs --sync
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: versões publicadas' -- distribution/releases.json distribution/upgrades.json README.md
+          git push origin HEAD:refs/heads/main
+
+  # O envio feito pelo token do repositório não dispara outros workflows: a documentação vai a pedido
+  docs:
+    needs: record
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run docs.yml --ref main --repo "$GITHUB_REPOSITORY"
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}

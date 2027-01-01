@@ -9,15 +9,18 @@ import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
-import { PACKAGES as PUBLISHED, integrity, json, option, run, save, sha256, walk } from '../reference/lib.mjs'
+import { NPM, PACKAGES as PUBLISHED, integrity, json, option, run, save, sha256, walk } from '../reference/lib.mjs'
 import { assemble } from './build.mjs'
 import { contents } from './contents.mjs'
+import { contentOf } from './publish.mjs'
+import { readReleases } from './releases.mjs'
+import { plan, prepare } from './upgrade.mjs'
 import { IDENTITY, NAMES, PACKAGES, rename, repository } from './neutral.mjs'
 
 const own = join(import.meta.dirname, 'candidate')
 const must = async (command, args, options) => { const { code, output } = await run(command, args, options); if (code) throw new Error(`${command} ${args.join(' ')}\n${output.trim().split('\n').slice(-15).join('\n')}`); return output.trim() }
 const PNPM = json(join(repository, 'package.json')).packageManager
-const ENV = { npm_config_userconfig: '/dev/null', npm_config_audit: 'false', npm_config_fund: 'false', npm_config_update_notifier: 'false', ...(option('cache') && { npm_config_cache: resolve(option('cache')) }) }
+const ENV = { ...NPM, ...(option('cache') && { npm_config_cache: resolve(option('cache')) }) }
 
 /** Pasta nova, fora de qualquer workspace. Nunca apaga o que já existe */
 function output() {
@@ -119,7 +122,7 @@ async function describe(file, kind, out) {
     const { name, version, license, engines, sideEffects, exports, dependencies = {}, peerDependencies = {}, peerDependenciesMeta = {} } = json(join(dir, 'package.json'))
     const ours = (list) => Object.fromEntries(Object.entries(list).filter(([id]) => /^@(syntelnet|framework)\//.test(id)))
     return {
-      name, version, kind, file: file.slice(out.length + 1), sha256: sha256(file), integrity: integrity(file), files: walk(dir).length, unpacked: sizeOf(dir),
+      name, version, kind, file: file.slice(out.length + 1), sha256: sha256(file), integrity: integrity(file), content_sha256: contentOf(file), files: walk(dir).length, unpacked: sizeOf(dir),
       license, engines: engines ?? null, sideEffects: sideEffects ?? null, entries: Object.keys(exports).length,
       internal: ours(dependencies), dependencies: Object.fromEntries(Object.entries(dependencies).filter(([id]) => !ours(dependencies)[id])),
       peers: Object.fromEntries(Object.entries(peerDependencies).filter(([id]) => !peerDependenciesMeta[id]?.optional)), optional: Object.fromEntries(Object.entries(peerDependencies).filter(([id]) => peerDependenciesMeta[id]?.optional)),
@@ -151,6 +154,8 @@ async function api(folders, version, out) {
   for (const { slug } of pieces) {
     const text = rename(readFileSync(join(catalog, 'llms', `${slug}.md`), 'utf8'))
       .replace(/^Versão [\d.]+ de (`@framework\/\w+`)\.$/gm, `Versão ${version} de $1.`)
+      // O que está no npm é a outra distribuição: aqui, a versão é a deste candidato
+      .replace(/^No npm: .*\n\n/gm, '')
       // O crédito da distribuição publicada não existe na neutra: ali o lugar é `brand`, que cada um preenche
       .replace(/^\| `credit` \|.*\n/gm, '').replace(/^.*<template #brand><SyntelCredit.*\n/gm, '').replace(/ brand=\{<SyntelCredit[^>]*>\}/g, '')
     writeFileSync(join(out, 'api/pecas', `${slug}.md`), text)
@@ -200,6 +205,9 @@ async function stage() {
     api(folders, version, out), must('corepack', ['pnpm', '--version'], { cwd: repository }), must('npm', ['--version']),
   ])
   await Promise.all(['vue', 'react'].map((side) => example(side, neutral, out)))
+  // As trocas de versão que a prova repete, cada estado com a própria trava: nenhum pergunta ao npm qual é a mais nova
+  const releases = readReleases()
+  const upgrades = await prepare({ out, repository, releases, packages: published, rows: plan(json(join(repository, 'distribution/upgrades.json')), releases, published), npm: (args, cwd) => must('npm', args, { cwd, env: ENV }) })
   // O tarball não leva o CHANGELOG, e quem atualiza precisa dele antes
   for (const name of PUBLISHED) cpSync(join(repository, 'packages', name, 'CHANGELOG.md'), join(out, 'publicados/notas', `${name}.md`))
   cpSync(join(own, 'verify.mjs'), join(out, 'conferir.mjs'))
@@ -212,7 +220,7 @@ async function stage() {
     source: { repository: json(join(repository, 'packages/core/package.json')).repository.url, ...source },
     environment: { node: process.version, npm, pnpm, system: `${process.platform} ${process.arch}`, lockfile_sha256: sha256(join(repository, 'pnpm-lock.yaml')) },
     packages: [...neutral, ...published], api: { ...surface, file: 'api/entradas.json' },
-    examples: ['exemplos/vue', 'exemplos/react'], migration: 'LEIA.md#cenários-de-migração', gaps: 'LEIA.md#lacunas',
+    examples: ['exemplos/vue', 'exemplos/react'], upgrades, migration: 'LEIA.md#cenários-de-migração', gaps: 'LEIA.md#lacunas',
     files: Object.fromEntries(walk(out).map((file) => [file, sha256(join(out, file))])),
   })
   console.log([...neutral, ...published].map((item) => `${item.name}@${item.version}  ${item.files} arquivos  ${item.sha256.slice(0, 12)}`).join('\n'))

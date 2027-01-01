@@ -1,0 +1,7 @@
+{
+  "note": "Trocas entre versões já publicadas, que o ensaio repete sempre. A do candidato entra sozinha, da última do npm para a dele. Nada aqui usa latest.",
+  "published": [
+    { "side": "react", "from": "0.2.1", "to": "0.3.0" },
+    { "side": "vue", "from": "0.5.0", "to": "0.6.0" }
+  ]
+}
