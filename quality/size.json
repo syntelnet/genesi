@@ -10,8 +10,8 @@
         "gzip": 0
       },
       "css": {
-        "bytes": 36256,
-        "gzip": 6767
+        "bytes": 4032,
+        "gzip": 1354
       },
       "packages": [
         "@vue/reactivity",
@@ -31,8 +31,8 @@
         "gzip": 0
       },
       "css": {
-        "bytes": 128765,
-        "gzip": 21763
+        "bytes": 118775,
+        "gzip": 20498
       },
       "packages": [
         "@vue/reactivity",
@@ -46,16 +46,16 @@
     },
     "button": {
       "js": {
-        "bytes": 109796,
-        "gzip": 39780
+        "bytes": 110145,
+        "gzip": 39971
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 128765,
-        "gzip": 21763
+        "bytes": 118775,
+        "gzip": 20498
       },
       "packages": [
         "@syntelnet/core",
@@ -77,19 +77,18 @@
     },
     "button, pela entrada geral": {
       "js": {
-        "bytes": 124495,
-        "gzip": 45849
+        "bytes": 110133,
+        "gzip": 39954
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 128765,
-        "gzip": 21763
+        "bytes": 118775,
+        "gzip": 20498
       },
       "packages": [
-        "@syntelnet/brand",
         "@syntelnet/core",
         "@syntelnet/recipes",
         "@syntelnet/ui-vue",
@@ -97,8 +96,6 @@
         "@vue/runtime-core",
         "@vue/runtime-dom",
         "@vue/shared",
-        "@vueuse/core",
-        "@vueuse/shared",
         "class-variance-authority",
         "clsx",
         "lucide-vue-next",
@@ -111,16 +108,16 @@
     },
     "data-table": {
       "js": {
-        "bytes": 263787,
-        "gzip": 91272
+        "bytes": 265064,
+        "gzip": 91832
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 128765,
-        "gzip": 21763
+        "bytes": 118775,
+        "gzip": 20498
       },
       "packages": [
         "@floating-ui/core",
@@ -153,16 +150,16 @@
     },
     "chart-panel": {
       "js": {
-        "bytes": 422890,
-        "gzip": 147631
+        "bytes": 423867,
+        "gzip": 148094
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 128765,
-        "gzip": 21763
+        "bytes": 118775,
+        "gzip": 20498
       },
       "packages": [
         "@floating-ui/core",
@@ -195,16 +192,16 @@
     },
     "neutro, com escopo": {
       "js": {
-        "bytes": 110557,
-        "gzip": 40027
+        "bytes": 110906,
+        "gzip": 40223
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 124081,
-        "gzip": 20718
+        "bytes": 114109,
+        "gzip": 19455
       },
       "packages": [
         "@syntelnet/core",
@@ -234,8 +231,8 @@
         "gzip": 0
       },
       "css": {
-        "bytes": 35711,
-        "gzip": 6658
+        "bytes": 4032,
+        "gzip": 1354
       },
       "packages": [
         "react",
@@ -254,8 +251,8 @@
         "gzip": 0
       },
       "css": {
-        "bytes": 127614,
-        "gzip": 21670
+        "bytes": 117470,
+        "gzip": 20433
       },
       "packages": [
         "react",
@@ -268,16 +265,16 @@
     },
     "button": {
       "js": {
-        "bytes": 266165,
-        "gzip": 83269
+        "bytes": 266469,
+        "gzip": 83421
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 127614,
-        "gzip": 21670
+        "bytes": 117470,
+        "gzip": 20433
       },
       "packages": [
         "@ark-ui/react",
@@ -300,16 +297,16 @@
     },
     "button, pela entrada geral": {
       "js": {
-        "bytes": 266165,
-        "gzip": 83271
+        "bytes": 266469,
+        "gzip": 83425
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 127614,
-        "gzip": 21670
+        "bytes": 117470,
+        "gzip": 20433
       },
       "packages": [
         "@ark-ui/react",
@@ -332,16 +329,16 @@
     },
     "data-table": {
       "js": {
-        "bytes": 432004,
-        "gzip": 135632
+        "bytes": 433675,
+        "gzip": 136257
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 127614,
-        "gzip": 21670
+        "bytes": 117470,
+        "gzip": 20433
       },
       "packages": [
         "@ark-ui/react",
@@ -380,16 +377,16 @@
     },
     "chart-panel": {
       "js": {
-        "bytes": 577102,
-        "gzip": 191310
+        "bytes": 578338,
+        "gzip": 191785
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 127614,
-        "gzip": 21670
+        "bytes": 117470,
+        "gzip": 20433
       },
       "packages": [
         "@ark-ui/react",
@@ -429,16 +426,16 @@
     },
     "neutro, com escopo": {
       "js": {
-        "bytes": 266551,
-        "gzip": 83406
+        "bytes": 266855,
+        "gzip": 83553
       },
       "later": {
         "bytes": 0,
         "gzip": 0
       },
       "css": {
-        "bytes": 122579,
-        "gzip": 20527
+        "bytes": 112453,
+        "gzip": 19297
       },
       "packages": [
         "@ark-ui/react",

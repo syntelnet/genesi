@@ -4,13 +4,17 @@
  *   node examples/check.mjs --out ~/ensaio --registry      o mesmo, com as versões publicadas no npm, como quem começa hoje
  *   … --experimental  com --registry, inclui os exemplos de entrada experimental, que a versão do npm pode não ter
  *   … --no-install    reaproveita a instalação; … --only vue
- * Antes, sem --registry: corepack pnpm build
+ *   … --packages ~/candidato/publicados    os tarballs de um candidato, em vez de empacotar este checkout
+ *   … --record        grava o resultado em examples/evidence.json: é o que deixa a documentação dizer "testado fora". Pede os dois lados
+ * Sempre grava o mesmo em <pasta>/evidencia.json.
+ * Antes, sem --registry nem --packages: corepack pnpm build
  */
 import { cpSync, existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname, join, relative, resolve } from 'node:path'
-import { PACKAGES, json, option, run, save } from '../reference/lib.mjs'
+import { NPM, PACKAGES, integrity, json, option, run, save, sha256 } from '../reference/lib.mjs'
 import { serve } from '../reference/contract.mjs'
+import { FIRST, until } from './first-screen.mjs'
 
 const here = import.meta.dirname
 const repository = join(here, '..')
@@ -35,6 +39,12 @@ function output() {
 const out = output()
 
 async function pack() {
+  const ready = option('packages') && resolve(option('packages'))
+  if (ready) return Object.fromEntries(PACKAGES.map((name) => {
+    const [file] = globSync(`syntelnet-${name}-[0-9]*.tgz`, { cwd: ready })
+    if (!file) throw new Error(`falta o pacote ${name} em ${ready}`)
+    return [`@syntelnet/${name}`, join(ready, file)]
+  }))
   const folder = join(out, 'pacotes')
   rmSync(folder, { recursive: true, force: true })
   mkdirSync(folder)
@@ -62,12 +72,12 @@ function files(side, dir) {
   writeFileSync(join(dir, 'gallery.config.js'), "import base from './vite.config.js'\n\nexport default { ...base, build: { outDir: 'dist-exemplos', rollupOptions: { input: 'exemplos.html' }, chunkSizeWarningLimit: 5000 } }\n")
 }
 
-const npm = (args, dir) => run('npm', args, { cwd: dir, env: { npm_config_userconfig: '/dev/null', npm_config_cache: option('cache', join(out, 'npm-cache')), npm_config_audit: 'false', npm_config_fund: 'false', npm_config_update_notifier: 'false' } })
+const npm = (args, dir) => run('npm', args, { cwd: dir, env: { ...NPM, npm_config_cache: option('cache', join(out, 'npm-cache')) } })
 
 /** Os comandos do tutorial, letra por letra, com o que o npm serve hoje. Sempre numa pasta nova; devolve a do projeto */
 async function follow(side) {
   const parent = mkdtempSync(join(out, `npm-${side}-`))
-  const env = { npm_config_userconfig: '/dev/null', npm_config_cache: option('cache', join(out, 'npm-cache')), npm_config_audit: 'false', npm_config_fund: 'false', npm_config_update_notifier: 'false' }
+  const env = { ...NPM, npm_config_cache: option('cache', join(out, 'npm-cache')) }
   const done = await run('sh', ['-e', join(here, 'project', side, 'install.sh')], { cwd: parent, env })
   if (done.code) throw new Error(`${side}: os comandos do tutorial falham\n${done.output.trim().split('\n').slice(-12).join('\n')}`)
   const dir = join(parent, 'primeira-tela')
@@ -120,7 +130,6 @@ async function missingLibrary(side, dir) {
   return ''
 }
 
-const until = async (job) => { for (let left = 40; left; left--) { if (await job()) return true; await new Promise((done) => setTimeout(done, 25)) } return false }
 /** O erro comum de quem desenha: o nome da parte. Sem a conferência, a receita some em silêncio */
 async function wrongPart(dir) {
   const { output } = await run('node', ['--input-type=module', '-e', "import { validateRecipes } from '@syntelnet/recipes/experimental-check'\nconsole.log(validateRecipes({ name: 'cartoes', recipes: { radioGroup: { itens: () => 'p-4' } } }).errors.join())"], { cwd: dir })
@@ -131,53 +140,6 @@ const focused = (page) => page.evaluate(() => document.activeElement?.getAttribu
 const audit = async (page) => {
   await page.evaluate(AXE)
   return (await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }))).violations.map((item) => `${item.id}: ${item.nodes[0].html.slice(0, 120)}`)
-}
-
-/** Cada passo do tutorial, só com o teclado, e o que ele promete na tela */
-const FIRST = {
-  'enviar vazio mostra o erro e leva ao campo': async (page) => {
-    await page.getByLabel('Nome do projeto').focus()
-    await page.keyboard.press('Enter')
-    const field = page.getByLabel('Nome do projeto')
-    await page.getByText('Escreva o nome do projeto.').waitFor()
-    return (await field.getAttribute('aria-invalid')) === 'true' && (await field.evaluate((element) => document.getElementById(element.getAttribute('aria-describedby'))?.textContent.includes('Escreva o nome') && document.activeElement === element))
-  },
-  'preencher e enviar mostra o aviso': async (page) => {
-    await page.getByLabel('Nome do projeto').focus()
-    await page.keyboard.type('Portal de atendimento')
-    await page.keyboard.press('Tab')
-    await page.keyboard.press('ArrowUp')
-    if (!(await until(() => page.getByRole('radio', { name: 'Só eu' }).isChecked()))) return 'a seta não trocou a escolha'
-    await page.keyboard.press('Tab')
-    await page.keyboard.press('Space')
-    if (!(await until(() => page.getByRole('checkbox').isChecked()))) return 'o espaço não marcou a caixa'
-    await page.keyboard.press('Tab')
-    await page.keyboard.press('Enter')
-    await page.getByRole('status').filter({ hasText: 'Portal de atendimento já aparece' }).waitFor()
-    return (await page.getByLabel('Nome do projeto').inputValue()) === ''
-  },
-  'a janela prende o foco, fecha com Esc e devolve o foco': async (page) => {
-    const opener = page.getByRole('button', { name: 'Descartar rascunho' })
-    await opener.focus()
-    await page.keyboard.press('Enter')
-    const dialog = page.getByRole('dialog', { name: 'Descartar o rascunho?' }).or(page.getByRole('alertdialog', { name: 'Descartar o rascunho?' }))
-    await dialog.waitFor()
-    for (let step = 0; step < 5; step++) {
-      await page.waitForFunction(() => document.activeElement?.closest('[role=dialog],[role=alertdialog]'))
-      await page.keyboard.press('Tab')
-    }
-    await page.keyboard.press('Escape')
-    await dialog.waitFor({ state: 'hidden' })
-    return page.waitForFunction(() => document.activeElement?.textContent.includes('Descartar rascunho')).then(() => true)
-  },
-  'confirmar apaga o que foi preenchido': async (page) => {
-    await page.getByLabel('Nome do projeto').fill('Rascunho')
-    await page.getByRole('button', { name: 'Descartar rascunho' }).click()
-    const dialog = page.locator('[role=dialog],[role=alertdialog]')
-    await dialog.getByRole('button', { name: 'Descartar rascunho' }).click()
-    await dialog.waitFor({ state: 'hidden' })
-    return (await page.getByLabel('Nome do projeto').inputValue()) === ''
-  },
 }
 
 /** O comportamento que a ficha de cada peça descreve */
@@ -299,8 +261,30 @@ const lines = (await Promise.all(sides.map(async (side) => {
     return [`✓ ${side}: instalado (${version}${registry ? ', do npm' : ', deste checkout'}) e compilado${side === 'react' ? ', com os tipos' : ''}`, `${wrong ? '✗' : '✓'} ${side}: sem a biblioteca da tabela, o build acusa${wrong ? `: ${wrong}` : ''}`, ...(published ? [] : [`${part ? '✗' : '✓'} ${side}: nome de parte errado é acusado, com o certo${part ? `: ${part}` : ''}`]), ...(await use(side, dir, browser))]
   } catch (error) { return [`✗ ${error.message}`] }
 }))).flat()
+const version = browser.version()
 await browser.close()
 console.log(lines.join('\n'))
+
+/** Cada exemplo com o resumo do código que rodou: mudou o arquivo, a prova deixa de valer para ele */
+const names = ['FirstScreen', ...NAMES]
+/** A versão que foi instalada: a do tarball. A da árvore de trabalho é a anterior, quando o pacote veio de um candidato */
+const versionOf = async (file) => JSON.parse((await run('tar', ['-xzOf', file, 'package/package.json'])).output).version
+const git = async (...args) => (await run('git', args, { cwd: repository })).output.trim()
+const resultOf = (name, side) => {
+  const own = lines.filter((line) => line.slice(2).startsWith(`${side}: ${name === 'FirstScreen' ? 'primeira tela' : name}, `))
+  return { source: sha256(join(here, side, `${name}.${side === 'vue' ? 'vue' : 'tsx'}`)), checks: own.length, passed: own.length > 0 && own.every((line) => line.startsWith('✓')) }
+}
+const evidence = {
+  schema: 1, origin: registry ? 'npm' : 'checkout', revision: await git('rev-parse', 'HEAD'), changes: Boolean(await git('status', '--porcelain', '--', 'packages', 'examples/vue', 'examples/react', 'examples/project')),
+  date: new Date().toISOString(), command: `node examples/check.mjs${registry ? ' --registry' : option('packages') ? ' --packages <candidato>/publicados' : ''}`, environment: { node: process.version, system: `${process.platform} ${process.arch}`, chromium: version },
+  packages: Object.fromEntries(await Promise.all(Object.entries(packages).map(async ([name, file]) => [name, { version: await versionOf(file), integrity: integrity(file) }]))),
+  examples: Object.fromEntries(names.map((name) => [name, Object.fromEntries(sides.map((side) => [side, resultOf(name, side)]))])),
+}
+save(join(out, 'evidencia.json'), evidence)
+if (process.argv.includes('--record')) {
+  if (sides.length < 2 || !Object.keys(packages).length) throw new Error('--record pede os dois lados e os pacotes montados agora: sem --only, --registry nem --no-install')
+  save(join(here, 'evidence.json'), evidence)
+}
 const failed = lines.filter((line) => line.startsWith('✗')).length
 console.log(failed ? `${failed} de ${lines.length} falharam` : `${lines.length} conferências, nenhuma falha`)
 process.exitCode = failed ? 1 : 0

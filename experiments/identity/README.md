@@ -87,6 +87,8 @@ node experiments/identity/install.mjs --out ~/ensaio --serve vue-tw3   # abre um
 node experiments/identity/install.mjs --out ~/ensaio --serve vue-tw3 --base neutra
 node experiments/identity/check.mjs --out ~/ensaio                     # o roteiro, igual para os quatro e as duas bases
 node experiments/identity/measure.mjs                                  # custo e exceções
+node experiments/identity/install.mjs --minimum --out ~/minimos        # com a menor versão aceita de cada biblioteca
+node experiments/identity/check.mjs --minimum --out ~/minimos
 ```
 
 O roteiro precisa do Chromium do Playwright 1.66.1. O `--serve` só monta de novo se o consumidor ainda não existir.

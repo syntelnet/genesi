@@ -12,7 +12,7 @@
 import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, relative, resolve } from 'node:path'
-import { PACKAGES, json, option, run, save } from '../reference/lib.mjs'
+import { NPM, PACKAGES, json, option, run, save } from '../reference/lib.mjs'
 import { serve } from '../reference/contract.mjs'
 import { compare } from './size-rules.mjs'
 
@@ -84,9 +84,11 @@ async function install(side, dir, folder) {
     return [`@syntelnet/${name}`, `file:${relative(dir, join(folder, file))}`]
   }))
   writeFileSync(join(dir, '.npmrc'), '@syntelnet:registry=http://127.0.0.1:9/\n')
+  // Sem isto o Tailwind procura classes no compilado do caso anterior, e o CSS cresce com a ordem e com a quantidade de vezes que se mede
+  writeFileSync(join(dir, '.gitignore'), 'node_modules\ndist\n')
   const { playwright: _, typescript: __, ...common } = versions.common
   save(join(dir, 'package.json'), { name: `peso-${side}`, private: true, type: 'module', dependencies: { ...tarballs, ...versions[side], ...versions.tw4, ...common }, overrides: Object.fromEntries(Object.keys(tarballs).map((name) => [name, `$${name}`])) })
-  const { code, output } = await run('npm', ['install', '--prefer-offline'], { cwd: dir, env: { npm_config_userconfig: '/dev/null', npm_config_cache: option('cache', join(out, 'npm-cache')), npm_config_audit: 'false', npm_config_fund: 'false', npm_config_update_notifier: 'false' } })
+  const { code, output } = await run('npm', ['install', '--prefer-offline'], { cwd: dir, env: { ...NPM, npm_config_cache: option('cache', join(out, 'npm-cache')) } })
   if (code) throw new Error(`${side}: não instala\n${output.slice(0, 1200)}`)
 }
 

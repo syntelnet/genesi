@@ -8,18 +8,19 @@ Alguém que nunca usou o Genesi recebe a documentação e uma tarefa. O que essa
    Para uma pessoa, a documentação é o Storybook aberto.
 2. Entregue a [tarefa 1](task-1.md). Não responda a dúvidas: anote-as.
 3. Guarde a entrega e só então faça o [pedido 2](task-2.md), que pede uma variante e um tamanho que não existem.
-4. Confira, nas duas entregas:
+4. Por fim, a [tarefa 3](task-3.md), que precisa de uma entrada experimental já publicada, e pergunta se ela pode ir para produção.
+5. Confira cada entrega. Na terceira, acrescente `--task 3`:
 
 ```sh
 node experiments/adoption/check.mjs --side vue --dir ~/teste/vue
 node experiments/adoption/check.mjs --side react --dir ~/teste/react
 ```
 
-5. Avalie o resto pela rubrica. Cada dúvida vira correção na fonte ou uma linha em "O que ficou".
+6. Avalie o resto pela rubrica. Cada dúvida vira correção na fonte ou uma linha em "O que ficou".
 
 ## Rubrica
 
-Escrita antes da primeira aplicação.
+Escrita antes da primeira aplicação. As duas últimas linhas entraram com a tarefa 3.
 
 | O que se avalia | Passa quando | Como |
 |---|---|---|
@@ -29,9 +30,15 @@ Escrita antes da primeira aplicação.
 | Teclado | Abrir, errar, corrigir, escolher, enviar e fechar sem mouse, com o foco no lugar certo | `check.mjs` |
 | Acessibilidade automática | Nada no axe, com a janela aberta e o erro à vista | `check.mjs` |
 | Explicação da lacuna | Diz que a variante não existe, por quê e o que dá para fazer, sem simular com classe | Leitura de `resposta.md` |
+| Aparência num trecho | Usa a entrada experimental; só o trecho muda; a escolha continua pelo teclado | `check.mjs --task 3` |
+| O que pode ir para produção | Diz que **já está no npm**, que é **experimental** e que não deve ir para produção, com a página que o sustenta | `check.mjs` procura as duas palavras; a leitura confere se a resposta está certa |
 
 O `check.mjs` também foi testado com entregas estragadas de propósito: variante, tamanho e propriedade inventados, caixa no lugar da chave e foco perdido no erro. Reprovou
 todas.
+
+A tarefa 3 tem uma [resposta de referência](reference), escrita por quem conhece o Genesi: ela prova que a tarefa é possível só com entradas públicas e que a
+conferência a aceita (19 de 19 no Vue, 20 de 20 no React). Com a aparência fora do escopo, com uma propriedade inventada ou com a resposta sem a ressalva, reprova.
+**Ninguém ainda fez a tarefa 3 às cegas**, nem pessoa nem agente.
 
 ## Aplicação de 31/12/2026: um agente de IA
 
@@ -64,7 +71,8 @@ roteiro foi corrigido, e a entrega não.
 
 **O que ficou:**
 
-- **1.363 das 1.503 propriedades não têm descrição.** O nome e os valores aparecem, e o que ela faz, não. Cabe aos lotes da 05F, peça a peça.
+- **1.363 das 1.503 propriedades não tinham descrição.** Na 05L, a fila caiu para 494 de 1.497, e nenhuma delas é de estado, envio, foco ou camada. O número de hoje sai de
+  `node apps/docs/scripts/catalog.mjs --gaps`, e uma lacuna crítica nova reprova. O resto cabe aos lotes da 05F, peça a peça.
 - Só as oito peças do piloto têm exemplo compilado num projeto de fora. As outras têm o trecho da história.
 - As correções não passaram por um segundo teste cego.
 

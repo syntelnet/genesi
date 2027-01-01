@@ -32,8 +32,8 @@ const PIECES = [
   ['button', 'Largo', FIELD], ['textbox', 'Campo largo', FIELD], ['textbox', 'Campo largo com ícone', FIELD],
   ['checkbox', 'Caixa grande', { ...FIELD, checked: 'false' }],
 ]
-/** Num grupo de opções, o Tab para uma vez: na escolhida ou, sem escolha, na primeira */
-const STOPS = PIECES.filter(([role, name, { disabled }]) => !disabled && role !== 'radiogroup' && (role !== 'radio' || ['Aéreo', 'Manhã'].includes(name))).length
+/** Num grupo de opções, o Tab para uma vez: na escolhida ou, sem escolha, na primeira. O botão em espera não age, mas continua na volta do Tab */
+const STOPS = PIECES.filter(([role, name, { disabled }]) => (!disabled || name === 'Enviando') && role !== 'radiogroup' && (role !== 'radio' || ['Aéreo', 'Manhã'].includes(name))).length
 const APPROVAL = [['searchbox', 'Buscar remessa', FIELD], ['textbox', 'Motivo', { ...FIELD, description: 'Quem recebe vê este texto. 0/40 caracteres' }], ['button', 'Aprovar', FIELD]]
 /** Nome que não aparece na tela: só ícone, e campo sem rótulo de propósito */
 const UNSEEN = /^(?:Buscar|Buscar remessa|Campo .*|Caixa grande)$/
@@ -178,7 +178,7 @@ async function approval(page, url, sabotage) {
     const form = page.locator(`[data-t=${name}] [data-part=approval]`)
     const input = form.locator('[name=reason]')
     const button = form.getByRole('button', { name: 'Aprovar' })
-    const read = () => button.evaluate((element) => { const icon = element.querySelector('svg').getBoundingClientRect(); const box = element.getBoundingClientRect(); return { width: Math.round(box.width), icon: Math.round(icon.left + icon.width / 2 - box.left), last: element.lastElementChild.tagName, disabled: element.disabled, busy: element.getAttribute('aria-busy') } })
+    const read = () => button.evaluate((element) => { const icon = element.querySelector('svg').getBoundingClientRect(); const box = element.getBoundingClientRect(); return { width: Math.round(box.width), icon: Math.round(icon.left + icon.width / 2 - box.left), last: element.lastElementChild.tagName, off: [element.disabled, element.getAttribute('aria-disabled')], busy: element.getAttribute('aria-busy') } })
     const top = async (locator) => (await locator.boundingBox()).y
     const found = {}
     await button.click()
@@ -186,13 +186,15 @@ async function approval(page, url, sabotage) {
     found.order = [await top(form.getByText('Quem recebe')) < await top(input), await top(input) < await top(form.getByText('Motivo', { exact: true })), await top(form.getByText('Motivo', { exact: true })) < await top(form.getByText('Diga o motivo.'))]
     await input.fill('Conferida')
     const ready = await read()
+    await page.evaluate(() => { window.__server = {} })
     await button.click()
-    // Numa leitura só: a espera é curta
-    const { disabled, busy, ...waiting } = await read()
-    found.waiting = [disabled, busy, waiting.width - ready.width, waiting.icon - ready.icon]
+    await page.waitForFunction(() => window.__server.reply)
+    const { off, busy, ...waiting } = await read()
+    found.waiting = [off, busy, waiting.width - ready.width, waiting.icon - ready.icon]
+    await page.evaluate(() => window.__server.reply())
     await form.getByText('Remessa aprovada.').waitFor()
     found.after = [await button.isDisabled(), ready.last]
-    problems.push(...differences({ error: [true, 'true', ['Diga o motivo.', 'Quem recebe vê este texto.', '0/40 caracteres']], order: [true, true, true], waiting: [true, 'true', 0, 0], after: [false, 'svg'] }, found, name))
+    problems.push(...differences({ error: [true, 'true', ['Diga o motivo.', 'Quem recebe vê este texto.', '0/40 caracteres']], order: [true, true, true], waiting: [[false, 'true'], 'true', 0, 0], after: [false, 'svg'] }, found, name))
   }
   return problems
 }
@@ -211,7 +213,7 @@ async function states(page, url, sabotage, { dir }) {
     const rest = await color()
     await button.hover()
     const border = (text) => scope.getByRole('textbox', { name: text, exact: true }).evaluate((element) => { const css = getComputedStyle(element); return `${css.outlineStyle} ${css.outlineColor} ${css.borderBottomColor}` })
-    problems.push(...differences({ disabled: ['Enviando', 'Arquivar', 'Código'], busy: ['Enviando'], invalid: ['E-mail'], hover: true, error: true }, {
+    problems.push(...differences({ disabled: ['Arquivar', 'Código'], busy: ['Enviando'], invalid: ['E-mail'], hover: true, error: true }, {
       disabled: await label(scope.locator(`:is(button, input):not(${CHOICE})${STATES.disabled}`)), busy: await label(scope.locator(`button${STATES.busy}`)), invalid: await label(scope.locator(`input:not(${CHOICE})${STATES.invalid}`)),
       hover: (await color()) !== rest && await button.evaluate((element, selector) => element.matches(selector), STATES.hover), error: (await border('Nome')) !== (await border('E-mail')),
     }, name))
@@ -221,6 +223,8 @@ async function states(page, url, sabotage, { dir }) {
 
 /** Caixa, opção e chave: os estados chegam por atributo, iguais nos dois adaptadores; teclado, ponteiro e rótulo funcionam em qualquer forma */
 const CHOICE = '[role=checkbox], [role=radio], [role=switch], [type=checkbox], [type=radio]'
+// Antes da reka-ui 2.12, a seta solta no mesmo instante move o foco e não escolhe (distribution/RELEASE.md). Um dedo leva bem mais que isto
+const HELD = process.argv.includes('--minimum') ? { delay: 50 } : {}
 async function choices(page, url, sabotage, { dir }) {
   const { MARKS } = await import(pathToFileURL(join(dir, 'node_modules/@syntelnet/recipes/src/experimental-check.js')))
   const problems = []
@@ -247,11 +251,11 @@ async function choices(page, url, sabotage, { dir }) {
     found.mixed = await box('Todas as remessas').evaluate((element) => element.getAttribute('aria-checked') ?? String(element.indeterminate ? 'mixed' : element.checked))
     // As setas pulam a desabilitada e dão a volta
     await radio('Aéreo').focus()
-    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown', HELD)
     await page.waitForTimeout(30)
     found.down = await chosen()
     found.focus = (await marks()).options.map((states) => states.includes('focus'))
-    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown', HELD)
     await page.waitForTimeout(30)
     found.round = await chosen()
     // A descrição também é área de clique, e o ponteiro não acende o foco de teclado

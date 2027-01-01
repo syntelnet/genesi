@@ -1,18 +1,22 @@
 // Empacota os pacotes deste checkout e monta o exemplo fora do workspace, só com os tarballs.
 //   node experiments/identity/install.mjs --out ~/ensaio            instala do zero (Vue e React, Tailwind 3 e 4)
 //   node experiments/identity/install.mjs --out ~/ensaio --serve vue-tw3    monta e abre um deles no navegador
+//   … --minimum    com a menor versão aceita de cada biblioteca (reference/minimum.json), em outra pasta; a prova leva a mesma opção
 //   … --serve vue-tw3 --base neutra    o mesmo, sobre a entrada neutra: a página também é uma identidade em dados
 // Antes, com o checkout construído: corepack pnpm build
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
-import { KINDS, PACKAGES, json, option, run, save } from '../../reference/lib.mjs'
+import { KINDS, NPM, PACKAGES, json, option, run, save } from '../../reference/lib.mjs'
 
 const here = import.meta.dirname
 const repository = join(here, '../..')
 const shared = join(repository, 'reference/consumers/shared')
 /** Sobre o que a página é montada: o tema de hoje, ou a entrada neutra com os valores de distribution/identity.json */
 export const BASES = { atual: 'dist', neutra: 'dist-neutra' }
-const versions = json(join(repository, 'reference/versions.json'))
+const minimum = process.argv.includes('--minimum') ? json(join(repository, 'reference/minimum.json')) : {}
+const versions = Object.fromEntries(Object.entries(json(join(repository, 'reference/versions.json'))).map(([group, list]) => [group, { ...list, ...minimum[group] }]))
+/** O editor de texto é opcional no pacote, e só a página de comportamento o usa */
+const editor = (adapter) => Object.fromEntries(['core', 'pm', 'extensions', 'starter-kit', adapter === 'vue' ? 'vue-3' : 'react'].map((name) => [`@tiptap/${name}`, minimum.editor ?? '3.35.3']))
 
 /** Pasta do ensaio: fora de qualquer workspace, e nunca a da referência congelada */
 export function output() {
@@ -42,8 +46,8 @@ async function install(kind, out, packages) {
   cpSync(join(here, adapter), dir, { recursive: true })
   cpSync(join(here, 'shared'), join(dir, 'src'), { recursive: true })
   // O exemplo de planejamento (gráfico, cena e folha) usa as mesmas identidades
-  // e o de formatos (slides e memorando) parte do mesmo conteúdo
-  for (const example of ['planning', 'formats']) for (const part of ['shared', adapter]) cpSync(join(here, '..', example, part), join(dir, 'src', example, part), { recursive: true })
+  // o de formatos (slides e memorando) parte do mesmo conteúdo, e o de comportamento precisa de duas identidades na página
+  for (const example of ['planning', 'formats', 'behavior']) for (const part of ['shared', adapter]) cpSync(join(here, '..', example, part), join(dir, 'src', example, part), { recursive: true })
   // Os valores neutros são os da distribuição, com o nome que as cenas usam
   save(join(dir, 'src/neutro.json'), { ...json(join(repository, 'distribution/identity.json')), name: 'neutro' })
   // O escopo aponta para uma porta fechada: um pacote interno que falte derruba a instalação
@@ -51,10 +55,10 @@ async function install(kind, out, packages) {
   const wanted = packages.filter((item) => item.name !== `@syntelnet/ui-${adapter === 'vue' ? 'react' : 'vue'}`)
   save(join(dir, 'package.json'), {
     name: `identidades-${kind}`, private: true, type: 'module',
-    dependencies: { ...Object.fromEntries(wanted.map((item) => [item.name, `file:${relative(dir, item.file)}`])), ...versions[adapter], ...versions[tailwind], ...versions.common },
+    dependencies: { ...Object.fromEntries(wanted.map((item) => [item.name, `file:${relative(dir, item.file)}`])), ...versions[adapter], ...versions[tailwind], ...versions.common, ...editor(adapter) },
     overrides: { ...Object.fromEntries(wanted.map((item) => [item.name, `$${item.name}`])), ...versions[`${adapter}-transitive`], ...versions.transitive },
   })
-  const env = { npm_config_userconfig: '/dev/null', npm_config_cache: option('cache', join(out, 'npm-cache')), npm_config_audit: 'false', npm_config_fund: 'false', npm_config_update_notifier: 'false' }
+  const env = { ...NPM, npm_config_cache: option('cache', join(out, 'npm-cache')) }
   const done = await run('npm', ['install', '--prefer-offline'], { cwd: dir, env })
   if (done.code) return `✗ ${kind}: ${done.output.trim().split('\n').slice(0, 5).join('\n    ')}`
   const outside = Object.entries(json(join(dir, 'package-lock.json')).packages).filter(([path, entry]) => path.includes('@syntelnet/') && !entry.resolved?.startsWith('file:'))
