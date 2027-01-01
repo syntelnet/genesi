@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GenesiScope } from '@framework/vue/experimental'
+import { GenesiScope } from '@genesi/vue/experimental'
 import FirstScreen from './FirstScreen.vue'
 import { mar } from './recipes.js'
 </script>

@@ -10,7 +10,7 @@ continuam valendo.
 
 | Quem | O que faz | Quando |
 |---|---|---|
-| Projeto que já usa `@syntelnet/*` | Nada. Se quiser, atualiza para a próxima versão, com o mesmo código, e volta ([ensaiado](../distribution/RELEASE.md)). A fachada vem depois | Quando a versão for publicada; a fachada, depois do nome (E6) |
+| Projeto que já usa `@syntelnet/*` | Nada. Se quiser, atualiza para a próxima versão, com o mesmo código, e volta ([ensaiado](../distribution/RELEASE.md)). A fachada vem depois | Quando a versão for publicada; a fachada, depois de publicados os `@genesi/*` |
 | Projeto novo da Syntel | Usa o Design System da Syntel, no repositório dele | Depois da 06B |
 | Outra organização | Usa os pacotes neutros direto. Não conhece `@syntelnet/*` | Hoje, só como experimento, com a pasta do candidato. No npm, depois do nome |
 
@@ -69,10 +69,10 @@ código ([distribution](../distribution/README.md)). A inversão foi adiada, por
 2. **O nome não existe.** A próxima versão publicada dependeria de pacotes que ainda não podem ser publicados (E6).
 3. **Não era preciso** para provar a instalação neutra, e assim nada muda para quem já usa.
 
-**Situação na 05K.** Os três motivos continuam, e o segundo agora é o que decide: o escopo provisório `@framework` é de outra organização no npm. Sem o nome
-(E6), a fachada pediria pacotes que ninguém consegue instalar. O candidato leva as duas famílias lado a lado, e a 06A não depende da fachada.
+**Situação em 1/1/2027.** O nome está escolhido (E6): `@genesi/*`. Os três motivos continuam até a primeira publicação: antes dela, a fachada
+pediria pacotes que ninguém consegue instalar. O candidato leva as duas famílias lado a lado, e a 06A não depende da fachada.
 
-Para inverter depois: escolher os nomes, publicar os neutros e pôr em cada fachada um arquivo com as classes usadas. Com ele, no
+Para inverter depois: publicar os neutros e pôr em cada fachada um arquivo com as classes usadas. Com ele, no
 mesmo teste, o CSS saiu idêntico byte a byte. A alternativa é cada projeto acrescentar um caminho ao `content`.
 
 ### Congelar a referência visual

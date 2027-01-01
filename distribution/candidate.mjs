@@ -120,7 +120,7 @@ async function describe(file, kind, out) {
     const problems = contents(dir)
     if (problems.length) throw new Error(`Conteúdo recusado, ${problems.length} problemas:\n${problems.slice(0, 12).join('\n')}`)
     const { name, version, license, engines, sideEffects, exports, dependencies = {}, peerDependencies = {}, peerDependenciesMeta = {} } = json(join(dir, 'package.json'))
-    const ours = (list) => Object.fromEntries(Object.entries(list).filter(([id]) => /^@(syntelnet|framework)\//.test(id)))
+    const ours = (list) => Object.fromEntries(Object.entries(list).filter(([id]) => /^@(syntelnet|genesi)\//.test(id)))
     return {
       name, version, kind, file: file.slice(out.length + 1), sha256: sha256(file), integrity: integrity(file), content_sha256: contentOf(file), files: walk(dir).length, unpacked: sizeOf(dir),
       license, engines: engines ?? null, sideEffects: sideEffects ?? null, entries: Object.keys(exports).length,
@@ -153,7 +153,7 @@ async function api(folders, version, out) {
   const pieces = json(join(catalog, 'catalog.json')).pieces.filter((piece) => !IDENTITY.includes(piece.slug))
   for (const { slug } of pieces) {
     const text = rename(readFileSync(join(catalog, 'llms', `${slug}.md`), 'utf8'))
-      .replace(/^Versão [\d.]+ de (`@framework\/\w+`)\.$/gm, `Versão ${version} de $1.`)
+      .replace(/^Versão [\d.]+ de (`@genesi\/\w+`)\.$/gm, `Versão ${version} de $1.`)
       // O que está no npm é a outra distribuição: aqui, a versão é a deste candidato
       .replace(/^No npm: .*\n\n/gm, '')
       // O crédito da distribuição publicada não existe na neutra: ali o lugar é `brand`, que cada um preenche
@@ -216,7 +216,7 @@ async function stage() {
     .replaceAll('{{versao}}', version).replace('{{pacotes}}', [...neutral, ...published].map(row).join('\n')).replace('{{origem}}', `\`${source.commit}\`${source.diff ? `, mais \`${source.diff.file}\` (${source.diff.paths.map((path) => `\`${path}\``).join(', ')})` : ', sem nenhuma mudança por cima'}`)
     .replace('{{referencia}}', source.reference ? `Pasta \`${source.reference.folder}\`, congelada na revisão \`${source.reference.commit.slice(0, 7)}\`. O \`manifesto.json\` dela tem o SHA-256 \`${source.reference.manifest_sha256}\`.` : 'Não foi informada ao montar este candidato.'))
   save(join(out, 'manifesto.json'), {
-    id: 'genesi-candidato', version, status: 'experimento: não publicado, nomes provisórios',
+    id: 'genesi-candidato', version, status: 'experimento: não publicado',
     source: { repository: json(join(repository, 'packages/core/package.json')).repository.url, ...source },
     environment: { node: process.version, npm, pnpm, system: `${process.platform} ${process.arch}`, lockfile_sha256: sha256(join(repository, 'pnpm-lock.yaml')) },
     packages: [...neutral, ...published], api: { ...surface, file: 'api/entradas.json' },

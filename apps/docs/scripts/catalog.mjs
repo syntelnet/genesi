@@ -225,7 +225,7 @@ export const catalogOf = ({ pieces: all, anatomy, versions, examples, experiment
 // O que se instala hoje, e de onde
 const DISTRIBUTIONS = [
   { name: '@syntelnet/*', status: 'published', registry: 'npm', theme: 'próprio, com fontes e marca; as cores, os cantos e as fontes se trocam no CSS' },
-  { name: '@framework/*', status: 'candidate', registry: null, theme: 'nenhum', note: 'nome provisório, que no npm é de outra organização: não instale do registro. Só pelo candidato local' },
+  { name: '@genesi/*', status: 'candidate', registry: null, theme: 'nenhum', note: 'ainda não está no npm: só pelo candidato local' },
 ]
 
 if (import.meta.filename === process.argv[1]) {

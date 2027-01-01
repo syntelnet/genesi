@@ -31,7 +31,7 @@ const SHEETS = {
 
 const readme = (kind) => `# ${NAMES[kind]}
 
-${PACKAGES[kind].description}. **Nome e versão provisórios: não está publicado.**
+${PACKAGES[kind].description}. **Versão provisória: ainda não está no npm.**
 
 A instalação não traz logotipo, fonte, crédito nem cor de nenhuma marca. O tema de partida é cinza e azul, com a fonte do
 sistema, e vale onde estiver o atributo: \`<html data-genesi-scope="neutral" data-genesi-mode="light">\`.

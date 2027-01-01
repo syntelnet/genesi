@@ -1,5 +1,5 @@
-@import '@framework/base/css/scope.css';
-@import '@framework/base/css/neutral.css';
+@import '@genesi/base/css/scope.css';
+@import '@genesi/base/css/neutral.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

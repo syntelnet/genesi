@@ -5,8 +5,8 @@ import { join } from 'node:path'
 export const repository = join(import.meta.dirname, '..')
 const json = (path) => JSON.parse(readFileSync(join(repository, path), 'utf8'))
 
-/** Nomes provisórios, os mesmos do pseudocódigo da arquitetura. A escolha (E6) é da mantenedora: trocar aqui basta */
-export const NAMES = { base: '@framework/base', vue: '@framework/vue', react: '@framework/react' }
+/** Os nomes no npm (E6): o escopo é só do framework, sem o nome de quem o mantém. Depois da primeira publicação não mudam */
+export const NAMES = { base: '@genesi/base', vue: '@genesi/vue', react: '@genesi/react' }
 export const VERSION = '0.0.0'
 
 /** Entradas dos adaptadores que ficam na rota antiga: a marca. Curingas e caminhos ./blocks/*.vue também não vão */

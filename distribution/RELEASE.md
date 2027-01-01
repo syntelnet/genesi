@@ -6,7 +6,7 @@ Como gerar o candidato, como uma versão sai, o que um projeto faz para atualiza
 |---|---|
 | `@syntelnet/*` | No npm. As versões e os resumos estão em [releases.json](releases.json), lido do registro |
 | A [próxima versão](#minuta-da-próxima-versão) deles | Pronta e provada aqui. **Não foi publicada** |
-| Pacotes neutros, `@framework/*` | **Só candidato local.** O nome é provisório e nunca esteve no npm por nós |
+| Pacotes neutros, `@genesi/*` | **Só candidato local.** O [nome](#o-nome) está escolhido, e nenhum foi publicado |
 
 ## Gerar e provar
 
@@ -80,24 +80,18 @@ Dos pacotes neutros. Os `@syntelnet/*` não têm bloqueio técnico: falta a auto
 
 | Bloqueio | De quem | Por quê |
 |---|---|---|
-| **Nome do framework** (E6) | Mantenedora | `@framework` **pertence a outra organização** no npm: serve só como nome de rascunho |
-| Versionamento dos neutros | Depois do nome | São montados, não são pacotes do workspace, e o Changesets não os vê |
-| Fachada dos `@syntelnet/*` | Depois do nome | Dependeria de pacotes que não existem no npm, e no Tailwind 3 pede um arquivo com as classes ([medição](../architecture/migration.md#a-ordem-mudou-na-05e)) |
+| **Versionamento dos neutros** | Este repositório | São montados, não são pacotes do workspace, e o Changesets não os vê |
+| Fachada dos `@syntelnet/*` | Depois da publicação | Dependeria de pacotes que não existem no npm, e no Tailwind 3 pede um arquivo com as classes ([medição](../architecture/migration.md#a-ordem-mudou-na-05e)) |
 | Primeira publicação de cada nome | Mantenedora | O npm só liga o publicador confiável a um pacote que já existe |
 
 Os neutros são `private`, e o npm recusa publicá-los (`EPRIVATE`). O ensaio com `--dry-run` não mostra a recusa: não o tome por permissão.
 
-### Nome: as alternativas
+### O nome
 
-Consultadas no npm em 31/12/2026, sem reservar nada. Um nome livre naquele dia pode não estar livre hoje.
+Escolhido em 1/1/2027: `@genesi/base`, `@genesi/vue` e `@genesi/react`. O Genesi. é um framework, e o design system de qualquer empresa deriva dele: por isso o escopo é só dele, e o nome
+de quem o mantém não aparece nos imports. `@syntelnet/genesi` foi descartado por esse motivo, e `@framework`, o nome de rascunho, é de outra organização.
 
-| Alternativa | A favor | Contra | Custo | Voltar atrás |
-|---|---|---|---|---|
-| `@syntelnet/genesi`, `-vue`, `-react` | O escopo já é da mantenedora | O nome de quem mantém aparece em todo import de um pacote que se diz sem marca | Editar `NAMES` em [neutral.mjs](neutral.mjs) e a regra que hoje proíbe esse escopo dentro dos neutros | Depois de publicado, só com pacote de encaminhamento e aviso: nome não se reaproveita |
-| Escopo próprio, como `@genesi` | Separa o framework de quem o mantém | O escopo não existia no npm: pede criar e manter uma organização | O mesmo `NAMES`, mais a organização e o publicador dela | Igual |
-| Adiar | Nada se promete | Os neutros seguem instalados por arquivo, sem correção por `npm update` | Nenhum | Não precisa |
-
-`@framework` não é alternativa: **pertence a outra organização**. Recomendação técnica: o primeiro, por não depender de nada novo. A escolha é da mantenedora.
+Até a primeira publicação, trocar é editar `NAMES` em [neutral.mjs](neutral.mjs). Depois, só com pacote de encaminhamento e aviso: nome não se reaproveita no npm.
 
 ## Como uma versão sai
 
@@ -199,7 +193,7 @@ Aprovar uma versão é dizer que estes arquivos servem. **Publicar é outra auto
 | O quê | Recomendação | Por quê |
 |---|---|---|
 | Próximos `@syntelnet/*`, nas versões da minuta | **Prévia**: apta a sair como 0.x | Atualização e volta ensaiadas em Vue e em React; nada foi retirado. Não é estável: as entradas `experimental` podem mudar, e falta uso em sistemas reais |
-| Pacotes neutros, `@framework/*` | **Bloqueado** para o npm; candidato local utilizável | Sem nome (E6) não há versionamento nem publicador |
+| Pacotes neutros, `@genesi/*` | **Bloqueado** para o npm; candidato local utilizável | O nome está escolhido; faltam o versionamento e o publicador |
 | Retirada de qualquer nome, entrada ou da marca | **Bloqueado** | Ver os critérios no [plano](../architecture/migration.md#situação-depois-da-06c) |
 | 1.0 | Não proposta | [E15](../architecture/README.md) pede dois consumidores externos em uso |
 

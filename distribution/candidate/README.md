@@ -1,6 +1,6 @@
 # Candidato do Genesi. Framework
 
-Esta pasta basta para instalar o framework numa máquina que nunca viu o repositório dele. **É um experimento: nada aqui está no npm, e os nomes `@framework/*` são provisórios.**
+Esta pasta basta para instalar o framework numa máquina que nunca viu o repositório dele. **É um experimento: os pacotes `@genesi/*` ainda não estão no npm.**
 
 Origem: revisão {{origem}}.
 
@@ -30,27 +30,27 @@ O npm busca as bibliotecas de fora. Os pacotes daqui vêm só de `pacotes/`.
 |---|---|---|---|
 {{pacotes}}
 
-Dependências entre eles: `@framework/vue` → `@framework/base` e `@framework/react` → `@framework/base`, sempre na versão exata. Um projeto instala
+Dependências entre eles: `@genesi/vue` → `@genesi/base` e `@genesi/react` → `@genesi/base`, sempre na versão exata. Um projeto instala
 a base e um adaptador, e só pode haver **uma** cópia da base: com duas, a identidade de uma não chega às peças da outra.
 
 ## Usar num repositório novo
 
 1. Copie os dois tarballs do seu framework para dentro do repositório, por exemplo em `vendor/genesi/`, e grave-os no Git. A trava guarda o resumo deles.
-2. No `package.json`, peça os dois por arquivo: `"@framework/base": "file:vendor/genesi/…tgz"` e o adaptador. Se o repositório for um pacote que outros
+2. No `package.json`, peça os dois por arquivo: `"@genesi/base": "file:vendor/genesi/…tgz"` e o adaptador. Se o repositório for um pacote que outros
    instalam, o pedido é outro: veja [abaixo](#um-design-system-em-pacote-próprio).
-3. No `.npmrc`, feche o escopo: `@framework:registry=http://127.0.0.1:9/`. **Não pule este passo:** no npm, o escopo `@framework` é de outra
-   organização. Sem ele, um pacote que falte seria procurado lá.
+3. No `.npmrc`, feche o escopo: `@genesi:registry=http://127.0.0.1:9/`. **Não pule este passo:** com ele, se
+   faltar um pacote a instalação para, em vez de procurá-lo no npm.
 4. Copie de `exemplos/` o que servir: `identity.json` (valores), `src/recipes.js` (forma) e `identity.mjs` (gera o CSS).
 
 Com o pnpm, a base precisa também de uma linha no `pnpm-workspace.yaml`, porque o adaptador a pede pela versão:
 
 ```yaml
 overrides:
-  '@framework/base': file:vendor/genesi/framework-base-….tgz
+  '@genesi/base': file:vendor/genesi/genesi-base-….tgz
 ```
 
 **TypeScript no Vue:** os componentes não têm tipos. Copie `exemplos/vue/src/env.d.ts`, ou o projeto estrito não compila.
-**Nuxt:** ponha `build: { transpile: ['@framework/vue'] }`. Sem isso o projeto compila e o servidor responde 500, porque o Node não abre `.vue`.
+**Nuxt:** ponha `build: { transpile: ['@genesi/vue'] }`. Sem isso o projeto compila e o servidor responde 500, porque o Node não abre `.vue`.
 **Next.js:** nada a configurar.
 
 Um repositório novo **não** deve apontar para a pasta do framework, nem com `npm link` nem com alias: o que se quer saber é se o pacote basta.
@@ -68,12 +68,12 @@ npm para com `ENOENT`. Ele pede a versão exata a quem o usa, e fica com os tarb
   "files": ["src"],
   "exports": { ".": "./src/index.js", "./styles.css": "./src/styles.css" },
   "peerDependencies": {
-    "@framework/base": "{{versao}}",
-    "@framework/react": "{{versao}}"
+    "@genesi/base": "{{versao}}",
+    "@genesi/react": "{{versao}}"
   },
   "devDependencies": {
-    "@framework/base": "file:vendor/genesi/framework-base-{{versao}}.tgz",
-    "@framework/react": "file:vendor/genesi/framework-react-{{versao}}.tgz"
+    "@genesi/base": "file:vendor/genesi/genesi-base-{{versao}}.tgz",
+    "@genesi/react": "file:vendor/genesi/genesi-react-{{versao}}.tgz"
   }
 }
 ```
@@ -81,7 +81,7 @@ npm para com `ENOENT`. Ele pede a versão exata a quem o usa, e fica com os tarb
 A folha dele traz a do framework, os valores e as classes das receitas, que o Tailwind não procura sozinho dentro de `node_modules`:
 
 ```css
-@import '@framework/react/styles.css';
+@import '@genesi/react/styles.css';
 @import './identity.css';
 @source './recipes.js';
 ```

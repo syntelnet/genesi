@@ -44,7 +44,7 @@ const packageOf = (name) => manifest.packages.find((item) => item.name === name)
 function lock(dir, names) {
   const entries = Object.entries(json(join(dir, 'package-lock.json')).packages).filter(([path]) => path)
   const nameOf = (path) => path.split('node_modules/').pop()
-  const ours = entries.filter(([path]) => /^@(?:framework|syntelnet)\//.test(nameOf(path)))
+  const ours = entries.filter(([path]) => /^@(?:genesi|syntelnet)\//.test(nameOf(path)))
   return [
     ...names.filter((name) => ours.filter(([path]) => nameOf(path) === name).length !== 1).map((name) => `${name}: ${ours.filter(([path]) => nameOf(path) === name).length} instalações, e precisa ser uma`),
     ...ours.filter(([path]) => !names.includes(nameOf(path))).map(([path]) => `${nameOf(path)} não era para vir`),
@@ -85,7 +85,7 @@ if (bad.length) { console.log(bad.join('\\n')); process.exit(1) }
 /** Um design system em pacote próprio, com os arquivos que o guia manda escrever, instalado por um projeto que não é o dele */
 async function packaged(side) {
   const guide = readFileSync(join(delivered, 'LEIA.md'), 'utf8').split('### Um design system em pacote próprio')[1].split('\n## ')[0]
-  const block = (kind) => guide.match(new RegExp(`\`\`\`${kind}\\n([\\s\\S]*?)\`\`\``))[1].replaceAll('framework/react', `framework/${side}`).replaceAll('framework-react', `framework-${side}`)
+  const block = (kind) => guide.match(new RegExp(`\`\`\`${kind}\\n([\\s\\S]*?)\`\`\``))[1].replaceAll('@genesi/react', `@genesi/${side}`).replaceAll('genesi-react', `genesi-${side}`)
   const [ds, sample, needs] = [join(out, `ds-${side}`), join(delivered, 'exemplos', side), [NAMES.base, NAMES[side]]]
   const vendor = (dir) => { for (const name of needs) cpSync(join(delivered, packageOf(name).file), join(dir, 'vendor/genesi', packageOf(name).file.split('/').pop())) }
   const scope = `${NAMES.base.split('/')[0]}:registry=http://127.0.0.1:9/\n@exemplo:registry=http://127.0.0.1:9/\n`

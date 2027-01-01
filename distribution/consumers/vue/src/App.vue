@@ -1,7 +1,7 @@
 <script setup>
 import { Folder } from 'lucide-vue-next'
-import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, FormField, Input } from '@framework/vue'
-import { AppLayout, AuthLayout } from '@framework/vue/shell'
+import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, FormField, Input } from '@genesi/vue'
+import { AppLayout, AuthLayout } from '@genesi/vue/shell'
 import { full, icons, scene } from './data.js'
 
 const menu = icons(Folder)

@@ -1,6 +1,6 @@
 import { Folder } from 'lucide-react'
-import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, FormField, Input } from '@framework/react'
-import { AppLayout, AuthLayout } from '@framework/react/shell'
+import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, FormField, Input } from '@genesi/react'
+import { AppLayout, AuthLayout } from '@genesi/react/shell'
 import { full, icons, scene } from './data.js'
 
 const menu = icons(Folder)

@@ -48,7 +48,7 @@
 |---|---|
 | **97 peças** em Vue e em React, com cores, cantos e fontes configuráveis | **Publicado** no npm, na série 0.x, como `@syntelnet/ui-vue` e `@syntelnet/ui-react` |
 | Identidade em dados, e receitas que trocam a forma e a composição de **8 peças** | **Experimental**: está no npm, nas entradas com `experimental` no nome, e pode mudar em qualquer versão |
-| Pacotes sem nenhuma marca, para ser a base do seu design system | **Candidato local**: [gere e experimente](distribution/RELEASE.md). O nome é provisório, e eles não estão no npm |
+| Pacotes sem nenhuma marca, para ser a base do seu design system | **Candidato local**: [gere e experimente](distribution/RELEASE.md). Serão os `@genesi/*`, que ainda não estão no npm |
 
 Os pacotes publicados vêm com um tema próprio, com botão preto, links em carmim e as fontes Inter e Archivo. A documentação usa outra aparência, neutra. Para ter as
 cores dela, ou as suas, veja [O que instalar hoje](https://syntelnet.github.io/genesi/?path=/docs/primeiros-passos-o-que-instalar-hoje--vis%C3%A3o-geral).

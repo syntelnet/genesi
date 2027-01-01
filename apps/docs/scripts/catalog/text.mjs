@@ -120,7 +120,7 @@ Comece por uma página de "Caminhos". Cada peça tem uma ficha com importação,
 
 - **Publicado no npm:** todas as fichas abaixo, nos pacotes \`@syntelnet/ui-vue\` e \`@syntelnet/ui-react\`. Toda peça troca cores, cantos e fontes pelo tema.
 ${experimentalText(experimental, pieces.filter((piece) => piece.recipes), pieces.length)}
-- **Candidato local:** os pacotes sem marca, \`@framework/*\`. O nome é provisório e pertence a outra organização no npm: **nunca instale \`@framework/*\` do registro**. Veja [O que instalar hoje](llms/install.md).
+- **Candidato local:** os pacotes sem marca, \`@genesi/*\`. **Ainda não estão no npm: não os instale do registro**. Veja [O que instalar hoje](llms/install.md).
 - **Legado:** o que é da marca de quem mantém o Genesi. Só para quem já usa: [Legado](llms/legacy.md).
 
 ## Caminhos

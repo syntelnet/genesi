@@ -5,13 +5,13 @@ O mesmo código sai de duas formas:
 | | Neutra | Publicada |
 |---|---|---|
 | Para quem | Quem cria o próprio design system | Quem já usa o Genesi. |
-| Pacotes | `@framework/base`, `@framework/vue`, `@framework/react` | `@syntelnet/*`, como estão no npm |
+| Pacotes | `@genesi/base`, `@genesi/vue`, `@genesi/react` | `@syntelnet/*`, como estão no npm |
 | Marca, fontes e crédito | Nada: nem na instalação, nem na tela, nem em pedido de rede | Continuam, com o mesmo contrato |
 | Tema de partida | Cinza e azul, fonte do sistema ([identity.json](identity.json)) | O atual |
-| Situação | Montada e conferida aqui, e entregue como [candidato](RELEASE.md). **Sem nome definitivo e não publicada** | Publicada |
+| Situação | Montada e conferida aqui, e entregue como [candidato](RELEASE.md). **Ainda não publicada** | Publicada |
 
-`@framework/*` é provisório. Os nomes ficam num só lugar, [neutral.mjs](neutral.mjs), e a escolha é a E6 da
-[arquitetura](../architecture/README.md#escolhas-humanas-antes-de-congelar-a-api). No npm, esse escopo é de outra organização. Os três pacotes são `private`: o npm recusa publicá-los.
+O escopo `@genesi` é só do framework (E6 da [arquitetura](../architecture/README.md#escolhas-humanas-antes-de-congelar-a-api)), e os nomes ficam num só lugar, [neutral.mjs](neutral.mjs). Os três pacotes ainda são
+`private`: o npm recusa publicá-los.
 
 Para levar o framework a outra máquina, gerar os tarballs com resumo e saber o que falta para publicar: [RELEASE.md](RELEASE.md).
 

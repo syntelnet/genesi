@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
-import { GenesiProvider } from '@framework/react'
-import { GenesiScope } from '@framework/react/experimental'
+import { GenesiProvider } from '@genesi/react'
+import { GenesiScope } from '@genesi/react/experimental'
 import FirstScreen from './FirstScreen'
 import { mar } from './recipes.js'
 import './app.css'

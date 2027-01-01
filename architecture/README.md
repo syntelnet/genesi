@@ -3,8 +3,8 @@
 Como o Genesi. passa a sustentar design systems independentes sem quebrar quem já o usa. É o resultado da fase 04 do
 [roteiro](../ROADMAP.md) e a entrada da 05A e da 05B, que podem confirmá-la ou derrubá-la.
 
-**É uma proposta.** Os três pacotes neutros já são montados e conferidos ([distribution](../distribution/README.md)), sem nome
-definitivo e sem publicação. O que as fases 05B a 05E provaram está nos resultados de [decisions.md](decisions.md). O que depende da mantenedora está em
+**É uma proposta.** Os três pacotes neutros já são montados e conferidos ([distribution](../distribution/README.md)), com o
+nome definitivo, `@genesi/*`, e ainda sem publicação. O que as fases 05B a 05E provaram está nos resultados de [decisions.md](decisions.md). O que depende da mantenedora está em
 [Escolhas humanas](#escolhas-humanas-antes-de-congelar-a-api).
 
 | Arquivo | Conteúdo |
@@ -13,8 +13,8 @@ definitivo e sem publicação. O que as fases 05B a 05E provaram está nos resul
 | [decisions.md](decisions.md) | Quatorze decisões numeradas, com alternativas, consequências, teste e reversão |
 | [migration.md](migration.md) | Coexistência, mapa dos 82 contratos e conflitos incompatíveis |
 
-Os códigos como `UI-02` e `TOK-11` são linhas de [contracts.csv](../inventory/contracts.csv). Nos exemplos,
-`@framework/*` é um nome fictício: o nome real está em aberto.
+Os códigos como `UI-02` e `TOK-11` são linhas de [contracts.csv](../inventory/contracts.csv). O framework se chama
+`@genesi/*` no npm (E6). Os exemplos são pseudocódigo.
 
 ## Em resumo
 
@@ -22,7 +22,7 @@ Os códigos como `UI-02` e `TOK-11` são linhas de [contracts.csv](../inventory/
   código só para o esqueleto de um design system novo. Comportamento nunca é copiado.
 - **Cinco contratos públicos:** papéis, receitas por parte, partes com comportamento, configuração do app e escopo.
 - **Três pacotes neutros** no lugar dos cinco atuais sem marca. Os `@syntelnet/*` de hoje continuam publicados e
-  passam a reexportar os novos, com a marca e o visual atuais. A 05E separou; a reexportação espera o nome do framework (E6).
+  passam a reexportar os novos, com a marca e o visual atuais. A 05E separou; a reexportação espera a publicação dos `@genesi/*`.
 - **Fica o que funciona:** cor por papel, receitas em `cva`, reka-ui no Vue, Ark UI no React, textos trocáveis.
 - **O maior risco está no escopo.** Medido: hoje uma segunda identidade numa parte da página herda valores da
   primeira, e o que abre em portal perde a identidade.
@@ -98,9 +98,9 @@ B cobre esses casos, a um custo que só compensa neles. C resolve todos e transf
 ```mermaid
 flowchart LR
   subgraph neutro[Framework neutro]
-    base["@framework/base<br/>papéis, receitas padrão, textos, funções"]
-    vue["@framework/vue"]
-    react["@framework/react"]
+    base["@genesi/base<br/>papéis, receitas padrão, textos, funções"]
+    vue["@genesi/vue"]
+    react["@genesi/react"]
   end
   subgraph legado["Legado neste repositório"]
     antigos["@syntelnet/tokens, recipes, core"]
@@ -137,7 +137,7 @@ flowchart LR
 ```
 
 A seta significa "importa". Toda seta vai do mais específico para o mais geral, e por isso não há ciclo. O kit
-opcional não aparece como pacote: é uma entrada própria dentro de cada adaptador (`@framework/vue/shell`), como já
+opcional não aparece como pacote: é uma entrada própria dentro de cada adaptador (`@genesi/vue/shell`), como já
 acontece com `./shell`, `./explainer` e `./inertia`.
 
 | Quem | Pode importar | Não pode importar |
@@ -186,19 +186,19 @@ Sem identidade própria: base neutra, fonte do sistema, nenhum ativo de marca.
 ```css
 /* pseudocódigo: app.css */
 @import 'tailwindcss';
-@import '@framework/vue/styles.css';
+@import '@genesi/vue/styles.css';
 ```
 
 ```js
 // pseudocódigo: main.js (Vue)
-import { genesi } from '@framework/vue'
+import { genesi } from '@genesi/vue'
 
 createApp(App).use(genesi()).mount('#app')
 ```
 
 ```tsx
 // pseudocódigo: main.tsx (React)
-import { GenesiProvider } from '@framework/react'
+import { GenesiProvider } from '@genesi/react'
 
 root.render(<GenesiProvider><App /></GenesiProvider>)
 ```
@@ -218,8 +218,8 @@ anterior não basta.
 
 ```js
 // pseudocódigo: identity.js (nível 2, receitas por parte). O que falta vem da base neutra
-import { recipes } from '@framework/base'
-import { cn } from '@framework/base/utils'
+import { recipes } from '@genesi/base'
+import { cn } from '@genesi/base/utils'
 
 export const norte = {
   name: 'norte',
@@ -236,7 +236,7 @@ export const norte = {
 ```vue
 <!-- pseudocódigo: NorteField.vue (nível 3, anatomia): o erro vem antes do controle -->
 <script setup>
-import { FieldRoot, FieldLabel, FieldError, FieldControl } from '@framework/vue/parts'
+import { FieldRoot, FieldLabel, FieldError, FieldControl } from '@genesi/vue/parts'
 defineProps({ label: String, error: String })
 </script>
 
@@ -322,7 +322,7 @@ ordem.
 | I6 | 05C | Papéis completos por modo, apelidos no escopo e validação | Papel ausente reprova a geração; as medições M1 a M3 passam a dar o resultado certo |
 | I7 | 05C | Papéis de tempo, regras globais com escopo opcional | O caminho atual não muda; o novo não altera nada fora do escopo |
 | I8 | 05D | Estados comuns aos dois adaptadores e receitas das peças restantes do ciclo | Uma só receita por peça serve a Vue e React |
-| I9 | 05E | Pacotes neutros (feitos) e fachadas `@syntelnet/*` (adiadas até o nome, E6) | Instalação neutra sem marca e fachada com diferença visual zero, conferidas fora do monorepo |
+| I9 | 05E | Pacotes neutros (feitos) e fachadas `@syntelnet/*` (adiadas até os neutros saírem no npm) | Instalação neutra sem marca e fachada com diferença visual zero, conferidas fora do monorepo |
 | I10 | 05F | Demais famílias, em lotes | Inventário fechado por lote, sem peça em dois arranjos |
 | I11 | 05G a 05J | Dados, impressão, documentos, documentação e qualidade | Os critérios de cada fase no roteiro |
 | I12 | 05K | Candidato local | Instalações limpas em Vue e React, com versões e integridade conferidas |
@@ -356,7 +356,7 @@ Ordenadas por quando passam a impedir o trabalho. Cada uma tem recomendação pa
 | E3 | Onde guardar a referência visual congelada | Resumos conferíveis no Git e imagens num artefato durável, fora do histórico | I1 |
 | E4 | Continuar com o Tailwind 3 | Manter nos `@syntelnet/*`; no framework, decidir depois de o 4 ser compilado no I2. Situação na 05C: a entrada neutra existe para os dois, e a do 3 usa o mesmo código do preset atual | I6 |
 | E5 | Prefixo nas variáveis CSS, hoje sem nenhum (`--border`, `--input`) | Manter os nomes neste ciclo. É a última janela barata para mudar. Situação na 05C: nomes mantidos, e 12 novos sem prefixo; ainda dá para mudar, porque a entrada é experimental | I6 |
-| E6 | Nome e escopo npm do framework, e se os pacotes novos são três | Três. O nome fica com a mantenedora. `@framework` é de outra organização no npm; as alternativas, com custo e volta, estão em [RELEASE.md](../distribution/RELEASE.md#nome-as-alternativas). **Em aberto: é o que bloqueia a publicação dos neutros** | I9 |
+| E6 | Nome e escopo npm do framework, e se os pacotes novos são três | Três. **Resolvida em 1/1/2027:** `@genesi/base`, `@genesi/vue` e `@genesi/react`, num escopo só do framework. O porquê está em [RELEASE.md](../distribution/RELEASE.md#o-nome) | I9 |
 | E7 | Kit como entrada do adaptador, ou como pacote à parte | Entrada agora; pacote quando houver dependência ou responsável próprios. Situação na 05L: é como está (12 linhas do [catálogo](../inventory/CATALOG.md)), e a [visão](../VISION.md#quem-decide-o-quê) foi ajustada. Voltar atrás é mover a entrada e manter o caminho antigo | I9 |
 | E8 | Idioma e fonte da base neutra | Português, como hoje, e fonte do sistema | I9 |
 | E9 | Quanto de reka-ui e Ark UI faz parte do contrato (`VUE-06`, `REA-03`) | Só os nomes, propriedades e estados do Genesi. Situação na 05L: em aberto; os dois adaptadores ainda repassam o que a biblioteca aceita | I9 |

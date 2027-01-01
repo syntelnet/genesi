@@ -8,7 +8,7 @@ dependem também de uma [hipótese aberta](README.md#hipóteses-abertas). "M1" a
 | # | Decisão | Situação | Confirmada em |
 |---|---|---|---|
 | [D01](#d01--abordagem) | Receitas substituíveis, partes para a anatomia, geração só do esqueleto | Sustentada pela 05B e pela 06B; falta o aceite da mantenedora | 05B |
-| [D02](#d02--pacotes-e-direção-das-dependências) | Três pacotes neutros; os atuais viram fachada | Sustentada na separação, com a fachada adiada; nomes em aberto | 05E e 05K; fachada depois do nome (E6) |
+| [D02](#d02--pacotes-e-direção-das-dependências) | Três pacotes neutros; os atuais viram fachada | Sustentada na separação, com a fachada adiada; nomes escolhidos, `@genesi/*` | 05E e 05K; fachada depois da publicação |
 | [D03](#d03--tokens-e-modos) | Papéis em variáveis CSS, completos em cada modo | Sustentada pela 05C, com dois ajustes | 05C |
 | [D04](#d04--escopo-e-herança) | Escopo por atributo, com os atributos repetidos em cada portal | Sustentada em todas as camadas: janela, painel, menu, submenu, popover, lista e dica | 05B e 05L |
 | [D05](#d05--anatomia-e-slots) | Partes com nome, só onde um caso pede | Sustentada no campo e no botão; papéis de ícone não testados | 05B, 05D |
@@ -51,7 +51,7 @@ Uma identidade resolveu tudo com receitas; a outra precisou de partes só no cam
 ## D02 · Pacotes e direção das dependências
 
 **Decisão.** Três pacotes neutros: base, Vue e React. Kits são entradas dos adaptadores. Os `@syntelnet/*` atuais
-passam a reexportar os novos. O nome dos neutros fica em aberto.
+passam a reexportar os novos. O nome dos neutros ficou em aberto até 1/1/2027: são os `@genesi/*`.
 
 **Por quê.** `ui-vue` e `ui-react` declaram `@syntelnet/brand` como dependência direta (`UI-06`), e o npm não oferece
 instalação parcial.

@@ -61,9 +61,9 @@ async function install(name, files) {
   cpSync(join(consumers, source === 'legacy' ? `legacy-${adapter}` : adapter), dir, { recursive: true })
   cpSync(join(consumers, 'shared/data.js'), join(dir, 'src/data.js'))
   cpSync(join(consumers, `shared/tailwind-${tailwind}.js`), join(dir, 'tailwind.js'))
-  writeFileSync(join(dir, 'src/app.css'), readFileSync(join(consumers, `shared/app-${tailwind}.css`), 'utf8').replaceAll('@framework/vue', root))
+  writeFileSync(join(dir, 'src/app.css'), readFileSync(join(consumers, `shared/app-${tailwind}.css`), 'utf8').replaceAll('@genesi/vue', root))
   // Os escopos internos apontam para uma porta fechada: um pacote deles que falte no tarball derruba a instalação
-  writeFileSync(join(dir, '.npmrc'), ['@syntelnet', '@framework', '@exemplo'].map((scope) => `${scope}:registry=http://127.0.0.1:9/\n`).join(''))
+  writeFileSync(join(dir, '.npmrc'), ['@syntelnet', '@genesi', '@exemplo'].map((scope) => `${scope}:registry=http://127.0.0.1:9/\n`).join(''))
   const file = (id) => `file:${relative(dir, files[id])}`
   const others = Object.keys(files).filter((id) => id !== root && !(id.includes('vue') || id.includes('react')))
   save(join(dir, 'package.json'), {
@@ -221,7 +221,7 @@ if (option('serve')) {
 
   // 2. O que há dentro dos tarballs
   report('tarballs neutros: manifestos, arquivos, imports e endereços', rules.packages(await open(neutral, join(out, 'pacotes/abertos'))))
-  report('tarballs plantados: acusados', has(rules.packages(await open(dirty, join(out, 'pacotes/abertos-plantados'))), ['dependência: @framework/vue: @exemplo/marca', 'dependência: @framework/react: @exemplo/marca', 'endereço: @framework/vue']))
+  report('tarballs plantados: acusados', has(rules.packages(await open(dirty, join(out, 'pacotes/abertos-plantados'))), ['dependência: @genesi/vue: @exemplo/marca', 'dependência: @genesi/react: @exemplo/marca', 'endereço: @genesi/vue']))
   for (const [title, rule, plant] of STATIC) {
     const copy = mkdtempSync(join(tmpdir(), 'genesi-plantio-'))
     const target = Object.fromEntries(Object.entries(folders).map(([kind, dir]) => { cpSync(dir, join(copy, kind), { recursive: true }); return [kind, join(copy, kind)] }))
