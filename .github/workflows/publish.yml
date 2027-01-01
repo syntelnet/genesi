@@ -1,9 +1,9 @@
-# Versão e publicação dos pacotes @syntelnet, quando pedido, e só a partir da main (Actions → Pacotes → Run workflow).
-# 1. Conferência, sem permissão de escrita: junta os changesets, confere a árvore já versionada e empacota uma vez. Os exemplos, o peso, o
-#    consumo de fora e a atualização usam esses tarballs.
+# Versão e publicação dos pacotes @genesi, quando pedido, e só a partir da main (Actions → Pacotes → Run workflow).
+# 1. Conferência, sem permissão de escrita: junta os changesets, confere a árvore já versionada e empacota uma vez. Os exemplos, o peso
+#    e o consumo de fora usam esses tarballs.
 # 2. Entrega: grava a mesma árvore na main e manda ao npm os mesmos arquivos, pelo resumo (distribution/publish.mjs). Cada pacote termina
 #    antes do seguinte: envio, conferência com o npm, tag e release.
-# 3. Registro: releases.json e o README passam a dizer o que o npm tem, a troca nova entra em upgrades.json, e a documentação sai de novo.
+# 3. Registro: releases.json e o README passam a dizer o que o npm tem, e a documentação sai de novo.
 # Se algo falhar no meio: "Re-run failed jobs", e não uma execução nova. Ela usa os arquivos já conferidos e continua de onde parou.
 # Trusted publishing do npm (OIDC): nenhum token guardado, e cada versão sai com a prova de origem. Cada pacote, no npmjs.com, tem este
 # repositório e este workflow como publicador confiável; um pacote novo sai a primeira vez à mão.
@@ -33,20 +33,20 @@ jobs:
           node-version-file: .nvmrc
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @syntelnet/docs exec playwright install --with-deps chromium
+      - run: pnpm --filter @genesi/docs exec playwright install --with-deps chromium
       # Daqui em diante, tudo olha a versão que vai sair. O commit é só desta máquina
       - run: node distribution/revision.mjs --save "$RUNNER_TEMP/entrega/revisao"
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
-      - run: node --test quality/*.test.mjs architecture/*.test.mjs distribution/*.test.mjs
-      - run: pnpm --filter @syntelnet/docs catalog --check
-      - run: node distribution/candidate.mjs --out "$RUNNER_TEMP/entrega/candidato"
+      - run: node --test quality/*.test.mjs distribution/*.test.mjs
+      - run: pnpm --filter @genesi/docs catalog --check
+      - run: node distribution/pack.mjs --out "$RUNNER_TEMP/entrega/pacotes"
       # O que já dá para saber sem publicar: versão repetida com outros bytes para aqui
-      - run: node distribution/publish.mjs --from "$RUNNER_TEMP/entrega/candidato" --plan
-      - run: node distribution/candidate-check.mjs --from "$RUNNER_TEMP/entrega/candidato" --out "$RUNNER_TEMP/prova"
-      - run: node examples/check.mjs --out "$RUNNER_TEMP/exemplos" --packages "$RUNNER_TEMP/entrega/candidato/publicados"
-      - run: node quality/size.mjs --out "$RUNNER_TEMP/peso" --packages "$RUNNER_TEMP/entrega/candidato/publicados"
+      - run: node distribution/publish.mjs --from "$RUNNER_TEMP/entrega/pacotes" --plan
+      - run: node distribution/check.mjs --out "$RUNNER_TEMP/prova" --packages "$RUNNER_TEMP/entrega/pacotes"
+      - run: node examples/check.mjs --out "$RUNNER_TEMP/exemplos" --packages "$RUNNER_TEMP/entrega/pacotes"
+      - run: node quality/size.mjs --out "$RUNNER_TEMP/peso" --packages "$RUNNER_TEMP/entrega/pacotes"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: entrega
@@ -76,7 +76,7 @@ jobs:
           name: entrega
           path: ${{ runner.temp }}/entrega
       - run: node distribution/revision.mjs --apply "$RUNNER_TEMP/entrega/revisao"
-      - run: node distribution/publish.mjs --from "$RUNNER_TEMP/entrega/candidato" --deliver --report "$RUNNER_TEMP/entrega.json"
+      - run: node distribution/publish.mjs --from "$RUNNER_TEMP/entrega/pacotes" --deliver --report "$RUNNER_TEMP/entrega.json"
         env:
           GH_TOKEN: ${{ github.token }}
       # De onde veio, para onde foi, versão, resumos, execução e prova de origem de cada pacote, também quando falha
@@ -106,7 +106,7 @@ jobs:
           git diff --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'docs: versões publicadas' -- distribution/releases.json distribution/upgrades.json README.md
+          git commit -m 'docs: versões publicadas' -- distribution/releases.json README.md
           git push origin HEAD:refs/heads/main
 
   # O envio feito pelo token do repositório não dispara outros workflows: a documentação vai a pedido
