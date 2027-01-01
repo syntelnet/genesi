@@ -37,7 +37,8 @@ Depois, para o workflow seguir daí:
 
 1. Em cada pacote no npmjs.com, *Trusted publisher*: este repositório e o workflow `publish.yml`. Nenhum token fica guardado.
 2. Marque a revisão de onde os arquivos saíram, que está no `manifesto.json`: uma tag por pacote, como `@genesi/tokens@0.1.0`.
-3. Rode `node distribution/releases.mjs --sync`, retire do README e dos guias a parte "Enquanto não está no npm", e leve à `main`.
+3. Rode `node distribution/releases.mjs --sync` e leve à `main`, com o README que ele atualiza. Sem isso, o workflow para: a compressão do arquivo muda com o sistema, e
+   ele só compara o conteúdo de uma versão já registrada.
 4. Rode o workflow Pacotes. Ele reconhece pelo conteúdo o que já está no npm, não envia de novo, cria a release de cada tag e publica a documentação.
 
 ## Atualizar um projeto

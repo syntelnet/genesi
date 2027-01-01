@@ -36,11 +36,11 @@
 
 | Pacote | No npm | O que tem |
 |---|---|---|
-| [`@genesi/vue`](packages/vue) | ainda não publicado | As peças para Vue 3 |
-| [`@genesi/react`](packages/react) | ainda não publicado | As mesmas peças para React 19 |
-| [`@genesi/tokens`](packages/tokens) | ainda não publicado | Os papéis, a identidade neutra e as ferramentas para escrever a sua, com CSS e os nomes para o Tailwind 3 e 4 |
-| [`@genesi/recipes`](packages/recipes) | ainda não publicado | A forma de cada peça, em funções que devolvem classes, e a conferência das receitas de uma identidade |
-| [`@genesi/core`](packages/core) | ainda não publicado | As regras sem tela que o Vue e o React dividem: datas, máscaras, horários, textos |
+| [`@genesi/vue`](packages/vue) | 0.1.0 | As peças para Vue 3 |
+| [`@genesi/react`](packages/react) | 0.1.0 | As mesmas peças para React 19 |
+| [`@genesi/tokens`](packages/tokens) | 0.1.0 | Os papéis, a identidade neutra e as ferramentas para escrever a sua, com CSS e os nomes para o Tailwind 3 e 4 |
+| [`@genesi/recipes`](packages/recipes) | 0.1.0 | A forma de cada peça, em funções que devolvem classes, e a conferência das receitas de uma identidade |
+| [`@genesi/core`](packages/core) | 0.1.0 | As regras sem tela que o Vue e o React dividem: datas, máscaras, horários, textos |
 
 Um projeto instala só `@genesi/vue` ou `@genesi/react`: os outros vêm junto.
 
@@ -92,21 +92,6 @@ export const Form = () => (
 
 O guia até a primeira tela, também com o Tailwind 3, está em
 [Comece aqui](https://syntelnet.github.io/genesi/?path=/docs/primeiros-passos-comece-aqui--vis%C3%A3o-geral).
-
-### Enquanto não está no npm
-
-Gere os pacotes aqui e instale os arquivos no seu projeto:
-
-```sh
-# neste repositório
-corepack pnpm install && corepack pnpm build
-node distribution/pack.mjs --out ~/genesi-pacotes
-
-# no projeto
-npm install ~/genesi-pacotes/genesi-{tokens,recipes,core,vue}-*.tgz
-```
-
-Peça os quatro juntos: um pede o outro, e assim o npm não os procura na internet. Em React, troque `vue` por `react`.
 
 ### Peças com biblioteca própria
 
