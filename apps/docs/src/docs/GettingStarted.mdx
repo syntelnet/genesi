@@ -51,37 +51,6 @@ npm install @genesi/react
 O pacote traz junto os valores, as receitas e as bibliotecas de base. Algumas peças (tabela, calendário, editor, gráfico) pedem uma biblioteca a mais,
 só quando usadas: a página de cada uma diz qual, em **Importação**.
 
-### Enquanto não está no npm
-
-Gere os pacotes no repositório do Genesi., com o Node 24:
-
-```sh
-git clone https://github.com/syntelnet/genesi.git
-cd genesi
-corepack pnpm install
-corepack pnpm build
-node distribution/pack.mjs --out ~/genesi-pacotes
-```
-
-E instale os quatro juntos no seu projeto, para o npm não procurar nenhum deles na internet:
-
-<Frameworks>
-<Framework name="Vue">
-
-```sh
-npm install ~/genesi-pacotes/genesi-{tokens,recipes,core,vue}-*.tgz
-```
-
-</Framework>
-<Framework name="React">
-
-```sh
-npm install ~/genesi-pacotes/genesi-{tokens,recipes,core,react}-*.tgz
-```
-
-</Framework>
-</Frameworks>
-
 ## 2. Ligue o tema
 
 <Frameworks>

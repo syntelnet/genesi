@@ -91,7 +91,7 @@ export const indexText = ({ pieces, versions, pages, packages = {} }) => {
   const list = ([name, items]) => `## ${name}\n\n${items.map((piece) => `- [${nameOf(piece)}](llms/${piece.slug}.md)${piece.status === 'stable' ? '' : ' (prévia)'}: ${piece.summary}`).join('\n')}`
   return `# Genesi.
 
-> Base em Vue 3 e React 19 para construir um design system: componentes acessíveis, com as mesmas peças e propriedades nos dois. ${Object.values(packages).some(({ published }) => published) ? `${Object.entries(versions).map(([name, version]) => `${name} ${version}${packages[name]?.ahead ? ` (no npm, ${packages[name].published ?? 'ainda não'})` : ''}`).join(', ')}.` : 'Os pacotes ainda não estão no npm: [Comece aqui](llms/getting-started.md) diz como instalá-los.'}
+> Base em Vue 3 e React 19 para construir um design system: componentes acessíveis, com as mesmas peças e propriedades nos dois. ${Object.entries(versions).map(([name, version]) => `${name} ${version}${packages[name]?.ahead ? ` (no npm, ${packages[name].published ?? 'ainda não'})` : ''}`).join(', ')}.
 
 Comece por uma página de "Caminhos". Cada peça tem uma ficha com importação, propriedades, valores aceitos, teclado e limites; o mesmo, em dados, está em [catalog.json](catalog.json). O que não aparece na ficha não é garantido: não deduza propriedade nem variante de outra biblioteca. No Vue, atributo fora da ficha (\`placeholder\`, \`aria-label\`) vai ao elemento, e uma propriedade inventada também, sem aviso e sem efeito. Exemplo com ícone pede \`@lucide/vue\` ou \`lucide-react\`. Se faltar algo, veja "Limites" na ficha e [Como contribuir](llms/contributing.md).
 

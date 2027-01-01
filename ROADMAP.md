@@ -4,8 +4,7 @@ O que falta, em ordem. O que já existe está na [documentação](https://syntel
 
 ## Agora
 
-1. **Primeira publicação no npm** dos cinco pacotes `@genesi/*` ([como](distribution/RELEASE.md)).
-2. **Uso em projetos de verdade.** É o que leva uma peça de `preview` a `stable` e o que mostra a próxima lacuna.
+**Uso em projetos de verdade.** É o que leva uma peça de `preview` a `stable` e o que mostra a próxima lacuna.
 
 ## Mais peças com receita
 
