@@ -1,7 +1,7 @@
 {
   "name": "@syntelnet/docs-react",
   "private": true,
-  "description": "Documentação do Genesi (Storybook), com as páginas de apps/docs e as histórias em React",
+  "description": "Documentação do Genesi. (Storybook), com as páginas de apps/docs e as histórias em React",
   "type": "module",
   "scripts": {
     "storybook": "node ../docs/scripts/catalog.mjs && storybook dev --port 6007 --no-open",

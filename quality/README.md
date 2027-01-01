@@ -1,6 +1,6 @@
 # O que é conferido, e o que ainda não é
 
-Cada proteção do Genesi: o risco que ela cobre, o comando que a roda, onde está a evidência e até onde ela vai. O objetivo de avaliação é a WCAG
+Cada proteção do Genesi., com o risco que ela cobre, o comando que a roda, onde está a evidência e até onde ela vai. O objetivo de avaliação é a WCAG
 2.2 no nível AA. **Nenhuma linha desta página afirma conformidade.** Uma conferência automática encontra defeitos; não prova que eles
 não existem. O que só uma pessoa decide está em [Falta uma pessoa](#falta-uma-pessoa).
 
@@ -93,7 +93,7 @@ Um defeito conhecido não vira exceção: ou é corrigido, ou fica em [Lacunas a
 | Vite + Tailwind 4, em KB com gzip | JS, Vue | CSS, Vue | JS, React | CSS, React |
 |---|---|---|---|---|
 | Projeto vazio, só com o Tailwind | 25,6 | 1,4 | 69,1 | 1,4 |
-| Mais a folha do Genesi, sem peça | 25,6 | 20,5 | 69,1 | 20,4 |
+| Mais a folha do Genesi., sem peça | 25,6 | 20,5 | 69,1 | 20,4 |
 | Um botão | 40,0 | 20,5 | 83,4 | 20,4 |
 | Um botão, importado da entrada geral | 40,0 | 20,5 | 83,4 | 20,4 |
 | Uma tabela | 91,8 | 20,5 | 136,3 | 20,4 |
@@ -120,7 +120,7 @@ As conferências novas reprovaram o que já existia. Quase todos os defeitos era
 |---|---|---|---|
 | Uso, Chromium claro | 97 no Vue, 88 no React | 0 e 0 | Campo com erro sem foco visível, foco atrás do cabeçalho e do rodapé, página larga demais em 320 px, área invisível dos avisos engolindo cliques |
 | Uso, lendo também o console | 1 no Vue, 2 no React | 0 e 0 | No React, a linha excluída de `DataTable` e `SortableList` voltava sem parar e, com "menos movimento", derrubava a tela. Nos dois, o primeiro clique na barra do editor se perdia no Safari |
-| Uso, WebKit | 35 no Vue | 0 e 0 | Links sem o contorno do Genesi: o Safari não desenha o dele com contraste suficiente |
+| Uso, WebKit | 35 no Vue | 0 e 0 | Links sem o contorno do Genesi., porque o Safari não desenha o dele com contraste suficiente |
 | Servidor | 52 no Vue, 24 no React | 0 e 0 | `window` ao montar, HTML diferente no navegador, camada presa entre pedidos, data de um idioma no pedido de outro |
 | Movimento | Animação infinita piscava com "menos movimento" | Roda uma vez e para | A regra encurtava a duração e não limitava as repetições |
 

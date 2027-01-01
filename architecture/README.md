@@ -1,6 +1,6 @@
 # Proposta de arquitetura
 
-Como o Genesi passa a sustentar design systems independentes sem quebrar quem já o usa. É o resultado da fase 04 do
+Como o Genesi. passa a sustentar design systems independentes sem quebrar quem já o usa. É o resultado da fase 04 do
 [roteiro](../ROADMAP.md) e a entrada da 05A e da 05B, que podem confirmá-la ou derrubá-la.
 
 **É uma proposta.** Os três pacotes neutros já são montados e conferidos ([distribution](../distribution/README.md)), sem nome
@@ -171,7 +171,7 @@ quem mantém o projeto. A regra proposta tem duas partes:
 A mantenedora decidiu ir além da primeira parte: a documentação pública não tem marca nenhuma, só uma linha de texto no rodapé. As páginas da
 marca ficam em `apps/docs/src/brand`, fora do site.
 
-As páginas de logotipo e paleta da Syntel (`DOC-02`) seguem para o design system dela. Se o Genesi terá uma identidade
+As páginas de logotipo e paleta da Syntel (`DOC-02`) seguem para o design system dela. Se o Genesi. terá uma identidade
 visual própria, diferente da Syntel, é [escolha da mantenedora](#escolhas-humanas-antes-de-congelar-a-api).
 
 ## Exemplos
@@ -301,7 +301,7 @@ direita diz o que falta para subir.
 | Empacotador | Vite, usado na documentação dos dois lados | Next.js; os demais que leem `exports` | Uso por `<script>` sem empacotador, CommonJS | Webpack e Rspack sem prova. Vite, Next.js e Nuxt têm instalação limpa |
 | CSS | Tailwind 3.4 com o preset | Tailwind 4 com `theme.css`, compilado só nos consumidores da [referência](../reference/README.md); identidade em CSS comum | Tailwind 2; CSS pronto, sem Tailwind no projeto | Compilar o catálogo no Tailwind 4 e comparar |
 | Tipos | TypeScript no React | Tipos no Vue, hoje só em funções | Flow | Declarações geradas para os componentes Vue |
-| Ferramentas do repositório | Node 22.13 ou mais novo, e pnpm | Nenhum | Outros gerenciadores para desenvolver o Genesi | Instalar os pacotes prontos não exige pnpm |
+| Ferramentas do repositório | Node 22.13 ou mais novo, e pnpm | Nenhum | Outros gerenciadores para desenvolver o Genesi. | Instalar os pacotes prontos não exige pnpm |
 
 O Tailwind 4 declara navegadores mínimos próprios, mais novos que os do 3. Adotá-lo como caminho principal também
 decide essa linha.
@@ -364,5 +364,5 @@ Ordenadas por quando passam a impedir o trabalho. Cada uma tem recomendação pa
 | E11 | Navegadores suportados | As duas últimas versões de Chrome, Edge, Firefox e Safari, depois de testados | I12 |
 | E12 | Prazo de `SyntelCredit`, `BrainRed` e do nome antigo das propriedades | Só depois da 06C, pelos critérios do roteiro. Situação na 05L: nenhum prazo marcado. Cada nome tem substituto, aviso, dono e volta em [deprecations.json](deprecations.json), e o critério 4 segue em aberto | 05L |
 | E13 | Quem passa a publicar `@syntelnet/brand` | O repositório do Design System da Syntel. Situação na 05L: em aberto; quem publica continua sendo este repositório | 06A |
-| E14 | Identidade visual da documentação do Genesi | Resolvida na 05K: identidade própria, e a mantenedora só no crédito do rodapé ([D14](decisions.md#d14--marca-na-documentação)) | I9 |
+| E14 | Identidade visual da documentação do Genesi. | Resolvida na 05K: identidade própria, e a mantenedora só no crédito do rodapé ([D14](decisions.md#d14--marca-na-documentação)) | I9 |
 | E15 | O que a versão 1.0 promete | Os cinco contratos, com dois consumidores externos em uso | Depois da 07A |

@@ -1,4 +1,4 @@
-# Páginas da marca de quem mantém o Genesi
+# Páginas da marca de quem mantém o Genesi.
 
 Origem, Logotipo e Paleta contam a identidade da Syntel Soluções. Não são do framework e **não vão para o site**: só o Storybook de compatibilidade as abre
 (`corepack pnpm build-storybook:compat`, na raiz), para conferir que os logotipos e o tema publicados continuam inteiros.

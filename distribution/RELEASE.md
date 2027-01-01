@@ -61,7 +61,7 @@ node experiments/behavior/check.mjs --out ~/minimos
 | Biblioteca | Aceita hoje | Menor que funciona | O que acontece abaixo |
 |---|---|---|---|
 | Tailwind 3 | `^3.4.0` | 3.4.0 | — |
-| Tailwind 4 | `^4.0.0` | **4.0.12** | Até a 4.0.11, as fontes do tema não carregam: ele não acerta o endereço dos arquivos. Até a 4.0.6, nem compila numa instalação nova, com ou sem o Genesi |
+| Tailwind 4 | `^4.0.0` | **4.0.12** | Até a 4.0.11, as fontes do tema não carregam: ele não acerta o endereço dos arquivos. Até a 4.0.6, nem compila numa instalação nova, com ou sem o Genesi. |
 | Vue, React | `^3.5.0`, `^19.0.0` | 3.5.0, 19.0.0 | — |
 | reka-ui | `^2.5.0` | 2.5.0, com um limite | Até a 2.11, a seta apertada e solta no mesmo instante move o foco e não escolhe a opção. Um dedo não faz isso; um programa que simula teclas, sim. Use a 2.12 |
 | Ark UI, Chart.js, Tiptap | `^5.40.3`, `^4.4.0`, `^3.22.3` | As mesmas | — |
@@ -185,7 +185,7 @@ O que um projeto pode precisar trocar. O resto continua igual.
 
 | Se o projeto… | Antes | Depois |
 |---|---|---|
-| Passa `timeZone` ou `messages.locale` ao Genesi **e** chama `formatDate`, `formatTime`, `formatDay` ou `todayIso` soltas | Seguiam o último app criado | Voltam ao padrão. Num componente, `const { formatDate } = useDates()`; num app só no navegador, `configureDates({ timeZone, locale })` uma vez |
+| Passa `timeZone` ou `messages.locale` ao Genesi. **e** chama `formatDate`, `formatTime`, `formatDay` ou `todayIso` soltas | Seguiam o último app criado | Voltam ao padrão. Num componente, `const { formatDate } = useDates()`; num app só no navegador, `configureDates({ timeZone, locale })` uma vez |
 | Procura o botão em espera por `:disabled`, em CSS ou em teste | `:disabled` | `[aria-busy="true"]` |
 | Tem receita própria de botão que só trata `disabled:` | — | Acrescente `aria-busy:opacity-50 aria-busy:focus-visible:opacity-100`. Em CSS próprio, `[aria-busy='true']:not(:focus-visible)` |
 | Envia pelo navegador, no Vue, um `Checkbox` parcial com `name` | Vai, calado | Vai, com aviso no console. Diga `:submit-partial="true"` ou `"false"` |

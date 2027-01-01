@@ -1,6 +1,6 @@
 # @syntelnet/ui-vue
 
-Componentes, padrões e extras do [Genesi](https://github.com/syntelnet/genesi), o design system da Syntel, para
+Componentes, padrões e extras do [Genesi.](https://github.com/syntelnet/genesi), o design system da Syntel, para
 Vue 3: acessíveis, com a forma do IBM Carbon e temas claro e escuro. O comportamento (teclado, foco, ARIA) vem do
 [reka-ui](https://reka-ui.com); a forma, das receitas de `@syntelnet/recipes`.
 

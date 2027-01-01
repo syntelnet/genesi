@@ -1,6 +1,6 @@
 # Slides e memorando com a mesma informação
 
-Prova da fase 05H: apresentação e documento consomem o Genesi como qualquer tela. O conteúdo é o do [planejamento](../planning/README.md), com
+Prova da fase 05H: apresentação e documento consomem o Genesi. como qualquer tela. O conteúdo é o do [planejamento](../planning/README.md), com
 as identidades [Norte e Sul](../identity/README.md), em Vue e em React. Tudo é fictício. No Storybook: **Framework Playground → Planejamento**,
 visualizações **Slides** e **Memorando**.
 

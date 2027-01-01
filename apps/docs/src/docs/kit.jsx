@@ -5,6 +5,7 @@ import { NAVIGATE_URL } from 'storybook/internal/core-events'
 import { Source } from '@storybook/addon-docs/blocks'
 import data from '../../.catalog/catalog.json'
 import { COMMON, pageId } from '../../.storybook/navigation.js'
+import { DOT, split } from '../../.storybook/wordmark.js'
 import { exampleOf } from './examples.js'
 
 /* A tecnologia desta documentação (.storybook/navigation.js). Cada Storybook é de uma só, e a página mostra apenas o que é dela */
@@ -71,7 +72,7 @@ export const inventory = {
 // O nome, a promessa e os primeiros passos. Só tipografia: o nome não tem símbolo
 export const Hero = ({ title, promise, children, actions, more }) => (
   <header className="mb-12 pt-4">
-    <h1 className="text-5xl font-bold leading-none tracking-[-0.04em] text-doc-text sm:text-7xl">{title}</h1>
+    <h1 className="text-5xl font-bold leading-none tracking-[-0.04em] text-doc-text sm:text-7xl">{named(title)}</h1>
     <p className="mt-8 max-w-3xl text-2xl font-medium leading-snug tracking-tight text-doc-text sm:text-3xl">{promise}</p>
     <div className="mt-4 max-w-2xl text-lg leading-relaxed text-doc-muted">{children}</div>
     <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
@@ -126,7 +127,7 @@ export const Demo = ({ story, title }) => {
 export const PageIntro = ({ eyebrow, title, children }) => (
   <div className="mb-10 border-b border-doc-border pb-8">
     <p className="mb-2 text-sm font-medium text-doc-accent">{placeOf(eyebrow)}</p>
-    <h1 className="text-5xl font-semibold leading-none text-doc-text">{title}</h1>
+    <h1 className="text-5xl font-semibold leading-none text-doc-text">{named(title)}</h1>
     <div className="mt-4 max-w-3xl text-lg leading-relaxed text-doc-muted">{children}</div>
   </div>
 )
@@ -322,7 +323,7 @@ export const Checks = ({ rows }) => (
     {rows.map(([title, how, kind]) => (
       <div key={title} className="grid gap-2 bg-doc-background p-4 sm:grid-cols-[1fr_1.4fr_9rem] sm:items-start">
         <span className="font-medium text-doc-text">{title}</span>
-        <span className="text-sm leading-relaxed text-doc-muted">{how}</span>
+        <span className="text-sm leading-relaxed text-doc-muted">{inline(how)}</span>
         <span className={`justify-self-start px-2 py-0.5 text-xs ${CHECK[kind][1]}`}>{CHECK[kind][0]}</span>
       </div>
     ))}
@@ -338,11 +339,14 @@ export const DoDont = ({ good, bad }) => (
 )
 
 // Tabela simples de referência: [coluna 1, coluna 2, ...] por linha; nomes de código entre crases viram código
+/** O nome num texto comum: o ponto leva a cor primary. No texto das páginas, wordmark.js já faz isso */
+const named = (text) => split(text).map((part, index) => (index % 2 ? <span key={index} className={DOT}>{part}</span> : part))
+
 const inline = (text) =>
   String(text).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((part, index) => {
     if (part.startsWith('`')) return <code key={index} className="border border-doc-border bg-doc-layer px-1 text-[0.85em]">{part.slice(1, -1)}</code>
-    if (part.startsWith('**')) return <strong key={index} className="font-semibold">{part.slice(2, -2)}</strong>
-    return part
+    if (part.startsWith('**')) return <strong key={index} className="font-semibold">{named(part.slice(2, -2))}</strong>
+    return <React.Fragment key={index}>{named(part)}</React.Fragment>
   })
 
 export const RefTable = ({ head, rows }) => (

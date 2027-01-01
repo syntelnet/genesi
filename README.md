@@ -86,7 +86,7 @@ O destino e as fronteiras do projeto estão na [visão](VISION.md), e as fases, 
 | [`@syntelnet/core`](packages/core) | 0.2.0 | As regras sem framework que o Vue e o React dividem: datas, máscaras, horário de funcionamento, linha do tempo e os textos fixos |
 | [`@syntelnet/tokens`](packages/tokens) | 0.5.0 | Paleta e papéis de cor, forma e movimento: CSS, JavaScript com tipos, preset do Tailwind 3 e `theme.css` do Tailwind 4 |
 | [`@syntelnet/recipes`](packages/recipes) | 0.4.0 | A forma de cada componente com variação (variantes, tamanhos, tons), em funções que devolvem classes |
-| [`@syntelnet/brand`](packages/brand) | 0.4.0 | Os logotipos de quem mantém o Genesi, com licença própria. Os componentes publicados o trazem por compatibilidade; não é preciso usá-lo |
+| [`@syntelnet/brand`](packages/brand) | 0.4.0 | Os logotipos de quem mantém o Genesi., com licença própria. Os componentes publicados o trazem por compatibilidade; não é preciso usá-lo |
 
 O histórico de cada pacote fica no `CHANGELOG.md` da pasta dele.
 
@@ -219,7 +219,7 @@ Estas pedem uma biblioteca a mais, que só o projeto que as usa instala:
 
 ## Temas
 
-O tema escuro vale com a classe `dark` no `<html>`. As cores da sua organização ficam no seu projeto, não no Genesi:
+O tema escuro vale com a classe `dark` no `<html>`. As cores da sua organização não ficam no Genesi., e sim no seu projeto:
 basta redefinir os papéis no CSS, depois do Tailwind.
 
 ```css
@@ -275,7 +275,7 @@ mesmas páginas, na mesma ordem:
 
 | Seção | O que tem |
 |---|---|
-| Introdução | O que é o Genesi, o que já dá para usar e os princípios |
+| Introdução | O que é o Genesi., o que já dá para usar e os princípios |
 | Primeiros passos | Instalar, configurar e montar a primeira tela |
 | Fundamentos | Cores, tipografia, espaçamento e densidade, camadas, movimento, ícones, acessibilidade e escrita |
 | Criar seu design system | Tema, identidade, receitas e composição, com o que é **experimental** e os limites de hoje |
@@ -328,14 +328,14 @@ corepack pnpm build-storybook && corepack pnpm --filter @syntelnet/docs a11y   #
 | `packages/core` | Regras sem framework, comuns ao Vue e ao React |
 | `packages/ui-vue` | Componentes, padrões, extras, casca e adaptador do Inertia |
 | `packages/ui-react` | Os mesmos, em React |
-| `packages/brand` | Logotipos de quem mantém o Genesi; os originais ficam em `source/` |
+| `packages/brand` | Logotipos de quem mantém o Genesi.; os originais ficam em `source/` |
 | `distribution` | A montagem dos pacotes sem marca e o candidato local |
 | `apps/docs` | A documentação em Vue, na raiz do site, e as páginas de texto das duas |
 | `apps/docs-react` | A documentação em React, publicada em `/react`: as mesmas páginas, com as histórias em React |
 
 ## Versionamento
 
-O Genesi segue o [SemVer](https://semver.org/lang/pt-BR/) e ainda está na série 0.x: uma versão menor pode trazer
+O Genesi. segue o [SemVer](https://semver.org/lang/pt-BR/) e ainda está na série 0.x: uma versão menor pode trazer
 mudanças incompatíveis, sempre descritas no `CHANGELOG.md`. Um nome que muda continua valendo por uma versão, com
 um aviso no console durante o desenvolvimento, antes de sair.
 
@@ -352,7 +352,7 @@ sem violações). Mudança que alguém de fora vai notar leva um changeset (`cor
 
 ## Licença
 
-O código do Genesi está sob a [licença MIT](LICENSE).
+O código do Genesi. está sob a [licença MIT](LICENSE).
 
 O nome Syntel, os logotipos e o símbolo Brain-Red, incluindo o pacote `@syntelnet/brand`, são marcas da Syntel
 Soluções e não fazem parte da licença MIT: veja [`packages/brand/LICENSE`](packages/brand/LICENSE).

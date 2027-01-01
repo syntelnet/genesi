@@ -2,7 +2,7 @@
   "name": "genesi",
   "private": true,
   "license": "MIT",
-  "description": "Genesi: base em React e Vue para construir design systems",
+  "description": "Genesi. Base em React e Vue para construir design systems",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "engines": {

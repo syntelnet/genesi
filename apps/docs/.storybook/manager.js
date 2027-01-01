@@ -47,9 +47,9 @@ const { name } = adapters.find(({ id }) => id === current)
 const named = (title) => {
   if (!/Storybook$/.test(title)) return title
   const [, path] = title.match(/^(.*?)(?: - [^⋅]*)? ⋅ Storybook$/) ?? []
-  if (!path) return 'Genesi'
+  if (!path) return 'Genesi.'
   const parts = path.split(/\s*\/\s*/)
-  return [parts.at(-1), ...(COMMON.includes(parts[0]) ? [] : [name]), 'Genesi'].join(' · ')
+  return [parts.at(-1), ...(COMMON.includes(parts[0]) ? [] : [name]), 'Genesi.'].join(' · ')
 }
 const rename = () => { const title = named(document.title); if (title !== document.title) document.title = title }
 new MutationObserver(rename).observe(document.head, { childList: true, subtree: true, characterData: true })

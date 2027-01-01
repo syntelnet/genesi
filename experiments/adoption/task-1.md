@@ -1,6 +1,6 @@
 # Tarefa 1: convidar pessoas
 
-Você tem uma pasta com a documentação do Genesi em texto (comece por `llms.txt`) e um projeto com as dependências já instaladas, sem nenhum arquivo de código.
+Você tem uma pasta com a documentação do Genesi. em texto (comece por `llms.txt`) e um projeto com as dependências já instaladas, sem nenhum arquivo de código.
 Escreva a tela **Convites** com as peças do Genesi.
 
 **Na tela**

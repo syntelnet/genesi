@@ -52,7 +52,7 @@ async function visit(context, problems) {
       const code = (await body.locator('.docblock-source').allInnerTexts()).join('\n')
       assert.match(code, MARK[side], `falta código em ${NAME[side]}`)
       for (const { id } of ADAPTERS) if (id !== side) assert.doesNotMatch(await body.innerText(), new RegExp(`@syntelnet/ui-${id}`), `a página em ${NAME[side]} mostra o pacote de ${NAME[id]}`)
-      assert.ok((await page.title()).endsWith(` · ${NAME[side]} · Genesi`), `a aba diz "${await page.title()}"`)
+      assert.ok((await page.title()).endsWith(` · ${NAME[side]} · Genesi.`), `a aba diz "${await page.title()}"`)
       assert.match(await body.innerText(), new RegExp(` · ${NAME[side]}\\b`), 'a página não diz a tecnologia')
     },
     /** O tema fica no endereço, que o Storybook completa logo depois de abrir a página */
@@ -66,7 +66,7 @@ async function visit(context, problems) {
 
 scene('perfil limpo: a abertura é neutra, com as duas opções iguais e sem janela por cima', async ({ go, at, says, frame, page }) => {
   await go(root); await at('vue', HOME); await says(null)
-  assert.equal(await frame.getByRole('heading', { level: 1 }).first().innerText(), 'Genesi Framework')
+  assert.equal(await frame.getByRole('heading', { level: 1 }).first().innerText(), 'Genesi. Framework')
   const buttons = await Promise.all(ADAPTERS.map(({ name }) => frame.getByRole('link', { name: `Começar com ${name}` }).evaluate((node) => { const { backgroundColor, color, fontSize, fontWeight, height, borderColor } = getComputedStyle(node); return { look: [backgroundColor, color, fontSize, fontWeight, height, borderColor].join(), top: node.getBoundingClientRect().top } })))
   assert.deepEqual(buttons[0], buttons[1])
   assert.equal(await page.locator('[role=dialog]').count(), 0)

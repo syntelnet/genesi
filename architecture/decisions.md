@@ -13,14 +13,14 @@ dependem também de uma [hipótese aberta](README.md#hipóteses-abertas). "M1" a
 | [D04](#d04--escopo-e-herança) | Escopo por atributo, com os atributos repetidos em cada portal | Sustentada em todas as camadas: janela, painel, menu, submenu, popover, lista e dica | 05B e 05L |
 | [D05](#d05--anatomia-e-slots) | Partes com nome, só onde um caso pede | Sustentada no campo e no botão; papéis de ícone não testados | 05B, 05D |
 | [D06](#d06--estilos-e-precedência) | A receita da identidade substitui a padrão; a classe do uso vence | Sustentada, com um ajuste para CSS comum | 05B, 05D |
-| [D07](#d07--comportamento) | Contrato do Genesi sobre reka-ui e Ark UI | Sustentada, com exceções [listadas](../inventory/CATALOG.md#exceções); estados em comum em sete peças; a espera guarda o foco | 05B, 05D, 05F, 05L |
+| [D07](#d07--comportamento) | Contrato do Genesi. sobre reka-ui e Ark UI | Sustentada, com exceções [listadas](../inventory/CATALOG.md#exceções); estados em comum em sete peças; a espera guarda o foco | 05B, 05D, 05F, 05L |
 | [D08](#d08--tipos) | Tipos próprios, gerados também para o Vue | Em parte: tipos da receita e do React. Variantes próprias e Vue não começaram | 05D; o resto na 05F |
 | [D09](#d09--react-e-vue) | O mesmo contrato, cada framework no seu jeito, com SSR testado | Paridade sustentada; servidor provado no catálogo e em projetos com Next.js e Nuxt | 05D, 05J e 05K |
 | [D10](#d10--configuração-do-app-e-estado-global) | Configuração por contexto, sem estado de módulo | Sustentada em idioma, fuso, textos, ícones e identidade. Tema, avisos e preferências guardadas ainda são da página | 05D e 05L |
 | [D11](#d11--impressão) | Papel claro garantido; página e margem opcionais | Sustentada no Chromium, com PDF conferido em duas identidades | 05G |
 | [D12](#d12--motion) | Tempos e curvas viram papéis; espera funcional não | Sustentada em botão, campo, janela e cena explicativa | 05C e 05G; demais peças na 05F |
 | [D13](#d13--coexistência) | Fachadas compatíveis e retirada só na 05L | Contrato mantido, sem fachada ainda; migração e volta ensaiadas em projetos sintéticos | 05E e 06C |
-| [D14](#d14--marca-na-documentação) | Documentação com a identidade do Genesi; a mantenedora só no crédito do rodapé | Sustentada no site público. Substitui a de antes da 05K | 05K |
+| [D14](#d14--marca-na-documentação) | Documentação com a identidade do Genesi.; a mantenedora só no crédito do rodapé | Sustentada no site público. Substitui a de antes da 05K | 05K |
 
 ## D01 · Abordagem
 
@@ -249,7 +249,7 @@ conferência; o retirado em CSS só se vê no navegador, e o roteiro o procura.
 
 ## D07 · Comportamento
 
-**Decisão.** O contrato é do Genesi: nomes de parte, propriedades documentadas, teclado, foco e estados. reka-ui e Ark UI
+**Decisão.** O contrato do Genesi. são os nomes de parte, as propriedades documentadas, o teclado, o foco e os estados. reka-ui e Ark UI
 continuam por baixo, um em cada adaptador. O que a biblioteca aceitar a mais continua passando, mas é específico do
 adaptador e sem garantia. Os estados que uma receita pode usar formam uma lista comum: aberto ou fechado, marcado,
 parcial, desativado, inválido, foco visível e em espera. O adaptador completa o atributo que a biblioteca não escreve.
@@ -285,7 +285,7 @@ WebKit ([prova](../experiments/behavior/README.md)). Fica em aberto o controle q
 
 ## D08 · Tipos
 
-**Decisão.** As propriedades próprias do Genesi e as do elemento HTML da raiz formam o tipo público. As variantes saem do
+**Decisão.** As propriedades próprias do Genesi. e as do elemento HTML da raiz formam o tipo público. As variantes saem do
 tipo da receita, para a organização acrescentar as suas sem mudar o framework. O Vue passa a publicar declarações geradas
 do código atual, sem exigir migração para TypeScript.
 
@@ -446,11 +446,11 @@ produto em uso. O quadro está na [migração](migration.md#o-retorno-da-06a-à-
 
 ## D14 · Marca na documentação
 
-**Decisão vigente, desde a 05K.** A documentação se apresenta como o Genesi: nome, ícone, cores e exemplos são dele. Quem o mantém aparece numa
+**Decisão vigente, desde a 05K.** A documentação se apresenta como o Genesi., com nome, ícone, cores e exemplos dele. Quem o mantém aparece numa
 linha de crédito, em texto, no rodapé das páginas. A licença, a autoria, o nome dos pacotes e o histórico continuam citando a mantenedora.
 
 **Decisão anterior, substituída.** A moldura da documentação podia ter a marca da mantenedora, com exemplos na base neutra. Páginas de
-logotipo e paleta iriam para o Design System da Syntel; a origem do nome Genesi ficava.
+logotipo e paleta iriam para o Design System da Syntel; a origem do nome Genesi. ficava.
 
 **Por quê.** A documentação não é distribuída, e a licença da marca acompanha os arquivos (`DOC-05`). O problema está em o
 exemplo ensinar uma identidade como se fosse o padrão (`DOC-01`).

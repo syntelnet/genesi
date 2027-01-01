@@ -64,6 +64,8 @@
 .sbdocs-content p:not(.sb-unstyled *) { max-width: 46rem; }
 .sbdocs-content a:not(.sb-unstyled *) { color: rgb(var(--doc-accent)) !important; text-decoration: underline; text-underline-offset: 3px; }
 .sbdocs-content blockquote:not(.sb-unstyled *) { border-left: 3px solid rgb(var(--doc-accent)) !important; color: rgb(var(--doc-muted)) !important; background: rgb(var(--doc-layer)); padding: 1rem 1.25rem !important; }
+/* O ponto do nome (wordmark.js) */
+.genesi-dot { color: rgb(var(--doc-accent)); }
 .sbdocs-content hr:not(.sb-unstyled *) { border-color: rgb(var(--doc-border)) !important; }
 
 .sbdocs-content :not(pre) > code:not(.sb-unstyled *) {

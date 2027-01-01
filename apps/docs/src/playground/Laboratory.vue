@@ -19,8 +19,8 @@ const { lab, state } = usePlayground()
       </div>
       <div :class="state.compare ? css.three : css.columns">
         <IdentityColumn v-for="id in lab.ids" :id="id" :key="id" />
-        <section v-if="state.compare" :class="css.column" aria-label="Padrão do Genesi">
-          <div :class="css.head"><h2 :class="css.title">Padrão do Genesi</h2><p :class="css.note">Sem identidade própria: as peças do pacote, nas cores desta página.</p></div>
+        <section v-if="state.compare" :class="css.column" aria-label="Padrão do Genesi.">
+          <div :class="css.head"><h2 :class="css.title">Padrão do Genesi<span class="genesi-dot">.</span></h2><p :class="css.note">Sem identidade própria: as peças do pacote, nas cores desta página.</p></div>
           <div :class="css.scope" data-column="padrao"><Specimen /></div>
         </section>
       </div>

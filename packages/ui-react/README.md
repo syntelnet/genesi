@@ -1,6 +1,6 @@
 # @syntelnet/ui-react
 
-Componentes, padrões e extras do [Genesi](https://github.com/syntelnet/genesi), o design system da Syntel, para
+Componentes, padrões e extras do [Genesi.](https://github.com/syntelnet/genesi), o design system da Syntel, para
 React 19: os mesmos do `@syntelnet/ui-vue`, com o mesmo visual, acessíveis, com a forma do IBM Carbon e temas claro e
 escuro. O comportamento (teclado, foco, ARIA) vem do [Ark UI](https://ark-ui.com); a forma, das receitas de
 `@syntelnet/recipes`; as regras sem framework (datas, máscaras, linha do tempo, textos), de `@syntelnet/core`.

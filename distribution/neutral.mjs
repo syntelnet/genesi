@@ -69,9 +69,9 @@ function adapter(kind) {
 }
 
 export const PACKAGES = {
-  base: { from: [['packages/core/src', 'core'], ['packages/core/types', 'core'], ['packages/recipes/src', 'recipes'], ['packages/recipes/types', 'recipes'], ['packages/tokens/experimental', 'tokens/experimental'], ['packages/tokens/src/prose.js', 'tokens/src/prose.js'], ['packages/tokens/dist/experimental.d.ts', 'tokens/experimental/index.d.ts']], manifests: ['core', 'recipes', 'tokens'], exports: base(), description: 'Papéis, receitas, textos e regras do Genesi, sem marca' },
-  vue: { from: [['packages/ui-vue/src', 'src']], manifests: ['ui-vue'], exports: adapter('vue'), description: 'Componentes do Genesi em Vue, sem marca' },
-  react: { from: [['packages/ui-react/dist', 'dist']], manifests: ['ui-react'], exports: adapter('react'), description: 'Componentes do Genesi em React, sem marca' },
+  base: { from: [['packages/core/src', 'core'], ['packages/core/types', 'core'], ['packages/recipes/src', 'recipes'], ['packages/recipes/types', 'recipes'], ['packages/tokens/experimental', 'tokens/experimental'], ['packages/tokens/src/prose.js', 'tokens/src/prose.js'], ['packages/tokens/dist/experimental.d.ts', 'tokens/experimental/index.d.ts']], manifests: ['core', 'recipes', 'tokens'], exports: base(), description: 'Papéis, receitas, textos e regras do Genesi., sem marca' },
+  vue: { from: [['packages/ui-vue/src', 'src']], manifests: ['ui-vue'], exports: adapter('vue'), description: 'Componentes do Genesi. em Vue, sem marca' },
+  react: { from: [['packages/ui-react/dist', 'dist']], manifests: ['ui-react'], exports: adapter('react'), description: 'Componentes do Genesi. em React, sem marca' },
 }
 
 /** Do nome publicado para o neutro. O que não está aqui (a marca, as fontes, o tema de hoje) não tem para onde ir */

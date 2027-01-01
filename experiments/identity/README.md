@@ -71,7 +71,7 @@ Só quem muda a **ordem** desce às partes. A ligação entre rótulo, ajuda, er
 ## As peças, uma a uma
 
 Com `?pecas` no endereço, o consumidor mostra botão, campo e superfície em todas as variantes, quatro vezes: receita padrão, a que
-soma (Norte), a que substitui (Sul) e sem identidade. No fim de cada identidade há uma composição que não existe no Genesi
+soma (Norte), a que substitui (Sul) e sem identidade. No fim de cada identidade há uma composição que não existe no Genesi.
 (`Approval`): ajuda antes do campo, rótulo depois, ícone do erro à direita e a espera no lugar do ícone.
 
 ## Rodar

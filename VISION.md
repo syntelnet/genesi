@@ -1,6 +1,6 @@
-# Visão do Genesi Framework
+# Visão do Genesi. Framework
 
-**A promessa:** uma equipe constrói e mantém o próprio design system sobre o Genesi, em React ou em Vue, com a
+**A promessa:** uma equipe constrói e mantém o próprio design system sobre o Genesi., em React ou em Vue, com a
 identidade dela e sem manter uma cópia modificada do framework.
 
 Essa promessa ainda não está cumprida. Os pacotes que se instalam hoje do npm trazem o tema da Syntel Soluções, com cores,
@@ -10,7 +10,8 @@ atuais, no [README.md](README.md).
 
 ## Origem do nome
 
-Genesi é a palavra italiana para gênese: a origem, a centelha que transforma uma ideia em algo concreto. O nome nasceu
+O nome se escreve **Genesi.**, com o ponto ([a grafia](CONTRIBUTING.md#o-nome-genesi)). Vem da palavra italiana para gênese:
+a origem, a centelha que transforma uma ideia em algo concreto. Nasceu
 com a identidade da Syntel Soluções, em cujo símbolo convergem raízes, circuitos e sinapses (a história completa está
 em [Origem](apps/docs/src/brand/Origin.mdx)). Essa história explica a primeira implementação. Cada organização que usar
 o framework conta a sua, com linguagem própria.
@@ -19,7 +20,7 @@ o framework conta a sua, com linguagem própria.
 
 Com apoio de IA, quem conhece o negócio leva um problema real a um protótipo funcional. Sem uma base comum, cada
 protótipo inventa as próprias convenções de interface, interação e acessibilidade, e a engenharia precisa reconstruir
-essas decisões para levá-lo a um produto. O Genesi quer um caminho consistente desde a primeira ideia, sem tirar a
+essas decisões para levá-lo a um produto. O Genesi. quer um caminho consistente desde a primeira ideia, sem tirar a
 autonomia de quem experimenta.
 
 ## Para quem
@@ -35,7 +36,7 @@ autonomia de quem experimenta.
 ## Quem decide o quê
 
 ```
-Genesi Framework  →  kit opcional  →  Design System da organização  →  Produto
+Genesi. Framework  →  kit opcional  →  Design System da organização  →  Produto
 ```
 
 Cada parte depende só das que estão à esquerda, e o kit pode faltar. O framework não depende de nenhum design system
@@ -179,7 +180,7 @@ Uma recusa pode ser revista quando surgir um caso novo.
 
 ## Limites do produto
 
-- O Genesi não traz regras de negócio, cálculo de dados, integrações nem segurança da aplicação. A engenharia do produto
+- O Genesi. não traz regras de negócio, cálculo de dados, integrações nem segurança da aplicação. A engenharia do produto
   continua responsável por elas.
 - Usar o framework não torna um produto acessível por si só: conteúdo, ordem da tarefa e identidade também contam.
 

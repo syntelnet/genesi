@@ -1,4 +1,4 @@
-# Candidato do Genesi Framework
+# Candidato do Genesi. Framework
 
 Esta pasta basta para instalar o framework numa máquina que nunca viu o repositório dele. **É um experimento: nada aqui está no npm, e os nomes `@framework/*` são provisórios.**
 

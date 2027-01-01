@@ -4,7 +4,7 @@ O mesmo código sai de duas formas:
 
 | | Neutra | Publicada |
 |---|---|---|
-| Para quem | Quem cria o próprio design system | Quem já usa o Genesi |
+| Para quem | Quem cria o próprio design system | Quem já usa o Genesi. |
 | Pacotes | `@framework/base`, `@framework/vue`, `@framework/react` | `@syntelnet/*`, como estão no npm |
 | Marca, fontes e crédito | Nada: nem na instalação, nem na tela, nem em pedido de rede | Continuam, com o mesmo contrato |
 | Tema de partida | Cinza e azul, fonte do sistema ([identity.json](identity.json)) | O atual |
