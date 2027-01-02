@@ -5,11 +5,13 @@ import { extendTailwindMerge } from 'tailwind-merge'
 // Aqui, no 3, `outline` liga o traço: sem ele, somem o foco do teclado e a borda de erro.
 const twMerge = extendTailwindMerge({
     override: { classGroups: { 'outline-w': [{ outline: ['0', '1', '2', '4', '8'] }] } },
-    // Cantos, altura, tempo e curva por papel, para rounded-none, h-8, duration-500 e afins substituírem
+    // Cantos, altura, tempo e curva por papel, para rounded-none, h-8, duration-500 e afins substituírem.
+    // Tamanho de letra com nome próprio é text-size-<nome>: text-<nome> se lê como cor, e some ao lado de outra
     extend: {
         classGroups: {
             'outline-style': ['outline'], rounded: [{ rounded: ['control', 'surface', 'window'] }],
             h: [{ h: ['control'] }], w: [{ w: ['control'] }], duration: [{ duration: ['fast', 'normal'] }], ease: [{ ease: ['standard', 'entrance', 'exit'] }],
+            'font-size': [{ text: [{ size: [() => true] }] }],
         },
     },
 })
