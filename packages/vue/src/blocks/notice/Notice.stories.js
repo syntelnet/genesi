@@ -18,7 +18,7 @@ export default {
       guide,
       description: {
         component:
-          'Aviso que faz parte da tela e fica até a situação mudar: cadastro pendente, prazo, importação que parou. Pode ter uma ação (`#action`).',
+          'Aviso que faz parte da tela e fica até a situação mudar: cadastro pendente, prazo, importação que parou. Pode ter uma ação (`#action`). O fundo e os textos vêm dos papéis suaves da situação, como `warning-soft`; sem eles, é a camada com os textos de sempre.',
       },
     },
   },

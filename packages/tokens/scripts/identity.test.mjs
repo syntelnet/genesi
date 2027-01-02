@@ -129,6 +129,17 @@ test('contraste e fonte sem família genérica são avisos: não impedem', () =>
   assert.ok(warnings.some((item) => item.startsWith('base.font-text: a lista não termina numa família genérica')))
 })
 
+test('par suave de uma situação: opcional, com a camada no lugar, e medido quando alguém o declara', () => {
+  const { light } = resolveIdentity(farol)
+  for (const status of ['error', 'success', 'warning', 'info']) assert.deepEqual(['', '-foreground', '-muted-foreground'].map((end) => light[`${status}-soft${end}`]), [light.layer, light.foreground, light['muted-foreground']], status)
+  const own = (values) => validateIdentity(withChange((copy) => { for (const mode of ['light', 'dark']) Object.assign(copy.modes[mode], values) })).warnings.filter((item) => item.includes('soft'))
+  assert.deepEqual(own({ 'warning-soft': '#ffe9b8', 'warning-soft-foreground': '#4a2f00', 'warning-soft-muted-foreground': '#5f4310' }), [])
+  // Só o fundo: o texto de sempre é conferido sobre ele
+  assert.ok(own({ 'warning-soft': '#7a7a7a' }).some((item) => item.startsWith('modes.light: contraste de warning-soft-foreground sobre warning-soft é ')))
+  // Cor com transparência não entra num papel: a mensagem diz o que fazer
+  assert.ok(errorsOf((copy) => { copy.modes.light['error-soft'] = copy.modes.dark['error-soft'] = '#b4231814' }).some((item) => item.startsWith('modes.light.error-soft: ')))
+})
+
 test('a folha do escopo não deixa papel sem ponto de partida e não tem valor de cor', () => {
   const first = sheet.slice(0, sheet.indexOf('@media screen'))
   for (const [name, { fallback }] of Object.entries(ROLES)) {

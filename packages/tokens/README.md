@@ -89,6 +89,11 @@ São três eixos, e cada papel pertence a um só. Por isso não há disputa entr
   fonte do sistema). Nunca usa o valor da página.
 - **Grupo:** `success`, `warning` e `info` se declaram juntos ou não se declaram. As cinco cores de gráfico também. Sem o
   grupo, a conferência avisa e a peça fica sem cor.
+- **Fundo suave de situação:** `success`, `warning`, `error` e `info` têm três papéis opcionais cada: `warning-soft` (fundo),
+  `warning-soft-foreground` (texto) e `warning-soft-muted-foreground` (texto de apoio). `Notice` e `Toast` os usam. Sem eles, o
+  fundo é `layer`, com os textos de sempre. Quando um é declarado, a conferência mede o contraste dos textos e do ícone.
+- **Sem transparência:** um papel guarda cor opaca, para o contraste poder ser medido. Se o desenho traz uma camada transparente,
+  como preto a 8%, declare a cor que ela dá sobre o fundo: sobre branco, `#ebebeb`. Ou aplique a transparência na classe: `bg-primary/10`.
 - **Um modo não completa o outro:** papel opcional declarado só no claro é erro.
 - **Herança:** um escopo diz só o que muda. O modo, a densidade ou a identidade que ele não disser vêm do escopo de fora e, sem
   nenhum, do `<html>`. Quando a identidade muda, não sobra valor da anterior.

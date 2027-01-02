@@ -17,16 +17,27 @@ export const statusColor = cva("", {
   defaultVariants: { status: "neutral" },
 });
 
+/**
+ * O par suave de cada situação, no Notice e no Toast: fundo, texto e, dentro dele, o texto de apoio. Sem cores próprias na
+ * identidade, é a camada com os textos de sempre
+ */
+export const statusSoft = {
+  info: "bg-info-soft text-info-soft-foreground [--muted-foreground:var(--info-soft-muted-foreground)]",
+  success: "bg-success-soft text-success-soft-foreground [--muted-foreground:var(--success-soft-muted-foreground)]",
+  warning: "bg-warning-soft text-warning-soft-foreground [--muted-foreground:var(--warning-soft-muted-foreground)]",
+  error: "bg-error-soft text-error-soft-foreground [--muted-foreground:var(--error-soft-muted-foreground)]",
+};
+
 /** Aviso na página: faixa à esquerda na cor da situação. status: info, success, warning ou error. */
 export const noticeVariants = cva(
-  "flex break-inside-avoid flex-wrap items-start gap-x-6 gap-y-3 border-l-4 bg-layer px-4 py-3.5 text-sm",
+  "flex break-inside-avoid flex-wrap items-start gap-x-6 gap-y-3 border-l-4 px-4 py-3.5 text-sm",
   {
     variants: {
       status: {
-        info: "border-l-info",
-        success: "border-l-success",
-        warning: "border-l-warning",
-        error: "border-l-error",
+        info: `border-l-info ${statusSoft.info}`,
+        success: `border-l-success ${statusSoft.success}`,
+        warning: `border-l-warning ${statusSoft.warning}`,
+        error: `border-l-error ${statusSoft.error}`,
       },
     },
     defaultVariants: { status: "info" },
