@@ -27,7 +27,7 @@
   ARIA vêm do [reka-ui](https://reka-ui.com) e do [Ark UI](https://ark-ui.com).
 - **A identidade é um arquivo de dados.** Cores, cantos, medidas, sombras, tempos e fontes são papéis com nome. O pacote confere o arquivo, mede o
   contraste e gera o CSS, com claro, escuro e densidade.
-- **A forma também é sua.** Em oito peças, uma receita troca o desenho e a disposição de cada parte, sem copiar o componente.
+- **A forma também é sua.** Em nove peças, uma receita troca o desenho e a disposição de cada parte, sem copiar o componente.
 - **Nada de ninguém vem junto:** nem logotipo, nem fonte, nem imagem. Vem uma identidade neutra, para começar.
 - **Acessibilidade conferida a cada mudança,** com a WCAG 2.2 AA como meta. O que se confere, e o que ainda falta, está em [quality/](quality/README.md).
 - **Textos traduzíveis.** Português por padrão, com cada texto fixo trocável, e datas no formato do idioma.

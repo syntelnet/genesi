@@ -19,7 +19,7 @@ Pare no primeiro nível que resolve.
   head={['Nível', 'O que muda', 'Vale para']}
   rows={[
     ['**Identidade em dados**', 'Cores, cantos, fontes, medidas, sombras e tempos, nos dois modos e em cada densidade', 'Todas nas cores, nos cantos e nas fontes; as que leem receitas no resto'],
-    ['**Receita**', 'A forma de cada parte: disposição, espaço, contorno', 'Oito peças'],
+    ['**Receita**', 'A forma de cada parte: disposição, espaço, contorno', 'Nove peças'],
     ['**Composição**', 'A ordem e a presença das partes, montadas por você', 'Botão e campo'],
   ]}
 />
@@ -200,9 +200,11 @@ Ponha ali também o que é só da organização: logotipo, ícones próprios, um
 
 ## Limites de hoje
 
-- **Receitas em oito peças:** botão, entrada de texto, campo, superfície, janela, caixa, opção e chave. As outras seguem só cores, cantos e fontes.
+- **Receitas em nove peças:** botão, entrada de texto, texto de várias linhas, campo (também o grupo de opções), superfície, janela, caixa, opção e chave. As outras seguem só cores, cantos e fontes.
 - **Variante nova não entra por receita:** a identidade dá forma às que existem.
-- **Tamanho do texto** ainda não é papel. Escreva-o no CSS da identidade.
+- **Tamanho do texto** ainda não é papel. Escreva-o no CSS da identidade. Numa receita, um tamanho com nome próprio se chama
+  `text-size-corpo`, e não `text-corpo`, que se lê como cor. O [guia das receitas](https://github.com/syntelnet/genesi/blob/main/packages/recipes/README.md#tamanho-de-letra-com-nome-próprio) mostra como declarar.
+- **Cor com transparência** não entra num papel. Use a cor que ela dá sobre o fundo, ou aplique a transparência na classe, como `bg-primary/10`.
 - **Ícones internos,** como o X da janela, ainda não se trocam.
 - **Arquivo de fonte:** a identidade diz a família, e o projeto importa a fonte.
 

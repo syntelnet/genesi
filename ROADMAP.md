@@ -8,12 +8,13 @@ O que falta, em ordem. O que já existe está na [documentação](https://syntel
 
 ## Mais peças com receita
 
-Oito peças deixam uma identidade trocar a forma e a disposição das partes: botão, campo de texto, campo de formulário, caixa, opção, chave, janela e superfície. Nas outras, a
+Nove peças deixam uma identidade trocar a forma e a disposição das partes: botão, campo de texto, texto de várias linhas, campo de formulário (e o grupo de opções), caixa, opção, chave, janela e superfície. Nas outras, a
 identidade muda os valores (cor, canto, medida, fonte), e não a forma. A ordem das próximas:
 
-1. `Textarea`, `Label`, `SearchInput`, `FieldGroup` e `ChipGroup`, que aparecem ao lado das que já têm.
-2. `Select`, `Combobox` e os menus.
-3. As demais, conforme um projeto precisar.
+1. `Notice` e `Tag`, que toda identidade quer com a sua cara.
+2. `Label`, `SearchInput` e `ChipGroup`, que aparecem ao lado das que já têm.
+3. `Select`, `Combobox` e os menus.
+4. As demais, conforme um projeto precisar.
 
 ## Defeitos conhecidos
 
@@ -28,7 +29,7 @@ identidade muda os valores (cor, canto, medida, fonte), e não a forma. A ordem 
 
 - Dois design systems de fora em uso, com atualizações de versão feitas sem copiar arquivo do framework.
 - Escuta com leitor de tela e uso em celular por uma pessoa ([roteiros](quality/README.md#roteiros-curtos)).
-- As oito peças com receita em `stable`, e a decisão sobre as que não terão.
+- As nove peças com receita em `stable`, e a decisão sobre as que não terão.
 
 ## Fora do plano
 

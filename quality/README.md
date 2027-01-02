@@ -33,9 +33,9 @@ Para o React, `--dir storybook-static/react`.
 | Quem escolhe React encontra Vue, ou o contrário; a troca de tecnologia perde a página, a seção ou o tema | Um percurso no site montado numa subpasta: entrar, escolher, buscar, ler, trocar, voltar, sem armazenamento, no celular e só com o teclado | `… navigation` | Saída do passo `navegacao`; `apps/docs/scripts/navigation.mjs` | Chromium. Button e Dialog são a amostra das páginas de peça; o pacote do outro lado é procurado em todas, no `site` |
 | Usar `window` no servidor; HTML que o navegador refaz; o idioma ou o estado de um pedido passar para outro | Cada história desenhada no Node, sem DOM, junto com as outras e em dois idiomas, e depois hidratada | `… server --side vue` | Saída do passo, por história | Passa pelo Vite. O `.vue` não abre direto no Node. Fusos diferentes lado a lado se conferem nos testes `isolation` dos dois pacotes |
 | Uma peça fica pesada; uma biblioteca opcional ou uma fonte vem sem ninguém pedir | Projeto de fora, com os pacotes deste checkout, contra a linha de base | `node quality/size.mjs --out ~/peso` | [size.json](size.json), a linha de base | Vite e Tailwind 4. Oito casos por lado; as outras peças não têm limite |
-| O exemplo não compila, os tipos quebram, o que devia dar erro passa | Os exemplos, os tutoriais e um design system em pacote próprio, instalados fora do repositório | `node examples/check.mjs --out ~/exemplos` | [examples/](../examples/README.md) | As oito peças com receita e a tela do tutorial |
+| O exemplo não compila, os tipos quebram, o que devia dar erro passa | Os exemplos, os tutoriais e um design system em pacote próprio, instalados fora do repositório | `node examples/check.mjs --out ~/exemplos` | [examples/](../examples/README.md) | As nove peças com receita e a tela do tutorial |
 | A documentação cita o que não existe | Páginas contra os exports, os tipos e as histórias | `… catalog --check` | Saída do passo; `apps/docs/scripts/catalog/` | Não julga se o texto é claro |
-| Uma identidade vaza para a outra, no trecho ou na janela | Roteiro do Framework Playground, nos dois lados | `… playground` | `apps/docs/scripts/playground.mjs` | Só as oito peças que leem receitas |
+| Uma identidade vaza para a outra, no trecho ou na janela | Roteiro do Framework Playground, nos dois lados | `… playground` | `apps/docs/scripts/playground.mjs` | Só as nove peças que leem receitas |
 
 ## À mão, antes de publicar
 
@@ -112,7 +112,7 @@ diga no pull request o que cresceu e por quê.
 Em ordem de risco. Os defeitos conhecidos estão no [roteiro](../ROADMAP.md#defeitos-conhecidos).
 
 1. **O controle que se desativa ao chegar ao limite perde o foco:** a seta da última página, da última foto, do mês final.
-2. **Oito peças têm receita.** As outras não respondem à forma de uma identidade, e nenhuma conferência de identidade as alcança.
+2. **Nove peças têm receita.** As outras não respondem à forma de uma identidade, e nenhuma conferência de identidade as alcança.
 3. **Da direita para a esquerda** não tem suporte nem conferência.
 
 ## Falta uma pessoa
