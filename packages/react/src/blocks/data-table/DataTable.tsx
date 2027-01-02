@@ -4,6 +4,7 @@ import { getCoreRowModel, useReactTable, type SortingState, type Updater } from 
 import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react'
 import { reducedMotion } from '@genesi/core/motion'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/select'
+import { Skeleton } from '../../components/skeleton'
 import { TableCell, TableHead, TableHeader, TableRow } from '../../components/table'
 import { useListMotion } from '../../hooks/useListMotion'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
@@ -54,6 +55,7 @@ export const DataTable = forwardRef<DataTableHandle, {
   /** Ordenação feita no servidor; null quando não há coluna escolhida */
   sort?: DataSort
   onSort?: (sort: DataSort) => void
+  /** Com linhas, elas ficam enquanto a lista nova vem; sem linhas, mostra a espera, nunca o aviso de vazio */
   loading?: boolean
   /** Títulos das colunas (no celular, a barra de ordem) presos no topo de quem rola, a --sticky-top */
   stickyHeader?: boolean
@@ -130,8 +132,13 @@ export const DataTable = forwardRef<DataTableHandle, {
     <div className={cn('relative', !rows.length && 'flex flex-1 flex-col')} aria-busy={loading}>
       {loading && <div className="sticky top-[var(--sticky-top,0px)] z-20 h-0"><div className="loading-bar h-0.5" /></div>}
 
-      {/* Lista vazia: o aviso (EmptyState) ocupa a altura que sobra */}
-      {!rows.length ? (
+      {/* Ainda não se sabe se há linhas: dizer que a lista está vazia seria mentira. Depois, o aviso (EmptyState) ocupa a altura que sobra */}
+      {loading && !rows.length ? (
+        <div className="px-[var(--gutter)] py-4">
+          <Skeleton lines={6} />
+          <p className="sr-only" role="status">{m.common.loading}</p>
+        </div>
+      ) : !rows.length ? (
         <div className="flex flex-1 flex-col">
           {empty ?? <p className="px-[var(--gutter)] py-12 text-center text-sm text-muted-foreground">{emptyText ?? m.dataTable.empty}</p>}
         </div>

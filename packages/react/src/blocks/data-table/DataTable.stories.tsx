@@ -29,7 +29,7 @@ const meta = {
   title: 'Padrões e exemplos/Listas e filtros/Lista',
   tags: ['stable'],
   component: DataTable,
-  parameters: { layout: 'fullscreen', ...reactDocs('Lista completa: `ListToolbar`, `DataTable` e `Pagination`. No celular, cada linha vira um cartão. Coluna com `card: false` fica só na tabela (no cartão, o dado vai no título). Com muitas linhas, busca, filtro e ordem ficam no servidor, que devolve a página pedida.') },
+  parameters: { layout: 'fullscreen', ...reactDocs('Lista completa: `ListToolbar`, `DataTable` e `Pagination`. No celular, cada linha vira um cartão. Coluna com `card: false` fica só na tabela (no cartão, o dado vai no título). Com muitas linhas, busca, filtro e ordem ficam no servidor, que devolve a página pedida. Na primeira carga, `loading` mostra a espera; o aviso de vazio só aparece quando a busca termina sem nada.') },
   args: { caption: 'Clientes', columns, rows },
 } satisfies Meta<typeof DataTable>
 export default meta
@@ -76,6 +76,7 @@ const render = ({ data, loading = false, highlight = null }: { data: Client[]; l
 
 export const Completa: Story = render({ data: rows })
 export const Carregando: Story = render({ data: rows, loading: true })
+export const PrimeiraCarga: Story = { name: 'Primeira carga', ...render({ data: [], loading: true }) }
 export const Vazia: Story = render({ data: [] })
 // A linha que acabou de ser salva acende em verde e se apaga (nas telas, com useHighlight)
 export const LinhaSalva: Story = { name: 'Linha salva', ...render({ data: rows, highlight: 2 }) }
