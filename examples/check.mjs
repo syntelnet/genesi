@@ -214,9 +214,9 @@ async function designSystem() {
   rmSync(dir, { recursive: true, force: true })
   cpSync(join(here, 'design-system'), dir, { recursive: true, filter: (file) => !/\/(?:node_modules|dist)$/.test(file) })
   const manifest = json(join(dir, 'package.json'))
-  const { version } = json(join(repository, 'packages/recipes/package.json'))
   const local = Object.fromEntries(Object.keys(manifest.devDependencies).map((name) => [name, `file:${relative(dir, packages[name])}`]))
-  save(join(dir, 'package.json'), { ...manifest, peerDependencies: { '@genesi/recipes': version }, devDependencies: local })
+  // A faixa pedida ao projeto fica como está escrita: se não aceita a versão de hoje, o npm recusa
+  save(join(dir, 'package.json'), { ...manifest, devDependencies: local })
   writeFileSync(join(dir, '.npmrc'), '@genesi:registry=http://127.0.0.1:9/\n')
   for (const args of [['install', '--prefer-offline'], ['test'], ['pack']]) {
     const done = await npm(args, dir)

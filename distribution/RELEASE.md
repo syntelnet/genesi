@@ -12,6 +12,9 @@ Toda mudança que alguém de fora nota leva um [changeset](../.changeset/README.
    o npm devolve, tag e release. Este trabalho não instala nada.
 3. **Registra.** `releases.json` e a tabela do README passam a dizer o que o npm tem, e a documentação sai de novo.
 
+**Número menor novo** (da 0.2 para a 0.3): antes, troque a faixa pedida em [examples/design-system](../examples/design-system/package.json). Com a antiga, o npm recusa a
+instalação e a conferência para. Os números também podem ir antes, num pull request, com `corepack pnpm changeset version`: o workflow usa os que achar.
+
 **Se falhar no meio,** "Re-run failed jobs", e não uma execução nova: a retomada usa os arquivos já conferidos. O que já saiu com os mesmos bytes é aceito. Com outros
 bytes, para antes de enviar qualquer coisa. Se o npm não responde, sai com erro próprio: silêncio não vale como "não publicado".
 
