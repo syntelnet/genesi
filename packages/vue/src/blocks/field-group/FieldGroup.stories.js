@@ -15,7 +15,7 @@ export default {
   title: 'Padrões e exemplos/Formulários/FieldGroup',
   tags: ['stable'],
   component: FieldGroup,
-  parameters: { docs: { guide, description: { component: 'Título único (legenda) para um grupo de controles: caixas de seleção, escolha única (`RadioGroup`), horário de funcionamento. O leitor de tela anuncia a legenda ao entrar no grupo.' } } },
+  parameters: { docs: { guide, description: { component: 'Título único (legenda) para um grupo de controles: caixas de seleção, escolha única (`RadioGroup`), horário de funcionamento. O leitor de tela anuncia a legenda ao entrar no grupo. O título, a ajuda e o erro têm a mesma forma do `FormField`: a receita `field` vale nos dois.' } } },
 }
 
 const render = (props = {}) => () => ({

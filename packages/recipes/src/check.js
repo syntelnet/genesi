@@ -26,6 +26,7 @@ export const ANATOMY = {
     icon: {},
     inset: {},
   },
+  textarea: { root: { states: ['focus', 'disabled', 'invalid'], needs: 'focus' } },
   field: {
     root: { variants: { inline: yesNo } },
     header: { variants: { inline: yesNo } },
@@ -100,6 +101,19 @@ const unknown = (name, known) => {
 const REMOVES = /(?:^|\s)(?:focus(?:-visible)?:|data-\[focus-visible\]:)?!?(?:outline-none|outline-0|outline-hidden)(?=\s|$)/
 const GIVES = /(?:^|\s)(?:focus(?:-visible)?|data-\[focus-visible\]):!?(?:outline(?!-(?:none|0|hidden|offset))|ring-(?!0|offset)|shadow|border|bg-)/
 
+// text-corpo, com a letra num tamanho da identidade: a junção das classes lê um nome que não conhece como cor, e só a última cor fica
+const COLOR = /^(?:(?:background|foreground|layer|field|page|card|popover|overlay|placeholder|link|on-color|primary|secondary|muted|accent|destructive|border|input|ring|error|success|warning|info|brand|chart)(?:-[a-z\d-]+)?|[a-z]+-\d{2,3}|white|black|current|transparent|inherit)$/
+const NOT_COLOR = /^(?:xs|sm|base|lg|\d*xl|left|center|right|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip|(?:size|opacity|shadow)-.+|\[(?:length:|calc|clamp|min|max|[\d.]).*)$/
+/** Os nomes em text-<nome> que disputam o lugar da cor, com a mesma condição (hover:, sm:): [o desconhecido, o outro] */
+const disputed = (classes) => {
+  const found = {}
+  for (const item of classes.split(/\s+/)) {
+    const [, when = '', name] = item.match(/^(.*:)?!?text-([^/!]+)/) ?? []
+    if (name && !NOT_COLOR.test(name)) (found[when] ??= new Set()).add(name)
+  }
+  return Object.values(found).flatMap((names) => [...names].filter((name) => names.size > 1 && !COLOR.test(name) && !name.startsWith('[')).map((name) => [name, [...names].find((other) => other !== name)]))
+}
+
 /**
  * Confere as receitas de uma identidade, chamando cada uma com todas as combinações. Lê só as classes: contorno retirado em
  * CSS comum, contraste e texto escondido só aparecem no navegador
@@ -124,7 +138,10 @@ export function validateRecipes(identity) {
         try { classes = recipe(choice) } catch (error) { found.add(`dá erro com ${JSON.stringify(choice) ?? 'nenhuma variante'}: ${error.message}`); continue }
         if (typeof classes !== 'string') found.add(`devolveu ${classes === null ? 'null' : typeof classes} com ${JSON.stringify(choice) ?? 'nenhuma variante'}; o esperado é um texto`)
         else if (/(?:^|\s)(?:undefined|null|NaN|\[object)/.test(classes)) found.add(`"${classes.match(/undefined|null|NaN|\[object \w+\]?/)[0]}" no meio das classes: alguma parte da soma não existe`)
-        else if (needs === 'focus' && REMOVES.test(classes) && !GIVES.test(classes)) warnings.push(`${where}: tira o contorno de foco e não põe outro no lugar`)
+        else {
+          if (needs === 'focus' && REMOVES.test(classes) && !GIVES.test(classes)) warnings.push(`${where}: tira o contorno de foco e não põe outro no lugar`)
+          for (const [name, other] of disputed(classes)) warnings.push(`${where}: text-${name} e text-${other} contam como duas cores, e só a última fica. Se text-${name} é um tamanho, chame de text-size-${name}`)
+        }
       }
       errors.push(...[...found].slice(0, 3).map((message) => `${where}: ${message}`))
     }

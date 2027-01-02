@@ -52,6 +52,7 @@ export const norte = {
 |---|---|---|
 | `button` | `root`, `spinner` | `root`: `variant`, `size`, `iconOnly` |
 | `input` | `root`, `icon`, `inset` | `root`: `size`. `inset` é o recuo que o ícone pede ao texto |
+| `textarea` | `root` | Nada. O texto de várias linhas, que o `Textarea` usa |
 | `field` | `root`, `header`, `label`, `optional`, `count`, `control`, `description`, `error`, `icon` | `root`, `header`, `label` e `control`: `inline`. `count`: `over` |
 | `surface` | `root` | `tone`, `material`, `bordered` |
 | `checkbox` | `root`, `icon` | Nada. `icon` é o sinal de marcado e o traço de parcial |
@@ -96,6 +97,22 @@ arquivo do Tailwind**, nunca pelo JavaScript. Fora dali, `.minha-classe { paddin
 @import './norte.css';
 ```
 
+### Tamanho de letra com nome próprio
+
+Chame de `text-size-<nome>`. `text-corpo` se lê como cor: ao lado de `text-foreground`, só a última das duas chega à página.
+
+```css
+/* Tailwind 4 */
+@theme { --text-size-corpo: 1.125rem; }
+```
+
+```js
+// Tailwind 3
+export default { theme: { extend: { fontSize: { 'size-corpo': '1.125rem' } } } }
+```
+
+Na receita, `text-size-corpo`. Quem usa a peça ainda troca com `text-sm`.
+
 ### Onde o Tailwind procura
 
 - As classes do pacote: no Tailwind 4, pelo `styles.css` dos componentes; no 3, com `./node_modules/@genesi/recipes/src/**/*.js` em `content`.
@@ -115,11 +132,12 @@ classesOf(norte).filter(({ piece, classes }) => piece !== 'dialog' && /\bshadow-
 ```
 
 `validateRecipes` acusa nome errado, receita que não devolve texto e `undefined` no meio das classes. Avisa quando a receita
-tira o contorno de foco sem pôr outro. Ela lê só as classes: contraste e contorno retirado em CSS comum se conferem no navegador.
+tira o contorno de foco sem pôr outro e quando um tamanho de letra se lê como cor. Ela lê só as classes: contraste e contorno
+retirado em CSS comum se conferem no navegador.
 
 ### Limites
 
-- Só estas oito peças leem receitas. As outras seguem cores, cantos e fontes.
+- Só estas nove peças têm receita. A de `field` vale no `FormField` e no `FieldGroup`. As peças sem receita seguem cores, cantos e fontes.
 - `size="sm"` e `size="lg"` têm altura fixa. Quem muda `control-height` ajusta as duas na receita.
 - Variante nova não entra pelo tipo: a identidade dá forma às que existem.
 - `data-material`, na superfície, diz o que foi pedido, e não o material que a identidade escolheu.

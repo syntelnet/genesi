@@ -1,7 +1,8 @@
 <script setup>
 import { useVModel } from "@vueuse/core";
-import { fieldVariants } from "@genesi/recipes";
+import { structure } from "@genesi/recipes";
 import { cn } from '@genesi/core/utils';
+import { useRecipes } from '../../scope/scope.js';
 
 const props = defineProps({
   class: { type: null, required: false },
@@ -15,16 +16,10 @@ const modelValue = useVModel(props, "modelValue", emits, {
   passive: true,
   defaultValue: props.defaultValue,
 });
+
+const recipes = useRecipes("textarea");
 </script>
 
 <template>
-  <textarea
-    v-model="modelValue"
-    :class="
-      cn(
-        fieldVariants({ multiline: true }),
-        props.class,
-      )
-"
-  />
+  <textarea v-model="modelValue" :class="cn(structure.textarea.root, recipes.root(), props.class)" />
 </template>

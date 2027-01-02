@@ -76,6 +76,11 @@ test('material-frosted: opaco sem suporte, translúcido com desfoque e opaco com
   assert.doesNotMatch(JSON.stringify(rule), /radius|shadow|gradient/i)
 })
 
+test('o campo com foco perde o anel do plugin de formulários nos dois Tailwinds, e só ele', () => {
+  assert.match(theme, /@layer components \{\n {2}\.field-focus:focus \{ --tw-ring-shadow: 0 0 #0000; \}\n\}/)
+  assert.equal(collected.components['.field-focus:focus']['--tw-ring-shadow'], '0 0 #0000')
+})
+
 test('os cantos são retos por padrão, com um papel para cada uso', () => {
   for (const name of ['radius', 'corner-control', 'corner-surface', 'corner-window', 'field-outline']) assert.equal(light[name], '0px', name)
   for (const role of ['control', 'surface', 'window']) {
@@ -95,7 +100,8 @@ test('impressão: o escuro só vale na tela, a página sai branca e o link mostr
 })
 
 test('os dois Tailwinds só trazem nomes: nem valor, nem fonte, nem regra fora dos escopos', () => {
-  assert.doesNotMatch(theme, /#[\da-f]{3,8}\b|url\(|@import|@font-face/i)
+  // #0000 é o "nenhum" do anel, e não uma cor
+  assert.doesNotMatch(theme.replace('0 0 #0000', ''), /#[\da-f]{3,8}\b|url\(|@import|@font-face/i)
   assert.doesNotMatch(theme, /^\s*--(?!color-|font-|radius|shadow|default|ease|transition|height|width|animate|tw-|muted-foreground: |link: |ring: )[\w-]+:/m, 'nenhum papel com valor')
   const base = theme.slice(theme.indexOf('@layer base'), theme.indexOf('@utility font-heading'))
   for (const [, selector] of base.matchAll(/^ {2}([^\s@/][^{]*)\{/gm)) assert.match(selector, /^:where\(\[data-genesi-scope\]/)

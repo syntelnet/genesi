@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import type { ReactNode } from 'react'
 import { act, cleanup, render } from '@testing-library/react'
 import { PIECES, VARIANTS, expectedLoss, lost, missingStates, wrongDefaults } from '../../recipes/test/propagation.js'
-import { Button, Checkbox, cn, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, RadioGroup, RadioGroupItem, Surface, Switch } from '../src'
+import { Button, Checkbox, cn, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, RadioGroup, RadioGroupItem, Surface, Switch, Textarea } from '../src'
 import { GenesiScope } from '../src'
 import type { Identity } from '../src/scope'
 
@@ -15,6 +15,7 @@ const chosen: Record<string, boolean | 'indeterminate'> = { checked: true, unche
 const DRAW: Record<string, (part: string, choice: Record<string, any>, state?: string) => ReactNode> = {
   button: (part, choice, state) => <Button {...choice} {...on(state)} loading={state === 'busy' || part === 'spinner'}>Salvar</Button>,
   input: (_, choice, state) => <Input {...choice} {...on(state)} icon={Icon} />,
+  textarea: (_, __, state) => <Textarea {...on(state)} />,
   field: (part, { inline, over }) => <FormField label="Nome" optional inline={inline} count={over ? 9 : 1} limit={5} {...{ [part === 'description' ? 'description' : 'error']: 'Texto' }}>{(field) => <input {...field} />}</FormField>,
   surface: (_, choice) => <Surface {...choice} />,
   checkbox: (_, __, state) => <Checkbox {...on(state)} checked={chosen[state ?? ''] ?? true} />,

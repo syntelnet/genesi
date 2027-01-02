@@ -11,7 +11,7 @@ const guide = {
     ['Tab', 'Passa pelos controles, sem sair da janela'],
     ['Shift + Tab', 'Volta'],
   ],
-  content: 'O título diz a tarefa (**Renomear projeto**); a ação principal repete o verbo do título. Ao fechar, o foco volta a quem abriu a janela.',
+  content: 'O título diz a tarefa (**Renomear projeto**); a ação principal repete o verbo do título. Ao fechar, o foco volta a quem abriu a janela. Para levá-lo a outro lugar, como o item recém-criado, chame `focus()` um quadro depois de fechar (`requestAnimationFrame`): no mesmo instante, a janela ainda o segura.',
   recipe: 'dialog',
   anatomy: {
     overlay: 'O véu sobre a página.',

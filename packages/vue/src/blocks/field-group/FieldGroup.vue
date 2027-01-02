@@ -1,9 +1,13 @@
 <script setup>
 import { computed, useId } from 'vue'
 import { CircleAlert } from '@lucide/vue'
+import { cn } from '@genesi/core/utils'
+import { structure } from '@genesi/recipes'
 import { useMessages } from '../../lib/messages.js'
+import { useRecipes } from '../../scope/scope.js'
 
 const m = useMessages()
+const recipes = useRecipes('field')
 
 /**
  * Grupo de opções com um título só: escolha única (RadioGroup), várias caixas de seleção,
@@ -12,6 +16,7 @@ const m = useMessages()
  *     <RadioGroup v-model="form.account_type" v-bind="field">…</RadioGroup>
  *   </FieldGroup>
  * O slot entrega `field` (aria-invalid, aria-describedby) para o grupo de controles.
+ * A forma do título, da ajuda e do erro é a do FormField: vem da mesma receita, field.
  */
 const props = defineProps({
   legend: { type: String, required: true },
@@ -27,18 +32,18 @@ const field = computed(() => ({
 </script>
 
 <template>
-  <fieldset class="min-w-0">
-    <legend class="mb-3 text-xs text-muted-foreground">
-      {{ legend }}<span v-if="optional">{{ ' ' + m.common.optional }}</span>
+  <fieldset :class="structure.field.box">
+    <!-- O gap não alcança uma legenda: a distância até as opções é dela, e a receita pode trocar -->
+    <legend :class="cn('mb-3', recipes.label())">
+      {{ legend }}<span v-if="optional" :class="recipes.optional()">{{ ' ' + m.common.optional }}</span>
     </legend>
     <slot :field="field" />
     <p
       v-if="error || description"
       :id="`${id}-help`"
-      class="mt-2 flex items-start gap-1.5 text-xs"
-      :class="error ? 'text-error' : 'text-muted-foreground'"
+      :class="error ? recipes.error() : recipes.description()"
     >
-      <CircleAlert v-if="error" class="h-4 w-4 shrink-0" aria-hidden="true" />
+      <CircleAlert v-if="error" :class="recipes.icon()" aria-hidden="true" />
       {{ error || description }}
     </p>
   </fieldset>

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { h, nextTick } from 'vue'
 import { PIECES, VARIANTS, expectedLoss, lost, missingStates, wrongDefaults } from '../../recipes/test/propagation.js'
-import { Button, Checkbox, cn, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, RadioGroup, RadioGroupItem, Surface, Switch } from '../src'
+import { Button, Checkbox, cn, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, FormField, Input, RadioGroup, RadioGroupItem, Surface, Switch, Textarea } from '../src'
 import { GenesiScope } from '../src'
 
 const Icon = () => h('svg')
@@ -14,6 +14,7 @@ const chosen = { checked: true, unchecked: false, indeterminate: 'indeterminate'
 const DRAW = {
   button: (_, choice, state) => h(Button, { ...choice, ...on(state), loading: state === 'busy' || _ === 'spinner' }, () => 'Salvar'),
   input: (_, choice, state) => h(Input, { ...choice, ...on(state), icon: Icon }),
+  textarea: (_, __, state) => h(Textarea, on(state)),
   field: (part, { inline, over }) => [h(FormField, { label: 'Nome', optional: true, inline, count: over ? 9 : 1, limit: 5, [part === 'description' ? 'description' : 'error']: 'Texto' }, { default: ({ field }) => h('input', field) })],
   surface: (_, choice) => h(Surface, choice),
   checkbox: (_, choice, state) => h(Checkbox, { ...on(state), modelValue: chosen[state] ?? true }),
