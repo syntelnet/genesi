@@ -100,6 +100,11 @@ ${colors.map((name) => `  --color-${name}: rgb(var(--${name}));`).join('\n')}
   font-variation-settings: ${headingVariation};
 }
 
+/* Campo com foco, sem o anel azul do @tailwindcss/forms: o contorno é da receita. Só o anel sai, e focus:ring-2 o põe de volta */
+@layer components {
+  .field-focus:focus { --tw-ring-shadow: 0 0 #0000; }
+}
+
 /* Vidro fosco: só o fundo fica translúcido; o texto de apoio, o link e o foco sobem um tom. Sólido sem suporte ou com menos transparência */
 @utility material-frosted {
   background-color: rgb(var(--glass));

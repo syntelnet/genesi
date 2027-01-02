@@ -5,6 +5,9 @@ const guide = {
   use: 'Texto de várias linhas sem formatação: descrição, observação, justificativa. `limit` mostra o contador.',
   avoid: 'Para uma linha só, `Input`. Para texto com negrito e listas, `RichTextEditor`. Para mensagem com anexo, `MessageComposer`.',
   content: 'A ajuda diz o que escrever e o tamanho: **Conte em poucas linhas o que aconteceu.** O contador avisa antes de chegar ao limite.',
+  recipe: 'textarea',
+  anatomy: { root: 'O campo: fundo, contorno, altura mínima, letra e o anel de foco. É uma receita à parte da do `Input`: a altura e o canto de uma linha só nem sempre servem em várias.' },
+  limits: 'A altura não acompanha o texto: a pessoa puxa o canto, ou `rows` a define. Não desenha rótulo, ajuda, erro nem contador: isso é do `FormField`. O erro vem de `aria-invalid`, que o `FormField` já põe. Os atributos nativos (`rows`, `maxlength`, `placeholder`, `disabled`) passam direto.',
 }
 
 export default {

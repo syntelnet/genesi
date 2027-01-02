@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { ANATOMY, MARKS, STATES, classesOf, validateRecipes } from '../src/check.js'
-import { recipes, recipesOf } from '../src/recipes.js'
+import { recipes, recipesOf, structure } from '../src/recipes.js'
+import { ROLES } from '../../tokens/src/roles.js'
 
 const keys = (object) => Object.fromEntries(Object.entries(object).map(([name, parts]) => [name, Object.keys(parts).sort()]))
 const check = (list) => validateRecipes({ name: 'teste', recipes: list })
@@ -26,7 +27,7 @@ const PART_LIMIT = 12
 /** Acima do limite, com o motivo. O número é o de hoje: crescer pede que alguém o mude aqui */
 const LARGER = { 'button.root': [54, 'Nove variantes com nome, três tamanhos e só o ícone. As três de fluxo (outline-success, -primary e -warning) estão na lista de candidatas a sair'] }
 /** As combinações de cada peça hoje. Peça nova entra aqui; número que muda também, e o CHANGELOG conta */
-const TODAY = { button: 55, input: 4, field: 14, surface: 12, checkbox: 2, radioGroup: 7, switch: 2, dialog: 13 }
+const TODAY = { button: 55, input: 4, textarea: 1, field: 14, surface: 12, checkbox: 2, radioGroup: 7, switch: 2, dialog: 13 }
 const sizes = (anatomy) => Object.entries(anatomy).flatMap(([piece, parts]) => Object.entries(parts).map(([part, { variants = {} }]) => [`${piece}.${part}`, Object.values(variants).reduce((total, values) => total * values.length, 1)]))
 const exploded = (anatomy) => sizes(anatomy).filter(([name, total]) => total > (LARGER[name]?.[0] ?? PART_LIMIT)).map(([name, total]) => `${name}: ${total}`)
 
@@ -88,6 +89,22 @@ test('contorno de foco retirado é aviso; trocado por outro, não', () => {
   assert.deepEqual(check({ switch: { root: () => 'outline-none data-[focus-visible]:ring-2' } }).warnings, [])
   // Parte que não recebe foco não entra
   assert.deepEqual(check({ surface: { root: () => 'outline-none' } }).warnings, [])
+})
+
+test('tamanho de letra com nome próprio é aviso quando disputa o lugar da cor', () => {
+  const root = (classes) => check({ button: { root: () => classes } }).warnings
+  const message = (name, other) => `button.root: text-${name} e text-${other} contam como duas cores, e só a última fica. Se text-${name} é um tamanho, chame de text-size-${name}`
+  assert.deepEqual(root('text-corpo text-primary-foreground'), [message('corpo', 'primary-foreground')])
+  assert.deepEqual(root('text-blue-600 hover:text-corpo hover:text-link/80'), [message('corpo', 'link')])
+  assert.deepEqual(root(`${recipes.button.root()} text-corpo`), [message('corpo', 'primary-foreground')])
+  for (const classes of ['text-corpo', 'text-size-corpo text-link', 'text-sm text-link text-center', 'text-[13px] text-link', 'text-corpo hover:text-link', 'text-base/6 text-muted-foreground/80', 'dark:hover:text-corpo hover:text-link', 'text-white text-blue-600']) assert.deepEqual(root(classes), [], classes)
+  // Nenhuma receita padrão avisa, e todo papel de cor é reconhecido
+  assert.deepEqual(check(recipes), { errors: [], warnings: [] })
+  for (const name of Object.keys(ROLES).filter((role) => ROLES[role].type === 'color' && !/^(?:syntax|glass)/.test(role))) assert.deepEqual(root(`text-${name} text-on-color`), [], name)
+})
+
+test('campo sem o anel do plugin de formulários: está na estrutura, que nenhuma receita substitui', () => {
+  for (const piece of ['input', 'textarea']) assert.equal(structure[piece].root, 'field-focus')
 })
 
 test('o guia do README: o exemplo é válido, e a tabela tem todas as peças, partes e variantes', async () => {

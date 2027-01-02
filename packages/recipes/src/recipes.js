@@ -29,10 +29,12 @@ import { surfaceVariants } from './surface.js'
  * O contrato: as variantes entram, e sai um texto com nomes de classe.
  * input.inset é o recuo que o ícone pede ao texto: quem muda o lado ou o tamanho do ícone muda os dois. Em field, inline é o
  * rótulo ao lado do controle; header junta rótulo e contador; over é o texto acima do limite; icon é o do erro.
+ * textarea é o texto de várias linhas: receita à parte porque a altura e o canto de um campo de uma linha nem sempre servem nele.
  * Em checkbox, icon é o sinal de marcado e o de parcial. Em radioGroup, item é a opção inteira, control o círculo e indicator a bolinha
  * @typedef {{
  *   button: { root: (variants?: { variant?: ButtonVariant, size?: 'sm' | 'md' | 'lg', iconOnly?: boolean }) => string, spinner: () => string },
  *   input: { root: (variants?: { size?: 'md' | 'lg' }) => string, icon: () => string, inset: () => string },
+ *   textarea: { root: () => string },
  *   field: {
  *     root: (variants?: { inline?: boolean }) => string, header: (variants?: { inline?: boolean }) => string, label: (variants?: { inline?: boolean }) => string,
  *     optional: () => string, count: (variants?: { over?: boolean }) => string, control: (variants?: { inline?: boolean }) => string,
@@ -68,6 +70,7 @@ export const recipes = {
     icon: () => 'left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground',
     inset: () => 'pl-10',
   },
+  textarea: { root: () => fieldVariants({ multiline: true }) },
   field: {
     root: ({ inline = false } = {}) => (inline ? 'flex items-start gap-3' : 'flex flex-col gap-2'),
     label: ({ inline = false } = {}) => (inline ? 'block cursor-pointer text-sm leading-5 text-foreground' : 'text-xs text-muted-foreground'),
@@ -89,7 +92,9 @@ export const recipes = {
 
 /** O que a peça precisa para funcionar: posição, limite da tela e o que rola. Sem cor, canto, sombra nem letra. A receita soma por cima */
 export const structure = {
-  input: { box: 'relative', icon: 'pointer-events-none absolute' },
+  // field-focus tira o anel que o @tailwindcss/forms põe em todo campo com foco: assim o contorno é só o da receita, seja qual for
+  input: { root: 'field-focus', box: 'relative', icon: 'pointer-events-none absolute' },
+  textarea: { root: 'field-focus' },
   field: { box: 'min-w-0' },
   ...choiceStructure,
   dialog: dialogStructure,

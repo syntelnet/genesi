@@ -34,7 +34,7 @@ const recipes = useRecipes("input");
 <template>
   <div v-if="icon" :class="structure.input.box">
     <component :is="icon" :class="cn(structure.input.icon, recipes.icon())" aria-hidden="true" />
-    <input v-bind="$attrs" v-model="modelValue" :class="cn(recipes.root({ size }), recipes.inset(), props.class)" />
+    <input v-bind="$attrs" v-model="modelValue" :class="cn(structure.input.root, recipes.root({ size }), recipes.inset(), props.class)" />
   </div>
-  <input v-else v-bind="$attrs" v-model="modelValue" :class="cn(recipes.root({ size }), props.class)" />
+  <input v-else v-bind="$attrs" v-model="modelValue" :class="cn(structure.input.root, recipes.root({ size }), props.class)" />
 </template>

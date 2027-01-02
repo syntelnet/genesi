@@ -17,11 +17,11 @@ export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({ icon: Icon, size = 'md', className, ...rest }, ref) {
   const recipes = useRecipes('input')
-  if (!Icon) return <input ref={ref} className={cn(recipes.root({ size }), className)} {...rest} />
+  if (!Icon) return <input ref={ref} className={cn(structure.input.root, recipes.root({ size }), className)} {...rest} />
   return (
     <div className={structure.input.box}>
       <Icon className={cn(structure.input.icon, recipes.icon())} aria-hidden="true" />
-      <input ref={ref} className={cn(recipes.root({ size }), recipes.inset(), className)} {...rest} />
+      <input ref={ref} className={cn(structure.input.root, recipes.root({ size }), recipes.inset(), className)} {...rest} />
     </div>
   )
 })
