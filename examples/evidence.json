@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "origin": "checkout",
-  "revision": "d5b06097b10381c129cdb84d8e21d23a26ebada9",
+  "revision": "9df7c3135cc4f7ebf56042c98858114765757260",
   "changes": true,
-  "date": "2027-01-02T00:08:37.876Z",
-  "command": "node examples/check.mjs",
+  "date": "2027-01-02T02:18:28.059Z",
+  "command": "node examples/check.mjs --packages <pacotes>",
   "environment": {
     "node": "v24.20.0",
     "system": "darwin arm64",
@@ -12,24 +12,24 @@
   },
   "packages": {
     "@genesi/tokens": {
-      "version": "0.1.0",
-      "integrity": "sha512-vJwZTMhq574/944IGYDpftocKyDd64ZA5m+lp0HwLIeCms721rhFKk/Y4Nk8mqyrHulZp28NkkxxJVe2rrMdow=="
+      "version": "0.2.0",
+      "integrity": "sha512-rhxA689hm5ZaTxw1rQPrFPc2ZIMxocF+qJV4fJXDnAW1hieYr2U54zZNTVerGnOxSXvNKDx8XiJsfS6hx19yAg=="
     },
     "@genesi/recipes": {
-      "version": "0.1.0",
-      "integrity": "sha512-p+eUB0YcXLJmIGNHG6JVGYYXh1cRuz3TnjyG6WErZk4LbQjNi1JutmMhK59j5l822NPZk/cXt7qgrziKttioQA=="
+      "version": "0.2.0",
+      "integrity": "sha512-7ys+GS8suCjgaovN7lr2pn1oIAsaokgd8uXAV64m7dY/QULAlXt4IfF+cp2UcSKWtULNgPN8QneFtVApMAtS4A=="
     },
     "@genesi/core": {
-      "version": "0.1.0",
-      "integrity": "sha512-WRkCzL3CACTw3HHnLkUPkrvAXRV+fZkVYidV3Gr37DeHMzMExm+F5BXr9pIith1PPR9s6qaOHMAtKpOHxHY0eg=="
+      "version": "0.2.0",
+      "integrity": "sha512-izCcApbGkaI8PxFlkZyFsMW7pF0oAwZIUPJ2Atmq951VaCHXMaRurs56Borgh6SriMSAAV/9JdodNBjDPp8DvA=="
     },
     "@genesi/vue": {
-      "version": "0.1.0",
-      "integrity": "sha512-sQ0qGypM/cU4eI7tCqE1xec1EjqKYfnun+ZOUndvOqWqUZC2Ts6m1OvuyTSo6PWHCswlx0T7IrBBXWBrXAL9og=="
+      "version": "0.2.0",
+      "integrity": "sha512-EoXYIwirAWOrZnasmh0z6CCBbFE0UIOPZI+1TQegxw6a6VK1IUBMXLNUY/+S4MDImz6/a7jam5gzpgKGphTLAw=="
     },
     "@genesi/react": {
-      "version": "0.1.0",
-      "integrity": "sha512-Gl0fvEpJ70pFM0awJPz2wLCkA0iznZ+mcImcX/sP+P/P66tnpq5pSSF4bg0yJMTPc38KGU5iFjpXzm9GqVa56w=="
+      "version": "0.2.0",
+      "integrity": "sha512-u5TWDEMc3k/S/w5aH5gZcEbP1qKqndPuR/+nxhdf3LW3jwEV8xhv/NwOBpr8lmjtWQDKrpJ47L6jBirERLD9xA=="
     }
   },
   "examples": {

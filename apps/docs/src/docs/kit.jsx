@@ -346,7 +346,7 @@ const named = (text) => split(text).map((part, index) => (index % 2 ? <span key=
 const inline = (text) =>
   String(text).split(/(`[^`]+`|\*\*[^*]+\*\*)/).map((part, index) => {
     if (part.startsWith('`')) return <code key={index} className="border border-doc-border bg-doc-layer px-1 text-[0.85em]">{part.slice(1, -1)}</code>
-    if (part.startsWith('**')) return <strong key={index} className="font-semibold">{named(part.slice(2, -2))}</strong>
+    if (part.startsWith('**')) return <strong key={index} className="font-semibold">{inline(part.slice(2, -2))}</strong>
     return <React.Fragment key={index}>{named(part)}</React.Fragment>
   })
 

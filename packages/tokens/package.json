@@ -1,6 +1,6 @@
 {
   "name": "@genesi/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Papéis, temas e identidade em dados do Genesi., com CSS, tipos e os nomes para o Tailwind 3 e 4",
   "type": "module",
   "license": "MIT",
