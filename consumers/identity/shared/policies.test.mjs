@@ -11,7 +11,7 @@ const policies = {
   'Norte: sombra só na janela': [norte, ({ piece, classes }) => piece !== 'dialog' && /\bshadow-/.test(classes)],
   // O círculo da opção é o que a distingue da caixa: fica
   'Norte: nada de pílula': [norte, ({ piece, classes }) => piece !== 'radioGroup' && /\brounded-full\b/.test(classes)],
-  'Sul: nada reto': [sul, ({ part, piece, classes }) => part === 'root' && ['button', 'input', 'surface', 'checkbox', 'switch'].includes(piece) && !/\bsul-(?:button|input|surface|box|switch)\b/.test(classes)],
+  'Sul: nada reto': [sul, ({ part, piece, classes }) => part === 'root' && ['button', 'input', 'textarea', 'surface', 'checkbox', 'switch'].includes(piece) && !/\bsul-(?:button|input|surface|box|switch)\b/.test(classes)],
 }
 
 for (const identity of [norte, sul]) test(`${identity.name}: receitas válidas`, () => assert.deepEqual(validateRecipes(identity), { errors: [], warnings: [] }))
@@ -22,5 +22,5 @@ test('cada preferência acusa quem a contraria', () => {
   assert.deepEqual(where(other, flat), ['surface.root'])
   // A chave que ninguém trocou é a padrão, uma pílula: a preferência também acusa o que faltou declarar
   assert.deepEqual(where(other, square), ['button.root', 'switch.root', 'switch.thumb'])
-  assert.deepEqual(where(norte, round), ['button.root', 'input.root', 'surface.root', 'checkbox.root', 'switch.root'])
+  assert.deepEqual(where(norte, round), ['button.root', 'input.root', 'textarea.root', 'surface.root', 'checkbox.root', 'switch.root'])
 })

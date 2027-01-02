@@ -1,5 +1,5 @@
 <script setup>
-import { Button, Checkbox, FieldGroup, FormField, Input, RadioGroup, RadioGroupItem, Surface, Switch } from '@genesi/vue'
+import { Button, Checkbox, FieldGroup, FormField, Input, RadioGroup, RadioGroupItem, Surface, Switch, Textarea } from '@genesi/vue'
 import Icon from './Icon.vue'
 import { shifts, shipping, surfaces, variants, words } from './pieces.js'
 
@@ -22,6 +22,7 @@ import { shifts, shipping, surfaces, variants, words } from './pieces.js'
       <FormField label="E-mail" :error="words.missing" v-slot="{ field }"><Input v-bind="field" :icon="Icon" :default-value="words.long" /></FormField>
       <FormField label="Observação" optional :count="4" :limit="words.limit" v-slot="{ field }"><Input v-bind="field" size="lg" default-value="Nada" /></FormField>
       <FormField label="Código" v-slot="{ field }"><Input v-bind="field" disabled default-value="P-0042" /></FormField>
+      <FormField label="Instruções" v-slot="{ field }"><Textarea v-bind="field" default-value="Deixar na portaria." /></FormField>
       <FormField label="Avisar por e-mail" inline v-slot="{ field }"><Checkbox v-bind="field" /></FormField>
     </div>
     <div class="grid gap-4" data-part="choice">

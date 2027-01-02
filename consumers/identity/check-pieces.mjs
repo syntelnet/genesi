@@ -15,6 +15,7 @@ const PIECES = [
   ['textbox', 'E-mail', { ...FIELD, invalid: true, description: 'Informe um e-mail.' }],
   ['textbox', 'Observação (opcional)', { ...FIELD, description: '4/40 caracteres' }],
   ['textbox', 'Código', { ...FIELD, disabled: true }],
+  ['textbox', 'Instruções', FIELD],
   ['checkbox', 'Avisar por e-mail', { ...FIELD, checked: 'false' }],
   ['checkbox', 'Receber o resumo', { ...FIELD, checked: 'true' }],
   ['checkbox', 'Todas as remessas', { ...FIELD, checked: 'mixed' }],
@@ -59,7 +60,7 @@ async function names(page, url, sabotage) {
   const client = await page.context().newCDPSession(page)
   const { root } = await client.send('DOM.getDocument')
   for (const name of [...NAMES, 'sem-escopo']) {
-    const { nodeIds } = await client.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: `[data-t=${name}] :is(button, input, [role=radiogroup])` })
+    const { nodeIds } = await client.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: `[data-t=${name}] :is(button, input, textarea, [role=radiogroup])` })
     const found = []
     for (const nodeId of nodeIds) {
       const { nodes: [node] } = await client.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false })
@@ -114,13 +115,15 @@ async function focus(page, url, sabotage, { modes = ['light', 'dark'] } = {}) {
         const marked = [element, shown, shown.closest('label')].filter(Boolean).flatMap((node) => [node, ...node.querySelectorAll('[data-focus-visible]')])
         const rings = [shown, ...marked.filter((node) => node !== element && node.hasAttribute('data-focus-visible'))].map(window.__focusRing)
         const cited = (element.getAttribute('aria-labelledby') ?? '').split(' ').map((id) => document.getElementById(id)?.textContent).join(' ').trim()
-        return [scope, element.getAttribute('aria-label') || cited || element.labels?.[0]?.textContent || element.textContent.trim(), rings.includes(null) ? null : rings[0], element.type === 'radio' && element.name]
+        return [scope, element.getAttribute('aria-label') || cited || element.labels?.[0]?.textContent || element.textContent.trim(), rings.includes(null) ? null : rings[0], element.type === 'radio' && element.name, element.matches('textarea, input:not([type=checkbox], [type=radio])') && /[1-9]\d*px/.test(getComputedStyle(element).boxShadow)]
       })
       if (!at) break
       // Exceção: num grupo sem escolha, o React renomeia o campo ao redesenhar, e o Chromium para em cada opção. Conta-se o grupo uma vez
       if (!at[3] || !groups.has(at[3])) seen[at[0]] = (seen[at[0]] ?? 0) + 1
       if (at[3]) groups.add(at[3])
       if (at[2]) problems.push(`${at[0]} ${mode}: "${at[1]}" ${at[2]}`)
+      // O @tailwindcss/forms põe um anel azul em todo campo com foco. Nenhuma das três receitas pede um
+      if (at[4]) problems.push(`${at[0]} ${mode}: "${at[1]}" com um anel que a receita não pediu`)
     }
     const stops = STOPS
     problems.push(...differences({ neutral: stops + 3, norte: stops + 3, sul: stops + 3, 'sem-escopo': stops }, seen, `paradas do Tab, ${mode}`))
@@ -314,6 +317,7 @@ const SCENES = { 'nome e rótulo de cada controle': names, 'foco visível em cad
 const SABOTAGE = {
   'foco retirado por uma identidade': [focus, style('.sul-button:focus-visible { outline: none !important; }'), /^sul light: "Confirmar" sem contorno/],
   'foco sem contraste': [focus, style("[data-t='norte'] input { outline-color: rgb(var(--layer)) !important; }"), /^norte light: "Nome" contorno com contraste 1\./],
+  'anel do plugin de formulários': [focus, drop('.field-focus:focus'), /^sul light: "Nome" com um anel/],
   'rótulo desligado do controle': [names, (page) => page.evaluate(() => document.querySelectorAll("[data-t='sul'] label").forEach((label) => label.removeAttribute('for'))), /^sul: o rótulo "Nome" não leva a nenhum controle/],
   'nome perdido no botão de ícone': [names, (page) => page.evaluate(() => document.querySelector("[data-t='norte'] button[aria-label]").removeAttribute('aria-label')), /^norte\.12\.1: "Buscar" → ""/],
   'rótulo escondido': [names, style("[data-t='sul'] .sul-label { opacity: 0; }"), /^sul: o rótulo "Nome" não se vê/],

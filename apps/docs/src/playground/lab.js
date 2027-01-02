@@ -9,6 +9,7 @@ export const SECTIONS = [
   { label: 'Ação', roles: ['primary', 'primary-hover', 'primary-foreground', 'secondary', 'secondary-foreground', 'muted', 'accent', 'accent-foreground', 'destructive', 'destructive-foreground', 'brand'] },
   { label: 'Linha e foco', roles: ['border', 'border-strong', 'input', 'ring'] },
   { label: 'Situação', roles: ['error', 'success', 'warning', 'info'], group: 'status' },
+  { label: 'Fundo suave de situação', note: 'Opcional: sem declarar, é a camada com os textos de sempre. Veja no aviso, no fim da coluna.', roles: ['error', 'success', 'warning', 'info'].flatMap((status) => ['', '-foreground', '-muted-foreground'].map((end) => `${status}-soft${end}`)) },
   { label: 'Tipografia', note: 'O tamanho do texto ainda não é papel do framework.', roles: ['font-text', 'font-heading', 'font-heading-variation', 'font-heading-word-spacing'] },
   { label: 'Geometria', roles: ['corner-control', 'corner-surface', 'corner-window', 'radius', 'field-outline'] },
   { label: 'Espaço e altura', note: 'São as medidas que a densidade troca.', roles: ['gutter', 'control-height'] },

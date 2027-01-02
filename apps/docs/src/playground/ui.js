@@ -39,6 +39,7 @@ export const modeName = { light: 'claro', dark: 'escuro' }
 export const text = {
   help: 'Nome e sobrenome, sem abreviar.',
   missing: 'Informe o nome.',
+  notice: 'Sem ele, a transportadora não consegue avisar da entrega.',
   sample: 'Pedidos conferidos até sexta entram na próxima remessa.',
   values: 'Estas peças ainda não leem receitas: seguem só cores, cantos e fontes.',
   data: 'Cole ou edite. O que estiver válido vale na hora; o nome é sempre o da coluna.',

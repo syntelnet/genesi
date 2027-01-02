@@ -1,4 +1,4 @@
-import { Button, Checkbox, FieldGroup, FormField, Input, RadioGroup, RadioGroupItem, Surface, Switch, type ButtonProps, type SurfaceProps } from '@genesi/react'
+import { Button, Checkbox, FieldGroup, FormField, Input, RadioGroup, RadioGroupItem, Surface, Switch, Textarea, type ButtonProps, type SurfaceProps } from '@genesi/react'
 import { CheckIcon, SearchIcon } from './Icon'
 import { shifts, shipping, surfaces, variants, words } from './pieces.js'
 
@@ -20,6 +20,7 @@ export function PieceSet() {
         <FormField label="E-mail" error={words.missing}>{(field) => <Input {...field} icon={SearchIcon} defaultValue={words.long} />}</FormField>
         <FormField label="Observação" optional count={4} limit={words.limit}>{(field) => <Input {...field} size="lg" defaultValue="Nada" />}</FormField>
         <FormField label="Código">{(field) => <Input {...field} disabled defaultValue="P-0042" />}</FormField>
+        <FormField label="Instruções">{(field) => <Textarea {...field} defaultValue="Deixar na portaria." />}</FormField>
         <FormField label="Avisar por e-mail" inline>{(field) => <Checkbox {...field} />}</FormField>
       </div>
       <div className="grid gap-4" data-part="choice">

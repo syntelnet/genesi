@@ -144,6 +144,14 @@ const PIECES = {
     await page.keyboard.type('ana@exemplo.com')
     return (await page.getByLabel('E-mail').inputValue()) === 'ana@exemplo.com' && (await page.getByLabel('Apelido').evaluate((element) => element.offsetHeight)) === 56
   },
+  Textarea: async (page) => {
+    await page.keyboard.press('Tab')
+    await page.keyboard.type('Portaria')
+    await page.keyboard.press('Enter')
+    await page.keyboard.type('dos fundos')
+    await page.getByText('19/200').waitFor()
+    return (await page.getByLabel('Observações').inputValue()) === 'Portaria\ndos fundos'
+  },
   FormField: async (page) => {
     const name = page.getByLabel('Nome do projeto')
     const help = () => name.evaluate((element) => document.getElementById(element.getAttribute('aria-describedby').split(' ')[0]).textContent.trim())

@@ -8,6 +8,7 @@ export const norte = {
     // sm tem altura fixa na padrão, maior que o botão normal daqui (control-height)
     button: { root: (variants) => `${recipes.button.root(variants)} px-3 text-xs font-bold ${variants?.size === 'sm' ? 'h-7' : ''}` },
     input: { root: (variants) => `${recipes.input.root(variants)} px-2 py-1` },
+    textarea: { root: () => `${recipes.textarea.root()} px-2 py-1` },
     field: { root: (variants) => `${recipes.field.root(variants)} gap-1`, label: (variants) => `${recipes.field.label(variants)} font-bold` },
     checkbox: { root: () => `${recipes.checkbox.root()} border-2`, icon: () => 'h-3 w-3' },
     radioGroup: { root: (variants) => `${recipes.radioGroup.root(variants)} gap-y-2`, item: () => `${recipes.radioGroup.item()} gap-2 text-xs leading-5`, label: () => 'font-bold' },
