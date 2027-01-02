@@ -10,6 +10,12 @@
 const color = (use, fallback) => ({ type: 'color', per: 'mode', use, ...(fallback && { fallback }) })
 const grouped = (group, use) => ({ type: 'color', per: 'mode', use, group })
 const base = (type, fallback, use, per = 'base') => ({ type, per, use, fallback })
+// O par suave de uma situação: fundo, texto e texto de apoio. Sem cores próprias, é a camada com os textos de sempre
+const soft = (status, use) => ({
+  [`${status}-soft`]: color(`fundo suave: ${use}`, '{layer}'),
+  [`${status}-soft-foreground`]: color(`texto no fundo suave: ${use}`, '{foreground}'),
+  [`${status}-soft-muted-foreground`]: color(`texto de apoio no fundo suave: ${use}`, '{muted-foreground}'),
+})
 const syntax = (use, fallback = '{foreground}') => color(`código: ${use}`, fallback)
 
 export const ROLES = {
@@ -55,6 +61,10 @@ export const ROLES = {
   success: grouped('status', 'deu certo'),
   warning: grouped('status', 'atenção'),
   info: grouped('status', 'informação'),
+  ...soft('error', 'erro'),
+  ...soft('success', 'deu certo'),
+  ...soft('warning', 'atenção'),
+  ...soft('info', 'informação'),
   // Séries de um gráfico, nesta ordem
   'chart-1': grouped('chart', 'série 1'),
   'chart-2': grouped('chart', 'série 2'),
@@ -114,7 +124,7 @@ export const fallbackOf = (name, mode) => {
 
 /**
  * Contraste que o uso de cada papel pede (WCAG 2.2 AA): 4,5 para texto, 3 para foco, contorno de controle e série de gráfico.
- * [de cima, embaixo, mínimo]
+ * [de cima, embaixo, mínimo]. Par em que os dois valem o padrão não se mede: já foi medido nos papéis de que ele vem
  */
 export const CONTRAST = [
   ...['background', 'layer', 'layer-hover'].map((under) => ['foreground', under, 4.5]),
@@ -124,5 +134,6 @@ export const CONTRAST = [
   ['primary-foreground', 'primary-hover', 4.5],
   ['accent-foreground', 'accent', 4.5],
   ['destructive-foreground', 'destructive', 4.5],
+  ...['error', 'success', 'warning', 'info'].flatMap((status) => [[`${status}-soft-foreground`, `${status}-soft`, 4.5], [`${status}-soft-muted-foreground`, `${status}-soft`, 4.5], [status, `${status}-soft`, 3]]),
   ...[1, 2, 3, 4, 5].map((index) => [`chart-${index}`, 'card', 3]),
 ]

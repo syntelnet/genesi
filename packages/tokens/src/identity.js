@@ -123,7 +123,7 @@ function read(source) {
   for (const mode of Object.keys(list)) {
     for (const [over, under, minimum] of CONTRAST) {
       const [a, b] = [contexts[mode][over], contexts[mode][under]]
-      if (!a || !b) continue
+      if (!a || !b || !(a.declared || b.declared)) continue
       const ratio = contrast(a.value, b.value)
       if (ratio < minimum) warnings.push(`modes.${mode}: contraste de ${over} sobre ${under} é ${comma(ratio)}, abaixo de ${comma(minimum)}`)
     }

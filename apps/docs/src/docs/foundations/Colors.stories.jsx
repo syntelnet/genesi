@@ -41,6 +41,12 @@ const groups = [
     ['error', 'bg-error', 'Erro, recusado'],
     ['info', 'bg-info', 'Informação'],
   ]],
+  ['Fundo suave de situação', [
+    ['success-soft', 'bg-success-soft', 'Aviso de que deu certo'],
+    ['warning-soft', 'bg-warning-soft', 'Aviso de atenção'],
+    ['error-soft', 'bg-error-soft', 'Aviso de erro'],
+    ['info-soft', 'bg-info-soft', 'Aviso de informação'],
+  ]],
   ['Marca e gráficos', [
     ['brand', 'bg-brand', 'A cor que identifica a organização'],
     ['chart-1', 'bg-chart-1', 'Primeira série'],

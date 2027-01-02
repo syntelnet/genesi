@@ -21,6 +21,7 @@ import { ROLES } from './roles.js'
 
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`
 const withForeground = (name) => ({ DEFAULT: token(name), foreground: token(`${name}-foreground`) })
+const status = (name) => ({ DEFAULT: token(name), soft: { ...withForeground(`${name}-soft`), 'muted-foreground': token(`${name}-soft-muted-foreground`) } })
 const rgb = (name, alpha) => (alpha ? `rgb(var(--${name}) / ${alpha})` : `rgb(var(--${name}))`)
 const curve = (name) => `var(--curve-${name}, cubic-bezier(${ROLES[`curve-${name}`].fallback.join(', ')}))`
 const duration = (name) => `var(--duration-${name}, ${ROLES[`duration-${name}`].fallback})`
@@ -67,6 +68,9 @@ const genesi = plugin(({ addBase, addComponents, addUtilities }) => {
       fontFamily: heading, fontVariationSettings: headingVariation, fontWeight: '600',
     },
     '.prose-genesi :where(a):not(:where(.not-prose *))': { fontWeight: '400', textUnderlineOffset: '4px' },
+    // Campo com foco, sem o anel azul do @tailwindcss/forms: o contorno é da receita. Só o anel sai, e focus:ring-2 o põe de volta.
+    // A linha azul também vem do plugin. Aqui ela venceria a da receita em repouso, e por isso segue a do campo
+    '.field-focus:focus': { '--tw-ring-shadow': '0 0 #0000', borderColor: rgb('border-strong') },
     // Item que acompanha o ponteiro ao arrastar (SortableList)
     '.sortable-dragging': { cursor: 'grabbing', backgroundColor: rgb('layer'), boxShadow: 'var(--shadow-float)', opacity: '1 !important' },
   })
