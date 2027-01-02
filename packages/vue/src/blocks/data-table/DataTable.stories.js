@@ -28,7 +28,7 @@ export default {
       guide,
       description: {
         component:
-          'Lista completa: `ListToolbar`, `DataTable` e `Pagination`. No celular, cada linha vira um cartão. Coluna com `card: false` fica só na tabela (no cartão, o dado vai no título). Com muitas linhas, busca, filtro e ordem ficam no servidor, que devolve a página pedida.',
+          'Lista completa: `ListToolbar`, `DataTable` e `Pagination`. No celular, cada linha vira um cartão. Coluna com `card: false` fica só na tabela (no cartão, o dado vai no título). Com muitas linhas, busca, filtro e ordem ficam no servidor, que devolve a página pedida. Na primeira carga, `loading` mostra a espera; o aviso de vazio só aparece quando a busca termina sem nada.',
       },
     },
   },
@@ -80,6 +80,7 @@ const render = ({ data, loading, highlight = null }) => () => ({
 
 export const Completa = { render: render({ data: rows }) }
 export const Carregando = { render: render({ data: rows, loading: true }) }
+export const PrimeiraCarga = { name: 'Primeira carga', render: render({ data: [], loading: true }) }
 export const Vazia = { render: render({ data: [] }) }
 // A linha que acabou de ser salva acende em verde e se apaga (nas telas, com useHighlight)
 export const LinhaSalva = { name: 'Linha salva', render: render({ data: rows, highlight: 2 }) }

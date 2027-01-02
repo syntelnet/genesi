@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h, nextTick, ref } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { Button, ConfirmDialog, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, FormDialog } from '../src'
+import { DataTable } from '../src/blocks/data-table'
 import { MessageComposer } from '../src/blocks/message-composer'
 import { ButtonRoot, ButtonSpinner } from '../src'
 import { AccountMenu } from '../src/shell'
@@ -162,5 +163,20 @@ describe('espera dentro das outras peças', () => {
       await press(name)
     }
     expect(acted).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('DataTable em espera', () => {
+  const list = (rows, loading) => show(() => h(DataTable, { caption: 'Clientes', columns: [{ id: 'name', label: 'Cliente', role: 'title' }], rows, loading }, { empty: () => 'Nenhum cliente' }))
+  const seen = (wrapper) => ({ empty: wrapper.text().includes('Nenhum cliente'), rows: wrapper.text().includes('Acme'), waiting: wrapper.find('[role=status]').exists() && wrapper.find('[role=status]').text(), busy: wrapper.find('[aria-busy=true]').exists() })
+
+  it('sem linhas, não afirma que a lista está vazia antes de saber', async () => {
+    expect(seen(await list([], true))).toEqual({ empty: false, rows: false, waiting: 'Carregando', busy: true })
+  })
+  it('a busca termina sem nada: aí sim, o aviso de vazio', async () => {
+    expect(seen(await list([], false))).toEqual({ empty: true, rows: false, waiting: false, busy: false })
+  })
+  it('com linhas, elas ficam enquanto a lista nova vem', async () => {
+    expect(seen(await list([{ id: 1, name: 'Acme' }], true))).toEqual({ empty: false, rows: true, waiting: false, busy: true })
   })
 })

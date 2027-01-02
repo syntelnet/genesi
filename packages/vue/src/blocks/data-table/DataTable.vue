@@ -5,6 +5,7 @@ import { useBrowserValue } from '../../lib/hydration.js'
 import { rowSortingFeature, tableFeatures, useTable } from '@tanstack/vue-table'
 import { ArrowDown, ArrowUp, ChevronsUpDown } from '@lucide/vue'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/select'
+import { Skeleton } from '../../components/skeleton'
 import { TableCell, TableHead, TableHeader, TableRow } from '../../components/table'
 import { leaveItem, reducedMotion } from '@genesi/core/motion'
 import { message, useMessages } from '../../lib/messages.js'
@@ -32,6 +33,7 @@ const props = defineProps({
   rowKey: { type: String, default: 'id' },
   // { id, direction } da ordenação feita no servidor; null quando não há coluna escolhida
   sort: { type: Object, default: null },
+  // Com linhas, elas ficam enquanto a lista nova vem; sem linhas, mostra a espera, nunca o aviso de vazio
   loading: { type: Boolean, default: false },
   caption: { type: String, required: true },
   // Títulos das colunas (no celular, a barra de ordem) presos no topo de quem rola.
@@ -129,8 +131,14 @@ const ariaSort = (id) => {
   <div class="relative" :class="!rows.length && 'flex flex-1 flex-col'" :aria-busy="loading">
     <div v-if="loading" class="sticky top-[var(--sticky-top,0px)] z-20 h-0"><div class="loading-bar h-0.5" /></div>
 
+    <!-- Ainda não se sabe se há linhas: dizer que a lista está vazia seria mentira -->
+    <div v-if="loading && !rows.length" class="px-[var(--gutter)] py-4">
+      <Skeleton :lines="6" />
+      <p class="sr-only" role="status">{{ m.common.loading }}</p>
+    </div>
+
     <!-- Lista vazia: o aviso (EmptyState) ocupa a altura que sobra -->
-    <div v-if="!rows.length" class="flex flex-1 flex-col">
+    <div v-else-if="!rows.length" class="flex flex-1 flex-col">
       <slot name="empty">
         <p class="px-[var(--gutter)] py-12 text-center text-sm text-muted-foreground">{{ emptyText }}</p>
       </slot>

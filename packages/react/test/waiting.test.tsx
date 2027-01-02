@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event'
 import { useState, type ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { Button, ConfirmDialog, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, FormDialog } from '../src'
+import { DataTable } from '../src/blocks/data-table'
 import { MessageComposer } from '../src/blocks/message-composer'
 import { ButtonRoot, ButtonSpinner } from '../src'
 import { AccountMenu } from '../src/shell'
@@ -150,5 +151,23 @@ describe('espera dentro das outras peças', () => {
       await userEvent.click(screen.getByRole('button', { name }))
     }
     expect(acted).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('DataTable em espera', () => {
+  const list = (rows: { id: number; name: string }[], loading: boolean) => {
+    const { container } = render(<DataTable caption="Clientes" columns={[{ id: 'name', label: 'Cliente', role: 'title' }]} rows={rows} loading={loading} empty="Nenhum cliente" />)
+    const text = container.textContent!
+    return { empty: text.includes('Nenhum cliente'), rows: text.includes('Acme'), waiting: container.querySelector('[role=status]')?.textContent ?? false, busy: Boolean(container.querySelector('[aria-busy=true]')) }
+  }
+
+  it('sem linhas, não afirma que a lista está vazia antes de saber', () => {
+    expect(list([], true)).toEqual({ empty: false, rows: false, waiting: 'Carregando', busy: true })
+  })
+  it('a busca termina sem nada: aí sim, o aviso de vazio', () => {
+    expect(list([], false)).toEqual({ empty: true, rows: false, waiting: false, busy: false })
+  })
+  it('com linhas, elas ficam enquanto a lista nova vem', () => {
+    expect(list([{ id: 1, name: 'Acme' }], true)).toEqual({ empty: false, rows: true, waiting: false, busy: true })
   })
 })
