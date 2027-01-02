@@ -15,10 +15,10 @@
     "prepack": "node build.mjs"
   },
   "peerDependencies": {
-    "@genesi/recipes": "^0.1.0"
+    "@genesi/recipes": "^0.2.0"
   },
   "devDependencies": {
-    "@genesi/recipes": "^0.1.0",
-    "@genesi/tokens": "^0.1.0"
+    "@genesi/recipes": "^0.2.0",
+    "@genesi/tokens": "^0.2.0"
   }
 }
