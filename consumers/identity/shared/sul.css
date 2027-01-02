@@ -29,8 +29,9 @@
   .sul-error { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 1rem; background: rgb(var(--layer)); color: rgb(var(--error)); font-size: 1rem; }
   .sul-input { width: 100%; min-height: calc(var(--control-height) + 0.25rem); padding: 0 1.25rem; border: 2px solid rgb(var(--border-strong)); border-radius: var(--corner-control); background: rgb(var(--field)); color: inherit; font-size: 1.125rem; }
   .sul-input--lg { min-height: calc(var(--control-height) + 1rem); }
+  .sul-input--lines { min-height: 7rem; padding: 0.75rem 1.25rem; line-height: 1.5; }
   .sul-input::placeholder { color: rgb(var(--placeholder)); opacity: 1; }
-  .sul-input:focus { border-color: rgb(var(--ring)); outline: 3px solid rgb(var(--ring)); outline-offset: 2px; box-shadow: none; }
+  .sul-input:focus { border-color: rgb(var(--ring)); outline: 3px solid rgb(var(--ring)); outline-offset: 2px; }
   .sul-input[aria-invalid='true'] { border-color: rgb(var(--error)); }
   .sul-input:disabled { opacity: 0.6; }
   .sul-input-icon { top: 50%; right: 1.25rem; width: 1.25rem; height: 1.25rem; transform: translateY(-50%); color: rgb(var(--muted-foreground)); }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Checkbox, FieldGroup, FormField, Input, ProgressBar, RadioGroup, RadioGroupItem, Surface, Switch, Tag, TextLink, type CheckedState } from '@genesi/react'
+import { Button, Checkbox, FieldGroup, FormField, Input, Notice, ProgressBar, RadioGroup, RadioGroupItem, Surface, Switch, Tag, Textarea, TextLink, type CheckedState } from '@genesi/react'
 import { SearchIcon } from '../../../../consumers/identity/react/src/Icon'
 import { NorteEdit } from '../../../../consumers/identity/react/src/NorteEdit'
 import { SulEdit } from '../../../../consumers/identity/react/src/SulEdit'
@@ -29,6 +29,7 @@ export function Specimen({ structure = 'norte', status = true }: { structure?: s
         <FormField label="Nome" description={text.help}>{(field) => <Input {...field} value={name} onChange={(event) => setName(event.target.value)} autoComplete="off" />}</FormField>
         <FormField label="Responsável" error={text.missing}>{(field) => <Input {...field} placeholder="Nome da pessoa" autoComplete="off" />}</FormField>
         <FormField label="Destino">{(field) => <Input {...field} icon={SearchIcon} placeholder="Cidade" autoComplete="off" />}</FormField>
+        <FormField label="Instruções">{(field) => <Textarea {...field} defaultValue="Deixar na portaria." />}</FormField>
       </div>
       <div className="grid gap-3" data-choice>
         <FormField label="Avisar por e-mail" inline>{(field) => <Checkbox {...field} checked={on} onCheckedChange={(next) => setOn(next === true)} />}</FormField>
@@ -59,6 +60,7 @@ export function Specimen({ structure = 'norte', status = true }: { structure?: s
         </div>
         <ProgressBar value={60} label="Conferência" />
         {status && <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm"><span className="text-success">Aprovado</span><span className="text-warning">Em análise</span><span className="text-info">Novo</span><span className="text-error">Recusado</span></p>}
+        {status && <Notice status="warning" title="Falta o telefone">{text.notice}</Notice>}
       </div>
     </>
   )

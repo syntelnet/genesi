@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { Button, Checkbox, FieldGroup, FormField, Input, ProgressBar, RadioGroup, RadioGroupItem, Surface, Switch, Tag, TextLink } from '@genesi/vue'
+import { Button, Checkbox, FieldGroup, FormField, Input, Notice, ProgressBar, RadioGroup, RadioGroupItem, Surface, Switch, Tag, Textarea, TextLink } from '@genesi/vue'
 import Icon from '../../../../consumers/identity/vue/src/Icon.vue'
 import NorteEdit from '../../../../consumers/identity/vue/src/NorteEdit.vue'
 import SulEdit from '../../../../consumers/identity/vue/src/SulEdit.vue'
@@ -31,6 +31,7 @@ const shipping = ref('aereo')
     <FormField label="Nome" :description="text.help" v-slot="{ field }"><Input v-bind="field" v-model="name" autocomplete="off" /></FormField>
     <FormField label="Responsável" :error="text.missing" v-slot="{ field }"><Input v-bind="field" placeholder="Nome da pessoa" autocomplete="off" /></FormField>
     <FormField label="Destino" v-slot="{ field }"><Input v-bind="field" :icon="Icon" placeholder="Cidade" autocomplete="off" /></FormField>
+    <FormField label="Instruções" v-slot="{ field }"><Textarea v-bind="field" default-value="Deixar na portaria." /></FormField>
   </div>
   <div class="grid gap-3" data-choice>
     <FormField label="Avisar por e-mail" inline v-slot="{ field }"><Checkbox v-bind="field" v-model="on" /></FormField>
@@ -62,5 +63,6 @@ const shipping = ref('aereo')
     </div>
     <ProgressBar :value="60" label="Conferência" />
     <p v-if="status" class="flex flex-wrap gap-x-4 gap-y-1 text-sm"><span class="text-success">Aprovado</span><span class="text-warning">Em análise</span><span class="text-info">Novo</span><span class="text-error">Recusado</span></p>
+    <Notice v-if="status" status="warning" title="Falta o telefone">{{ text.notice }}</Notice>
   </div>
 </template>

@@ -66,6 +66,15 @@ await scene('tipografia, geometria, altura, elevação e tempo', 'laboratório',
   assert.deepEqual(await look(page, 'sul'), sul)
 })
 
+await scene('fundo suave: o papel muda o aviso, e sem ele vale a camada', 'laboratório', async (page) => {
+  const notice = (column) => page.locator(`[data-column="${column}"] [role=status]`, { hasText: 'Falta o telefone' })
+  const colors = () => notice('norte').evaluate((node) => { const [title, body] = node.querySelectorAll('p, p + div'); return [node, title, body].map((item, at) => getComputedStyle(item)[at ? 'color' : 'backgroundColor']) })
+  assert.deepEqual(await colors(), ['rgb(255, 241, 208)', 'rgb(74, 48, 0)', 'rgb(107, 78, 20)'])
+  await section(page, 'Fundo suave de situação')
+  await role(page, 'warning-soft').locator('input[type=color]').fill('#ffd0e0')
+  await page.waitForFunction((node) => getComputedStyle(node).backgroundColor === 'rgb(255, 208, 224)', await notice('norte').elementHandle())
+})
+
 await scene('caixa, opção e chave: outra forma, o mesmo comportamento', 'laboratório', async (page) => {
   const block = (column) => page.locator(`[data-column="${column}"] [data-choice]`)
   // O lado do círculo em relação ao texto da opção
@@ -154,7 +163,7 @@ await scene('receitas: a forma muda, os nomes e a classe do uso não', 'receitas
   assert.deepEqual(await read('[data-variant=default]', 'borderRadius', 'paddingLeft'), ['0px 16px', '0px 12px', '999px 24px'])
   assert.deepEqual(await read('[data-part=instance] button', 'paddingLeft'), ['40px', '40px', '40px'])
   assert.deepEqual((await read('[data-surface=card-solid]', 'boxShadow')).map((value) => /[1-9]\d*px/.test(value)), [false, false, true])
-  assert.equal(await page.getByText('109 combinações conferidas, 0 problemas').count(), 3)
+  assert.equal(await page.getByText('110 combinações conferidas, 0 problemas').count(), 3)
   const names = await page.locator('[data-way] [data-part=button]').evaluateAll((groups) => groups.map((group) => [...group.children].map((item) => item.getAttribute('aria-label') ?? item.textContent.trim()).join()))
   assert.equal(new Set(names).size, 1)
   const color = () => read('[data-variant=default]', 'backgroundColor')

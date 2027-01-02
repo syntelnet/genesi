@@ -19,6 +19,7 @@ export const sul = {
     },
     // O ícone do campo fica à direita: muda o lado e, com ele, o recuo do texto
     input: { root: ({ size = 'md' } = {}) => `sul-input ${size === 'lg' ? 'sul-input--lg' : ''}`, icon: () => 'sul-input-icon', inset: () => 'sul-input--icon' },
+    textarea: { root: () => 'sul-input sul-input--lines' },
     field: { root: ({ inline = false } = {}) => `sul-field ${inline ? 'sul-field--inline' : ''}`, label: () => 'sul-label', description: () => 'sul-help', error: () => 'sul-error' },
     // Painel com sombra, e a camada em vidro fosco: o material padrão, com outro critério
     surface: {

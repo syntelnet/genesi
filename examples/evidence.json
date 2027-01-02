@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "origin": "checkout",
-  "revision": "6d801dfd72ef14a22bfe6d663dcf30d74eff2e64",
+  "revision": "d5b06097b10381c129cdb84d8e21d23a26ebada9",
   "changes": true,
-  "date": "2027-01-01T19:18:00.935Z",
-  "command": "node examples/check.mjs --packages <pacotes>",
+  "date": "2027-01-02T00:08:37.876Z",
+  "command": "node examples/check.mjs",
   "environment": {
     "node": "v24.20.0",
     "system": "darwin arm64",
@@ -12,24 +12,24 @@
   },
   "packages": {
     "@genesi/tokens": {
-      "version": "0.0.0",
-      "integrity": "sha512-yeg/lBKO9NVgq/GJJDbXDD9I5Eqzmrl/qKQXUWzpPBLcVkG3CjGfa0ZVoIkycDXiqOWt+coZFhoJhPphpP9FGQ=="
+      "version": "0.1.0",
+      "integrity": "sha512-vJwZTMhq574/944IGYDpftocKyDd64ZA5m+lp0HwLIeCms721rhFKk/Y4Nk8mqyrHulZp28NkkxxJVe2rrMdow=="
     },
     "@genesi/recipes": {
-      "version": "0.0.0",
-      "integrity": "sha512-XEhxIWmNRAY+/8s1M2mUGHab3eMaU0TGzQm9qugY7nak2MIecBqDUQHyrgr39O0zRCHwkQQjN3PuGrR3dCaiaA=="
+      "version": "0.1.0",
+      "integrity": "sha512-p+eUB0YcXLJmIGNHG6JVGYYXh1cRuz3TnjyG6WErZk4LbQjNi1JutmMhK59j5l822NPZk/cXt7qgrziKttioQA=="
     },
     "@genesi/core": {
-      "version": "0.0.0",
-      "integrity": "sha512-o9RuccW5y2lk+BG+LKvlhC/JARuzcHmaH5n8uILeOuzXzsq7hg4LaA+jXpByNSuTljM1CgbuYJZf7cYbzU+nTw=="
+      "version": "0.1.0",
+      "integrity": "sha512-WRkCzL3CACTw3HHnLkUPkrvAXRV+fZkVYidV3Gr37DeHMzMExm+F5BXr9pIith1PPR9s6qaOHMAtKpOHxHY0eg=="
     },
     "@genesi/vue": {
-      "version": "0.0.0",
-      "integrity": "sha512-WqZS+4ZnkWLr1ECeJEOM8u66rSc2rVGmJPL9WNwweXRlKn0JzJBCgh1Lb7hv4Za0fqG27eO1wRORRMSpJKh+yA=="
+      "version": "0.1.0",
+      "integrity": "sha512-sQ0qGypM/cU4eI7tCqE1xec1EjqKYfnun+ZOUndvOqWqUZC2Ts6m1OvuyTSo6PWHCswlx0T7IrBBXWBrXAL9og=="
     },
     "@genesi/react": {
-      "version": "0.0.0",
-      "integrity": "sha512-C9ME5nXAC6htr+K5JWYPGYaD4eYiwpL9zWFtkB1zxJKUrScFQ2JkQoGQOYAxJCQQNCX3g6f1yJA2wbCfmMJy2Q=="
+      "version": "0.1.0",
+      "integrity": "sha512-Gl0fvEpJ70pFM0awJPz2wLCkA0iznZ+mcImcX/sP+P/P66tnpq5pSSF4bg0yJMTPc38KGU5iFjpXzm9GqVa56w=="
     }
   },
   "examples": {
@@ -149,6 +149,18 @@
       },
       "react": {
         "source": "ff2f0c5718b651246b660f21180819f61915e6f6337257dd943cab8d756914b7",
+        "checks": 3,
+        "passed": true
+      }
+    },
+    "Textarea": {
+      "vue": {
+        "source": "8d67adf1f5c271e256477f76f2949aa03c97d45cb87d6a7778db341b259239f7",
+        "checks": 3,
+        "passed": true
+      },
+      "react": {
+        "source": "ef3bd25c552ef03706580edb0a560d0fb0b71ca7bbb16dafffeef6828591987f",
         "checks": 3,
         "passed": true
       }
